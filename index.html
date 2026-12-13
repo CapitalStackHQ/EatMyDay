@@ -1869,6 +1869,7 @@
         <span class="field-label" id="portionLabel">How big is each portion?</span>
         <p class="field-help" style="margin:4px 0 10px;">We guessed the size from your photo. Wrong size? Tap another one and the numbers update.</p>
         <div class="choice-row" role="group" aria-labelledby="portionLabel">
+          <button type="button" class="choice" data-portion="0.2" aria-pressed="false">Tiny</button>
           <button type="button" class="choice" data-portion="0.7" aria-pressed="false">Small</button>
           <button type="button" class="choice" data-portion="1" aria-pressed="true">Regular</button>
           <button type="button" class="choice" data-portion="1.4" aria-pressed="false">Large</button>
@@ -2400,7 +2401,7 @@
     macAndCheese:   { label:"Macaroni and cheese", plural:"macaroni and cheese portions", countLabel:"Macaroni and cheese portion", countPlural:"Macaroni and cheese portions", ingredients:["pasta","cheese","milk","butter"], nutrition:[560,20,62,26,3,8,820] },
     riceDish:       { label:"Rice dish", plural:"rice portions", countLabel:"Rice portion", countPlural:"Rice portions", ingredients:["rice","vegetables","oil"], possible:["egg","meat"], nutrition:[580,14,82,18,3,4,700] },
     curry:          { label:"Curry with rice", plural:"curry portions", countLabel:"Curry portion", countPlural:"Curry portions", ingredients:["curry sauce","rice"], possible:["meat","vegetables","coconut milk"], nutrition:[640,28,62,30,7,8,980] },
-    salad:          { label:"Salad", plural:"salad portions", countLabel:"Salad portion", countPlural:"Salad portions", ingredients:["lettuce","vegetables","dressing"], possible:["cheese","egg","chicken"], nutrition:[320,12,18,22,6,8,480] },
+    salad:          { label:"Salad", plural:"salad portions", countLabel:"Salad portion", countPlural:"Salad portions", ingredients:["lettuce","vegetables","dressing"], possible:["cheese","egg","chicken"], nutrition:[280,10,16,18,5,7,420] },
     soup:           { label:"Soup", plural:"bowls of soup", countLabel:"Bowl of soup", countPlural:"Bowls of soup", ingredients:["stock","vegetables"], possible:["meat","cream","bread"], nutrition:[280,12,32,10,5,6,1100] },
     fries:          { label:"Fries", plural:"fries portions", countLabel:"Fries portion", countPlural:"Fries portions", ingredients:["potato","oil","salt"], nutrition:[420,5,52,20,5,0,380] },
     friedChicken:   { label:"Fried chicken", plural:"fried chicken portions", countLabel:"Fried chicken portion", countPlural:"Fried chicken portions", ingredients:["chicken","flour coating","oil","spices"], nutrition:[620,38,24,40,2,1,1050] },
@@ -2410,7 +2411,7 @@
     cookies:        { label:"Cookie", plural:"cookies", countLabel:"Cookie", countPlural:"Cookies", ingredients:["flour","sugar","butter","eggs"], possible:["chocolate chips"], nutrition:[170,2,22,8,1,14,120] },
     cerealBowl:     { label:"Cereal / porridge", plural:"bowls of cereal / porridge", countLabel:"Bowl of cereal / porridge", countPlural:"Bowls of cereal / porridge", ingredients:["cereal or oats","milk"], possible:["fruit","sugar"], nutrition:[300,10,54,6,8,12,150] },
     fruit:          { label:"Fruit", plural:"pieces of fruit", countLabel:"Piece of fruit", countPlural:"Pieces of fruit", ingredients:["fruit"], nutrition:[120,1,30,0,4,22,2] },
-    vegetables:     { label:"Vegetables", plural:"vegetable portions", countLabel:"Vegetable portion", countPlural:"Vegetable portions", ingredients:["vegetables"], possible:["oil or butter"], nutrition:[180,6,24,7,7,8,300] },
+    vegetables:     { label:"Vegetables", plural:"vegetable portions", countLabel:"Vegetable portion", countPlural:"Vegetable portions", ingredients:["vegetables"], possible:["oil or butter"], nutrition:[160,5,20,6,6,7,260] },
     fullBreakfast:  { label:"Cooked breakfast", plural:"cooked breakfasts", countLabel:"Cooked breakfast", countPlural:"Cooked breakfasts", ingredients:["eggs","bacon","sausages","beans","toast"], possible:["mushrooms","tomato"], nutrition:[800,38,52,48,8,10,1800] },
     cheeseAlone:    { label:"Cheese", plural:"cheese portions", countLabel:"Cheese portion", countPlural:"Cheese portions", ingredients:["cheese"], nutrition:[220,13,1,18,0,0,360] },
     yogurt:         { label:"Yogurt", plural:"yogurt portions", countLabel:"Yogurt portion", countPlural:"Yogurt portions", ingredients:["yogurt"], possible:["fruit","honey"], nutrition:[200,12,24,6,1,18,90] },
@@ -2422,6 +2423,19 @@
     cheeseBreadsticks:{ label:"Cheese breadsticks", plural:"cheese breadstick portions", countLabel:"Cheese breadsticks portion", countPlural:"Cheese breadstick portions", ingredients:["bread dough","cheese","butter"], possible:["garlic"], nutrition:[500,16,58,22,3,4,900] },
     dippingSauce:   { label:"Dipping sauce", plural:"dipping sauce portions", countLabel:"Dipping sauce portion", countPlural:"Dipping sauce portions", ingredients:["dipping sauce"], nutrition:[120,1,10,8,0,8,450] },
     soda:           { label:"Soda", plural:"glasses of soda", countLabel:"Glass of soda", countPlural:"Glasses of soda", ingredients:["soda","ice"], nutrition:[150,0,39,0,0,39,30] }
+  };
+  /* Foods that are mostly water: leafy salad, vegetables, fruit. A tiny
+     amount of these is tens of calories, never hundreds, so their
+     numbers are scaled right down (and capped) when the portion is
+     tiny. The cap is per portion, in kcal, and only bites when the
+     portion scale is 0.35 or less. */
+  var LOW_DENSITY_FOODS = {
+    salad:70, vegetables:80, fruit:70, cabbage:60, broccoli:60,
+    cauliflower:60, zucchini:60, cucumber:50, bellPepper:60,
+    artichoke:70, cardoon:50, mushroom:50, carrot:70, apple:80,
+    strawberry:60, orange:80, lemon:40, fig:80, pineapple:80,
+    banana:80, custardApple:90, pomegranate:90, spaghettiSquash:70,
+    acornSquash:80, butternutSquash:80
   };
   var MOBILE_FOOD_BY_INDEX = {};
   Object.keys(RECOGNITION_FOODS).forEach(function(key){
@@ -4474,7 +4488,8 @@
         ? Math.min(1, Math.max(0, Number(m.recognitionConfidence))) : null,
       removedIngredients: cleanTextList(m.removedIngredients, 40, 60),
       addedIngredients: cleanTextList(m.addedIngredients, 40, 60),
-      portion: [0.7, 1, 1.4].indexOf(m.portion) >= 0 ? m.portion : null,
+      portion: (m.portion != null && isFinite(Number(m.portion)))
+        ? Math.round(Math.min(1.4, Math.max(0.08, Number(m.portion))) * 1000) / 1000 : null,
       source: ["photo","manual","qr","saved"].indexOf(m.source) >= 0 ? m.source : "manual",
       photo: safePhotoUrl(m.photo)
     };
@@ -6705,9 +6720,7 @@
         };
         if (m.portion){
           portion = m.portion;
-          Array.prototype.forEach.call(document.querySelectorAll("[data-portion]"), function(b){
-            b.setAttribute("aria-pressed", parseFloat(b.getAttribute("data-portion")) === portion ? "true" : "false");
-          });
+          syncPortionSelector();
         }
         renderRecognition();
       }
@@ -6736,7 +6749,7 @@
   var displayedRecognitionAlternatives = [];
   var recognitionModelsReady = false;
   var recognitionEdited = false;   /* user changed count/ingredients: never overwrite */
-  var portionEditedByUser = false; /* user tapped Small/Regular/Large: the photo guess must not override it */
+  var portionEditedByUser = false; /* user tapped a size: the photo guess must not override it */
   var recognitionTicker = null;
   var recognitionStartedAt = 0;
   var clipReady = false;
@@ -6799,15 +6812,31 @@
     if (!recognition) return totals;
     recognition.items.forEach(function(item){
       var values = RECOGNITION_FOODS[item.key].nutrition;
+      var scale = item.count * portion;
+      /* A tiny salad is a lettuce leaf and two cherry tomatoes: tens
+         of calories. Cap low-density foods per portion when the
+         portion is tiny, scaling every number down together, so the
+         estimate can never drift back up to a full serving. */
+      var cap = LOW_DENSITY_FOODS[item.key];
+      if (cap != null && portion <= 0.35 && values[0] * scale > cap * item.count)
+        scale = cap * item.count / values[0];
       fields.forEach(function(field, i){
-        totals[field] += values[i] * item.count * portion;
+        totals[field] += values[i] * scale;
       });
     });
     fields.forEach(function(field){ totals[field] = Math.round(totals[field]); });
     return totals;
   }
+  /* The photo guess is a continuous scale (a tiny salad can be 0.14 of
+     a regular portion); the buttons are the four named sizes it falls
+     into. Tapping a button sets that size exactly. */
+  function portionBucket(value){
+    return value < 0.45 ? 0.2 : (value < 0.85 ? 0.7 : (value > 1.2 ? 1.4 : 1));
+  }
   function portionWord(){
-    return portion === 0.7 ? "small" : (portion === 1.4 ? "large" : "regular");
+    var bucket = portionBucket(portion);
+    return bucket === 0.2 ? "tiny" : (bucket === 0.7 ? "small" :
+      (bucket === 1.4 ? "large" : "regular"));
   }
   function renderRecognitionAlternatives(alternatives, title, text){
     displayedRecognitionAlternatives = alternatives || [];
@@ -6918,12 +6947,16 @@
     fillEstimate(name, recognitionNutrition(),
       "From the photo: " + generatedName + ", " + portionWord() +
       " portion" + (recognition.items.reduce(function(sum, item){ return sum + item.count; }, 0) === 1 ? "" : "s") +
-      ". We guessed the size from the photo too. Wrong size? Tap Small, Regular or Large above and the numbers update. Check the name and numbers before you save.");
+      (portionBucket(portion) === 0.2
+        ? ". It looks like a tiny amount on the plate, so the numbers are scaled right down."
+        : "") +
+      " We guessed the size from the photo too. Wrong size? Tap Tiny, Small, Regular or Large above and the numbers update. Check the name and numbers before you save.");
     $("addError").classList.add("hidden");
   }
   function syncPortionSelector(){
+    var bucket = portionBucket(portion);
     Array.prototype.forEach.call(document.querySelectorAll("[data-portion]"), function(b){
-      b.setAttribute("aria-pressed", parseFloat(b.getAttribute("data-portion")) === portion ? "true" : "false");
+      b.setAttribute("aria-pressed", parseFloat(b.getAttribute("data-portion")) === bucket ? "true" : "false");
     });
   }
   function syncPortionBlock(){
@@ -7634,9 +7667,10 @@
      photos before they are averaged into one size score. COCO-SSD boxes
      add geometry when they exist: food area in the frame, food against
      bowl size, and food width against fork/knife/spoon length (a fork is
-     about 19 cm, so it works as a ruler). The score only picks Small,
-     Regular or Large; it never claims grams. The person can tap another
-     size and the numbers rescale. */
+     about 19 cm, so it works as a ruler). The score picks a portion
+     scale: Tiny, Small, Regular or Large, with a finer scale at the
+     tiny end; it never claims grams. The person can tap another size
+     and the numbers rescale. */
   var CLIP_DISCRETE_KEYS = CLIP_SLICE_CATEGORIES.concat(
     ["donut","bagel","croissant","cookies","fruit","grilledCheese","sandwich","burger","hotDog","burrito"]);
   function clampSizeScore(v){ return Math.max(-1.5, Math.min(1.5, v)); }
@@ -7752,9 +7786,34 @@
       CLIP_DISCRETE_KEYS.indexOf(items[0].key) !== -1;
     var largeAt = discrete ? 1.40 : 0.65;
     if (totalCount === 2) largeAt = Math.max(largeAt, 0.95);
-    if (score < -0.32) return 0.7;
     if (score > largeAt) return 1.4;
-    return 1;
+    if (score >= -0.32) return 1;
+    /* Small is not one size. A small-but-real serving stays around
+       0.6-0.7 of regular, but a tiny amount on a mostly empty plate
+       (a lettuce leaf and two cherry tomatoes) is nearer a tenth of
+       a regular portion, and 0.7 of a salad base said 200+ calories
+       for it. So the small end is a continuous scale: the size score
+       sets it, and how much of the frame the food covers can pull it
+       much further down when the empty-plate descriptions agree.
+       Coverage is only trusted that far for colourful low-density
+       food (salad, vegetables, fruit), or when the tiny-portion
+       descriptions match strongly, so pale food that fills its plate
+       (rice, cauliflower) is not scaled down just for being pale. */
+    var scale = 0.7 - Math.min(0.25, (-score - 0.32) * 0.3);
+    var lowDensity = (items || []).length > 0 && items.every(function(item){
+      return LOW_DENSITY_FOODS[item.key] != null;
+    });
+    var tinyStrong = !!(clip && clip.portion && clip.portion.tinyPortion >= 0.23);
+    var emptyAgrees = !!(clip && clip.portion && (clip.portion.tinyPortion >= 0.19 ||
+      clip.portion.plateEmpty >= clip.portion.plateFull - 0.01));
+    var coverageTrusted = lowDensity
+      ? (emptyAgrees || tinyStrong || (!clip && coverage != null && coverage < 0.16))
+      : tinyStrong;
+    if (coverage != null && coverage < 0.42 && (coverageTrusted || score < -0.85)){
+      var coverageScale = Math.pow(coverage / 0.40, 1.5) * 0.72;
+      scale = Math.min(scale, Math.max(0.09, Math.min(0.72, coverageScale)));
+    }
+    return Math.round(scale * 1000) / 1000;
   }
   function buildEnsembleOutcome(clip, mobileCandidates, cocoGroups, photoContext){
     mobileCandidates = mobileCandidates || [];
@@ -8626,7 +8685,8 @@
     var portionBtns = Array.prototype.slice.call(document.querySelectorAll("[data-portion]"));
     portionBtns.forEach(function(b){
       b.addEventListener("click", function(){
-        portion = parseFloat(b.getAttribute("data-portion")) || 1;
+        var tapped = parseFloat(b.getAttribute("data-portion")) || 1;
+        if (portionBucket(portion) !== tapped) portion = tapped;
         portionEditedByUser = true;
         setPressed(portionBtns, b);
         if (recognition && (estimateSource === "photo" || estimateSource === "saved")){
