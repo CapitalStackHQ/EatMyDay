@@ -1120,7 +1120,8 @@
   .week-day .wd-name{font-size:13px;font-weight:600;color:#8A8A8A}
   .week-day .wd-num{display:flex;align-items:center;justify-content:center;width:100%;max-width:46px;height:44px;border-radius:12px;background:#F5F5F5;color:#111111;font-size:17px;font-weight:700}
   .week-day.is-today .wd-name{color:#111111;font-weight:800}
-  .week-day.is-today .wd-num{background:#111111;color:#FFFFFF}
+  /* today is marked with a small amber dot only; black fill is for the selected day alone */
+  .week-day.is-today::after{content:"";width:6px;height:6px;border-radius:50%;background:#F5A300}
   .remaining-card{display:flex;align-items:center;gap:16px;padding:22px 20px}
   .remaining-side{flex:1;min-width:0}
   .remaining-label{font-size:13px;font-weight:800;letter-spacing:.14em;color:#8A8A8A}
