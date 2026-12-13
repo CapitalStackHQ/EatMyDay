@@ -2141,12 +2141,17 @@
         <div class="delete-confirm hidden" id="deleteConfirmWrap">
           <p style="font-weight:800;font-size:20px;">Delete your account?</p>
           <p class="small-note" style="margin:8px 0 16px;">This deletes your account for good. Your meals and weight go too. There is no undo.</p>
-          <div class="form-block">
+          <div class="form-block" id="deletePasswordWrap">
             <label class="field-label" for="deletePassword">Type your password to prove it is you</label>
             <div class="pw-row">
               <input class="text-input" id="deletePassword" type="password" autocomplete="current-password" />
               <button type="button" class="pw-toggle" data-pw-toggle="deletePassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button>
             </div>
+          </div>
+          <p class="small-note hidden" id="deleteGoogleNote" style="margin:0 0 16px;">You sign in with Google, so there is no password to type.</p>
+          <div class="form-block hidden" id="deleteTypeWrap">
+            <label class="field-label" for="deleteTypeConfirm">Type DELETE to confirm</label>
+            <input class="text-input" id="deleteTypeConfirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DELETE" />
           </div>
           <p class="forgot-row" id="deleteForgotRow"><button type="button" class="forgot-link" id="forgotPasswordDeleteBtn">Forgot your password?</button></p>
           <p class="auth-info hidden" id="deleteForgotInfo" role="status"></p>
@@ -2187,13 +2192,13 @@
       </div>
 
       <div class="card account-card">
-        <h2>Change password</h2>
-        <p class="small-note" style="margin:-6px 0 16px;">Start with your current password.</p>
+        <h2 id="passwordCardTitle">Change password</h2>
+        <p class="small-note" id="passwordCardNote" style="margin:-6px 0 16px;">Start with your current password.</p>
         <p class="forgot-row left" id="editForgotRow"><button type="button" class="forgot-link" id="forgotPasswordEditBtn">Forgot your password?</button></p>
         <p class="auth-info hidden" id="editForgotInfo" role="status"></p>
         <p class="error-text hidden" id="editForgotError" role="alert" style="margin:0 0 16px;"></p>
         <form id="changePasswordForm" novalidate>
-          <div class="form-block">
+          <div class="form-block" id="curPasswordWrap">
             <label class="field-label" for="curPassword">Current password</label>
             <div class="pw-row">
               <input class="text-input" id="curPassword" type="password" autocomplete="current-password" />
@@ -2201,14 +2206,14 @@
             </div>
           </div>
           <div class="form-block">
-            <label class="field-label" for="newPassword">New password</label>
+            <label class="field-label" for="newPassword" id="newPasswordLabel">New password</label>
             <div class="pw-row">
               <input class="text-input" id="newPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password" />
               <button type="button" class="pw-toggle" data-pw-toggle="newPassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button>
             </div>
           </div>
           <div class="form-block">
-            <label class="field-label" for="confirmNewPassword">Type the new password again</label>
+            <label class="field-label" for="confirmNewPassword" id="confirmNewPasswordLabel">Type the new password again</label>
             <div class="pw-row">
               <input class="text-input" id="confirmNewPassword" type="password" autocomplete="new-password" />
               <button type="button" class="pw-toggle" data-pw-toggle="confirmNewPassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button>
@@ -2255,12 +2260,17 @@
     <p>If you unsubscribe, you lose the Pro features. Photo meals go back to 1 a day. Progress and History lock again.</p>
     <p id="unsubscribeTrialNote" class="hidden">Your free trial will end now. It will not start again.</p>
     <p>Your account and your meals stay. Nothing gets deleted.</p>
-    <div class="form-block">
+    <div class="form-block" id="unsubscribePasswordWrap">
       <label class="field-label" for="unsubscribePassword">Type your password to confirm</label>
       <div class="pw-row">
         <input class="text-input" id="unsubscribePassword" type="password" autocomplete="current-password" />
         <button type="button" class="pw-toggle" data-pw-toggle="unsubscribePassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button>
       </div>
+    </div>
+    <p class="hidden" id="unsubscribeGoogleNote">You sign in with Google, so there is no password to type.</p>
+    <div class="form-block hidden" id="unsubscribeTypeWrap">
+      <label class="field-label" for="unsubscribeTypeConfirm">Type UNSUBSCRIBE to confirm</label>
+      <input class="text-input" id="unsubscribeTypeConfirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="UNSUBSCRIBE" />
     </div>
     <p class="forgot-row" id="unsubscribeForgotRow"><button type="button" class="forgot-link" id="forgotPasswordUnsubscribeBtn">Forgot your password?</button></p>
     <p class="auth-info hidden" id="unsubscribeForgotInfo" role="status"></p>
@@ -3631,6 +3641,38 @@
   function isCloudMode(){ return cloudConfigured && !!(window.supabase && window.supabase.createClient); }
   function setCloudSyncState(s){ cloudSyncState = s; }
   function isCloudAccount(){ return !!(currentAccount && currentAccount.cloud); }
+  /* Does this account have a password at all? A Google-only account
+     (a google identity / provider and no email one) has none, so no
+     password box can ever accept anything for it — those confirms
+     ask the person to type a word instead. An email identity means
+     the normal password flow. No provider information at all means
+     "not known", and the password flow stays, as before. */
+  function authProvidersFromUser(user){
+    var providers = [];
+    function add(p){
+      p = String(p || "").toLowerCase();
+      if (p && providers.indexOf(p) === -1) providers.push(p);
+    }
+    if (user && Array.isArray(user.identities))
+      user.identities.forEach(function(identity){ add(identity && identity.provider); });
+    var meta = (user && user.app_metadata) || {};
+    if (Array.isArray(meta.providers)) meta.providers.forEach(add);
+    add(meta.provider);
+    return providers;
+  }
+  function userHasPassword(user){
+    var providers = authProvidersFromUser(user);
+    if (providers.indexOf("email") !== -1) return true;
+    if (providers.length) return false;
+    return null;
+  }
+  function accountHasNoPassword(){
+    return isCloudAccount() && currentAccount.hasPassword === false;
+  }
+  function typedConfirmMatches(inputId, word){
+    var el = $(inputId);
+    return !!el && el.value.trim().toUpperCase() === word;
+  }
   function getSupabase(){
     if (!isCloudMode()) return null;
     if (!supabaseClient){
@@ -3974,6 +4016,8 @@
     pendingAccountPhoto = null;
     clearSetupForm();
     ["aEmail", "curPassword", "newPassword", "confirmNewPassword",
+     "deletePassword", "deleteTypeConfirm",
+     "unsubscribePassword", "unsubscribeTypeConfirm",
      "editAge", "editHeightCm", "editWeightKg", "editFeet", "editInches",
      "editWeightLbs", "manualTarget", "weightLogInput"].forEach(function(id){
       var el = $(id); if (el) el.value = "";
@@ -4050,9 +4094,26 @@
         claimData = pending.data;
         claimLocalId = pending.localId;
       }
+      /* Google-only accounts have no password (see userHasPassword).
+         A password set in Edit profile is remembered on this device,
+         so signing back in with Google keeps the password flow even
+         if Supabase still lists only the google identity. */
+      var providers = authProvidersFromUser(user);
+      var hasPassword = userHasPassword(user);
+      var cachedSame = null;
+      accountsStore.accounts.forEach(function(a){
+        if (a.cloud && a.id === user.id) cachedSame = a;
+      });
+      if (cachedSame && typeof cachedSame.hasPassword === "boolean" &&
+          (hasPassword === null || (cachedSame.hasPassword && !hasPassword))){
+        hasPassword = cachedSame.hasPassword;
+        if (hasPassword && providers.indexOf("email") === -1) providers.push("email");
+      }
       var acct = {
         id: user.id,
         cloud: true,
+        providers: providers,
+        hasPassword: hasPassword,
         username: (row && row.username) || user.email || (row && row.email) || "",
         email: user.email || (row && row.email) || "",
         photo: (row && row.photo) || (pending && pending.photo) || meta.avatar_url || meta.picture || null,
@@ -5005,6 +5066,14 @@
         doneBtn();
         /* Straight into their account, with everything as they left it. */
         return loadCloudAccount(user, null).then(function(){
+          /* A password was just set, whatever identities Supabase lists. */
+          if (currentAccount){
+            currentAccount.hasPassword = true;
+            if (Array.isArray(currentAccount.providers) &&
+                currentAccount.providers.indexOf("email") === -1)
+              currentAccount.providers.push("email");
+            persistAccounts();
+          }
           routeAfterAuth(false, true);
           toast("Password changed. You are logged in.");
         }).catch(function(){
@@ -5083,16 +5152,31 @@
 
   /* ---------------- account screen (not a bottom tab) ---------------- */
   var deleteInFlight = false;
-  /* The delete button stays off until a password is typed. */
+  /* The delete button stays off until the password is typed — or,
+     for a Google-only account with no password, until DELETE is. */
   function updateDeleteGate(){
     var btn = $("confirmDeleteBtn");
-    if (btn) btn.disabled = deleteInFlight || !($("deletePassword") && $("deletePassword").value.length);
+    if (!btn) return;
+    btn.disabled = deleteInFlight || (accountHasNoPassword()
+      ? !typedConfirmMatches("deleteTypeConfirm", "DELETE")
+      : !($("deletePassword") && $("deletePassword").value.length));
   }
-  /* Back to a clean, closed delete confirm: no password left in the box. */
+  /* Google-only accounts see no password box here, and no
+     "Forgot your password?" either — there is no password to forget. */
+  function syncDeleteConfirmMode(){
+    var noPassword = accountHasNoPassword();
+    $("deletePasswordWrap").classList.toggle("hidden", noPassword);
+    $("deleteGoogleNote").classList.toggle("hidden", !noPassword);
+    $("deleteTypeWrap").classList.toggle("hidden", !noPassword);
+    $("deleteForgotRow").classList.toggle("hidden", !isCloudAccount() || noPassword);
+  }
+  /* Back to a clean, closed delete confirm: nothing left in the boxes. */
   function resetDeleteConfirm(){
     $("deleteConfirmWrap").classList.add("hidden");
     $("deletePassword").value = "";
     $("deletePassword").disabled = false;
+    $("deleteTypeConfirm").value = "";
+    $("deleteTypeConfirm").disabled = false;
     Array.prototype.forEach.call(document.querySelectorAll('[data-pw-toggle="deletePassword"]'), function(btn){
       btn.disabled = false;
       setPasswordVisible(btn, false);
@@ -5100,7 +5184,7 @@
     authError("deleteError", "");
     authError("deleteForgotInfo", "");
     resetForgotButton($("forgotPasswordDeleteBtn"));
-    $("deleteForgotRow").classList.toggle("hidden", !isCloudAccount());
+    syncDeleteConfirmMode();
     var btn = $("confirmDeleteBtn");
     btn.textContent = "Delete my account for good";
     $("cancelDeleteBtn").disabled = false;
@@ -5119,27 +5203,50 @@
     Array.prototype.forEach.call(document.querySelectorAll("#page-editprofile [data-pw-toggle]"), function(btn){
       setPasswordVisible(btn, false);
     });
+    syncPasswordCardMode();
     updatePasswordGate();
     authError("accountEditError", ""); authError("passwordError", "");
     authError("editForgotInfo", ""); authError("editForgotError", "");
     resetForgotButton($("forgotPasswordEditBtn"));
-    $("editForgotRow").classList.toggle("hidden", !isCloudAccount());
+    $("editForgotRow").classList.toggle("hidden", !isCloudAccount() || accountHasNoPassword());
     if (!deleteInFlight) resetDeleteConfirm();
   }
+  /* Google-only accounts have no password to change, so the card
+     offers to set one instead: no current-password box, just the new
+     password twice. After that they can also log in with email. */
+  function syncPasswordCardMode(){
+    var setMode = accountHasNoPassword();
+    $("passwordCardTitle").textContent = setMode ? "Set a password" : "Change password";
+    $("passwordCardNote").textContent = setMode
+      ? "You sign in with Google, so there is no password yet. Set one here if you want. After that, you can also log in with your email and this password."
+      : "Start with your current password.";
+    $("curPasswordWrap").classList.toggle("hidden", setMode);
+    $("newPasswordLabel").textContent = setMode ? "Password" : "New password";
+    $("confirmNewPasswordLabel").textContent = setMode
+      ? "Type the password again" : "Type the new password again";
+    var btn = $("changePasswordBtn");
+    if (btn && !passwordInFlight)
+      btn.textContent = setMode ? "Set password" : "Change password";
+  }
+  var passwordInFlight = false;
   /* New-password boxes stay locked until the current password is typed.
-     The current password is then verified before anything is changed. */
+     The current password is then verified before anything is changed.
+     In Set-a-password mode there is no current password, so the boxes
+     are open straight away. */
   function updatePasswordGate(){
+    var setMode = accountHasNoPassword();
     var hasCurrent = !!($("curPassword") && $("curPassword").value.length);
+    var open = setMode || hasCurrent;
     ["newPassword","confirmNewPassword"].forEach(function(id){
       var el = $(id);
-      if (el) el.disabled = !hasCurrent;
+      if (el) el.disabled = passwordInFlight || !open;
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-pw-toggle="newPassword"], [data-pw-toggle="confirmNewPassword"]'), function(b){
-      b.disabled = !hasCurrent;
-      if (!hasCurrent) setPasswordVisible(b, false);
+      b.disabled = passwordInFlight || !open;
+      if (!open) setPasswordVisible(b, false);
     });
     var btn = $("changePasswordBtn");
-    if (btn) btn.disabled = !hasCurrent;
+    if (btn) btn.disabled = passwordInFlight || !open;
   }
   function wireAccount(){
     $("curPassword").addEventListener("input", updatePasswordGate);
@@ -5147,7 +5254,7 @@
        email. Nothing about the account changes until they open the
        link and save a new password. */
     $("forgotPasswordEditBtn").addEventListener("click", function(){
-      if (!currentAccount || !isCloudAccount()) return;
+      if (!currentAccount || !isCloudAccount() || accountHasNoPassword()) return;
       var email = currentAccount.email;
       requestPasswordReset($("forgotPasswordEditBtn"), email,
         function(msg){ authError("editForgotError", ""); authError("editForgotInfo", msg); },
@@ -5155,7 +5262,7 @@
         "We sent a link to " + email + ". Open it to set a new password. Check spam if you cannot find it. Your account stays as it is.");
     });
     $("forgotPasswordDeleteBtn").addEventListener("click", function(){
-      if (!currentAccount || !isCloudAccount() || deleteInFlight) return;
+      if (!currentAccount || !isCloudAccount() || accountHasNoPassword() || deleteInFlight) return;
       var email = currentAccount.email;
       requestPasswordReset($("forgotPasswordDeleteBtn"), email,
         function(msg){ authError("deleteError", ""); authError("deleteForgotInfo", msg); },
@@ -5223,18 +5330,68 @@
     });
     $("changePasswordForm").addEventListener("submit", function(ev){
       ev.preventDefault();
-      if (!currentAccount) return;
-      if (isCloudAccount() && !isCloudMode()) return authError("passwordError", "You are offline. Connect to the internet first. Your password was not changed.");
+      if (!currentAccount || passwordInFlight) return;
+      var setMode = accountHasNoPassword();
+      if (isCloudAccount() && !isCloudMode())
+        return authError("passwordError", setMode
+          ? "You are offline. Connect to the internet first. No password was set."
+          : "You are offline. Connect to the internet first. Your password was not changed.");
       var current = $("curPassword").value;
       var next = $("newPassword").value;
-      if (!current) return authError("passwordError", "Start with your current password. The new password boxes open after that.");
-      if (next.length < 8) return authError("passwordError", "Your new password needs at least 8 characters.");
-      if (next !== $("confirmNewPassword").value) return authError("passwordError", "The new passwords do not match. Type them again.");
-      if (next === current) return authError("passwordError", "That is your current password. Pick a different one.");
+      if (!setMode && !current) return authError("passwordError", "Start with your current password. The new password boxes open after that.");
+      if (next.length < 8) return authError("passwordError", setMode
+        ? "Your password needs at least 8 characters."
+        : "Your new password needs at least 8 characters.");
+      if (next !== $("confirmNewPassword").value) return authError("passwordError", setMode
+        ? "The passwords do not match. Type them again."
+        : "The new passwords do not match. Type them again.");
+      if (!setMode && next === current) return authError("passwordError", "That is your current password. Pick a different one.");
       authError("passwordError", "");
+      passwordInFlight = true;
       var btn = $("changePasswordBtn");
-      btn.disabled = true; btn.textContent = "Checking your password";
-      function doneBtn(){ btn.textContent = "Change password"; updatePasswordGate(); }
+      btn.disabled = true;
+      btn.textContent = setMode ? "Saving your password" : "Checking your password";
+      $("curPassword").disabled = true;
+      updatePasswordGate();
+      function doneBtn(){
+        passwordInFlight = false;
+        $("curPassword").disabled = false;
+        syncPasswordCardMode();
+        updatePasswordGate();
+      }
+      function plainSetPasswordError(err){
+        var msg = err && err.message ? String(err.message) : "";
+        if (/failed to fetch|network/i.test(msg) || navigator.onLine === false)
+          return "No connection. Check your internet and try again. No password was set.";
+        if (/password/i.test(msg) && /least|short|weak/i.test(msg))
+          return "Your password needs at least 8 characters.";
+        if (/session|jwt|token|expired|not authenticated|auth session/i.test(msg))
+          return "Your login has ended. Log in with Google again, then set your password.";
+        return "Something went wrong. Try again. No password was set.";
+      }
+
+      if (setMode){
+        /* Google-only account setting its first password. No current
+           password exists to check; Supabase adds the password to
+           this same account, so email + password log-in works too. */
+        getSupabase().auth.updateUser({ password: next }).then(function(res){
+          if (res && res.error) throw res.error;
+          currentAccount.hasPassword = true;
+          if (!Array.isArray(currentAccount.providers)) currentAccount.providers = ["google"];
+          if (currentAccount.providers.indexOf("email") === -1)
+            currentAccount.providers.push("email");
+          persistAccounts();
+          $("newPassword").value = "";
+          $("confirmNewPassword").value = "";
+          doneBtn();
+          goTo("account");
+          toast("Password set. You can now log in with email too.");
+        }).catch(function(err){
+          doneBtn();
+          authError("passwordError", plainSetPasswordError(err));
+        });
+        return;
+      }
 
       if (isCloudAccount() && isCloudMode()){
         /* Verify the current password by signing in again, only then
@@ -5245,6 +5402,8 @@
           return sb.auth.updateUser({ password: next });
         }).then(function(res){
           if (res && res.error) throw res.error;
+          currentAccount.hasPassword = true;
+          persistAccounts();
           doneBtn();
           goTo("account");
           toast("Password changed");
@@ -5306,7 +5465,8 @@
       resetDeleteConfirm();
       $("deleteConfirmWrap").classList.remove("hidden");
       $("deleteConfirmWrap").scrollIntoView({ block:"center" });
-      $("deletePassword").focus({ preventScroll: true });
+      $(accountHasNoPassword() ? "deleteTypeConfirm" : "deletePassword")
+        .focus({ preventScroll: true });
     });
     $("cancelDeleteBtn").addEventListener("click", function(){
       if (deleteInFlight) return;
@@ -5319,10 +5479,20 @@
     $("deletePassword").addEventListener("keydown", function(ev){
       if (ev.key === "Enter" && !$("confirmDeleteBtn").disabled) $("confirmDeleteBtn").click();
     });
+    $("deleteTypeConfirm").addEventListener("input", function(){
+      authError("deleteError", "");
+      updateDeleteGate();
+    });
+    $("deleteTypeConfirm").addEventListener("keydown", function(ev){
+      if (ev.key === "Enter" && !$("confirmDeleteBtn").disabled) $("confirmDeleteBtn").click();
+    });
     $("confirmDeleteBtn").addEventListener("click", function(){
       if (!currentAccount || deleteInFlight) return;
+      var noPassword = accountHasNoPassword();
       var password = $("deletePassword").value;
-      if (!password) return authError("deleteError", "Type your password first. Nothing was deleted.");
+      if (noPassword && !typedConfirmMatches("deleteTypeConfirm", "DELETE"))
+        return authError("deleteError", "Type DELETE first. Nothing was deleted.");
+      if (!noPassword && !password) return authError("deleteError", "Type your password first. Nothing was deleted.");
       if (isCloudAccount() && !isCloudMode()){
         return authError("deleteError", "You are offline. Connect to the internet first. Nothing was deleted.");
       }
@@ -5334,9 +5504,10 @@
       deleteInFlight = true;
       var btn = $("confirmDeleteBtn");
       btn.disabled = true;
-      btn.textContent = "Checking your password";
+      btn.textContent = noPassword ? "Deleting your account" : "Checking your password";
       $("cancelDeleteBtn").disabled = true;
       $("deletePassword").disabled = true;
+      $("deleteTypeConfirm").disabled = true;
       Array.prototype.forEach.call(document.querySelectorAll('[data-pw-toggle="deletePassword"]'), function(b){ b.disabled = true; });
       $("editProfileBtn").disabled = true;
       $("logoutBtn").disabled = true;
@@ -5373,6 +5544,8 @@
         unlockAccountButtons();
         $("deletePassword").value = "";
         $("deletePassword").disabled = false;
+        $("deleteTypeConfirm").value = "";
+        $("deleteTypeConfirm").disabled = false;
         Array.prototype.forEach.call(document.querySelectorAll('[data-pw-toggle="deletePassword"]'), function(b){
           b.disabled = false;
           setPasswordVisible(b, false);
@@ -5386,20 +5559,26 @@
 
       if (cloud){
         var sb = getSupabase();
-        /* 1. Prove it is really them: sign in again with the password they
-              just typed. A wrong password stops here — nothing is deleted. */
-        sb.auth.signInWithPassword({ email: deletingEmail, password: password }).then(function(res){
-          if (res && res.error){
-            var msg = String(res.error.message || "");
-            if (/invalid login credentials/i.test(msg))
-              throw new Error("delete-wrong-password");
-            throw res.error;
-          }
-          var user = res && res.data && res.data.user;
-          if (!user || user.id !== deletingId) throw new Error("delete-wrong-password");
+        /* 1. Prove it is really them. With a password: sign in again
+              with the password they just typed — a wrong password stops
+              here, nothing is deleted. A Google-only account has no
+              password, so typing DELETE was the deliberate confirm and
+              this step is skipped. */
+        var proveIt = noPassword ? Promise.resolve() :
+          sb.auth.signInWithPassword({ email: deletingEmail, password: password }).then(function(res){
+            if (res && res.error){
+              var msg = String(res.error.message || "");
+              if (/invalid login credentials/i.test(msg))
+                throw new Error("delete-wrong-password");
+              throw res.error;
+            }
+            var user = res && res.data && res.data.user;
+            if (!user || user.id !== deletingId) throw new Error("delete-wrong-password");
+          });
+        proveIt.then(function(){
           /* 2. Really delete: delete_own_account() removes the auth user,
                 and the user_data row goes with it (on delete cascade), so
-                this email and password can never log in again. There is
+                this account can never log in again. There is
                 no row-only fallback — that would leave the account alive. */
           btn.textContent = "Deleting your account";
           return sb.rpc("delete_own_account");
@@ -8711,27 +8890,37 @@
     $("photoTrialBtn").addEventListener("click", function(){ startTrial("photo"); });
     /* Unsubscribe asks first. The popup says what they lose, and they
        type their password to confirm. The password is checked before
-       anything changes: a wrong password leaves Pro on. Only then
-       does Pro/the trial end, Free limits come back, and the timer
-       goes. The trial stays used on this account and device, so it
-       cannot start again. The account and all its data stay. */
+       anything changes: a wrong password leaves Pro on. A Google-only
+       account has no password, so it types UNSUBSCRIBE instead.
+       Only then does Pro/the trial end, Free limits come back, and
+       the timer goes. The trial stays used on this account and
+       device, so it cannot start again. The account and all its
+       data stay. */
     var unsubscribeInFlight = false;
     function updateUnsubscribeGate(){
-      $("confirmUnsubscribeBtn").disabled =
-        unsubscribeInFlight || !$("unsubscribePassword").value.length;
+      $("confirmUnsubscribeBtn").disabled = unsubscribeInFlight ||
+        (accountHasNoPassword()
+          ? !typedConfirmMatches("unsubscribeTypeConfirm", "UNSUBSCRIBE")
+          : !$("unsubscribePassword").value.length);
     }
     function resetUnsubscribePopup(){
+      var noPassword = accountHasNoPassword();
       $("unsubscribePassword").value = "";
       $("unsubscribePassword").disabled = false;
+      $("unsubscribeTypeConfirm").value = "";
+      $("unsubscribeTypeConfirm").disabled = false;
       Array.prototype.forEach.call(
         document.querySelectorAll('[data-pw-toggle="unsubscribePassword"]'),
         function(btn){ btn.disabled = false; setPasswordVisible(btn, false); });
+      $("unsubscribePasswordWrap").classList.toggle("hidden", noPassword);
+      $("unsubscribeGoogleNote").classList.toggle("hidden", !noPassword);
+      $("unsubscribeTypeWrap").classList.toggle("hidden", !noPassword);
       $("keepProBtn").disabled = false;
       $("confirmUnsubscribeBtn").textContent = "Yes, unsubscribe";
       authError("unsubscribeError", "");
       authError("unsubscribeForgotInfo", "");
       resetForgotButton($("forgotPasswordUnsubscribeBtn"));
-      $("unsubscribeForgotRow").classList.toggle("hidden", !isCloudAccount());
+      $("unsubscribeForgotRow").classList.toggle("hidden", !isCloudAccount() || noPassword);
       updateUnsubscribeGate();
     }
     function openUnsubscribePopup(){
@@ -8740,7 +8929,7 @@
       /* Ending a trial early uses it up, so say so before they tap. */
       $("unsubscribeTrialNote").classList.toggle("hidden", !(trialActive() && !state.pro));
       $("unsubscribeModal").classList.remove("hidden");
-      /* No keyboard until they tap the password box themselves. */
+      /* No keyboard until they tap the box themselves. */
       $("keepProBtn").focus({ preventScroll: true });
     }
     function closeUnsubscribePopup(){
@@ -8773,7 +8962,7 @@
        stays on and the popup stays open, so they can close it with
        Keep Pro and open the email. */
     $("forgotPasswordUnsubscribeBtn").addEventListener("click", function(){
-      if (!currentAccount || !isCloudAccount() || unsubscribeInFlight) return;
+      if (!currentAccount || !isCloudAccount() || accountHasNoPassword() || unsubscribeInFlight) return;
       var email = currentAccount.email;
       requestPasswordReset($("forgotPasswordUnsubscribeBtn"), email,
         function(msg){ authError("unsubscribeError", ""); authError("unsubscribeForgotInfo", msg); },
@@ -8795,29 +8984,50 @@
       if (ev.key === "Enter" && !$("confirmUnsubscribeBtn").disabled)
         $("confirmUnsubscribeBtn").click();
     });
+    $("unsubscribeTypeConfirm").addEventListener("input", function(){
+      authError("unsubscribeError", "");
+      updateUnsubscribeGate();
+    });
+    $("unsubscribeTypeConfirm").addEventListener("keydown", function(ev){
+      if (ev.key === "Enter" && !$("confirmUnsubscribeBtn").disabled)
+        $("confirmUnsubscribeBtn").click();
+    });
     $("confirmUnsubscribeBtn").addEventListener("click", function(){
       if (unsubscribeInFlight || !hasPro()) return;
-      var password = $("unsubscribePassword").value;
-      if (!password)
-        return authError("unsubscribeError", "Type your password first. Pro is still on.");
       if (!currentAccount)
         return authError("unsubscribeError", "Log in again first. Pro is still on.");
-      if (isCloudAccount() && !isCloudMode())
+      var noPassword = accountHasNoPassword();
+      var password = $("unsubscribePassword").value;
+      if (noPassword && !typedConfirmMatches("unsubscribeTypeConfirm", "UNSUBSCRIBE"))
+        return authError("unsubscribeError", "Type UNSUBSCRIBE first. Pro is still on.");
+      if (!noPassword && !password)
+        return authError("unsubscribeError", "Type your password first. Pro is still on.");
+      /* A password has to be checked with Supabase, so that flow
+         needs the connection. Typing UNSUBSCRIBE does not: the
+         change saves here and sends when the connection returns. */
+      if (!noPassword && isCloudAccount() && !isCloudMode())
         return authError("unsubscribeError", "You are offline. Connect to the internet first. Pro is still on.");
       var accountId = currentAccount.id;
       var accountEmail = currentAccount.email;
       unsubscribeInFlight = true;
       var btn = $("confirmUnsubscribeBtn");
       btn.disabled = true;
-      btn.textContent = "Checking your password";
+      btn.textContent = noPassword ? "Unsubscribing" : "Checking your password";
       $("keepProBtn").disabled = true;
       $("forgotPasswordUnsubscribeBtn").disabled = true;
       $("unsubscribePassword").disabled = true;
+      $("unsubscribeTypeConfirm").disabled = true;
       Array.prototype.forEach.call(
         document.querySelectorAll('[data-pw-toggle="unsubscribePassword"]'),
         function(b){ b.disabled = true; });
       authError("unsubscribeError", "");
 
+      if (noPassword){
+        /* No password exists to check. Typing UNSUBSCRIBE was the
+           deliberate confirm; Pro ends and the account stays. */
+        finishUnsubscribe();
+        return;
+      }
       if (isCloudAccount()){
         /* Prove it is really them: sign in again with the password
            they just typed. A wrong password stops here. */
