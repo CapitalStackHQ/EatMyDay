@@ -4,6 +4,16 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<!-- Security policy for the browser. Inline code/styles are part of this
+     single file, so they are allowed; everything else is locked to this
+     site plus the exact services the app uses: Supabase (accounts/data),
+     jsDelivr/unpkg (pinned libraries), Google storage + Hugging Face
+     (photo-recognition models). No objects, no framing of other sites,
+     forms cannot post anywhere else. Note: frame-ancestors cannot be
+     set from a meta tag and GitHub Pages cannot send custom headers,
+     so clickjacking headers would need a custom domain host. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://unpkg.com https://storage.googleapis.com https://huggingface.co https://*.huggingface.co https://*.hf.co; worker-src 'self' blob:; child-src 'self' blob:; media-src 'self' blob: data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'" />
 <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAwFBMVEUeHh4hIR8oJyYxLys4Mic4NzVCPDJZSCxIQDRnUi50WzFmUS59YjRIRkRQTkxYVlRSUE5gXltjYF5pZ2NxbWp0cW18eXWHaTaXdTmPbzejfTyBfXilf0Crgz2yiD6FgXy3i0GuhkDHl0PSnkXYo0fssUr7u03iqkn/wlCLiIOQjYiWkoydmZOinpimopysp6GxrKW4s6y9t7DCvbXJw7vTzMTZ08ve2dHNyMDi29Lp4tnw6N7z7OL+9On+/PLv6eDEcpoAAAAESklEQVRYw7WXa3eiMBCGc2lqaxcRuwW0ttjWuqJQUQiKB8f//6+W+yXgpduz+dBgT+bJO5NJMkEAcPj3BoAu24dnCegH0yetAIQ/BfxYwXUuf1+BEOLwO4B4fcIwzL6+qwAgWJuKdMsYkxTDCU4y2gFwXMmU9p/t1XrtWKpMify1h2sBAPsFpeqGb+znwUAZGLbLXZVSs1VGEwAHi7KVv3okqGhUsfyVRJYhXAbAViZL36SxHc7s456avk17PlwCwIbI0UhUMcU47clyq5A1nAfAChm+jOotF4Lk7QLZcA4ANrJ2rLC8JTc35BbfFAziOmgJpwGwRrZbid2oo3W7w7u3ipC1I2hIAFmCgo8XHq6MfokBemeS/CSZBhu7cEJBKA18mpkngMmDpkWA92ocqK+yYzsATBr0a9F77+qaNq4DkBQwFVoBW+ws09kzAeijqw+10f00D2HaGS7m0AKAx55fBDBZejLtjmLAH1zThXcDuU3BFrkqSvMmn/GPNtKHr91PkrmQ8ZUdKiUUADAkXq4gzgCvI/1ViwCkllJcfmoCQmYvKrPEHZ5+Jq10IfswHHoUAeARXxJSGH3MkvaBE7fKSDCfbEAEmBIX7ZGWAobinkBeX20AZPWrslipI3gU209IFFic7MvcQWvREwAQspWKmu01si8nxrmKR4eGgoKAuvVdnM51P5vd58aVbOh5ZCsAfMLzGOJi1ZAy0oZjLXc/ZcR/GSd5JuQucOozUT/qjEejN314X2rH+TJQVwSQCEAEgK693N3quo5FMuUi4MApZ9Udk3S6/qvz0NXHBJcHQtIzTj1BQUB2vYYL+vCl03nT9EpcU0qU9b6gIGTrR2EFELp70V7H+rhTIjNnFJfuxb0gLRfNNOi86PpbRzRH6PmLNfbC78G6FEByFdp8prXkl/OkNFJ5xXzaHKnPZno+Ny7d85klAg4BcR9rtiQDjLMMIpUQ7JIYhvUDRX7a1EMYj49206QZgpUhNY80cMj2rm6P0s2UKqgkEwvoV/NEihbSdEr52fi3eaagyrAsemwBwBfZ9oUQoMl8/l49SZIsCuiy7ViPUuE3F3fD+3w2LS+79MtVWaVYq95MHlovC/kJCken4rQIf2pvuGjTuJnC7FwkwVPFg8jr6TwBFCIIGgRUPXW5Hg4yC/JzCecx+IjvuiKG8r7Xr1WbdcBRkoJaOj18ft5Xfyt7me3hNAACSdqaVQtaO6eMoMcCqFW8Yo107FPPbRxu6eIwx2O9fd2gWaUdVGRsF8ItmXxE/0ZP4YUqLUZsWFRnLoV7jpncYdS5otCMLxmTMot7Czl1BTPZXHNbIsb+qlI3LZYZkS2X853r7Th3LYUwo73aPlHuQ7hRJUKY1OtJjBJJ3RwblXa6FOjUCycaH3iOvVhYjheceXKcffLEj1JI/tRnbQH866Pvvzz7TrTwIiC8NPQE4Iq3+zniNa/3cw3gL7hCVnmoWLgeAAAAAElFTkSuQmCC" />
 <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
 <meta name="description" content="EatMyDay. Take a photo of your meal to get a calorie guess. Add it to your day." />
@@ -1278,15 +1288,15 @@
         </div>
         <div class="form-block">
           <label class="field-label" for="cEmail">Email</label>
-          <div class="auth-field"><input class="text-input" id="cEmail" type="email" placeholder="you@example.com" autocomplete="email" /></div>
+          <div class="auth-field"><input class="text-input" id="cEmail" type="email" placeholder="you@example.com" autocomplete="email" maxlength="254" /></div>
         </div>
         <div class="form-block">
           <label class="field-label" for="cPassword">Password</label>
-          <div class="auth-field pw-row"><input class="text-input" id="cPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password" /><button type="button" class="pw-toggle" data-pw-toggle="cPassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button></div>
+          <div class="auth-field pw-row"><input class="text-input" id="cPassword" type="password" placeholder="Use at least 8 characters" autocomplete="new-password" maxlength="128" /><button type="button" class="pw-toggle" data-pw-toggle="cPassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button></div>
         </div>
         <div class="form-block">
           <label class="field-label" for="cConfirm">Confirm your password</label>
-          <div class="auth-field pw-row"><input class="text-input" id="cConfirm" type="password" placeholder="Same password again" autocomplete="new-password" /><button type="button" class="pw-toggle" data-pw-toggle="cConfirm" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button></div>
+          <div class="auth-field pw-row"><input class="text-input" id="cConfirm" type="password" placeholder="Same password again" autocomplete="new-password" maxlength="128" /><button type="button" class="pw-toggle" data-pw-toggle="cConfirm" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button></div>
         </div>
         <p class="error-text hidden" id="createError" role="alert"></p>
         <button type="submit" class="continue-btn" id="createSubmitBtn">Create account</button>
@@ -1295,11 +1305,11 @@
       <form id="authLoginForm" class="auth-form hidden" novalidate>
         <div class="form-block">
           <label class="field-label" for="lIdentifier" id="loginIdentifierLabel">Email</label>
-          <div class="auth-field"><input class="text-input" id="lIdentifier" type="text" placeholder="you@example.com" autocomplete="email" /></div>
+          <div class="auth-field"><input class="text-input" id="lIdentifier" type="text" placeholder="you@example.com" autocomplete="email" maxlength="254" /></div>
         </div>
         <div class="form-block">
           <label class="field-label" for="lPassword">Password</label>
-          <div class="auth-field pw-row"><input class="text-input" id="lPassword" type="password" placeholder="Your password" autocomplete="current-password" /><button type="button" class="pw-toggle" data-pw-toggle="lPassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button></div>
+          <div class="auth-field pw-row"><input class="text-input" id="lPassword" type="password" placeholder="Your password" autocomplete="current-password" maxlength="128" /><button type="button" class="pw-toggle" data-pw-toggle="lPassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button></div>
         </div>
         <div class="remember-row">
           <label class="remember-label" for="rememberMe"><input type="checkbox" id="rememberMe" checked />Remember me</label>
@@ -1461,14 +1471,14 @@
       <div class="form-block">
         <label class="field-label" for="recoveryNewPassword">New password</label>
         <div class="pw-row">
-          <input class="text-input" id="recoveryNewPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password" />
+          <input class="text-input" id="recoveryNewPassword" type="password" placeholder="Use at least 8 characters" autocomplete="new-password" maxlength="128" />
           <button type="button" class="pw-toggle" data-pw-toggle="recoveryNewPassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button>
         </div>
       </div>
       <div class="form-block">
         <label class="field-label" for="recoveryConfirmPassword">Type the new password again</label>
         <div class="pw-row">
-          <input class="text-input" id="recoveryConfirmPassword" type="password" placeholder="Same password again" autocomplete="new-password" />
+          <input class="text-input" id="recoveryConfirmPassword" type="password" placeholder="Same password again" autocomplete="new-password" maxlength="128" />
           <button type="button" class="pw-toggle" data-pw-toggle="recoveryConfirmPassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button>
         </div>
       </div>
@@ -1479,7 +1489,7 @@
     <form id="recoveryExpiredForm" class="recovery-form hidden" novalidate>
       <div class="form-block">
         <label class="field-label" for="recoveryEmail">Email</label>
-        <input class="text-input" id="recoveryEmail" type="email" placeholder="you@example.com" autocomplete="email" />
+        <input class="text-input" id="recoveryEmail" type="email" placeholder="you@example.com" autocomplete="email" maxlength="254" />
       </div>
       <p class="auth-info hidden" id="recoveryInfo" role="status"></p>
       <p class="error-text hidden" id="recoveryExpiredError" role="alert"></p>
@@ -1762,7 +1772,7 @@
                 <ul class="ingredient-list" id="recognitionPossible" style="margin-top:8px;"></ul>
               </div>
               <div style="display:flex; gap:10px; margin-top:14px;">
-                <input class="text-input" id="addIngredientInput" type="text" placeholder="Something missing? Type it here" autocomplete="off" aria-label="Add a missing ingredient" style="flex:1; min-width:0;" />
+                <input class="text-input" id="addIngredientInput" type="text" placeholder="Something missing? Type it here" autocomplete="off" aria-label="Add a missing ingredient" style="flex:1; min-width:0;" maxlength="60" />
                 <button type="button" class="mini-btn" id="addIngredientBtn" style="flex:0 0 auto;">Add</button>
               </div>
               <p class="recognition-note" id="recognitionIngredientsNote">A photo can miss things. Cheese under egg. Sauce. Oil. Check the list. Tap anything wrong to remove it.</p>
@@ -1823,13 +1833,13 @@
 
             <span class="field-label">Nutrition per 100g <span style="font-weight:500; color:var(--ink-soft);">(from the code or the label)</span></span>
             <div class="nutri-edit-grid" style="margin-top:8px;">
-              <div><label for="qKcal">Calories per 100g *</label><input class="text-input" id="qKcal" type="number" inputmode="decimal" min="0" placeholder="e.g. 250" /></div>
-              <div><label for="qProtein">Protein per 100g (g)</label><input class="text-input" id="qProtein" type="number" inputmode="decimal" min="0" /></div>
-              <div><label for="qCarbs">Carbs per 100g (g)</label><input class="text-input" id="qCarbs" type="number" inputmode="decimal" min="0" /></div>
-              <div><label for="qFat">Fat per 100g (g)</label><input class="text-input" id="qFat" type="number" inputmode="decimal" min="0" /></div>
-              <div><label for="qFiber">Fibre per 100g (g)</label><input class="text-input" id="qFiber" type="number" inputmode="decimal" min="0" /></div>
-              <div><label for="qSugar">Sugar per 100g (g)</label><input class="text-input" id="qSugar" type="number" inputmode="decimal" min="0" /></div>
-              <div><label for="qSodium">Sodium per 100g (mg)</label><input class="text-input" id="qSodium" type="number" inputmode="decimal" min="0" /></div>
+              <div><label for="qKcal">Calories per 100g *</label><input class="text-input" id="qKcal" type="number" inputmode="decimal" min="0" placeholder="e.g. 250" max="1000" /></div>
+              <div><label for="qProtein">Protein per 100g (g)</label><input class="text-input" id="qProtein" type="number" inputmode="decimal" min="0" max="100" /></div>
+              <div><label for="qCarbs">Carbs per 100g (g)</label><input class="text-input" id="qCarbs" type="number" inputmode="decimal" min="0" max="100" /></div>
+              <div><label for="qFat">Fat per 100g (g)</label><input class="text-input" id="qFat" type="number" inputmode="decimal" min="0" max="100" /></div>
+              <div><label for="qFiber">Fibre per 100g (g)</label><input class="text-input" id="qFiber" type="number" inputmode="decimal" min="0" max="100" /></div>
+              <div><label for="qSugar">Sugar per 100g (g)</label><input class="text-input" id="qSugar" type="number" inputmode="decimal" min="0" max="100" /></div>
+              <div><label for="qSodium">Sodium per 100g (mg)</label><input class="text-input" id="qSodium" type="number" inputmode="decimal" min="0" max="40000" /></div>
             </div>
             <div class="btn-stack">
               <button type="button" class="big-btn" id="qrCalcBtn">Work out the calories</button>
@@ -1844,7 +1854,7 @@
       <button type="button" class="back-to-today" id="manualBackBtn">&larr; Back</button>
       <div class="form-block" style="margin-top:4px;">
         <label class="field-label" for="mealName">Meal name</label>
-        <input class="text-input" id="mealName" type="text" placeholder="For example: chicken salad, cheese burger…" autocomplete="off" />
+        <input class="text-input" id="mealName" type="text" placeholder="For example: chicken salad, cheese burger…" autocomplete="off" maxlength="120" />
         <p class="field-help">A photo fills this in for you. Wrong name? Just type over it.</p>
       </div>
 
@@ -1875,13 +1885,13 @@
           </div>
           <p class="small-note" id="estimateNote">This is a guess. Tap any number to fix it.</p>
           <div class="nutri-edit-grid">
-            <div><label for="nKcal">Calories (kcal)</label><input class="text-input" id="nKcal" type="number" inputmode="numeric" min="0" /></div>
-            <div><label for="nProtein">Protein (g)</label><input class="text-input" id="nProtein" type="number" inputmode="decimal" min="0" /></div>
-            <div><label for="nCarbs">Carbs (g)</label><input class="text-input" id="nCarbs" type="number" inputmode="decimal" min="0" /></div>
-            <div><label for="nFat">Fat (g)</label><input class="text-input" id="nFat" type="number" inputmode="decimal" min="0" /></div>
-            <div><label for="nFiber">Fibre (g)</label><input class="text-input" id="nFiber" type="number" inputmode="decimal" min="0" /></div>
-            <div><label for="nSugar">Sugar (g)</label><input class="text-input" id="nSugar" type="number" inputmode="decimal" min="0" /></div>
-            <div><label for="nSodium">Salt / sodium (mg)</label><input class="text-input" id="nSodium" type="number" inputmode="numeric" min="0" /></div>
+            <div><label for="nKcal">Calories (kcal)</label><input class="text-input" id="nKcal" type="number" inputmode="numeric" min="0" max="20000" /></div>
+            <div><label for="nProtein">Protein (g)</label><input class="text-input" id="nProtein" type="number" inputmode="decimal" min="0" max="2000" /></div>
+            <div><label for="nCarbs">Carbs (g)</label><input class="text-input" id="nCarbs" type="number" inputmode="decimal" min="0" max="2000" /></div>
+            <div><label for="nFat">Fat (g)</label><input class="text-input" id="nFat" type="number" inputmode="decimal" min="0" max="2000" /></div>
+            <div><label for="nFiber">Fibre (g)</label><input class="text-input" id="nFiber" type="number" inputmode="decimal" min="0" max="500" /></div>
+            <div><label for="nSugar">Sugar (g)</label><input class="text-input" id="nSugar" type="number" inputmode="decimal" min="0" max="2000" /></div>
+            <div><label for="nSodium">Salt / sodium (mg)</label><input class="text-input" id="nSodium" type="number" inputmode="numeric" min="0" max="100000" /></div>
           </div>
         </div>
       </div>
@@ -1903,7 +1913,7 @@
         <h2 style="font-size:21px;font-weight:800;">Log weight</h2>
         <label class="field-label" for="weightLogInput" id="weightLogLabel" style="margin-top:12px;">Weight today (kg)</label>
         <div style="display:flex;gap:10px;">
-          <input class="text-input" id="weightLogInput" type="number" inputmode="decimal" min="0" placeholder="Weight in kg" style="flex:1;min-width:0;" />
+          <input class="text-input" id="weightLogInput" type="number" inputmode="decimal" min="0" placeholder="Weight in kg" style="flex:1;min-width:0;" max="660" />
           <button type="button" class="mini-btn solid" id="logWeightBtn" style="flex:0 0 auto;min-height:56px;padding:10px 26px;border-radius:16px;">Log</button>
         </div>
         <p class="field-help">Logged it twice today? The new number replaces the old one. Your calorie target does not change. Change that in Profile.</p>
@@ -1991,10 +2001,10 @@
       <div class="calc-grid" style="margin-top:18px;">
         <div><label for="editAge">Age</label><input class="text-input" id="editAge" type="number" inputmode="numeric" min="10" max="110" /></div>
         <div><label for="editSex">Sex</label><select class="text-input" id="editSex"><option value="male">Male</option><option value="female">Female</option></select></div>
-        <div id="editHeightMetric"><label for="editHeightCm">Height (cm)</label><input class="text-input" id="editHeightCm" type="number" inputmode="decimal" /></div>
-        <div id="editWeightMetric"><label for="editWeightKg">Weight (kg)</label><input class="text-input" id="editWeightKg" type="number" inputmode="decimal" /></div>
-        <div id="editHeightImperial" class="hidden"><label>Height (ft / in)</label><div style="display:flex;gap:8px;"><input class="text-input" id="editFeet" type="number" inputmode="numeric" aria-label="Feet" placeholder="ft" /><input class="text-input" id="editInches" type="number" inputmode="decimal" aria-label="Inches" placeholder="in" /></div></div>
-        <div id="editWeightImperial" class="hidden"><label for="editWeightLbs">Weight (lbs)</label><input class="text-input" id="editWeightLbs" type="number" inputmode="decimal" /></div>
+        <div id="editHeightMetric"><label for="editHeightCm">Height (cm)</label><input class="text-input" id="editHeightCm" type="number" inputmode="decimal" max="230" /></div>
+        <div id="editWeightMetric"><label for="editWeightKg">Weight (kg)</label><input class="text-input" id="editWeightKg" type="number" inputmode="decimal" max="300" /></div>
+        <div id="editHeightImperial" class="hidden"><label>Height (ft / in)</label><div style="display:flex;gap:8px;"><input class="text-input" id="editFeet" type="number" inputmode="numeric" aria-label="Feet" placeholder="ft" max="7" /><input class="text-input" id="editInches" type="number" inputmode="decimal" aria-label="Inches" placeholder="in" max="11" /></div></div>
+        <div id="editWeightImperial" class="hidden"><label for="editWeightLbs">Weight (lbs)</label><input class="text-input" id="editWeightLbs" type="number" inputmode="decimal" max="660" /></div>
       </div>
 
       <h2 class="section-head">Activity level</h2>
@@ -2145,14 +2155,14 @@
           <div class="form-block" id="deletePasswordWrap">
             <label class="field-label" for="deletePassword">Type your password to prove it is you</label>
             <div class="pw-row">
-              <input class="text-input" id="deletePassword" type="password" autocomplete="current-password" />
+              <input class="text-input" id="deletePassword" type="password" autocomplete="current-password" maxlength="128" />
               <button type="button" class="pw-toggle" data-pw-toggle="deletePassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button>
             </div>
           </div>
           <p class="small-note hidden" id="deleteGoogleNote" style="margin:0 0 16px;">You sign in with Google, so there is no password to type.</p>
           <div class="form-block hidden" id="deleteTypeWrap">
             <label class="field-label" for="deleteTypeConfirm">Type DELETE to confirm</label>
-            <input class="text-input" id="deleteTypeConfirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DELETE" />
+            <input class="text-input" id="deleteTypeConfirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DELETE" maxlength="20" />
           </div>
           <p class="forgot-row" id="deleteForgotRow"><button type="button" class="forgot-link" id="forgotPasswordDeleteBtn">Forgot your password?</button></p>
           <p class="auth-info hidden" id="deleteForgotInfo" role="status"></p>
@@ -2185,7 +2195,7 @@
         <form id="editAccountForm" novalidate>
           <div class="form-block">
             <label class="field-label" for="aEmail">Email</label>
-            <input class="text-input" id="aEmail" type="email" autocomplete="email" />
+            <input class="text-input" id="aEmail" type="email" autocomplete="email" maxlength="254" />
           </div>
           <p class="error-text hidden" id="accountEditError" role="alert"></p>
           <button type="submit" class="big-btn">Save changes</button>
@@ -2202,21 +2212,21 @@
           <div class="form-block" id="curPasswordWrap">
             <label class="field-label" for="curPassword">Current password</label>
             <div class="pw-row">
-              <input class="text-input" id="curPassword" type="password" autocomplete="current-password" />
+              <input class="text-input" id="curPassword" type="password" autocomplete="current-password" maxlength="128" />
               <button type="button" class="pw-toggle" data-pw-toggle="curPassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button>
             </div>
           </div>
           <div class="form-block">
             <label class="field-label" for="newPassword" id="newPasswordLabel">New password</label>
             <div class="pw-row">
-              <input class="text-input" id="newPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password" />
+              <input class="text-input" id="newPassword" type="password" placeholder="Use at least 8 characters" autocomplete="new-password" maxlength="128" />
               <button type="button" class="pw-toggle" data-pw-toggle="newPassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button>
             </div>
           </div>
           <div class="form-block">
             <label class="field-label" for="confirmNewPassword" id="confirmNewPasswordLabel">Type the new password again</label>
             <div class="pw-row">
-              <input class="text-input" id="confirmNewPassword" type="password" autocomplete="new-password" />
+              <input class="text-input" id="confirmNewPassword" type="password" autocomplete="new-password" maxlength="128" />
               <button type="button" class="pw-toggle" data-pw-toggle="confirmNewPassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button>
             </div>
           </div>
@@ -2264,14 +2274,14 @@
     <div class="form-block" id="unsubscribePasswordWrap">
       <label class="field-label" for="unsubscribePassword">Type your password to confirm</label>
       <div class="pw-row">
-        <input class="text-input" id="unsubscribePassword" type="password" autocomplete="current-password" />
+        <input class="text-input" id="unsubscribePassword" type="password" autocomplete="current-password" maxlength="128" />
         <button type="button" class="pw-toggle" data-pw-toggle="unsubscribePassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button>
       </div>
     </div>
     <p class="hidden" id="unsubscribeGoogleNote">You sign in with Google, so there is no password to type.</p>
     <div class="form-block hidden" id="unsubscribeTypeWrap">
       <label class="field-label" for="unsubscribeTypeConfirm">Type UNSUBSCRIBE to confirm</label>
-      <input class="text-input" id="unsubscribeTypeConfirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="UNSUBSCRIBE" />
+      <input class="text-input" id="unsubscribeTypeConfirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="UNSUBSCRIBE" maxlength="20" />
     </div>
     <p class="forgot-row" id="unsubscribeForgotRow"><button type="button" class="forgot-link" id="forgotPasswordUnsubscribeBtn">Forgot your password?</button></p>
     <p class="auth-info hidden" id="unsubscribeForgotInfo" role="status"></p>
@@ -2283,11 +2293,24 @@
   </div>
 </div>
 
+<!-- ===== ADD A PASSWORD POPUP (Google accounts, shown once) ===== -->
+<div class="unsubscribe-modal hidden" id="passwordPromptModal">
+  <div class="unsubscribe-card" role="dialog" aria-modal="true" aria-labelledby="passwordPromptTitle">
+    <h2 id="passwordPromptTitle">Add a password?</h2>
+    <p>You signed in with Google, so your account has no password yet. Add one and you can also log in with your email.</p>
+    <p>You can do it now, or later in Account, then Edit profile.</p>
+    <div class="btn-stack">
+      <button type="button" class="big-btn" id="passwordPromptSetBtn">Set a password</button>
+      <button type="button" class="ghost-btn" id="passwordPromptLaterBtn">Later</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" class="toast hidden" role="status"></div>
 
 <!-- QR decoding for browsers without a built-in barcode scanner. If this
      cannot load, the app still offers typing the label numbers by hand. -->
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" integrity="sha384-b5Ya4Bq3qCyz39m2ISh+4DxjAIljdeFwK/BsXLuj9gugaNwAcj/ia15fxNZL9Nlx" crossorigin="anonymous"></script>
 <!-- Supabase client for cloud accounts, connected to Richard's EatMyDay
      project (config at the top of this file). v2.120.0 supports the new
      sb_publishable_ keys for both Auth and the database API. -->
@@ -2390,7 +2413,15 @@
     vegetables:     { label:"Vegetables", plural:"vegetable portions", countLabel:"Vegetable portion", countPlural:"Vegetable portions", ingredients:["vegetables"], possible:["oil or butter"], nutrition:[180,6,24,7,7,8,300] },
     fullBreakfast:  { label:"Cooked breakfast", plural:"cooked breakfasts", countLabel:"Cooked breakfast", countPlural:"Cooked breakfasts", ingredients:["eggs","bacon","sausages","beans","toast"], possible:["mushrooms","tomato"], nutrition:[800,38,52,48,8,10,1800] },
     cheeseAlone:    { label:"Cheese", plural:"cheese portions", countLabel:"Cheese portion", countPlural:"Cheese portions", ingredients:["cheese"], nutrition:[220,13,1,18,0,0,360] },
-    yogurt:         { label:"Yogurt", plural:"yogurt portions", countLabel:"Yogurt portion", countPlural:"Yogurt portions", ingredients:["yogurt"], possible:["fruit","honey"], nutrition:[200,12,24,6,1,18,90] }
+    yogurt:         { label:"Yogurt", plural:"yogurt portions", countLabel:"Yogurt portion", countPlural:"Yogurt portions", ingredients:["yogurt"], possible:["fruit","honey"], nutrition:[200,12,24,6,1,18,90] },
+    /* Sides and drinks that turn up next to a main dish. A photo with
+       lots of different foods on the table gets every one of these it
+       can find added to the list, not just the main dish. */
+    onionRings:     { label:"Onion rings", plural:"onion ring portions", countLabel:"Onion rings portion", countPlural:"Onion ring portions", ingredients:["onion","batter","oil","salt"], nutrition:[380,5,42,21,3,5,650] },
+    chickenWings:   { label:"Chicken wings", plural:"chicken wing portions", countLabel:"Chicken wings portion", countPlural:"Chicken wing portions", ingredients:["chicken wings","sauce or coating","oil"], nutrition:[620,42,14,42,0,8,1100] },
+    cheeseBreadsticks:{ label:"Cheese breadsticks", plural:"cheese breadstick portions", countLabel:"Cheese breadsticks portion", countPlural:"Cheese breadstick portions", ingredients:["bread dough","cheese","butter"], possible:["garlic"], nutrition:[500,16,58,22,3,4,900] },
+    dippingSauce:   { label:"Dipping sauce", plural:"dipping sauce portions", countLabel:"Dipping sauce portion", countPlural:"Dipping sauce portions", ingredients:["dipping sauce"], nutrition:[120,1,10,8,0,8,450] },
+    soda:           { label:"Soda", plural:"glasses of soda", countLabel:"Glass of soda", countPlural:"Glasses of soda", ingredients:["soda","ice"], nutrition:[150,0,39,0,0,39,30] }
   };
   var MOBILE_FOOD_BY_INDEX = {};
   Object.keys(RECOGNITION_FOODS).forEach(function(key){
@@ -2419,8 +2450,8 @@
      512-number text embedding stored as int8 with its own scale, then
      base64-encoded. This lets the checker compare the photo against
      topped/filled dishes, not only the plain base food. */
-  var CLIP_PROMPT_INDEX = {"cat": {"eggCheeseToast": [0, 1, 2, 3, 4, 5, 6], "cheeseOnToast": [7, 8, 9, 10, 11], "eggOnToast": [12, 13, 14, 15], "butteredToast": [16, 17, 18], "plainBreadSlice": [19, 20, 21], "garlicBread": [22, 23, 24], "pizzaToast": [25, 26], "bruschetta": [27, 28], "avocadoToast": [29, 30], "jamToast": [31, 32], "grilledCheese": [33, 34], "sandwich": [35, 36, 37], "omelette": [38, 39, 40], "friedEggs": [41, 42, 43], "pancakes": [44, 45, 46], "frenchToast": [47, 48, 49], "croissant": [50, 51], "bagel": [52, 53], "pizza": [54, 55, 56], "burger": [57, 58, 59], "hotDog": [60, 61], "pasta": [62, 63, 64], "macAndCheese": [65, 66, 67], "riceDish": [68, 69, 70], "curry": [71, 72], "salad": [73, 74, 75], "soup": [76, 77], "fries": [78, 79, 80], "friedChicken": [81, 82], "grilledMeat": [83, 84, 85], "fishDish": [86, 87], "sushi": [88, 89], "burrito": [90, 91, 92], "cake": [93, 94, 95], "cookies": [96, 97, 98], "donut": [99, 100], "iceCream": [101, 102], "cerealBowl": [103, 104, 105], "fruit": [106, 107, 108, 109, 110], "vegetables": [111, 112, 113], "fullBreakfast": [114, 115], "mashedPotato": [116, 117, 118], "cheeseAlone": [119, 120], "yogurt": [121, 122], "notFood": [123, 124, 125, 126, 127, 128]}, "ing": {"cheese": [129, 130], "egg": [131, 132], "bread": [133, 134], "butter": [135], "tomato": [136, 137], "meat": [138], "chocolate": [139], "avocado": [140], "garlic": [141]}, "count": {"one": [142, 150, 158], "two": [143, 151, 159], "three": [144, 152, 160], "four": [145, 153, 161], "five": [146, 154, 162], "six": [147, 155, 163], "seven": [148, 156, 164], "eight": [149, 157, 165]}, "portion": {"portionSmall": [166, 167, 168, 169, 170, 171, 172, 173, 174], "portionLarge": [175, 176, 177, 178, 179, 180, 181, 182, 183], "coverageSmall": [184, 185, 186], "coverageLarge": [187, 188, 189], "plateEmpty": [190, 191, 192], "plateFull": [193, 194, 195]}};
-  var CLIP_PROMPT_COUNT = 196; /* 166 dish/ingredient/count + 30 portion-size */
+  var CLIP_PROMPT_INDEX = {"cat": {"eggCheeseToast": [0, 1, 2, 3, 4, 5, 6], "cheeseOnToast": [7, 8, 9, 10, 11], "eggOnToast": [12, 13, 14, 15], "butteredToast": [16, 17, 18], "plainBreadSlice": [19, 20, 21], "garlicBread": [22, 23, 24], "pizzaToast": [25, 26], "bruschetta": [27, 28], "avocadoToast": [29, 30], "jamToast": [31, 32], "grilledCheese": [33, 34], "sandwich": [35, 36, 37], "omelette": [38, 39, 40], "friedEggs": [41, 42, 43], "pancakes": [44, 45, 46], "frenchToast": [47, 48, 49], "croissant": [50, 51], "bagel": [52, 53], "pizza": [54, 55, 56], "burger": [57, 58, 59], "hotDog": [60, 61], "pasta": [62, 63, 64], "macAndCheese": [65, 66, 67], "riceDish": [68, 69, 70], "curry": [71, 72], "salad": [73, 74, 75], "soup": [76, 77], "fries": [78, 79, 80], "friedChicken": [81, 82], "grilledMeat": [83, 84, 85], "fishDish": [86, 87], "sushi": [88, 89], "burrito": [90, 91, 92], "cake": [93, 94, 95], "cookies": [96, 97, 98], "donut": [99, 100], "iceCream": [101, 102], "cerealBowl": [103, 104, 105], "fruit": [106, 107, 108, 109, 110], "vegetables": [111, 112, 113], "fullBreakfast": [114, 115], "mashedPotato": [116, 117, 118], "cheeseAlone": [119, 120], "yogurt": [121, 122], "notFood": [123, 124, 125, 126, 127, 128], "onionRings": [196, 197, 198], "chickenWings": [199, 200, 201], "cheeseBreadsticks": [202, 203, 204], "dippingSauce": [205, 206, 207], "soda": [208, 209, 210]}, "ing": {"cheese": [129, 130], "egg": [131, 132], "bread": [133, 134], "butter": [135], "tomato": [136, 137], "meat": [138], "chocolate": [139], "avocado": [140], "garlic": [141]}, "count": {"one": [142, 150, 158], "two": [143, 151, 159], "three": [144, 152, 160], "four": [145, 153, 161], "five": [146, 154, 162], "six": [147, 155, 163], "seven": [148, 156, 164], "eight": [149, 157, 165]}, "portion": {"portionSmall": [166, 167, 168, 169, 170, 171, 172, 173, 174], "portionLarge": [175, 176, 177, 178, 179, 180, 181, 182, 183], "coverageSmall": [184, 185, 186], "coverageLarge": [187, 188, 189], "plateEmpty": [190, 191, 192], "plateFull": [193, 194, 195], "tinyPortion": [211, 212, 213, 214], "spreadTable": [215, 216, 217, 218], "twoBurgers": [219, 220]}};
+  var CLIP_PROMPT_COUNT = 221; /* 166 dish/ingredient/count + 30 portion-size + 25 spread/tiny/new-food */
   var CLIP_EMBEDDING_SCALES = [0.003966,0.003958,0.003790,0.003999,0.003807,0.003979,0.003917,0.004110,0.004012,0.004129,0.003956,0.003900,0.004076,0.003900,0.004037,0.004480,0.004121,0.004017,0.004018,0.004433,0.004460,0.004475,0.003951,0.003958,0.003925,0.003579,0.003614,0.003331,0.003694,0.004078,0.003841,0.003910,0.003807,0.004247,0.004085,0.004477,0.004342,0.004544,0.003948,0.004021,0.003883,0.004186,0.004184,0.003992,0.004131,0.004235,0.004147,0.003988,0.003932,0.004321,0.004080,0.003707,0.003922,0.003817,0.004155,0.004132,0.004255,0.004320,0.003777,0.004001,0.004122,0.004084,0.004000,0.004209,0.004119,0.004201,0.003996,0.004024,0.004131,0.004296,0.004543,0.003979,0.003674,0.004301,0.004437,0.003951,0.004394,0.004183,0.004293,0.004098,0.003892,0.004253,0.004216,0.004212,0.004359,0.004247,0.004148,0.004173,0.004054,0.004155,0.003842,0.004045,0.004224,0.004374,0.004407,0.004419,0.004424,0.004237,0.004166,0.004184,0.004167,0.003937,0.004244,0.004151,0.004045,0.004274,0.004545,0.004287,0.004419,0.004198,0.004162,0.004109,0.004230,0.003810,0.003950,0.003981,0.004098,0.004237,0.003989,0.004310,0.004187,0.003819,0.003801,0.004536,0.004639,0.004412,0.004218,0.003870,0.004517,0.004210,0.004113,0.004494,0.004505,0.004471,0.003830,0.004092,0.004343,0.004118,0.004579,0.004488,0.004098,0.003971,0.004182,0.004136,0.004086,0.004058,0.004036,0.003995,0.003982,0.003998,0.004453,0.004314,0.004246,0.004228,0.004171,0.004189,0.004182,0.004225,0.004235,0.004208,0.004175,0.004186,0.004148,0.004115,0.004072,0.004072];
 
   /* Portion-size descriptions ("a small portion of food on a plate with
@@ -2428,7 +2459,7 @@
      whole plate", food coverage and empty/full plate descriptions).
      Same int8 embedding rows as above, appended after the dish rows so
      the photo checker can also guess how big the portion is. */
-  var CLIP_PORTION_EMBEDDING_SCALES = [0.004749,0.004091,0.004569,0.00428,0.004478,0.004598,0.004379,0.004367,0.004439,0.004573,0.004345,0.004485,0.004562,0.004286,0.004517,0.004326,0.004192,0.0044,0.004573,0.004665,0.004521,0.004158,0.004444,0.004566,0.004361,0.004539,0.004345,0.004648,0.004399,0.004555];
+  var CLIP_PORTION_EMBEDDING_SCALES = [0.004749,0.004091,0.004569,0.00428,0.004478,0.004598,0.004379,0.004367,0.004439,0.004573,0.004345,0.004485,0.004562,0.004286,0.004517,0.004326,0.004192,0.0044,0.004573,0.004665,0.004521,0.004158,0.004444,0.004566,0.004361,0.004539,0.004345,0.004648,0.004399,0.004555,0.003920,0.003261,0.003671,0.004273,0.003770,0.003710,0.003461,0.003248,0.002777,0.004199,0.003970,0.004200,0.004282,0.003897,0.004314,0.004231,0.004548,0.004513,0.004618,0.004192,0.004567,0.004318,0.004594,0.003952,0.003913];
   var CLIP_PORTION_EMBEDDINGS_B64 =
     "AwAB+wcC//4FCAj/AgD/AwUF/gD+AAQBBPv/Dv0FAAX+/wL2AP37AQIAAP8F+wABBP39AQL8BPv9Bv8DAgD+AQAD+wUB/gf9APv5+/0DAQIEAA/8/wL+Af4KBgP//Pn9" +
     "/QD/Af0G9/wEAfoA+wIE//7mAAf9A/wEAQD+/wEN/QT7Afv+AfwDAwQDB/kKAAD8BAUIAAkDAgEB//L4Bvf/+wgKAf0BA+4G+gP7//37+P4FBAIABv78/gH8B/wCCAP/" +
@@ -2589,7 +2620,145 @@
     "AQf3AgQBBwUFAwH2Cv8EAAMFB/kLAQf//wLy8wX0+fQKAgT5Avrw/PkA+v/7/fz9DAAA/gr8AAEA/QcA//n5AAP9/wIV//4C9wYABv0H/wUC9YEICeUA/wv6A/sSC/b+" +
     "+f78EwAIA/4C/AX+AwYE/f8EBvUDBP77/wL9+QD9+AEBAP8FBPAD+f7yBQH//wf59v//+Pj8AAACAfwHAgP+BP16AQEF/AP8Bv4E/wYEAAUHBP76BgYA9e/+BgMDAf4E" +
     "A/76AgH9Af0CCAD79gX+CQMDB/z5AQL9BPwEB/bqCP8AAPsFAQP7AgX/AAIG+wH7Bf7+BQYDA/3z/vwJDfsFAQD97AEO/AUBAf///AD+/QkCBv//+gEB+wED+P0D+/cD" +
-    "+wIOBAb6+/cD/PsI/Qb+AwcEBPgB+AL//AMACQP8AgIABQH4+/z7/AH/AP0AAP4FBgADBwkBAQEA//8C//z+AP4A/P8G+/z7+/34AfoE+QIB+v8B/AgC/wQCBfgMBAAM";
+    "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";
   var CLIP_TEXT_EMBEDDINGS_B64 =
     "AAHx+/YF/QPyBw8F+vcDAwIG+gYD/AHy/PL6/vQABwsC/xsG9gIDAwkD/vsB+Af8AAD8AAAEBQT1AvIGDwcBBv78APX5//f/+gIKDAH7AfgBDgX+AwQCEQMQ" +
     "AAH6A/7/BgoJCvnz+foL6/n8D/j2CgbrCg4F+QEM8g0E+f8E/wP+/gMB+gYA+A/7AgMAAwb+BwD6Cf0F+goMAPQKAgME6wAP8BH6BvgE+v31/AAECv7pCAL5" +
@@ -3541,7 +3710,7 @@
      Each account owns its own data (profile, target, meals, weights, Pro
      flag). `state` always points at the logged-in account's data, so every
      screen below works per account without knowing about accounts. */
-  function blankData(){ return { profile: null, target: 0, meals: [], weights: [], pro: false, proTrialEndsAt: null, proTrialUsed: false, billing: "monthly", setupDraft: null, photoMealUsage: { date: null, count: 0 } }; }
+  function blankData(){ return { profile: null, target: 0, meals: [], weights: [], pro: false, proTrialEndsAt: null, proTrialUsed: false, billing: "monthly", setupDraft: null, photoMealUsage: { date: null, count: 0 }, passwordPromptSeen: false }; }
   var state = blankData();
   var setupSel = { gender: null, units: null, activity: null, goal: null };
   var pendingTarget = 0;
@@ -3708,9 +3877,13 @@
     if (/invalid login credentials/i.test(msg)) return "That email or password is wrong. Check both and try again.";
     if (/already registered|already exists|user already/i.test(msg)) return "That email already has an account. Tap Log in.";
     if (/email not confirmed/i.test(msg)) return "Check your email first. Tap the link we sent you. Look in spam if you cannot find it. Then log in.";
-    if (/password/i.test(msg) && /least|short|weak/i.test(msg)) return "Your password needs at least 8 characters.";
+    if (/password/i.test(msg) && /least|short|weak/i.test(msg)) return "Use at least 8 characters.";
     if (/failed to fetch|network/i.test(msg)) return "No connection. Check your internet and try again. Nothing was lost.";
-    return msg || fallback || "Something went wrong. Try again.";
+    if (/rate|too many|only request|seconds/i.test(msg)) return "Too many tries. Wait a minute, then try again.";
+    if (/email or password is wrong/i.test(msg)) return "That email or password is wrong. Check both and try again.";
+    /* Never show the server's own words: they can leak internals and
+       mean nothing to the person reading them. */
+    return fallback || "Something went wrong. Try again.";
   }
   /* ---------------- forgot password (Supabase reset email) ----------------
      "Forgot your password?" on Log in, in Edit profile, and in the
@@ -4117,7 +4290,7 @@
         hasPassword: hasPassword,
         username: (row && row.username) || user.email || (row && row.email) || "",
         email: user.email || (row && row.email) || "",
-        photo: (row && row.photo) || (pending && pending.photo) || meta.avatar_url || meta.picture || null,
+        photo: safePhotoUrl((row && row.photo) || (pending && pending.photo) || meta.avatar_url || meta.picture || null),
         createdAt: user.created_at || (row && row.created_at) || new Date().toISOString(),
         data: row ? normalizeData(row.data) : (claimData ? normalizeData(JSON.parse(JSON.stringify(claimData))) : blankData())
       };
@@ -4167,22 +4340,113 @@
   var lastMainPage = "today";
   var accountReturnPage = "today";
 
+  /* ---- security: never trust saved/cloud data ----
+     Anything loaded from the cloud row or this device's storage is
+     treated as untrusted text/numbers: strings are capped, numbers
+     clamped, choices whitelisted, and photo fields only survive if
+     they are a real image data URL or a plain https link. This stops
+     stored script injection (e.g. a photo field holding
+     x" onerror="...) from running on another device. */
+  function safePhotoUrl(v){
+    if (typeof v !== "string" || !v || v.length > 3000000) return null;
+    if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=\s]+$/.test(v)) return v;
+    if (/^https:\/\/[^\s"'<>]+$/.test(v) && v.length <= 2048) return v;
+    return null;
+  }
+  function cleanText(v, max){
+    return typeof v === "string" ? v.slice(0, max) : "";
+  }
+  function cleanNum(v, min, max){
+    var n = Number(v);
+    if (!isFinite(n)) return 0;
+    return Math.min(max, Math.max(min, Math.round(n)));
+  }
+  function cleanTextList(v, maxItems, maxLen){
+    if (!Array.isArray(v)) return [];
+    return v.slice(0, maxItems).map(function(x){ return cleanText(x, maxLen); })
+      .filter(function(x){ return x.length > 0; });
+  }
+  function cleanMeal(m){
+    if (!m || typeof m !== "object") return null;
+    var date = typeof m.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(m.date) ? m.date : null;
+    if (!date) return null;
+    return {
+      id: cleanText(m.id, 64) || ("m" + Math.random().toString(36).slice(2)),
+      date: date,
+      time: cleanText(m.time, 20),
+      name: cleanText(m.name, 120) || "Meal",
+      type: ["Breakfast","Lunch","Dinner","Snack"].indexOf(m.type) >= 0 ? m.type : "",
+      kcal: cleanNum(m.kcal, 0, 20000), protein: cleanNum(m.protein, 0, 2000),
+      carbs: cleanNum(m.carbs, 0, 2000), fat: cleanNum(m.fat, 0, 2000),
+      fiber: cleanNum(m.fiber, 0, 500), sugar: cleanNum(m.sugar, 0, 2000),
+      sodium: cleanNum(m.sodium, 0, 100000),
+      count: m.count == null ? null : cleanNum(m.count, 0, 500),
+      ingredients: cleanTextList(m.ingredients, 40, 60),
+      recognitionItems: Array.isArray(m.recognitionItems) ? m.recognitionItems.slice(0, 40).map(function(it){
+        if (!it || typeof it !== "object") return null;
+        return { key: cleanText(it.key, 60), count: cleanNum(it.count, 1, 20),
+          confidence: isFinite(Number(it.confidence)) ? Math.min(1, Math.max(0, Number(it.confidence))) : null,
+          counted: !!it.counted };
+      }).filter(Boolean) : [],
+      recognitionConfidence: isFinite(Number(m.recognitionConfidence)) && m.recognitionConfidence != null
+        ? Math.min(1, Math.max(0, Number(m.recognitionConfidence))) : null,
+      removedIngredients: cleanTextList(m.removedIngredients, 40, 60),
+      addedIngredients: cleanTextList(m.addedIngredients, 40, 60),
+      portion: [0.7, 1, 1.4].indexOf(m.portion) >= 0 ? m.portion : null,
+      source: ["photo","manual","qr","saved"].indexOf(m.source) >= 0 ? m.source : "manual",
+      photo: safePhotoUrl(m.photo)
+    };
+  }
+  function cleanProfile(p){
+    if (!p || typeof p !== "object") return null;
+    var out = {
+      age: cleanNum(p.age, 10, 110),
+      gender: p.gender === "male" ? "male" : "female",
+      units: p.units === "imperial" ? "imperial" : "metric",
+      height: cleanNum(p.height, 100, 230),
+      weight: Math.min(300, Math.max(25, Number(p.weight) || 0)),
+      activity: ["sedentary","light","moderate","active","very"].indexOf(p.activity) >= 0 ? p.activity : "light",
+      goal: ["lose","keep","gain"].indexOf(p.goal) >= 0 ? p.goal : "keep"
+    };
+    if (p.heightFt != null) out.heightFt = cleanNum(p.heightFt, 3, 7);
+    if (p.heightIn != null) out.heightIn = cleanNum(p.heightIn, 0, 11);
+    if (p.weightLb != null) out.weightLb = cleanNum(p.weightLb, 55, 660);
+    return out;
+  }
   function normalizeData(d){
     var out = blankData();
     if (d && typeof d === "object"){
-      out.profile = d.profile || null;
-      out.target = d.target || 0;
-      out.meals = Array.isArray(d.meals) ? d.meals : [];
-      out.weights = Array.isArray(d.weights) ? d.weights : [];
+      out.profile = cleanProfile(d.profile);
+      out.target = cleanNum(d.target, 0, 10000);
+      out.meals = Array.isArray(d.meals) ? d.meals.slice(0, 5000).map(cleanMeal).filter(Boolean) : [];
+      out.weights = Array.isArray(d.weights) ? d.weights.slice(0, 2000).map(function(w){
+        if (!w || typeof w !== "object" || !/^\d{4}-\d{2}-\d{2}$/.test(String(w.date || ""))) return null;
+        var kg = Number(w.kg);
+        if (!isFinite(kg) || kg < 25 || kg > 350) return null;
+        return { date: w.date, kg: Math.round(kg * 10) / 10 };
+      }).filter(Boolean) : [];
       out.pro = !!d.pro;
       out.proTrialEndsAt = (typeof d.proTrialEndsAt === "number" && isFinite(d.proTrialEndsAt) && d.proTrialEndsAt > 0) ? d.proTrialEndsAt : null;
       out.proTrialUsed = !!d.proTrialUsed || !!out.proTrialEndsAt;
       out.billing = d.billing === "yearly" ? "yearly" : "monthly";
-      out.setupDraft = d.setupDraft || null;
+      if (d.setupDraft && typeof d.setupDraft === "object"){
+        var sd = d.setupDraft;
+        out.setupDraft = {
+          step: cleanNum(sd.step, 0, 10),
+          age: cleanText(sd.age, 10), height: cleanText(sd.height, 10),
+          heightFt: cleanText(sd.heightFt, 10), heightIn: cleanText(sd.heightIn, 10),
+          weight: cleanText(sd.weight, 10),
+          gender: ["female","male"].indexOf(sd.gender) >= 0 ? sd.gender : null,
+          units: ["metric","imperial"].indexOf(sd.units) >= 0 ? sd.units : null,
+          activity: ["sedentary","light","moderate","active","very"].indexOf(sd.activity) >= 0 ? sd.activity : null,
+          goal: ["lose","keep","gain"].indexOf(sd.goal) >= 0 ? sd.goal : null
+        };
+      }
+      out.passwordPromptSeen = !!d.passwordPromptSeen;
       if (d.photoMealUsage && typeof d.photoMealUsage === "object"){
         out.photoMealUsage = {
-          date: typeof d.photoMealUsage.date === "string" ? d.photoMealUsage.date : null,
-          count: Math.max(0, Math.floor(Number(d.photoMealUsage.count) || 0))
+          date: /^\d{4}-\d{2}-\d{2}$/.test(String(d.photoMealUsage.date || "")) ? d.photoMealUsage.date : null,
+          count: Math.max(0, Math.min(100, Math.floor(Number(d.photoMealUsage.count) || 0)))
         };
       }
     }
@@ -4237,6 +4501,8 @@
     return ok;
   }
   function applyAccount(acct){
+    acct.photo = safePhotoUrl(acct.photo);
+    acct.email = cleanText(acct.email, 254);
     currentAccount = acct;
     state = normalizeData(acct.data);
     trialWasActive = trialActive();
@@ -4511,7 +4777,8 @@
   }
   function setAvatar(el, acct){
     if (!el) return;
-    if (acct && acct.photo) el.innerHTML = '<img src="' + acct.photo + '" alt="" />';
+    var photo = acct ? safePhotoUrl(acct.photo) : null;
+    if (photo) el.innerHTML = '<img src="' + esc(photo) + '" alt="" referrerpolicy="no-referrer" />';
     else el.innerHTML = personIconSvg();
   }
   function updateHeaderAvatar(){
@@ -4520,7 +4787,7 @@
     setAvatar(btn, currentAccount);
     btn.setAttribute("aria-label", "Your account");
   }
-  function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || "").trim()); }
+  function validEmail(v){ var t = String(v || "").trim(); return t.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t); }
   function emailTaken(email, exceptId){
     var n = String(email || "").trim().toLowerCase();
     return accountsStore.accounts.some(function(a){ return a.id !== exceptId && String(a.email).toLowerCase() === n; });
@@ -4895,7 +5162,7 @@
       if (cloudConfigured && !isCloudMode()) return authError("createError", "Accounts did not load. Check your internet and reload the page.");
       if (!validEmail(email)) return authError("createError", "Type a real email. Like you@example.com.");
       if (!cloudConfigured && emailTaken(email)) return authError("createError", "That email already has an account here. Tap Log in.");
-      if (password.length < 8) return authError("createError", "Your password needs at least 8 characters.");
+      if (password.length < 8) return authError("createError", "Use at least 8 characters.");
       if (password !== $("cConfirm").value) return authError("createError", "The passwords do not match. Type them again.");
       authError("createError", "");
       setRememberChoice(true); /* a brand-new account stays logged in */
@@ -5033,7 +5300,7 @@
       if (recoveryInFlight) return;
       var next = $("recoveryNewPassword").value;
       if (next.length < 8)
-        return authError("recoveryError", "Your new password needs at least 8 characters.");
+        return authError("recoveryError", "Use at least 8 characters.");
       if (next !== $("recoveryConfirmPassword").value)
         return authError("recoveryError", "The passwords do not match. Type them again.");
       if (!isCloudMode())
@@ -5097,7 +5364,7 @@
         } else if (/different|same password/i.test(msg)){
           authError("recoveryError", "That is already your password. Pick a different one.");
         } else if (/password/i.test(msg) && /least|short|weak/i.test(msg)){
-          authError("recoveryError", "Your new password needs at least 8 characters.");
+          authError("recoveryError", "Use at least 8 characters.");
         } else if (/failed to fetch|network/i.test(msg)){
           authError("recoveryError", "No connection. Check your internet and try again. Your password was not changed.");
         } else {
@@ -5229,6 +5496,50 @@
     if (btn && !passwordInFlight)
       btn.textContent = setMode ? "Set password" : "Change password";
   }
+  /* A Google-only account has no password, and nothing told its owner
+     they could add one. So once — after setup, on entering the app —
+     a popup says so in plain words and offers to do it now or later
+     in Account, then Edit profile. Seen it once (either button) and
+     it never nags again: the flag lives in the account data, so it
+     syncs to the cloud with everything else. Email-and-password
+     accounts, and Google accounts that already set a password,
+     never see it. It also stays away during the setup questions,
+     the password-reset flow and the Terms/Privacy pages: showApp is
+     the only way in, and the checks below run again before it opens. */
+  var passwordPromptTimer = null;
+  function maybeShowPasswordPrompt(){
+    if (passwordPromptTimer) clearTimeout(passwordPromptTimer);
+    passwordPromptTimer = setTimeout(function(){
+      passwordPromptTimer = null;
+      if (!currentAccount || !accountHasNoPassword()) return;
+      if (state.passwordPromptSeen) return;
+      if (!state.profile || !(state.target > 0)) return; /* setup not finished */
+      if (legalOpen || recoveryActive()) return;
+      if ($("app").classList.contains("hidden")) return;
+      if (!$("unsubscribeModal").classList.contains("hidden")) return;
+      $("passwordPromptModal").classList.remove("hidden");
+      $("passwordPromptSetBtn").focus();
+    }, 450);
+  }
+  function dismissPasswordPrompt(){
+    $("passwordPromptModal").classList.add("hidden");
+    if (!state.passwordPromptSeen){
+      state.passwordPromptSeen = true;
+      save(); /* into the cloud account data, so no nagging next login */
+    }
+  }
+  function wirePasswordPrompt(){
+    $("passwordPromptLaterBtn").addEventListener("click", dismissPasswordPrompt);
+    $("passwordPromptSetBtn").addEventListener("click", function(){
+      dismissPasswordPrompt();
+      goTo("editprofile");
+      /* Land on the Set a password card, not the top of the page. */
+      setTimeout(function(){
+        var card = $("passwordCardTitle");
+        if (card && card.scrollIntoView) card.scrollIntoView({ block: "start" });
+      }, 60);
+    });
+  }
   var passwordInFlight = false;
   /* New-password boxes stay locked until the current password is typed.
      The current password is then verified before anything is changed.
@@ -5340,9 +5651,7 @@
       var current = $("curPassword").value;
       var next = $("newPassword").value;
       if (!setMode && !current) return authError("passwordError", "Start with your current password. The new password boxes open after that.");
-      if (next.length < 8) return authError("passwordError", setMode
-        ? "Your password needs at least 8 characters."
-        : "Your new password needs at least 8 characters.");
+      if (next.length < 8) return authError("passwordError", "Use at least 8 characters.");
       if (next !== $("confirmNewPassword").value) return authError("passwordError", setMode
         ? "The passwords do not match. Type them again."
         : "The new passwords do not match. Type them again.");
@@ -5365,7 +5674,7 @@
         if (/failed to fetch|network/i.test(msg) || navigator.onLine === false)
           return "No connection. Check your internet and try again. No password was set.";
         if (/password/i.test(msg) && /least|short|weak/i.test(msg))
-          return "Your password needs at least 8 characters.";
+          return "Use at least 8 characters.";
         if (/session|jwt|token|expired|not authenticated|auth session/i.test(msg))
           return "Your login has ended. Log in with Google again, then set your password.";
         return "Something went wrong. Try again. No password was set.";
@@ -5381,6 +5690,8 @@
           if (!Array.isArray(currentAccount.providers)) currentAccount.providers = ["google"];
           if (currentAccount.providers.indexOf("email") === -1)
             currentAccount.providers.push("email");
+          state.passwordPromptSeen = true; /* password exists now: no popup, ever */
+          save();
           persistAccounts();
           $("newPassword").value = "";
           $("confirmNewPassword").value = "";
@@ -5435,7 +5746,16 @@
         });
       }).catch(function(){ doneBtn(); authError("passwordError", "Something went wrong. Try again."); });
     });
-    function finishLogout(message){
+    function finishLogout(message, purgeCache){
+      /* Once everything is safely synced, forget this account's cached
+         copy on the device too, so the next person here cannot read it
+         out of storage. If sync failed (offline), keep the cache so
+         unsynced meals are not lost. */
+      if (purgeCache && currentAccount && currentAccount.cloud){
+        var leavingId = currentAccount.id;
+        accountsStore.accounts = accountsStore.accounts.filter(function(a){ return a.id !== leavingId; });
+      }
+      clearSetupForm();
       recoverySessionUser = null;
       recoverySessionIsReset = false;
       recoveryDone = false;
@@ -5454,9 +5774,10 @@
     }
     $("logoutBtn").addEventListener("click", function(){
       if (isCloudAccount() && isCloudMode()){
-        syncCloudNow().then(function(){ return getSupabase().auth.signOut(); })
+        var synced = false;
+        syncCloudNow().then(function(ok){ synced = !!ok; return getSupabase().auth.signOut(); })
           .catch(function(){})
-          .then(function(){ finishLogout("Logged out"); });
+          .then(function(){ finishLogout("Logged out", synced); });
         return;
       }
       finishLogout("Logged out");
@@ -5963,6 +6284,7 @@
     $("app").classList.remove("hidden");
     updateHeaderAvatar();
     goTo(page || "today");
+    maybeShowPasswordPrompt();
   }
 
   /* ---------------- navigation ---------------- */
@@ -6113,8 +6435,9 @@
       var btn = document.createElement(isPast ? "div" : "button");
       if (!isPast) btn.type = "button";
       btn.className = "meal-card";
-      var thumb = m.photo
-        ? '<img src="' + m.photo + '" alt="" />'
+      var mealPhoto = safePhotoUrl(m.photo);
+      var thumb = mealPhoto
+        ? '<img src="' + esc(mealPhoto) + '" alt="" />'
         : '<span class="meal-thumb-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg></span>';
       btn.innerHTML = thumb +
         '<span class="meal-info"><span class="meal-name">' + esc(m.name) + '</span>' +
@@ -6338,7 +6661,9 @@
   }
   function recognitionMealName(){
     if (!recognition || !recognition.items.length) return "Meal";
-    return recognition.items.map(function(item){ return recognitionItemName(item, true); }).join(" and ");
+    var names = recognition.items.map(function(item){ return recognitionItemName(item, true); });
+    if (names.length <= 2) return names.join(" and ");
+    return names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
   }
   function recognitionIngredients(){
     var seen = {}, out = [];
@@ -6448,7 +6773,9 @@
           '<button type="button" class="count-btn" data-recognition-index="' + i + '" data-recognition-delta="1" aria-label="One more ' + esc(p.countLabel) + '"' + (item.count >= 20 ? " disabled" : "") + ">+</button>" +
         "</span></div>";
     }).join("");
-    $("recognitionCountNote").textContent = recognition.countKnown
+    $("recognitionCountNote").textContent = recognition.items.length >= 4
+      ? "Tap − or + next to a food if its number is wrong."
+      : recognition.countKnown
       ? "Tap − or + if we counted wrong."
       : recognition.countApprox
         ? "Pieces on top of each other are hard to count. Tap − or + to fix the number. Calories update with it."
@@ -6620,7 +6947,7 @@
     }, 50);
   }
 
-  function loadClassicScript(src, globalName, fallbackSrc){
+  function loadClassicScript(src, globalName, fallbackSrc, integrity){
     if (window[globalName]) return Promise.resolve(window[globalName]);
     if (recognitionScriptPromises[src]) return recognitionScriptPromises[src];
     function attempt(url){
@@ -6633,6 +6960,9 @@
         script.src = url;
         script.async = true;
         script.crossOrigin = "anonymous";
+        /* Pinned version + integrity hash: if the CDN file ever
+           changes, the browser refuses to run it. */
+        if (integrity) script.integrity = integrity;
         script.onload = function(){
           if (done) return;
           done = true;
@@ -6676,11 +7006,13 @@
     progress("Downloading what the app needs");
     recognitionModelsPromise = loadClassicScript(
       "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js", "tf",
-      "https://unpkg.com/@tensorflow/tfjs@4.22.0/dist/tf.min.js"
+      "https://unpkg.com/@tensorflow/tfjs@4.22.0/dist/tf.min.js",
+      "sha384-vE8hbVJ4lezako5rlvE7bY0BVzWlFhZncPlckrqNwcUQpVtgbENTgZ8TBbnPjZre"
     ).then(function(){
       return loadClassicScript(
         "https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js", "cocoSsd",
-        "https://unpkg.com/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"
+        "https://unpkg.com/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js",
+        "sha384-7qLdgfEQyO9ZQi9ArRHigK+IBto4XPk468jAqc+fnsXaZIcMAhQeLwzggRK7aESl"
       );
     }).then(function(){
       var ready = window.tf && window.tf.ready ? window.tf.ready() : Promise.resolve();
@@ -6986,7 +7318,8 @@
     if (clipSessionPromise) return clipSessionPromise;
     clipSessionPromise = loadClassicScript(
       "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/ort.wasm.min.js", "ort",
-      "https://unpkg.com/onnxruntime-web@1.18.0/dist/ort.wasm.min.js"
+      "https://unpkg.com/onnxruntime-web@1.18.0/dist/ort.wasm.min.js",
+      "sha384-SgeB7YRZLYVIvNteTHalidIdVwoxCxFIEnAbq/xbds9+tUeuA7rCxn0j5AwZFUSW"
     ).then(function(){
       /* Absolute https wasm path: works the same on GitHub Pages,
          Netlify, or any static https site. No cross-origin isolation
@@ -7019,6 +7352,18 @@
       [0, 0, w, h],                                   /* whole photo */
       [w * 0.175, h * 0.175, w * 0.65, h * 0.65]      /* centre close-up: toppings */
     ];
+    /* Then a 4x3 grid of smaller overlapping tiles. A table full of
+       different foods gets checked region by region, so the pizza in
+       the corner and the onion rings at the edge are found too, not
+       only whatever sits in the middle. The first three crops above
+       still decide the main dish and the portion size, exactly as
+       before; the tiles only add other foods when several different
+       ones really are there. */
+    for (var gy = 0; gy < 3; gy++){
+      for (var gx = 0; gx < 4; gx++){
+        rects.push([w * gx * 0.2167, h * gy * 0.275, w * 0.35, h * 0.45]);
+      }
+    }
     return rects;
   }
   function clipEmbeddingsForImage(session, img){
@@ -7049,15 +7394,21 @@
         for (i = 0; i < dim; i++) emb[i] /= norm;
         return emb;
       }
+      /* The main-dish guess still averages only the first three crops
+         (centre, whole, close-up), so single-dish photos behave as
+         before. The grid tiles are kept separate for the
+         lots-of-different-foods check. */
       var mean = new Float32Array(dim), meanNorm = 0, r, i;
-      for (r = 0; r < rects.length; r++){
+      for (r = 0; r < 3; r++){
         var row = rowEmbedding(r);
-        for (i = 0; i < dim; i++) mean[i] += row[i] / rects.length;
+        for (i = 0; i < dim; i++) mean[i] += row[i] / 3;
       }
       for (i = 0; i < dim; i++) meanNorm += mean[i] * mean[i];
       meanNorm = Math.sqrt(meanNorm) || 1;
       for (i = 0; i < dim; i++) mean[i] /= meanNorm;
-      return { mean: mean, whole: rowEmbedding(1) };
+      var tiles = [];
+      for (r = 3; r < rects.length; r++) tiles.push(rowEmbedding(r));
+      return { mean: mean, whole: rowEmbedding(1), tiles: tiles };
     });
   }
   function clipPromptSimilarities(embedding){
@@ -7102,7 +7453,29 @@
       indices.forEach(function(i){ sum += wholeSims[i]; });
       portionScores[key] = sum / indices.length;
     });
-    return { categories: categories, ingredients: ingredients, counts: counts, portion: portionScores };
+    /* Each grid tile scored on its own, so a food sitting in one
+       corner still counts even when the whole-photo score is diluted
+       by everything else on the table. */
+    var tileTwoBurgers = 0;
+    var tileCategories = (embeddings.tiles || []).map(function(tile){
+      var tileSims = clipPromptSimilarities(tile);
+      var scored = {};
+      Object.keys(CLIP_PROMPT_INDEX.cat).forEach(function(key){
+        scored[key] = clipGroupScore(tileSims, CLIP_PROMPT_INDEX.cat[key], 2);
+      });
+      /* "Two burgers side by side" in the tile that holds them:
+         counts a pair of burgers the whole photo dilutes. */
+      var pairIndices = CLIP_PROMPT_INDEX.portion.twoBurgers || [];
+      if (pairIndices.length){
+        var pairSum = 0;
+        pairIndices.forEach(function(i){ pairSum += tileSims[i]; });
+        tileTwoBurgers = Math.max(tileTwoBurgers, pairSum / pairIndices.length);
+      }
+      return scored;
+    });
+    return { categories: categories, ingredients: ingredients, counts: counts,
+      portion: portionScores, tileCategories: tileCategories,
+      tileTwoBurgers: tileTwoBurgers };
   }
   function clipCountForCategory(key, clip, cocoGroups){
     var groupByKey = {};
@@ -7160,6 +7533,8 @@
     }
     else if (key === "pizza") found = cocoCount("pizza");
     else if (key === "hotDog") found = cocoCount("hotDog");
+    /* COCO calls a burger a sandwich; its boxes still count them. */
+    else if (key === "burger") found = cocoCount("sandwich");
     return found || { count: 1, counted: false, approx: false };
   }
   /* ---------------- portion size from the photo ----------------
@@ -7183,7 +7558,46 @@
     var amount = clampSizeScore(((p.portionLarge - p.portionSmall) + 0.028) / 0.016);
     var coverage = clampSizeScore(((p.coverageLarge - p.coverageSmall) + 0.020) / 0.016);
     var plate = clampSizeScore(((p.plateFull - p.plateEmpty) + 0.002) / 0.012);
-    return (amount + coverage + plate) / 3;
+    /* How much of the plate the food covers is the most reliable of
+       the three, so it carries the most weight; empty-vs-full plate
+       wording is the weakest and carries the least. */
+    var score = 0.3 * amount + 0.5 * coverage + 0.2 * plate;
+    /* A tiny amount of food on a huge mostly-empty plate (a few salad
+       leaves and two cherry tomatoes, fork for scale) must read
+       Small, not Regular. Those descriptions only ever pull the
+       score down, and only when they match strongly, so a normal
+       meal is never pushed up to Large by them. */
+    if (p.tinyPortion != null){
+      var tinyAxis = Math.min(0, clampSizeScore((0.22 - p.tinyPortion) / 0.02));
+      score = 0.8 * score + 0.2 * tinyAxis;
+    }
+    return score;
+  }
+  /* How much of the photo is colourful food-coloured pixels, as a
+     plain coverage check next to the checker scores. A mostly empty
+     white plate scores very low; a plate the food fills scores high.
+     Pale food (rice, cauliflower) scores low too, so this is only
+     ever blended in, and its downward pull is switched off unless
+     the empty-plate descriptions agree. */
+  function photoFoodCoverage(img){
+    try {
+      var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      if (!w || !h) return null;
+      var cw = 160, ch = Math.max(1, Math.round(160 * h / w));
+      var canvas = document.createElement("canvas");
+      canvas.width = cw; canvas.height = ch;
+      var ctx = canvas.getContext("2d", { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, cw, ch);
+      var pixels = ctx.getImageData(0, 0, cw, ch).data;
+      var foodLike = 0, total = cw * ch;
+      for (var i = 0; i < total; i++){
+        var r = pixels[i * 4] / 255, g = pixels[i * 4 + 1] / 255, b = pixels[i * 4 + 2] / 255;
+        var mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+        var sat = mx > 0 ? (mx - mn) / mx : 0;
+        if (sat > 0.30 || (mx < 0.4 && sat > 0.15)) foodLike++;
+      }
+      return foodLike / total;
+    } catch(e){ return null; }
   }
   function geometryPortionScore(detections, width, height){
     if (!detections || !detections.length || !width || !height) return null;
@@ -7219,11 +7633,25 @@
     var geoScore = photoContext
       ? geometryPortionScore(photoContext.detections, photoContext.width, photoContext.height)
       : null;
+    var coverage = photoContext ? photoContext.coverage : null;
     var score;
     if (clipScore != null && geoScore != null) score = 0.7 * clipScore + 0.3 * geoScore;
     else if (clipScore != null) score = clipScore;
     else if (geoScore != null) score = geoScore * 0.8; /* boxes alone: be a bit careful */
+    else if (coverage != null && coverage < 0.15) score = -0.6; /* a nearly empty frame */
     else return 1;
+    /* Blend in how much of the photo the food actually covers.
+       Under roughly a sixth of the frame, with the empty-plate
+       descriptions agreeing, is Small however regular the food
+       itself looks. The downward pull stays off for pale food the
+       checker thinks fills its plate. */
+    if (clipScore != null && coverage != null){
+      var coverageAxis = clampSizeScore((coverage - 0.30) / 0.18);
+      var emptyPlateAgrees = clip.portion && (clip.portion.tinyPortion >= 0.19 ||
+        clip.portion.plateEmpty >= clip.portion.plateFull - 0.01);
+      if (coverageAxis >= 0 || emptyPlateAgrees)
+        score = 0.55 * score + 0.45 * Math.max(-0.9, coverageAxis);
+    }
     var totalCount = (items || []).reduce(function(sum, item){ return sum + item.count; }, 0);
     /* Many separate items: the count already carries the total size, so
        each one stays Regular unless they look truly tiny. Six slices of
@@ -7236,7 +7664,7 @@
       CLIP_DISCRETE_KEYS.indexOf(items[0].key) !== -1;
     var largeAt = discrete ? 1.40 : 0.65;
     if (totalCount === 2) largeAt = Math.max(largeAt, 0.95);
-    if (score < -0.40) return 0.7;
+    if (score < -0.32) return 0.7;
     if (score > largeAt) return 1.4;
     return 1;
   }
@@ -7389,6 +7817,82 @@
       return { failure: "low", alternatives: alternatives, context: context };
     }
 
+    /* A table full of lots of different foods: add EVERYTHING that
+       is there, not just the main dish. Each grid tile was scored on
+       its own, so a food in one corner counts even if the whole
+       photo dilutes it. This only kicks in when the photo really
+       looks like a spread of many dishes AND at least four different
+       foods each show up strongly in different parts of the photo —
+       a single dish also lights up several food names, but all in
+       the same spot, and its spread score stays low. Foods that look
+       alike (a burger vs a sandwich, cheese breadsticks vs garlic
+       bread) are never both added for the same thing. */
+    var spreadScore = clip.portion ? clip.portion.spreadTable : null;
+    var topIsBreadDish = CLIP_BREAD_CATEGORIES.indexOf(top.key) !== -1 && breadEvidence >= 0.35;
+    if (spreadScore != null && spreadScore >= 0.195 && !topIsBreadDish &&
+        clip.tileCategories && clip.tileCategories.length){
+      var spreadFoods = ["burger","pizza","fries","friedChicken","chickenWings",
+        "onionRings","cheeseBreadsticks","dippingSauce","soda","hotDog","sandwich",
+        "salad","sushi","burrito","cake","donut","cookies","garlicBread","grilledMeat","fruit"];
+      var bestTile = {};
+      clip.tileCategories.forEach(function(tile, tileIndex){
+        spreadFoods.forEach(function(key){
+          if (tile[key] != null && (!bestTile[key] || tile[key] > bestTile[key].score))
+            bestTile[key] = { score: tile[key], tile: tileIndex };
+        });
+      });
+      var found = spreadFoods.filter(function(key){
+        if (!bestTile[key]) return false;
+        /* Small things (a drink, sauce pots) never score as high as
+           a main dish in their tile, so their bar is lower. */
+        var bar = key === "soda" ? 0.10 : (key === "dippingSauce" ? 0.17 : 0.185);
+        return bestTile[key].score >= bar;
+      });
+      function dropIfPresent(drop, keep){
+        if (found.indexOf(keep) !== -1)
+          found = found.filter(function(key){ return key !== drop; });
+      }
+      dropIfPresent("sandwich", "burger");
+      dropIfPresent("garlicBread", "cheeseBreadsticks");
+      dropIfPresent("grilledMeat", "friedChicken");
+      dropIfPresent("grilledMeat", "chickenWings");
+      var distinctTiles = {};
+      found.forEach(function(key){ distinctTiles[bestTile[key].tile] = true; });
+      if (found.length >= 4 && Object.keys(distinctTiles).length >= 3){
+        found.sort(function(a, b){ return bestTile[b].score - bestTile[a].score; });
+        var spreadItems = found.map(function(key){
+          var count = 1, counted = false;
+          if (key === "burger"){
+            var sandwichCount = clipCountForCategory("burger", clip, cocoGroups);
+            count = sandwichCount.count;
+            counted = sandwichCount.counted;
+            if (count < 2 && clip.tileTwoBurgers >= 0.21) count = 2;
+          } else if (key === "pizza" || key === "hotDog" || key === "donut" || key === "cake"){
+            var countedItem = clipCountForCategory(key, clip, cocoGroups);
+            count = countedItem.count;
+            counted = countedItem.counted;
+          }
+          return { key: key, count: count, confidence: null, counted: counted };
+        });
+        return {
+          result: {
+            items: spreadItems,
+            /* A spread like this is a large amount of food; the
+               numbers add up across every food on the list. */
+            portion: 1.4,
+            confidence: 0.6,
+            confidenceLabel: "We found a few different foods in this photo and added them all. It is still a guess. Check the list and the numbers before you save.",
+            countKnown: false,
+            countApprox: true,
+            alternatives: alternativesFrom(ranked.filter(function(entry){
+              return found.indexOf(entry.key) === -1;
+            }).slice(0, 3))
+          },
+          context: context
+        };
+      }
+    }
+
     /* Several different foods counted separately: keep the multi-item
        answer unless the dish checker is confident it is one dish. */
     var distinctCoco = cocoGroups.filter(function(group){ return group.confidence >= 0.6; });
@@ -7464,11 +7968,14 @@
       function cocoGroups(){
         return tfData && tfData.cocoResult.ok ? groupCocoFoodDetections(tfData.cocoResult.value) : [];
       }
+      var coverageCache;
       function photoContext(){
+        if (coverageCache === undefined) coverageCache = photoFoodCoverage(img);
         return {
           detections: tfData && tfData.cocoResult.ok ? tfData.cocoResult.value : [],
           width: img.naturalWidth || img.width,
-          height: img.naturalHeight || img.height
+          height: img.naturalHeight || img.height,
+          coverage: coverageCache
         };
       }
       function tfWorked(){
@@ -7642,6 +8149,16 @@
     }
     for (var key in out.per100){
       if (out.per100[key] != null && isNaN(out.per100[key])) out.per100[key] = null;
+    }
+    /* A QR code is untrusted input: cap the name and keep numbers in
+       the range real food can have (per 100g), whatever the code says.
+       The scanned text itself is only ever shown as plain text, never
+       as a link, so javascript:/HTML payloads cannot run. */
+    if (out.name) out.name = String(out.name).slice(0, 80);
+    var caps = { kcal:1000, protein:100, carbs:100, fat:100, fiber:100, sugar:100, sodium:40000 };
+    for (var capKey in caps){
+      if (out.per100[capKey] != null)
+        out.per100[capKey] = Math.min(caps[capKey], Math.max(0, out.per100[capKey]));
     }
     return out;
   }
@@ -8069,10 +8586,10 @@
         return;
       }
       var data = {
-        name: name,
+        name: name.slice(0, 120),
         type: $("mealType").value,
-        kcal: numVal("nKcal"), protein: numVal("nProtein"), carbs: numVal("nCarbs"),
-        fat: numVal("nFat"), fiber: numVal("nFiber"), sugar: numVal("nSugar"), sodium: numVal("nSodium"),
+        kcal: Math.min(20000, numVal("nKcal")), protein: Math.min(2000, numVal("nProtein")), carbs: Math.min(2000, numVal("nCarbs")),
+        fat: Math.min(2000, numVal("nFat")), fiber: Math.min(500, numVal("nFiber")), sugar: Math.min(2000, numVal("nSugar")), sodium: Math.min(100000, numVal("nSodium")),
         count: recognition ? recognition.items.reduce(function(sum, item){ return sum + item.count; }, 0) : null,
         ingredients: recognition ? recognitionIngredients() : [],
         recognitionItems: recognition ? recognition.items.map(function(item){
@@ -8487,11 +9004,18 @@
   }
   function wireHistory(){
     $("exportBtn").addEventListener("click", function(){
+      /* Spreadsheet formula guard: a meal name starting with = + - @
+         must open as text, never as a formula. */
+      function csvSafe(v){
+        var t = String(v == null ? "" : v);
+        if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;
+        return t.replace(/"/g, '""');
+      }
       var rows = [["Date","Time","Meal type","Meal","Count","What we think is in it","Calories (kcal)","Protein (g)","Carbs (g)","Fat (g)","Fibre (g)","Sugar (g)","Sodium (mg)"]];
       state.meals.forEach(function(m){
         rows.push([
-          m.date, m.time || "", m.type || "", '"' + String(m.name).replace(/"/g, '""') + '"',
-          m.count || "", '"' + (Array.isArray(m.ingredients) ? m.ingredients.join(", ") : "").replace(/"/g, '""') + '"',
+          m.date, m.time || "", m.type || "", '"' + csvSafe(m.name) + '"',
+          m.count || "", '"' + csvSafe(Array.isArray(m.ingredients) ? m.ingredients.join(", ") : "") + '"',
           m.kcal, m.protein, m.carbs, m.fat, m.fiber, m.sugar, m.sodium
         ]);
       });
@@ -9091,6 +9615,7 @@
   wireAuth();
   wireRecovery();
   wireAccount();
+  wirePasswordPrompt();
   wireSetup();
   wireToday();
   wireAdd();
