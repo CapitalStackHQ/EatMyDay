@@ -3710,7 +3710,7 @@
      Each account owns its own data (profile, target, meals, weights, Pro
      flag). `state` always points at the logged-in account's data, so every
      screen below works per account without knowing about accounts. */
-  function blankData(){ return { profile: null, target: 0, meals: [], weights: [], pro: false, proTrialEndsAt: null, proTrialUsed: false, billing: "monthly", setupDraft: null, photoMealUsage: { date: null, count: 0 }, passwordPromptSeen: false }; }
+  function blankData(){ return { profile: null, target: 0, meals: [], weights: [], pro: false, proTrialEndsAt: null, proTrialUsed: false, billing: "monthly", setupDraft: null, photoMealUsage: { date: null, count: 0 }, passwordPromptSeen: false, hasPassword: false }; }
   var state = blankData();
   var setupSel = { gender: null, units: null, activity: null, goal: null };
   var pendingTarget = 0;
@@ -3816,7 +3816,15 @@
      password box can ever accept anything for it — those confirms
      ask the person to type a word instead. An email identity means
      the normal password flow. No provider information at all means
-     "not known", and the password flow stays, as before. */
+     "not known", and the password flow stays, as before.
+     One catch: setting a password on a Google account does not add
+     an email identity in Supabase, so identities alone keep saying
+     "google only" forever. That is why a password is also remembered
+     in the cloud account data (state.hasPassword, synced with the
+     row), and why a successful email + password log-in counts as
+     proof. Either one outranks the identity list and any stale
+     cached flag, so the app can never tell someone who just logged
+     in with a password to set one up. */
   function authProvidersFromUser(user){
     var providers = [];
     function add(p){
@@ -3836,8 +3844,44 @@
     if (providers.length) return false;
     return null;
   }
+  /* The one place the answer is decided, in order of strength:
+     proof (just logged in / just set one) and the remembered flag
+     in the cloud data first, then an email identity, then a
+     google-only identity list, then the cached flag when Supabase
+     says nothing at all. A stale cached "false" never outranks
+     proof, the stored flag, or an email identity. */
+  function resolveHasPassword(providers, storedHasPassword, provenHasPassword, cachedHasPassword){
+    if (provenHasPassword || storedHasPassword) return true;
+    if (providers && providers.indexOf("email") !== -1) return true;
+    if (providers && providers.length) return false;
+    if (typeof cachedHasPassword === "boolean") return cachedHasPassword;
+    return null;
+  }
   function accountHasNoPassword(){
-    return isCloudAccount() && currentAccount.hasPassword === false;
+    return isCloudAccount() && currentAccount.hasPassword === false && !state.hasPassword;
+  }
+  /* Keep the cached account and the synced account data agreeing:
+     once either one knows a password exists, both say so. */
+  function reconcileHasPassword(){
+    if (!currentAccount || !currentAccount.cloud) return;
+    if (currentAccount.hasPassword !== true && !state.hasPassword) return;
+    currentAccount.hasPassword = true;
+    if (!Array.isArray(currentAccount.providers)) currentAccount.providers = [];
+    if (currentAccount.providers.indexOf("email") === -1)
+      currentAccount.providers.push("email");
+    state.hasPassword = true;
+    state.passwordPromptSeen = true; /* password exists: no popup, ever */
+  }
+  /* A password was just set, or just used to log in: remember it in
+     the cached account and in the cloud row, so logging out (which
+     forgets the cached copy) and back in — with Google or email,
+     on any device — still knows. */
+  function markAccountHasPassword(){
+    if (!currentAccount) return;
+    currentAccount.hasPassword = true;
+    reconcileHasPassword();
+    save();
+    if (isCloudAccount()) syncCloudNow();
   }
   function typedConfirmMatches(inputId, word){
     var el = $(inputId);
@@ -4256,44 +4300,76 @@
     } catch(e){}
   }
   /* Build the in-app account object from a Supabase user + their row.
-     Creates the row on first login (claiming on-device data if asked). */
-  function loadCloudAccount(user, claimData, claimLocalId){
+     Creates the row on first login (claiming on-device data if asked).
+     provenHasPassword is true when this very sign-in used a password
+     (email log-in, sign-up, or a password just set through a reset
+     link) — that settles the question whatever the identities say. */
+  function loadCloudAccount(user, claimData, claimLocalId, provenHasPassword){
     var sb = getSupabase();
-    return sb.from("user_data").select("*").eq("user_id", user.id).maybeSingle().then(function(res){
+    /* Ask Supabase for the user as they are now, not as the saved
+       session remembers them: identities and providers may have
+       changed since that session was made. If that call fails, the
+       user we were handed is still good enough to try the row. */
+    var freshUser = Promise.resolve(user);
+    if (sb.auth && typeof sb.auth.getUser === "function"){
+      freshUser = sb.auth.getUser().then(function(res){
+        var fresh = res && res.data ? res.data.user : null;
+        return (fresh && fresh.id === user.id) ? fresh : user;
+      }).catch(function(){ return user; });
+    }
+    return freshUser.then(function(fresh){
+      return sb.from("user_data").select("*").eq("user_id", user.id).maybeSingle()
+        .then(function(res){ return { fresh: fresh, res: res }; });
+    }).then(function(out){
+      var res = out.res;
       if (res && res.error) throw res.error;
       var row = res ? res.data : null;
-      var meta = user.user_metadata || {};
-      var pending = takePendingClaim(user.email, user.id);
+      var meta = out.fresh.user_metadata || user.user_metadata || {};
+      var email = out.fresh.email || user.email;
+      var pending = takePendingClaim(email, user.id);
       if (!row && !claimData && pending && pending.data){
         claimData = pending.data;
         claimLocalId = pending.localId;
       }
-      /* Google-only accounts have no password (see userHasPassword).
-         A password set in Edit profile is remembered on this device,
-         so signing back in with Google keeps the password flow even
-         if Supabase still lists only the google identity. */
-      var providers = authProvidersFromUser(user);
-      var hasPassword = userHasPassword(user);
+      /* Providers from both the fresh user and the handed-in one:
+         an email identity in either means a password exists. */
+      var providers = authProvidersFromUser(out.fresh);
+      authProvidersFromUser(user).forEach(function(p){
+        if (providers.indexOf(p) === -1) providers.push(p);
+      });
       var cachedSame = null;
       accountsStore.accounts.forEach(function(a){
         if (a.cloud && a.id === user.id) cachedSame = a;
       });
-      if (cachedSame && typeof cachedSame.hasPassword === "boolean" &&
-          (hasPassword === null || (cachedSame.hasPassword && !hasPassword))){
-        hasPassword = cachedSame.hasPassword;
-        if (hasPassword && providers.indexOf("email") === -1) providers.push("email");
-      }
+      /* The remembered flag: in the cloud row's data (survives
+         log-out and works on every device), or in this device's
+         cached copy of this same account. Claimed on-device data
+         does not count — it may come from a different account. */
+      var storedHasPassword = !!(
+        (row && row.data && row.data.hasPassword) ||
+        (cachedSame && cachedSame.hasPassword === true) ||
+        (cachedSame && cachedSame.data && cachedSame.data.hasPassword));
+      var hasPassword = resolveHasPassword(providers, storedHasPassword,
+        !!provenHasPassword,
+        cachedSame && typeof cachedSame.hasPassword === "boolean"
+          ? cachedSame.hasPassword : null);
+      if (hasPassword === true && providers.indexOf("email") === -1)
+        providers.push("email");
       var acct = {
         id: user.id,
         cloud: true,
         providers: providers,
         hasPassword: hasPassword,
-        username: (row && row.username) || user.email || (row && row.email) || "",
-        email: user.email || (row && row.email) || "",
+        username: (row && row.username) || email || (row && row.email) || "",
+        email: email || (row && row.email) || "",
         photo: safePhotoUrl((row && row.photo) || (pending && pending.photo) || meta.avatar_url || meta.picture || null),
-        createdAt: user.created_at || (row && row.created_at) || new Date().toISOString(),
+        createdAt: out.fresh.created_at || user.created_at || (row && row.created_at) || new Date().toISOString(),
         data: row ? normalizeData(row.data) : (claimData ? normalizeData(JSON.parse(JSON.stringify(claimData))) : blankData())
       };
+      /* The data copy always matches the decided answer, so the
+         next sync writes the truth to the cloud row. */
+      acct.data.hasPassword = hasPassword === true;
+      if (hasPassword === true) acct.data.passwordPromptSeen = true;
       /* Cache locally (no password/hash) so the app opens fast and offline
          edits are not lost; the cloud row stays the source of truth. */
       accountsStore.accounts = accountsStore.accounts.filter(function(a){
@@ -4306,7 +4382,13 @@
       if (!row && claimData) clearClaimedLocal(claimLocalId);
       applyAccount(acct);
       setCloudSyncState("synced");
-      if (!row || (pending && pending.photo && !(row && row.photo))){
+      /* Write back when the row is new, a claimed picture needs
+         saving, or the row does not yet remember the password —
+         that last one is what fixes accounts made before this flag
+         existed, the first time they log in with their password. */
+      var rowKnowsPassword = !!(row && row.data && row.data.hasPassword);
+      if (!row || (pending && pending.photo && !(row && row.photo)) ||
+          (hasPassword === true && !rowKnowsPassword)){
         return syncCloudNow().then(function(){ return acct; });
       }
       return acct;
@@ -4443,6 +4525,7 @@
         };
       }
       out.passwordPromptSeen = !!d.passwordPromptSeen;
+      out.hasPassword = !!d.hasPassword;
       if (d.photoMealUsage && typeof d.photoMealUsage === "object"){
         out.photoMealUsage = {
           date: /^\d{4}-\d{2}-\d{2}$/.test(String(d.photoMealUsage.date || "")) ? d.photoMealUsage.date : null,
@@ -4495,6 +4578,7 @@
   }
   function save(){
     if (!currentAccount) return false;
+    reconcileHasPassword();
     currentAccount.data = state;
     var ok = persistAccounts();
     scheduleCloudSync();
@@ -4505,6 +4589,7 @@
     acct.email = cleanText(acct.email, 254);
     currentAccount = acct;
     state = normalizeData(acct.data);
+    reconcileHasPassword();
     trialWasActive = trialActive();
     acct.data = state;
     /* Was this sign-in Remember-me-unticked? The tap that signed in
@@ -5204,7 +5289,8 @@
              belongs to an earlier (possibly deleted) account with this
              email, so it must not be applied to this one. */
           clearPendingClaim(email);
-          return loadCloudAccount(user, claim ? claim.data : null, claim ? claim.localId : null).then(function(acct){
+          /* They just chose a password: that is proof enough. */
+          return loadCloudAccount(user, claim ? claim.data : null, claim ? claim.localId : null, true).then(function(acct){
             if (pendingAccountPhoto){
               acct.photo = pendingAccountPhoto;
               pendingAccountPhoto = null;
@@ -5265,7 +5351,12 @@
           if (res && res.error) throw res.error;
           var user = res && res.data ? res.data.user : null;
           if (!user) throw new Error("That email or password is wrong. Check both and try again.");
-          return loadCloudAccount(user, null);
+          /* Logging in with email + password just worked, so a
+             password exists — even if this account started with
+             Google and Supabase still lists only that identity.
+             loadCloudAccount remembers it in the cache and the
+             cloud row, so Edit profile shows Change password. */
+          return loadCloudAccount(user, null, null, true);
         }).then(function(){
           $("lPassword").value = "";
           doneBtn();
@@ -5332,20 +5423,16 @@
         $("recoveryNewPassword").value = "";
         $("recoveryConfirmPassword").value = "";
         doneBtn();
-        /* Straight into their account, with everything as they left it. */
-        return loadCloudAccount(user, null).then(function(){
-          /* A password was just set, whatever identities Supabase lists. */
-          if (currentAccount){
-            currentAccount.hasPassword = true;
-            if (Array.isArray(currentAccount.providers) &&
-                currentAccount.providers.indexOf("email") === -1)
-              currentAccount.providers.push("email");
-            persistAccounts();
-          }
+        /* Straight into their account, with everything as they left it.
+           A password was just set, whatever identities Supabase lists,
+           and loadCloudAccount remembers that in the cache and the
+           cloud row. */
+        return loadCloudAccount(user, null, null, true).then(function(){
           routeAfterAuth(false, true);
           toast("Password changed. You are logged in.");
         }).catch(function(){
           if (offlineCloudFallback(user.id)){
+            markAccountHasPassword();
             toast("Password changed. You are offline, so this is your saved copy.");
             return;
           }
@@ -5686,13 +5773,13 @@
            this same account, so email + password log-in works too. */
         getSupabase().auth.updateUser({ password: next }).then(function(res){
           if (res && res.error) throw res.error;
-          currentAccount.hasPassword = true;
           if (!Array.isArray(currentAccount.providers)) currentAccount.providers = ["google"];
-          if (currentAccount.providers.indexOf("email") === -1)
-            currentAccount.providers.push("email");
-          state.passwordPromptSeen = true; /* password exists now: no popup, ever */
-          save();
-          persistAccounts();
+          /* Remember it in the cached account and the cloud row,
+             not just in memory: log-out forgets the cache, and
+             Supabase still lists only the google identity, so the
+             cloud flag is what keeps Edit profile on Change
+             password after logging back in. */
+          markAccountHasPassword();
           $("newPassword").value = "";
           $("confirmNewPassword").value = "";
           doneBtn();
@@ -5714,8 +5801,9 @@
           return sb.auth.updateUser({ password: next });
         }).then(function(res){
           if (res && res.error) throw res.error;
-          currentAccount.hasPassword = true;
-          persistAccounts();
+          /* The current password just verified, and a new one is
+             set: remember that in the cache and the cloud row. */
+          markAccountHasPassword();
           doneBtn();
           goTo("account");
           toast("Password changed");
@@ -9117,7 +9205,14 @@
         setTimeout(function(){ wipeArmed = false; btn.textContent = "Delete everything"; btn.classList.remove("armed"); }, 5000);
         return;
       }
-      state = blankData();   /* the account itself stays — only its data is cleared */
+      /* The account itself stays — only its data is cleared. Whether
+         it has a password is an account fact, not data, so that
+         (and the add-a-password popup having been seen) survives. */
+      var hadPassword = state.hasPassword;
+      var promptSeen = state.passwordPromptSeen;
+      state = blankData();
+      state.hasPassword = hadPassword;
+      state.passwordPromptSeen = promptSeen;
       save();
       wipeArmed = false;
       btn.textContent = "Delete everything";
