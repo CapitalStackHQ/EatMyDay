@@ -2149,6 +2149,34 @@
     html[data-theme="dark"] .goal-choice:hover{border-color:var(--line-strong)}
     html[data-theme="dark"] .header-account:hover{background:var(--surface-3)}
   }
+
+  /* stragglers the first dark pass missed. The Progress status card
+     ("So far today" / "Nothing logged yet") kept its hardcoded white
+     background, so the light dark-mode text vanished on it; the
+     past-day banner text stayed black on its dark tint. */
+  html[data-theme="dark"] .status-card{background:var(--surface);color:var(--ink);border-color:var(--line)}
+  html[data-theme="dark"] .status-card.good{background:var(--good-bg);border-color:var(--good)}
+  html[data-theme="dark"] .status-card.bad{background:var(--bad-bg);border-color:var(--bad)}
+  html[data-theme="dark"] .status-card.warn,
+  html[data-theme="dark"] .status-card.toolittle{background:var(--warn-bg);border-color:var(--warn)}
+  html[data-theme="dark"] .status-head,
+  html[data-theme="dark"] .status-diff{color:var(--ink)}
+  html[data-theme="dark"] .status-card.good .status-head{color:var(--good)}
+  html[data-theme="dark"] .status-card.bad .status-head{color:var(--bad)}
+  html[data-theme="dark"] .status-card.warn .status-head,
+  html[data-theme="dark"] .status-card.toolittle .status-head{color:var(--warn)}
+  html[data-theme="dark"] .status-detail{color:var(--ink-soft)}
+  html[data-theme="dark"] .past-day-bar p{color:var(--ink)}
+  html[data-theme="dark"] .protein-teaser .pt-text span{color:var(--ink-soft)}
+  html[data-theme="dark"] .week-day .wd-name{color:var(--ink-faint)}
+  html[data-theme="dark"] .meal-delete{color:var(--ink-faint)}
+  /* macro tint boxes keep their protein/carbs/fat tint in dark */
+  html[data-theme="dark"] .nutri-box.protein,
+  html[data-theme="dark"] .macro-box.protein{background:var(--protein-bg)}
+  html[data-theme="dark"] .nutri-box.carbs,
+  html[data-theme="dark"] .macro-box.carbs{background:var(--accent-bg)}
+  html[data-theme="dark"] .nutri-box.fat,
+  html[data-theme="dark"] .macro-box.fat{background:var(--fat-bg)}
 </style>
 </head>
 <body>
@@ -3202,7 +3230,7 @@
         </div>
         <button type="button" class="theme-switch" id="darkModeToggle" role="switch" aria-checked="false" aria-labelledby="darkModeLabel"><span class="theme-knob" aria-hidden="true"></span></button>
       </div>
-      <a class="ghost-btn support-btn" href="mailto:eatmyday.support@gmail.com?subject=EatMyDay%20support&amp;body=What%20happened%3F%0A%0A%0AWhat%20phone%20are%20you%20using%3F%0A">Help / Contact Support</a>
+      <a class="ghost-btn support-btn" href="mailto:eatmyday.support@gmail.com?subject=EatMyDay%20support&amp;body=What%20happened%3F%0A%0A">Help / Contact Support</a>
       <p class="account-legal"><a href="?page=faq" id="accountFaqBtn">FAQ</a> &middot; <a href="?page=terms" id="accountTermsBtn">Terms of Service</a> &middot; <a href="?page=privacy" id="accountPrivacyBtn">Privacy Policy</a></p>
     </section>
 
