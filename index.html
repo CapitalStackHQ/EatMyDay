@@ -1231,6 +1231,14 @@
   .price-card[aria-pressed="true"]{border-color:#111111;background:#FFF7E6}
   .price-card .pc-price{color:#111111;white-space:nowrap}
   .price-card .pc-save{color:#B45309;white-space:nowrap}
+  /* Paywall: short one-line prices, equal-height cards, launch badge */
+  .pro-badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .launch-badge{display:inline-block;background:#FFF7E6;border:1.5px solid #F0D9A8;color:#92400E;padding:5px 12px;border-radius:999px;font-weight:800;font-size:13.5px;white-space:nowrap}
+  .price-card .pc-price small{font-size:.5em;font-weight:800;letter-spacing:0}
+  .price-card .pc-equiv{display:block;white-space:nowrap;font-size:15.5px;font-weight:800;color:#B45309;line-height:1.35;min-height:1.35em}
+  .price-card .pc-save{display:block;line-height:1.35;min-height:1.35em;margin-top:auto;padding-top:6px}
+  .locked-card .locked-price{color:#111111;font-size:18.5px;font-weight:800;margin-top:18px;line-height:1.45}
+  .locked-price span{white-space:nowrap}
   .billing-pill[aria-pressed="true"]{background:#111111;color:#FFFFFF}
   .unsubscribe-card{background:#FFFFFF;color:#111111}
   .unsubscribe-card p{color:#6B6B6B}
@@ -1720,7 +1728,7 @@
       <p>The free account is yours to keep. On Free you get the Today and Profile pages, <strong>1 saved photo meal a day</strong>, and as many typed-in meals and barcode scans as you want. Your usual meals, your streak and a short weekly report preview are free too. Progress, History, looking back at past days, the full weekly report, the protein coach and the weight pace prediction are Pro features.</p>
 
       <h2>Pro and the free trial</h2>
-      <p>Pro adds photo meals with no daily limit, the Progress and History pages, the full weekly report, the protein coach on Today, and the weight pace prediction in Progress. Pro costs <strong>$4.99 a month</strong> or <strong>$24.99 a year</strong>. There is a <strong>7 day free trial</strong>, once per account and once per device.</p>
+      <p>Pro adds photo meals with no daily limit, the Progress and History pages, the full weekly report, the protein coach on Today, and the weight pace prediction in Progress. Pro costs <strong>$4.99/mo</strong> or <strong>$24.99/yr (= $2.08/mo)</strong>. These are <strong>launch prices</strong>. They may go up later for new subscribers. If you are already subscribed, your price stays the same while you stay subscribed. There is a <strong>7 day free trial</strong>, once per account and once per device.</p>
       <div class="legal-note"><p>Payments are not switched on yet. Right now, Buy Pro and the free trial are test unlocks: no money is taken and no card is asked for.</p></div>
       <p>When paid Pro starts, the price will always be shown before you buy. A paid plan renews on its own until you cancel. Cancelling stops the next payment, and Pro stays on until the end of the time you already paid for. You can unsubscribe inside the app, on the Pro page.</p>
 
@@ -2389,6 +2397,7 @@
         <h2 id="lockedHeading">Progress is in Pro</h2>
         <p id="lockedText">Pro shows your last 7 days. You also get your weekly average, your weight pace and the full weekly report.</p>
         <p>Your meals are still saved. Today is still free. Paying only opens this page.</p>
+        <p class="locked-price"><span>$4.99/mo or $24.99/yr</span> <span>(= $2.08/mo)</span></p>
         <div class="btn-stack">
           <button type="button" class="big-btn buy-pro-btn" id="lockedBuyProBtn">Buy Pro</button>
           <button type="button" class="ghost-btn trial-btn" id="lockedTrialBtn">Start 7 day free trial</button>
@@ -2495,18 +2504,19 @@
       <div class="pro-banner" id="proBanner">Free plan. 1 photo meal a day. Pro opens Progress, History, the weekly report and the protein coach.</div>
 
       <div class="card pro-pricing" style="margin-top:16px;padding:22px 20px;">
-        <span class="trial-badge" id="trialBadge">7 DAYS FREE</span>
+        <div class="pro-badges"><span class="trial-badge" id="trialBadge">7 DAYS FREE</span><span class="launch-badge">Launch price</span></div>
         <div class="pricing-grid" role="group" aria-label="Billing period">
           <button type="button" class="price-card" id="pillMonthly" aria-pressed="true">
             <span class="pc-name" style="display:block;">Monthly</span>
-            <span class="pc-price" style="display:block;">$4.99</span>
-            <span class="pc-per" style="display:block;">per month</span>
+            <span class="pc-price" style="display:block;">$4.99<small>/mo</small></span>
+            <span class="pc-equiv" aria-hidden="true"></span>
+            <span class="pc-save" aria-hidden="true"></span>
           </button>
           <button type="button" class="price-card" id="pillYearly" aria-pressed="false">
             <span class="pc-name" style="display:block;">Yearly</span>
-            <span class="pc-price" style="display:block;">$24.99</span>
-            <span class="pc-per" style="display:block;">per year</span>
-            <span class="pc-save" style="display:block;">Save 58%</span>
+            <span class="pc-price" style="display:block;">$24.99<small>/yr</small></span>
+            <span class="pc-equiv">= $2.08/mo</span>
+            <span class="pc-save">Save 58%</span>
           </button>
         </div>
         <p class="small-note hidden" id="billingNote" style="margin-top:12px;font-weight:700;"></p>
@@ -2515,7 +2525,7 @@
           <button type="button" class="ghost-btn trial-btn" id="trialBtn" aria-live="off">Start 7 day free trial</button>
           <button type="button" class="ghost-btn hidden" id="cancelTrialBtn">Unsubscribe</button>
         </div>
-        <p class="small-note" id="proStatus" style="margin-top:14px;">You are on Free. Today and Profile are open. You get 1 photo meal a day. Typing meals in has no limit.</p>
+        <p class="small-note" id="proStatus" style="margin-top:14px;">You are on Free. 1 photo meal a day. Typing meals in has no limit.</p>
         <p class="field-help">Your account stays free. If the trial ends, nothing gets deleted. Your meals stay put.</p>
         <p class="field-help">Payments are not set up yet. Buy Pro does not take money for now. It just turns Pro on. No card needed.</p>
       </div>
@@ -2533,8 +2543,6 @@
 
       <h2 class="section-head pro-free-head">Free plan</h2>
       <div class="card pro-free"><ul class="feature-list">
-        <li><span class="tick">✓</span><span>Free account. It stays yours</span></li>
-        <li><span class="tick">✓</span><span>Today and Profile pages</span></li>
         <li><span class="tick">✓</span><span>1 photo meal a day</span></li>
         <li><span class="tick">✓</span><span>Type in as many meals as you want</span></li>
         <li><span class="tick">✓</span><span>Scan barcodes, no limit</span></li>
@@ -10973,10 +10981,10 @@
       : (active
         ? "Your free trial is on. Progress, History, the weekly report and the protein coach are open. Photo meals have no limit. When the timer runs out, you go back to Free."
         : (state.proTrialUsed
-          ? "Your free trial ended, so you are on Free. Today and Profile are open. You get 1 photo meal a day. Typing meals in has no limit."
+          ? "Your free trial ended, so you are on Free. 1 photo meal a day. Typing meals in has no limit."
           : (deviceUsed
-            ? "You are on Free. Today and Profile are open. You get 1 photo meal a day. Typing meals in has no limit."
-            : "You are on Free. Today and Profile are open. You get 1 photo meal a day. Typing meals in has no limit. Your account and data stay yours either way.")));
+            ? "You are on Free. 1 photo meal a day. Typing meals in has no limit."
+            : "You are on Free. 1 photo meal a day. Typing meals in has no limit.")));
     var notice = $("proNotice");
     notice.textContent = (!hasPro() && proUpgradeNotice) ? proUpgradeNotice : "";
     notice.classList.toggle("hidden", !notice.textContent);
