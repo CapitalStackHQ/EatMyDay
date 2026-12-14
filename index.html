@@ -606,25 +606,21 @@
   .plan-details li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #e3e3e3;font-size:18px;color:#111}
   .plan-details li span:first-child{color:#555}
   .plan-details li span:last-child{font-weight:800;text-align:right}
-  /* Weight line chart: dots joined up and down, tap a dot for that day */
-  .weight-chart{margin-top:6px}
+  /* Weight chart: one smooth curve through the logged days, soft
+     fill underneath, small dots, dark label + guide line on the
+     picked day. Tap a dot to pick that day. */
+  .weight-chart{margin-top:2px}
   .weight-line-wrap{position:relative;max-width:560px;margin:0 auto}
   .weight-line-svg{display:block;width:100%;height:auto}
-  .weight-grid{stroke:#E7E7E7;stroke-width:2}
-  .weight-area{fill:#F5A300;opacity:.12}
-  .weight-line{fill:none;stroke:#111111;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
-  .weight-arrow{fill:#111111}
-  .weight-missing{position:absolute;width:16px;height:4px;border-radius:999px;background:#D4D4D4;transform:translate(-50%,-50%);pointer-events:none}
+  .weight-axis{stroke:#E5E5E5;stroke-width:1;vector-effect:non-scaling-stroke}
+  .weight-guide{stroke:#A3A3A3;stroke-width:1;vector-effect:non-scaling-stroke}
+  .weight-line{fill:none;stroke:#D98200;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
   .weight-point-btn{position:absolute;width:44px;height:44px;min-width:44px;min-height:44px;margin:0;padding:0;border:none;background:transparent;transform:translate(-50%,-50%);cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}
-  .weight-point-btn::before{content:"";position:absolute;left:50%;top:50%;width:15px;height:15px;border-radius:50%;background:#111111;border:3px solid #FFFFFF;box-shadow:0 1px 5px rgba(0,0,0,.28);transform:translate(-50%,-50%);transition:transform .15s ease,background .15s ease}
-  .weight-point-btn.is-selected::before{width:19px;height:19px;background:#F5A300;border-color:#111111}
+  .weight-point-btn::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:#D98200;border:2px solid #FFFFFF;box-shadow:0 1px 4px rgba(0,0,0,.25);transform:translate(-50%,-50%);transition:width .15s ease,height .15s ease,background .15s ease}
+  .weight-point-btn.is-selected::before{width:11px;height:11px;background:#F5A300;border-color:#111111}
   .weight-point-btn:focus-visible{outline:3px solid rgba(245,163,0,.65);outline-offset:1px}
-  .weight-tip{position:absolute;z-index:5;transform:translate(-50%,calc(-100% - 16px));background:#111111;color:#FFFFFF;border-radius:12px;padding:8px 13px;font-size:15px;font-weight:700;line-height:1.3;text-align:center;white-space:nowrap;pointer-events:none;box-shadow:0 8px 22px rgba(0,0,0,.22)}
-  .weight-tip small{display:block;font-size:12.5px;font-weight:600;color:#D4D4D4}
-  .weight-tip::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#111111;border-bottom:none}
-  .weight-tip.below{transform:translate(-50%,16px)}
-  .weight-tip.below::after{top:auto;bottom:100%;border-top:none;border-bottom:7px solid #111111}
-  .weight-days{display:flex;max-width:560px;margin:2px auto 0}
+  .weight-tip{position:absolute;z-index:5;transform:translate(-50%,calc(-100% - 13px));background:#111111;color:#FFFFFF;border-radius:8px;padding:5px 10px;font-size:14px;font-weight:700;line-height:1.35;text-align:center;white-space:nowrap;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+  .weight-days{display:flex;max-width:560px;margin:6px auto 0}
   .weight-day{flex:1 1 0;min-width:0;text-align:center;font-size:13px;font-weight:700;color:var(--ink-soft);white-space:nowrap}
   .weight-day.is-today{color:#111111;text-decoration:underline;text-underline-offset:3px}
   .weight-day.no-weight{color:var(--ink-faint);font-weight:600}
@@ -10942,14 +10938,19 @@
   var selectedWeightDate = null;
   var weightTipShown = true;
 
-  /* Points for the weight line, in a 700 x 260 box. One x slot per
-     day, oldest first. A day with no weight gets no point, so the
-     line only joins days that were really logged back to back and
-     breaks honestly over a gap. The y scale pads above and below
-     the logged weights, so a small move looks small. One weight, or
-     the same weight every day, sits in the middle. */
+  /* Points for the weight curve, in a 700 x 240 box. One x slot per
+     day, oldest first. A day with no weight logged carries the last
+     logged weight forward, so the line runs flat across unlogged
+     days and only rises or falls on a day a new weight is logged;
+     days before the first logged day in the week sit flat at that
+     first value. Dots and the label still appear only on days that
+     were really logged, so a flat stretch never pretends to be a
+     weigh-in. The y scale pads above and below the logged weights,
+     so a small move looks small, and the top of the box is headroom
+     so the picked day's label always fits above its dot. One
+     weight, or the same weight every day, sits in the middle. */
   function weightLinePoints(days){
-    var top = 54, bottom = 222;
+    var top = 78, bottom = 218;
     var vals = days.filter(function(d){ return d.kg != null; })
       .map(function(d){ return d.kg; });
     var lo = null, hi = null;
@@ -10958,13 +10959,38 @@
       var pad = Math.max(0.5, (max - min) * 0.3);
       lo = min - pad; hi = max + pad;
     }
+    var firstKg = vals.length ? days.filter(function(d){ return d.kg != null; })[0].kg : null;
+    var carriedKg = firstKg;
     return days.map(function(day, i){
       var x = 50 + i * 100;
-      if (day.kg == null || lo == null) return { x: x, y: null };
-      var y = hi > lo ? bottom - (day.kg - lo) / (hi - lo) * (bottom - top)
+      if (lo == null) return { x: x, y: null };
+      if (day.kg != null) carriedKg = day.kg;
+      var y = hi > lo ? bottom - (carriedKg - lo) / (hi - lo) * (bottom - top)
                       : (top + bottom) / 2;
       return { x: x, y: Math.round(y * 10) / 10 };
     });
+  }
+
+  /* Smooth curve through the logged points (Catmull-Rom turned into
+     cubic beziers). Control points are clamped inside each stretch,
+     so the curve can never bulge past a weight that was logged. */
+  function smoothWeightPath(points){
+    function n(v){ return Math.round(v * 10) / 10; }
+    function clamp(v, a, b){ return Math.max(Math.min(a, b), Math.min(Math.max(a, b), v)); }
+    if (points.length < 2) return "";
+    var d = "M " + n(points[0].x) + " " + n(points[0].y);
+    for (var i = 0; i < points.length - 1; i++){
+      var p0 = points[i - 1] || points[i];
+      var p1 = points[i], p2 = points[i + 1];
+      var p3 = points[i + 2] || p2;
+      var c1x = clamp(p1.x + (p2.x - p0.x) / 6, p1.x, p2.x);
+      var c1y = clamp(p1.y + (p2.y - p0.y) / 6, p1.y, p2.y);
+      var c2x = clamp(p2.x - (p3.x - p1.x) / 6, p1.x, p2.x);
+      var c2y = clamp(p2.y - (p3.y - p1.y) / 6, p1.y, p2.y);
+      d += " C " + n(c1x) + " " + n(c1y) + ", " + n(c2x) + " " + n(c2y) +
+        ", " + n(p2.x) + " " + n(p2.y);
+    }
+    return d;
   }
 
   function renderWeightSection(){
@@ -10987,66 +11013,54 @@
     selectedWeightDate = picked ? picked.key : null;
 
     var pts = weightLinePoints(days);
-    var baseline = 222;
-    var svg = '<svg class="weight-line-svg" viewBox="0 0 700 260" aria-hidden="true" focusable="false">' +
-      [54, 138, baseline].map(function(y){
-        return '<line class="weight-grid" x1="20" x2="680" y1="' + y + '" y2="' + y + '"/>';
-      }).join("");
-    /* soft fill + line for each run of back-to-back logged days */
-    var segments = [];
-    for (var j = 0; j < days.length - 1; j++){
-      if (pts[j].y != null && pts[j + 1].y != null) segments.push([j, j + 1]);
+    var baseline = 218;
+    var curvePts = pts.filter(function(pt){ return pt.y != null; });
+    var pickedIndex = picked ? days.indexOf(picked) : -1;
+    var svg = '<svg class="weight-line-svg" viewBox="0 0 700 240" aria-hidden="true" focusable="false">' +
+      '<defs><linearGradient id="weightAreaFade" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#F5A300" stop-opacity="0.28"/>' +
+      '<stop offset="100%" stop-color="#F5A300" stop-opacity="0.03"/>' +
+      "</linearGradient></defs>";
+    /* soft fill under the curve, then the curve itself. Even one
+       logged day draws the full flat line at that weight, with its
+       small dot on the day it was logged. */
+    if (curvePts.length >= 2){
+      var curve = smoothWeightPath(curvePts);
+      var first = curvePts[0], lastPt = curvePts[curvePts.length - 1];
+      svg += '<path d="' + curve + " L " + lastPt.x + " " + baseline +
+        " L " + first.x + " " + baseline + ' Z" fill="url(#weightAreaFade)"/>';
+      svg += '<path class="weight-line" d="' + curve + '"/>';
     }
-    segments.forEach(function(seg){
-      var a = pts[seg[0]], b = pts[seg[1]];
-      svg += '<polygon class="weight-area" points="' + a.x + ',' + a.y + ' ' +
-        b.x + ',' + b.y + ' ' + b.x + ',' + baseline + ' ' + a.x + ',' + baseline + '"/>';
-    });
-    segments.forEach(function(seg){
-      var a = pts[seg[0]], b = pts[seg[1]];
-      svg += '<line class="weight-line" x1="' + a.x + '" y1="' + a.y +
-        '" x2="' + b.x + '" y2="' + b.y + '"/>';
-    });
-    /* little arrowhead on the newest stretch, pointing the way the
-       weight last moved */
-    if (segments.length){
-      var last = segments[segments.length - 1];
-      var p1 = pts[last[0]], p2 = pts[last[1]];
-      var ang = Math.atan2(p2.y - p1.y, p2.x - p1.x);
-      var back = 32, spread = 0.5;
-      var tipX = p2.x + Math.cos(ang) * 12, tipY = p2.y + Math.sin(ang) * 12;
-      var lx = tipX - Math.cos(ang - spread) * back, ly = tipY - Math.sin(ang - spread) * back;
-      var rx = tipX - Math.cos(ang + spread) * back, ry = tipY - Math.sin(ang + spread) * back;
-      svg += '<polygon class="weight-arrow" points="' +
-        tipX.toFixed(1) + ',' + tipY.toFixed(1) + ' ' +
-        lx.toFixed(1) + ',' + ly.toFixed(1) + ' ' +
-        rx.toFixed(1) + ',' + ry.toFixed(1) + '"/>';
+    /* thin guide from the picked dot down to the day labels */
+    if (picked && weightTipShown && pickedIndex >= 0){
+      svg += '<line class="weight-guide" x1="' + pts[pickedIndex].x +
+        '" x2="' + pts[pickedIndex].x + '" y1="' + (pts[pickedIndex].y + 9) +
+        '" y2="' + baseline + '"/>';
     }
-    svg += "</svg>";
+    svg += '<line class="weight-axis" x1="20" x2="680" y1="' + baseline +
+      '" y2="' + baseline + '"/></svg>';
 
+    /* small dots on logged days only; a missing day stays empty */
     var dots = days.map(function(day, i){
+      if (day.kg == null) return "";
       var leftPct = (pts[i].x / 700 * 100).toFixed(2) + "%";
-      if (day.kg == null){
-        return '<span class="weight-missing" style="left:' + leftPct +
-          ';top:' + (baseline / 260 * 100).toFixed(2) + '%;" aria-hidden="true"></span>';
-      }
       var full = day.date.toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long" });
       var isPicked = picked && day.key === picked.key;
       return '<button type="button" class="weight-point-btn' + (isPicked ? " is-selected" : "") +
         '" data-weight-day="' + day.key + '" aria-pressed="' + (isPicked ? "true" : "false") +
         '" aria-label="' + esc(full + ", " + formatWeightKg(day.kg)) +
-        '" style="left:' + leftPct + ';top:' + (pts[i].y / 260 * 100).toFixed(2) + '%;"></button>';
+        '" style="left:' + leftPct + ';top:' + (pts[i].y / 240 * 100).toFixed(2) + '%;"></button>';
     }).join("");
 
+    /* dark label above the picked dot, like "Mon · 82 kg" */
     var tip = "";
-    if (picked && weightTipShown){
-      var pi = days.indexOf(picked);
+    if (picked && weightTipShown && pickedIndex >= 0){
       var tipDate = picked.isToday ? "Today" :
         picked.date.toLocaleDateString("en-GB", { weekday:"short", day:"numeric", month:"short" });
-      tip = '<div class="weight-tip' + (pts[pi].y < 105 ? " below" : "") +
-        '" role="status" style="left:clamp(72px,' + (pts[pi].x / 700 * 100).toFixed(2) +
-        '%,calc(100% - 72px));top:' + (pts[pi].y / 260 * 100).toFixed(2) + '%;">' +
-        '<small>' + esc(tipDate) + "</small>" + esc(formatWeightKg(picked.kg)) + "</div>";
+      tip = '<div class="weight-tip" role="status" style="left:clamp(66px,' +
+        (pts[pickedIndex].x / 700 * 100).toFixed(2) +
+        '%,calc(100% - 66px));top:' + (pts[pickedIndex].y / 240 * 100).toFixed(2) + '%;">' +
+        esc(tipDate + " \u00B7 " + formatWeightKg(picked.kg)) + "</div>";
     }
 
     var labels = '<div class="weight-days" aria-hidden="true">' + days.map(function(day){
@@ -11056,7 +11070,7 @@
     }).join("") + "</div>";
 
     var summary = loggedDays.length
-      ? "Weight line for the last 7 days. " + loggedDays.map(function(day){
+      ? "Weight curve for the last 7 days. " + loggedDays.map(function(day){
           var name = day.isToday ? "Today" :
             day.date.toLocaleDateString("en-GB", { weekday:"long" });
           return name + " " + formatWeightKg(day.kg);
@@ -11107,26 +11121,26 @@
     renderPaceCard();
   }
 
-  /* Has this weigh-in just reached the goal? Only when a goal weight
-     is set, the new weight is at or past it in the right direction
-     (losing: at or under it, gaining: at or over it), the weigh-in
-     before today had not already got there, and this goal value has
-     not been celebrated before. "Keep the same" follows whichever
-     side the last weigh-in was on; with no weigh-in before, only
-     landing right on the goal counts. */
+  /* Has this weigh-in reached the goal? Yes when a goal weight is
+     set, the new weight is at or past it in the right direction
+     (losing: at or under it, gaining: at or over it), and this goal
+     value has not been celebrated before. Every NEW goal value gets
+     its own celebration: reach 80, change the goal to 90, log 90,
+     and it celebrates again. The same goal value never celebrates
+     twice, however often it is logged. The weigh-in before today
+     does not block it, so setting a goal you are already at or past
+     still celebrates when you log it. "Keep the same" follows
+     whichever side the last weigh-in was on; with no weigh-in
+     before, only landing right on the goal counts. */
   function goalReachedNow(prevKg, newKg, goalKg, goalType, celebratedKg){
     if (!goalKg || !isFinite(goalKg) || !isFinite(newKg)) return false;
     if (celebratedKg && Math.abs(celebratedKg - goalKg) <= 0.05) return false;
     var eps = 0.05;
-    function reached(kg){
-      if (kg == null || !isFinite(kg)) return false;
-      if (goalType === "lose") return kg <= goalKg + eps;
-      if (goalType === "gain") return kg >= goalKg - eps;
-      if (prevKg != null && prevKg > goalKg + eps) return kg <= goalKg + eps;
-      if (prevKg != null && prevKg < goalKg - eps) return kg >= goalKg - eps;
-      return Math.abs(kg - goalKg) <= eps;
-    }
-    return reached(newKg) && !reached(prevKg);
+    if (goalType === "lose") return newKg <= goalKg + eps;
+    if (goalType === "gain") return newKg >= goalKg - eps;
+    if (prevKg != null && prevKg > goalKg + eps) return newKg <= goalKg + eps;
+    if (prevKg != null && prevKg < goalKg - eps) return newKg >= goalKg - eps;
+    return Math.abs(newKg - goalKg) <= eps;
   }
 
   var confettiTimer = null;
@@ -11338,6 +11352,8 @@
       if (!tip) return;
       weightTipShown = false;
       tip.remove();
+      var guide = document.querySelector(".weight-guide");
+      if (guide) guide.remove();
     });
 
     $("goalReachedLaterBtn").addEventListener("click", function(){
