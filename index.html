@@ -1257,6 +1257,230 @@
   .price-card:disabled{color:#111111;-webkit-text-fill-color:#111111;cursor:default}
   .price-card.is-locked-other{opacity:.45}
   .trial-badge.hidden + .pricing-grid{margin-top:0}
+
+  /* ============================================================
+     BIGGER SCREENS: tablet, laptop, desktop and TV.
+     Everything below lives inside min-width queries, so the
+     phone layout (under 700px) is exactly as it was. The same
+     pages, words and buttons just get room to spread out:
+     wider content, two columns where it helps, and on laptops
+     the bottom tabs move to a top bar next to the logo.
+     ============================================================ */
+
+  /* ---------- tablet: 700px and up ---------- */
+  @media (min-width:700px){
+    .wrap{max-width:820px;padding:28px 32px 0}
+    main.wrap{padding-bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 36px)}
+    .bottom-nav-inner{max-width:820px}
+    .nav-btn{font-size:14px}
+    .page-title{font-size:42px}
+    .card{padding:22px}
+    .app-brand{font-size:36px}
+
+    /* Today: bigger ring, roomier macro cards and actions */
+    .week-strip{gap:10px}
+    .week-day .wd-num{max-width:64px;height:52px;font-size:19px;border-radius:14px}
+    .remaining-card{padding:28px 30px;gap:28px}
+    .remaining-ring{width:176px;height:176px;flex-basis:176px}
+    .remaining-center .eaten-num{font-size:32px}
+    .remaining-num{font-size:56px}
+    .remaining-meta{font-size:17px}
+    .macro-bars{gap:14px}
+    .macro-row{padding:18px 16px}
+    .macro-val{font-size:30px}
+    .nutri-grid{gap:14px}
+    .nutri-box{padding:16px 8px}
+    .today-actions{gap:14px}
+    .today-action{min-height:118px;font-size:18px}
+    .meal-card{padding:14px 56px 14px 14px}
+    .meal-card img,.meal-thumb-empty{width:64px;height:64px;flex-basis:64px}
+
+    /* Add a meal: choices two across, wider number grids */
+    .add-choices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .add-choice{min-height:92px;padding:18px}
+    .photo-preview img{max-height:440px}
+    .nutri-edit-grid{grid-template-columns:repeat(3,1fr);gap:14px}
+    #qrStartWrap .btn-stack{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+    /* Progress: log weight and weekly average side by side */
+    #page-progress.active{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:start}
+    #page-progress .page-title,#page-progress .page-sub,
+    .prog-status,.prog-cal-head,.prog-chart,.prog-summary,
+    .prog-weight-head,.prog-weight,.prog-legend-head,.prog-legend{grid-column:1/-1}
+    .prog-log{grid-column:1}
+    .prog-weekly{grid-column:2;margin-top:18px}
+    .chart{height:320px}
+    .legend{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+
+    /* History: last 7 days two across, past days two across */
+    #historyWeekList{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+    #historyList{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+    #historyList .day-card{margin-bottom:0}
+    #historyList .empty-box{grid-column:1/-1}
+    #exportWrap{max-width:420px}
+
+    /* Profile / account forms stay a readable width */
+    .calc-grid{grid-template-columns:repeat(4,1fr);gap:14px}
+    .activity-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .activity-choice{height:100%}
+    #page-account,#page-editprofile{max-width:720px;margin:0 auto}
+
+    /* Pro: bigger plan cards, includes/free side by side */
+    .pricing-grid{gap:16px}
+    .price-card{padding:22px 20px;min-height:150px}
+    .price-card .pc-price{font-size:42px}
+    #page-pro.active{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:start}
+    #page-pro .page-title,#page-pro .page-sub,#proNotice,#proBanner,
+    .pro-pricing,.pro-actions{grid-column:1/-1}
+    .pro-includes-head{grid-column:1}
+    .pro-free-head{grid-column:2}
+    .pro-includes{grid-column:1}
+    .pro-free{grid-column:2}
+    .pro-actions{margin-top:20px}
+
+    /* Welcome / sign up / log in / setup / legal / recovery */
+    .welcome-inner{max-width:560px;padding-top:10dvh}
+    .welcome-visual{width:190px;height:190px}
+    .welcome-inner h1{font-size:42px}
+    .welcome-actions{flex-direction:row}
+    .welcome-btn{flex:1}
+    #authScreen .auth-inner{max-width:540px;padding:40px 24px calc(40px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+    .auth-card{padding:38px 36px 34px}
+    .auth-inner{max-width:560px;padding:56px 32px calc(40px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+    .setup-inner{max-width:680px;padding:36px 36px calc(36px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+    .setup-question{font-size:44px}
+    #setupScreen .setup-step[data-step="5"] .setup-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .legal-inner{max-width:760px;padding:32px 36px calc(48px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+    .legal-inner p,.legal-inner li{font-size:18.5px}
+    .legal-done{max-width:360px}
+
+    /* Popups: a proper card, not phone-narrow */
+    .unsubscribe-modal{padding:40px 24px}
+    .unsubscribe-card{max-width:560px;padding:32px}
+    .unsubscribe-card .btn-stack{flex-direction:row}
+    .unsubscribe-card .btn-stack>*{flex:1}
+    .toast{max-width:640px}
+  }
+
+  /* ---------- laptop / desktop: 1024px and up ---------- */
+  @media (min-width:1024px){
+    .wrap{max-width:1160px;padding:0 32px}
+    main.wrap{padding-top:108px;padding-bottom:56px}
+    body.account-open main.wrap{padding-top:40px;padding-bottom:56px}
+    .page-title{font-size:44px}
+    .page-sub{max-width:760px}
+
+    /* Top bar: logo and account (the app header) sit in the same
+       bar as the five page buttons, which used to be bottom tabs. */
+    .bottom-nav{top:0;bottom:auto;height:72px;border-top:none;border-bottom:1px solid #E7E7E7;padding-bottom:0}
+    .bottom-nav-inner{max-width:1160px;height:72px;padding:0 112px 0 256px}
+    .nav-btn{flex-direction:row;gap:9px;min-height:48px;margin:12px 4px;padding:10px 8px;font-size:16.5px;border-radius:14px}
+    .nav-btn svg{width:23px;height:23px}
+    .app-header{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(1160px,100%);height:72px;padding:0 32px;z-index:51;pointer-events:none}
+    .header-account{pointer-events:auto}
+    body.account-open .app-header,body.account-open .bottom-nav{display:none}
+    .toast{bottom:28px}
+
+    /* Today: calories and macros on the left, add-meal buttons
+       and today's food on the right. */
+    #page-today.active{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:30px;align-items:start}
+    #page-today .date-line,#page-today .page-title,#page-today .week-strip{grid-column:1/-1}
+    #page-today .remaining-card{grid-column:1;grid-row:4}
+    #page-today .today-actions{grid-column:2;grid-row:4;margin-top:14px}
+    #page-today .macros-card{grid-column:1;grid-row:5/span 3;margin-top:22px}
+    #page-today .meals-head{grid-column:2;grid-row:5;margin:22px 0 12px}
+    #todayMeals{grid-column:2;grid-row:6}
+    #todayMealsNote{grid-column:2;grid-row:7}
+    #pastDayBar{grid-column:1;grid-row:8}
+    .remaining-ring{width:190px;height:190px;flex-basis:190px}
+    .today-action{min-height:128px}
+
+    /* Add a meal: readable width, numbers four across,
+       save/delete/cancel in one row. */
+    #page-add{max-width:980px;margin:0 auto}
+    .nutri-edit-grid{grid-template-columns:repeat(4,1fr)}
+    #manualMealForm>.btn-stack{flex-direction:row}
+    #manualMealForm>.btn-stack>*{flex:1}
+    .photo-preview img{max-height:520px}
+
+    /* Progress: the two charts side by side. */
+    #page-progress.active{column-gap:24px}
+    .prog-cal-head{grid-column:1}
+    .prog-weight-head{grid-column:2}
+    .prog-chart{grid-column:1}
+    .prog-weight{grid-column:2;margin-top:16px}
+    .prog-summary{grid-column:1}
+    .prog-legend-head,.prog-legend{grid-column:1/-1}
+    .chart{height:340px}
+    .weight-chart{height:210px}
+
+    /* Profile: readable width, activity choices three across. */
+    #page-profile{max-width:920px;margin:0 auto}
+    .activity-list{grid-template-columns:repeat(3,1fr)}
+    #page-locked{max-width:780px;margin:0 auto}
+    .locked-card .btn-stack{flex-direction:row}
+    .locked-card .btn-stack>*{flex:1}
+
+    /* Pro: plan card on the left, includes/free on the right. */
+    #page-pro.active{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:26px}
+    .pro-pricing{grid-column:1;grid-row:5/span 4;position:sticky;top:96px}
+    .pro-includes-head{grid-column:2;grid-row:5;margin-top:16px}
+    .pro-includes{grid-column:2;grid-row:6}
+    .pro-free-head{grid-column:2;grid-row:7}
+    .pro-free{grid-column:2;grid-row:8}
+    .pro-actions{grid-column:1/-1;grid-row:9}
+    .price-card{min-height:168px}
+    .price-card .pc-price{font-size:46px}
+
+    /* Welcome / sign up / log in / setup: centred cards. */
+    .welcome-inner{max-width:620px;min-height:calc(100dvh - 96px);margin:48px auto;padding:56px 56px 40px;background:#FFFFFF;border:1px solid #E7E7E7;border-radius:32px;box-shadow:0 4px 24px rgba(0,0,0,.05)}
+    #authScreen .auth-inner{justify-content:center;padding-top:48px;padding-bottom:48px}
+    .auth-card{flex:0 1 auto}
+    .setup-inner{max-width:720px}
+    .setup-result{margin-top:8vh}
+    .plan-details{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+    .continue-btn{border-radius:16px}
+  }
+
+  /* Mouse hover feedback on laptops and desktops */
+  @media (min-width:1024px) and (hover:hover){
+    .nav-btn:hover{background:#F5F5F5;color:#111111}
+    .big-btn:hover,.continue-btn:hover,.welcome-btn.primary:hover{background:#2B2B2B;border-color:#2B2B2B}
+    .ghost-btn:hover,.welcome-btn.secondary:hover,.add-choice:hover,.today-action:hover,.price-card:hover,.meal-card:hover{border-color:#BDBDBD;background:#FCFCFC}
+    .today-action.primary:hover{background:#2B2B2B;border-color:#2B2B2B}
+    .choice:hover,.activity-choice:hover,.goal-choice:hover{border-color:#BDBDBD}
+    .choice[aria-pressed="true"]:hover,.goal-choice[aria-pressed="true"]:hover{background:#2B2B2B;border-color:#2B2B2B}
+    .header-account:hover{background:#2B2B2B}
+  }
+
+  /* ---------- TV / very wide: 1600px and up ---------- */
+  @media (min-width:1600px){
+    body{font-size:19.5px}
+    .wrap{max-width:1280px;padding:0 40px}
+    main.wrap{padding-top:124px;padding-bottom:72px}
+    .page-title{font-size:48px}
+    .page-sub{font-size:19.5px}
+    .small-note{font-size:17px}
+    .card{padding:26px}
+    .bottom-nav{height:80px}
+    .bottom-nav-inner{max-width:1280px;height:80px;padding:0 128px 0 280px}
+    .nav-btn{min-height:54px;margin:13px 5px;font-size:18px}
+    .nav-btn svg{width:26px;height:26px}
+    .app-header{width:min(1280px,100%);height:80px;padding:0 40px}
+    .app-brand{font-size:40px}
+    .app-logo{width:48px;height:48px;flex-basis:48px}
+    .header-account{width:56px;height:56px;flex-basis:56px}
+    .remaining-ring{width:210px;height:210px;flex-basis:210px}
+    .remaining-num{font-size:62px}
+    .today-action{min-height:140px;font-size:19px}
+    .chart{height:380px}
+    .price-card .pc-price{font-size:50px}
+    .welcome-inner{max-width:680px}
+    #authScreen .auth-inner{max-width:580px}
+    .setup-inner{max-width:780px}
+    .legal-inner{max-width:820px}
+    .unsubscribe-card{max-width:600px}
+  }
 </style>
 </head>
 <body>
@@ -1910,7 +2134,7 @@
       <h1 class="page-title">Progress</h1>
       <p class="page-sub" id="progressSub">Your last 7 days, next to your goal.</p>
 
-      <div class="card" style="margin-top:18px;">
+      <div class="card prog-log" style="margin-top:18px;">
         <h2 style="font-size:21px;font-weight:800;">Log weight</h2>
         <label class="field-label" for="weightLogInput" id="weightLogLabel" style="margin-top:12px;">Weight today (kg)</label>
         <div style="display:flex;gap:10px;">
@@ -1920,33 +2144,33 @@
         <p class="field-help">Logged it twice today? The new number replaces the old one. Your calorie target does not change. Change that in Profile.</p>
       </div>
 
-      <div class="card weekly-card">
+      <div class="card weekly-card prog-weekly">
         <p class="weekly-label">WEEKLY AVERAGE</p>
         <div class="weekly-num"><span id="weeklyAvg">—</span> <small>cal</small></div>
         <p class="weekly-sub" id="weeklyAvgNote">Your average for the last 7 days</p>
       </div>
 
-      <div class="status-card neutral" id="progressToday"></div>
+      <div class="status-card neutral prog-status" id="progressToday"></div>
 
-      <h2 class="section-head">Calories · last 7 days</h2>
-      <div class="card chart-card">
+      <h2 class="section-head prog-cal-head">Calories · last 7 days</h2>
+      <div class="card chart-card prog-chart">
         <p class="chart-goal-line" id="chartGoalLine"></p>
         <div class="chart" id="progressChart" role="img" aria-label="Bar graph of the last 7 days compared with your daily calorie goal"></div>
         <p class="small-note" style="text-align:center; margin-top:10px;">Bar up means over your goal. Bar down means under. A grey dot means you logged nothing that day. Today has a dashed outline. The day is not finished yet.</p>
         <div id="calWeekList" style="margin-top:14px;"></div>
       </div>
 
-      <p class="week-summary" id="weekSummary"></p>
+      <p class="week-summary prog-summary" id="weekSummary"></p>
 
-      <h2 class="section-head">Weight · last 7 days</h2>
-      <div class="card">
+      <h2 class="section-head prog-weight-head">Weight · last 7 days</h2>
+      <div class="card prog-weight">
         <div class="weight-chart" id="weightChart"></div>
         <p class="small-note" id="weightNote" style="margin-top:10px;"></p>
         <div id="weightList" style="margin-top:12px;"></div>
       </div>
 
-      <h2 class="section-head">What the colours mean</h2>
-      <div class="card">
+      <h2 class="section-head prog-legend-head">What the colours mean</h2>
+      <div class="card prog-legend">
         <ul class="legend" id="progressLegend"></ul>
         <p class="small-note" id="progressHow" style="margin-top:14px;"></p>
       </div>
@@ -2077,7 +2301,7 @@
       <p class="pro-notice hidden" id="proNotice" role="status"></p>
       <div class="pro-banner" id="proBanner">Free plan. 1 photo meal a day. Pro opens Progress and History too.</div>
 
-      <div class="card" style="margin-top:16px;padding:22px 20px;">
+      <div class="card pro-pricing" style="margin-top:16px;padding:22px 20px;">
         <span class="trial-badge" id="trialBadge">7 DAYS FREE</span>
         <div class="pricing-grid" role="group" aria-label="Billing period">
           <button type="button" class="price-card" id="pillMonthly" aria-pressed="true">
@@ -2103,16 +2327,16 @@
         <p class="field-help">Payments are not set up yet. Buy Pro does not take money for now. It just turns Pro on. No card needed.</p>
       </div>
 
-      <h2 class="section-head">Pro includes</h2>
-      <div class="card"><ul class="feature-list">
+      <h2 class="section-head pro-includes-head">Pro includes</h2>
+      <div class="card pro-includes"><ul class="feature-list">
         <li><span class="tick">✓</span><span>Photo meals, as many as you want</span></li>
         <li><span class="tick">✓</span><span>Progress page, with your weight</span></li>
         <li><span class="tick">✓</span><span>History page, with past meals</span></li>
         <li><span class="tick">✓</span><span>Everything in Free</span></li>
       </ul></div>
 
-      <h2 class="section-head">Free plan</h2>
-      <div class="card"><ul class="feature-list">
+      <h2 class="section-head pro-free-head">Free plan</h2>
+      <div class="card pro-free"><ul class="feature-list">
         <li><span class="tick">✓</span><span>Free account. It stays yours</span></li>
         <li><span class="tick">✓</span><span>Today and Profile pages</span></li>
         <li><span class="tick">✓</span><span>1 photo meal a day</span></li>
@@ -2121,7 +2345,7 @@
         <li><span class="tick">✓</span><span>Calorie target</span></li>
       </ul></div>
 
-      <div class="today-actions" style="grid-template-columns:1fr 1fr;">
+      <div class="today-actions pro-actions" style="grid-template-columns:1fr 1fr;">
         <button type="button" class="today-action primary" id="proPhotoBtn" style="min-height:72px;">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
           <span>Photo meal</span>
