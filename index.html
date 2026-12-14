@@ -1329,8 +1329,37 @@
   .code-row{display:flex;gap:10px}
   .code-row .text-input{flex:1;min-width:0}
   .code-row .mini-btn{flex:0 0 auto;min-height:56px;padding:10px 20px;border-radius:14px}
+
+  /* ---------- Pro coach: protein gap (Today) + weight pace (Progress) ---------- */
+  .protein-coach{margin-top:14px;padding:20px}
+  .pc-label{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:#E5484D;text-transform:uppercase}
+  .protein-coach h2{font-size:23px;font-weight:800;line-height:1.2;margin-top:6px;color:#111111}
+  .pc-sub{font-size:16px;color:#6B6B6B;margin-top:6px;line-height:1.45}
+  .pc-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .pc-item{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 14px;background:#FAFAF9;border:1px solid #E7E7E7;border-radius:16px;color:#111111;text-align:left;cursor:pointer;font:inherit}
+  .pc-item:active{transform:scale(.99)}
+  .pc-item-text{flex:1;min-width:0}
+  .pc-item-name{display:block;font-size:17px;font-weight:800;line-height:1.25}
+  .pc-item-sub{display:block;font-size:14.5px;font-weight:600;color:#6B6B6B;margin-top:2px}
+  .pc-add{flex:0 0 auto;background:#111111;color:#FFFFFF;border-radius:12px;padding:9px 14px;font-size:15px;font-weight:800}
+  .pc-note{font-size:13.5px;color:#8A8A8A;margin-top:12px;line-height:1.45}
+  .protein-teaser{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:16px 18px;background:#FFFFFF;border:1px solid #E7E7E7;border-radius:18px;box-shadow:0 1px 6px rgba(0,0,0,.04);color:#111111;text-align:left;cursor:pointer;font:inherit}
+  .protein-teaser .pt-text{flex:1;min-width:0}
+  .protein-teaser .pt-text strong{display:block;font-size:17px;font-weight:800;line-height:1.25}
+  .protein-teaser .pt-text span{display:block;font-size:14.5px;font-weight:600;color:#6B6B6B;margin-top:2px;line-height:1.4}
+  .protein-teaser .pt-go{flex:0 0 auto;background:#111111;color:#FFFFFF;border-radius:12px;padding:9px 14px;font-size:15px;font-weight:800;white-space:nowrap}
+  .pace-card{margin-top:14px;padding:20px}
+  .pace-label{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:#B45309;text-transform:uppercase}
+  .pace-card h2{font-size:23px;font-weight:800;line-height:1.25;margin-top:6px;color:#111111}
+  .pace-sub{font-size:16px;color:#6B6B6B;margin-top:6px;line-height:1.45}
+  .pace-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+  .pace-stat{background:#FAFAF9;border:1px solid #E7E7E7;border-radius:16px;padding:12px 8px;text-align:center;min-width:0}
+  .pace-val{font-size:16.5px;font-weight:800;color:#111111;white-space:nowrap}
+  .pace-name{font-size:12px;font-weight:700;color:#8A8A8A;text-transform:uppercase;letter-spacing:.08em;margin-top:3px}
+  .pace-note{font-size:13.5px;color:#8A8A8A;margin-top:12px;line-height:1.45}
+  .pace-card .btn-stack{margin-top:16px}
   @media (prefers-reduced-motion: reduce){
-    .usual-chip:active{transform:none}
+    .usual-chip:active,.pc-item:active{transform:none}
   }
 
   /* ============================================================
@@ -1382,7 +1411,7 @@
     #page-progress.active{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:start}
     #page-progress .page-title,#page-progress .page-sub,
     .prog-status,.prog-cal-head,.prog-chart,.prog-summary,
-    .prog-weight-head,.prog-weight,.prog-legend-head,.prog-legend{grid-column:1/-1}
+    .prog-weight-head,.prog-weight,.prog-predict,.prog-legend-head,.prog-legend{grid-column:1/-1}
     .prog-log{grid-column:1}
     .prog-weekly{grid-column:2;margin-top:18px}
     .chart{height:320px}
@@ -1465,13 +1494,21 @@
     #page-today .remaining-card{grid-column:1;grid-row:5}
     #page-today .today-actions{grid-column:2;grid-row:5;margin-top:14px}
     #page-today .macros-card{grid-column:1;grid-row:6/span 4;margin-top:22px}
-    #usualsSection{grid-column:2;grid-row:6}
-    #page-today .meals-head{grid-column:2;grid-row:7;margin:22px 0 12px}
-    #todayMeals{grid-column:2;grid-row:8}
-    #todayMealsNote{grid-column:2;grid-row:9}
-    #page-today.no-usuals .meals-head{grid-row:6}
-    #page-today.no-usuals #todayMeals{grid-row:7}
-    #page-today.no-usuals #todayMealsNote{grid-row:8}
+    #proteinCoach,#proteinTeaser{grid-column:2;grid-row:6}
+    #usualsSection{grid-column:2;grid-row:7}
+    #page-today .meals-head{grid-column:2;grid-row:8;margin:22px 0 12px}
+    #todayMeals{grid-column:2;grid-row:9}
+    #todayMealsNote{grid-column:2;grid-row:10}
+    #page-today.no-usuals .meals-head{grid-row:7}
+    #page-today.no-usuals #todayMeals{grid-row:8}
+    #page-today.no-usuals #todayMealsNote{grid-row:9}
+    #page-today.no-coach #usualsSection{grid-row:6}
+    #page-today.no-coach .meals-head{grid-row:7}
+    #page-today.no-coach #todayMeals{grid-row:8}
+    #page-today.no-coach #todayMealsNote{grid-row:9}
+    #page-today.no-coach.no-usuals .meals-head{grid-row:6}
+    #page-today.no-coach.no-usuals #todayMeals{grid-row:7}
+    #page-today.no-coach.no-usuals #todayMealsNote{grid-row:8}
     #pastDayBar{grid-column:1;grid-row:10}
     .remaining-ring{width:190px;height:190px;flex-basis:190px}
     .today-action{min-height:128px}
@@ -1490,6 +1527,7 @@
     .prog-weight-head{grid-column:2}
     .prog-chart{grid-column:1}
     .prog-weight{grid-column:2;margin-top:16px}
+    .prog-predict{grid-column:2;margin-top:16px}
     .prog-summary{grid-column:1}
     .prog-legend-head,.prog-legend{grid-column:1/-1}
     .chart{height:340px}
@@ -1527,7 +1565,7 @@
   @media (min-width:1024px) and (hover:hover){
     .nav-btn:hover{background:#F5F5F5;color:#111111}
     .big-btn:hover,.continue-btn:hover,.welcome-btn.primary:hover{background:#2B2B2B;border-color:#2B2B2B}
-    .ghost-btn:hover,.welcome-btn.secondary:hover,.add-choice:hover,.today-action:hover,.price-card:hover,.meal-card:hover{border-color:#BDBDBD;background:#FCFCFC}
+    .ghost-btn:hover,.welcome-btn.secondary:hover,.add-choice:hover,.today-action:hover,.price-card:hover,.meal-card:hover,.pc-item:hover,.protein-teaser:hover{border-color:#BDBDBD;background:#FCFCFC}
     .today-action.primary:hover{background:#2B2B2B;border-color:#2B2B2B}
     .choice:hover,.activity-choice:hover,.goal-choice:hover{border-color:#BDBDBD}
     .choice[aria-pressed="true"]:hover,.goal-choice[aria-pressed="true"]:hover{background:#2B2B2B;border-color:#2B2B2B}
@@ -1664,11 +1702,11 @@
       <p class="legal-lead">These are the rules for using EatMyDay. They are written in plain words on purpose. If you use the app, you agree to them.</p>
 
       <h2>What EatMyDay does</h2>
-      <p>EatMyDay helps you keep track of what you eat. You can snap a photo of a meal, scan a barcode, save your usual meals for one-tap adding, or type a meal in yourself. The app then shows calories and protein, carbs and fat for your day, and a daily calorie target worked out from your answers when you set up.</p>
+      <p>EatMyDay helps you keep track of what you eat. You can snap a photo of a meal, scan a barcode, save your usual meals for one-tap adding, or type a meal in yourself. The app then shows calories and protein, carbs and fat for your day, and a daily calorie target worked out from your answers when you set up. Pro also suggests foods to help you hit your protein for the day, and shows your weight pace and roughly when you might reach a goal weight you set.</p>
 
       <h2>The numbers are estimates</h2>
       <p>Calorie and macro numbers in EatMyDay are <strong>estimates, and they can be wrong</strong>. A photo cannot see everything on the plate. Barcode numbers come from a product database and can be out of date or wrong for your packet. Typed-in meals depend on the numbers you type. Portions vary, recipes vary, and labels are not always exact.</p>
-      <p>When the exact number matters, check the label on the food. EatMyDay is not medical advice and does not replace a doctor or a dietitian. Talk to a doctor before making big changes to how you eat, and never use the app to eat dangerously little.</p>
+      <p>The protein suggestions use rough numbers for typical foods, and the weight pace is a rough guess from the weights you logged. Neither is a promise. When the exact number matters, check the label on the food. EatMyDay is not medical advice and does not replace a doctor or a dietitian. Talk to a doctor before making big changes to how you eat, and never use the app to eat dangerously little.</p>
 
       <h2>Your account</h2>
       <ul>
@@ -1679,10 +1717,10 @@
       </ul>
 
       <h2>The free plan</h2>
-      <p>The free account is yours to keep. On Free you get the Today and Profile pages, <strong>1 saved photo meal a day</strong>, and as many typed-in meals and barcode scans as you want. Your usual meals, your streak and a short weekly report preview are free too. Progress, History, looking back at past days and the full weekly report are Pro features.</p>
+      <p>The free account is yours to keep. On Free you get the Today and Profile pages, <strong>1 saved photo meal a day</strong>, and as many typed-in meals and barcode scans as you want. Your usual meals, your streak and a short weekly report preview are free too. Progress, History, looking back at past days, the full weekly report, the protein coach and the weight pace prediction are Pro features.</p>
 
       <h2>Pro and the free trial</h2>
-      <p>Pro adds photo meals with no daily limit, the Progress and History pages, and the full weekly report. Pro costs <strong>$4.99 a month</strong> or <strong>$24.99 a year</strong>. There is a <strong>7 day free trial</strong>, once per account and once per device.</p>
+      <p>Pro adds photo meals with no daily limit, the Progress and History pages, the full weekly report, the protein coach on Today, and the weight pace prediction in Progress. Pro costs <strong>$4.99 a month</strong> or <strong>$24.99 a year</strong>. There is a <strong>7 day free trial</strong>, once per account and once per device.</p>
       <div class="legal-note"><p>Payments are not switched on yet. Right now, Buy Pro and the free trial are test unlocks: no money is taken and no card is asked for.</p></div>
       <p>When paid Pro starts, the price will always be shown before you buy. A paid plan renews on its own until you cancel. Cancelling stops the next payment, and Pro stays on until the end of the time you already paid for. You can unsubscribe inside the app, on the Pro page.</p>
 
@@ -1729,7 +1767,7 @@
       <ul>
         <li><strong>Your email address</strong>, so you can log in and reset your password.</li>
         <li><strong>Basic profile details from Google</strong> (your email and name), only if you choose Sign in with Google.</li>
-        <li><strong>Your setup answers</strong>: age, sex, height, weight, how active you are, and your goal. These work out your daily calorie target.</li>
+        <li><strong>Your setup answers</strong>: age, sex, height, weight, your goal weight if you set one, how active you are, and your goal. These work out your daily calorie target.</li>
         <li><strong>Your meals</strong>: what you saved, with calories, protein, carbs and fat, plus any weight entries you add.</li>
         <li><strong>Your profile picture</strong>, only if you add one.</li>
         <li><strong>Your plan</strong>: whether you are on Free, Pro or the free trial, and how many free photo meals you have used today.</li>
@@ -1998,6 +2036,12 @@
         <div class="macro-bars" id="macroBars" style="margin-top:6px;"></div>
         <div class="nutri-grid" id="todayNutri"></div>
       </div>
+
+      <!-- Protein-gap coach (Pro): when protein is well short today,
+           concrete foods sized to close the gap. Free sees one teaser
+           line. Filled in by renderProteinCoach(). -->
+      <div class="card protein-coach hidden" id="proteinCoach" aria-live="polite"></div>
+      <button type="button" class="protein-teaser hidden" id="proteinTeaser"></button>
 
       <div class="past-day-bar hidden" id="pastDayBar">
         <p>You are looking at a past day. Meals cannot be added here.</p>
@@ -2310,6 +2354,11 @@
         <div id="weightList" style="margin-top:12px;"></div>
       </div>
 
+      <!-- Weight pace (Pro, like the rest of Progress): pace from
+           logged weights and roughly when the goal weight lands.
+           Filled in by renderPaceCard(). -->
+      <div class="card pace-card prog-predict" id="paceCard" aria-live="polite"></div>
+
       <h2 class="section-head prog-legend-head">What the colours mean</h2>
       <div class="card prog-legend">
         <ul class="legend" id="progressLegend"></ul>
@@ -2338,7 +2387,7 @@
           <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
         </div>
         <h2 id="lockedHeading">Progress is in Pro</h2>
-        <p id="lockedText">Pro shows your last 7 days. You also get your weekly average, your weight and the full weekly report.</p>
+        <p id="lockedText">Pro shows your last 7 days. You also get your weekly average, your weight pace and the full weekly report.</p>
         <p>Your meals are still saved. Today is still free. Paying only opens this page.</p>
         <div class="btn-stack">
           <button type="button" class="big-btn buy-pro-btn" id="lockedBuyProBtn">Buy Pro</button>
@@ -2371,7 +2420,10 @@
         <div id="editWeightMetric"><label for="editWeightKg">Weight (kg)</label><input class="text-input" id="editWeightKg" type="number" inputmode="decimal" max="300" /></div>
         <div id="editHeightImperial" class="hidden"><label>Height (ft / in)</label><div style="display:flex;gap:8px;"><input class="text-input" id="editFeet" type="number" inputmode="numeric" aria-label="Feet" placeholder="ft" max="7" /><input class="text-input" id="editInches" type="number" inputmode="decimal" aria-label="Inches" placeholder="in" max="11" /></div></div>
         <div id="editWeightImperial" class="hidden"><label for="editWeightLbs">Weight (lbs)</label><input class="text-input" id="editWeightLbs" type="number" inputmode="decimal" max="660" /></div>
+        <div id="editGoalWeightMetric"><label for="editGoalWeightKg">Goal weight (kg)</label><input class="text-input" id="editGoalWeightKg" type="number" inputmode="decimal" min="25" max="300" placeholder="Optional" /></div>
+        <div id="editGoalWeightImperial" class="hidden"><label for="editGoalWeightLbs">Goal weight (lbs)</label><input class="text-input" id="editGoalWeightLbs" type="number" inputmode="decimal" min="55" max="660" placeholder="Optional" /></div>
       </div>
+      <p class="field-help" style="margin-top:10px;">Goal weight is optional. Pro uses it in Progress to show your pace and when you might get there. Leave it empty if you do not want one.</p>
 
       <h2 class="section-head">Activity level</h2>
       <div class="activity-list" role="group" aria-label="Activity level">
@@ -2437,10 +2489,10 @@
     <!-- ===== PRO ===== -->
     <section class="page" id="page-pro" aria-label="Pro">
       <h1 class="page-title">Pro</h1>
-      <p class="page-sub">Photo meals with no daily limit. Progress, History and the full weekly report open too.</p>
+      <p class="page-sub">Photo meals with no daily limit. Progress, History, the full weekly report and the protein coach open too.</p>
 
       <p class="pro-notice hidden" id="proNotice" role="status"></p>
-      <div class="pro-banner" id="proBanner">Free plan. 1 photo meal a day. Pro opens Progress, History and the full weekly report.</div>
+      <div class="pro-banner" id="proBanner">Free plan. 1 photo meal a day. Pro opens Progress, History, the weekly report and the protein coach.</div>
 
       <div class="card pro-pricing" style="margin-top:16px;padding:22px 20px;">
         <span class="trial-badge" id="trialBadge">7 DAYS FREE</span>
@@ -2474,6 +2526,8 @@
         <li><span class="tick">✓</span><span>Progress page, with your weight</span></li>
         <li><span class="tick">✓</span><span>History page, with past meals</span></li>
         <li><span class="tick">✓</span><span>Full weekly report every Monday</span></li>
+        <li><span class="tick">✓</span><span>Protein coach: what to eat to hit your protein</span></li>
+        <li><span class="tick">✓</span><span>Weight pace: when you might hit your goal weight</span></li>
         <li><span class="tick">✓</span><span>Everything in Free</span></li>
       </ul></div>
 
@@ -4430,10 +4484,12 @@
   var recoveryDone = false;
   var recoveryInFlight = false;
   function appPageUrl(){
-    /* This same page, wherever it is hosted. */
+    /* This same page, wherever it is hosted. On a file or sandboxed
+       page there is no usable origin; the path alone is returned and
+       Supabase falls back to its Site URL, which still lands here. */
     var origin = window.location.origin;
     if (origin && origin !== "null") return origin + window.location.pathname;
-    return window.location.href.split("#")[0].split("?")[0];
+    return window.location.pathname;
   }
   function passwordResetRedirectUrl(){
     /* Back to this same page, tagged as a reset link. The tag is a
@@ -4931,7 +4987,7 @@
       addedIngredients: cleanTextList(m.addedIngredients, 40, 60),
       portion: (m.portion != null && isFinite(Number(m.portion)))
         ? Math.round(Math.min(1.4, Math.max(0.08, Number(m.portion))) * 1000) / 1000 : null,
-      source: ["photo","manual","barcode","usual","saved"].indexOf(m.source) >= 0 ? m.source : "manual", /* meals from the old scanner read as manual */
+      source: ["photo","manual","barcode","usual","saved","coach"].indexOf(m.source) >= 0 ? m.source : "manual", /* meals from the old scanner read as manual */
       photo: safePhotoUrl(m.photo)
     };
   }
@@ -4966,6 +5022,9 @@
       activity: ["sedentary","light","moderate","active","very"].indexOf(p.activity) >= 0 ? p.activity : "light",
       goal: ["lose","keep","gain"].indexOf(p.goal) >= 0 ? p.goal : "keep"
     };
+    var goalKg = Number(p.goalWeightKg);
+    if (isFinite(goalKg) && goalKg >= 25 && goalKg <= 300)
+      out.goalWeightKg = Math.round(goalKg * 10) / 10;
     if (p.heightFt != null) out.heightFt = cleanNum(p.heightFt, 3, 7);
     if (p.heightIn != null) out.heightIn = cleanNum(p.heightIn, 0, 11);
     if (p.weightLb != null) out.weightLb = cleanNum(p.weightLb, 55, 660);
@@ -5320,12 +5379,12 @@
     $("lockedTitle").textContent = isProgress ? "Progress" : "History";
     $("lockedHeading").textContent = (isProgress ? "Progress" : "History") + " is in Pro";
     $("lockedText").textContent = isProgress
-      ? "Pro shows your last 7 days. You also get your weekly average, your weight and the full weekly report."
+      ? "Pro shows your last 7 days. You also get your weekly average, your weight pace and the full weekly report."
       : "Pro shows meals from past days. You can download them as a file too.";
     /* Do not leave the person's progress/history sitting in the page
        behind the paywall; Pro renders it all again when unlocked. */
     ["progressToday", "progressChart", "calWeekList", "weekSummary", "weightChart",
-     "weightList", "progressLegend", "historyWeekList", "historyList"].forEach(function(id){
+     "weightList", "paceCard", "progressLegend", "historyWeekList", "historyList"].forEach(function(id){
       var el = $(id); if (el) el.innerHTML = "";
     });
     $("weeklyAvg").textContent = "\u2014";
@@ -6664,11 +6723,13 @@
     var age = parseFloat($("fAge").value);
     var height = Math.round(heightCmFromInputs() * 10) / 10;
     var weight = Math.round(weightKgFromInputs() * 10) / 10;
+    var prevGoalWeightKg = state.profile && state.profile.goalWeightKg;
     state.profile = {
       age: Math.round(age), gender: setupSel.gender, units: setupSel.units || "metric",
       height: height, weight: weight,
       activity: setupSel.activity, goal: setupSel.goal
     };
+    if (prevGoalWeightKg) state.profile.goalWeightKg = prevGoalWeightKg;
     if (isImperial()){
       state.profile.heightFt = parseFloat($("fHeightFt").value);
       state.profile.heightIn = parseFloat($("fHeightIn").value) || 0;
@@ -7016,6 +7077,7 @@
       return '<div class="nutri-box ' + n[3] + '"><div class="n-val">' + fmt(n[1]) + '<span style="font-size:14px;">' + n[2] + "</span></div>" +
              '<div class="n-name">' + n[0] + "</div></div>";
     }).join("");
+    renderProteinCoach(isPast, list, t, left);
 
     var box = $("todayMeals");
     if (!list.length){
@@ -7088,6 +7150,7 @@
     $("backToTodayBtn").addEventListener("click", function(){ resetAddForm(); goTo("today"); });
     $("lockedTodayBtn").addEventListener("click", function(){ goTo("today"); });
     $("backToTodayDayBtn").addEventListener("click", function(){ viewDayKey = null; renderToday(); });
+    $("proteinTeaser").addEventListener("click", function(){ goTo("pro"); });
   }
 
   /* ---------------- add / edit meal ---------------- */
@@ -9300,6 +9363,190 @@
     btn.setAttribute("aria-pressed", isUsual ? "true" : "false");
   }
 
+
+  /* ---------------- protein-gap coach (Pro) ----------------
+     On Today, once at least one meal is logged: if protein is well
+     short (15g or more), suggest 2-3 real foods sized to close the
+     gap, fitting the calories left where that is possible. When
+     calories are nearly used up the picks go lean and say so.
+     Numbers are rough typical values for each food (the card says
+     so); one tap adds the food as a normal meal, editable and
+     deletable like any other, with Undo. Free sees one teaser line
+     only, and only when the gap is there. Past days never show it.
+     Picks rotate by day (seeded, so they do not shuffle on every
+     render) and avoid foods already eaten today where possible. */
+  var PROTEIN_FOODS = [
+    { key:"yogurt", name:"Greek yogurt", short:"Greek yogurt", cat:"dairy", grams:200, protein:20, kcal:120, carbs:7, fat:0, fiber:0, sugar:6, sodium:70, maxMult:2, match:"yogurt" },
+    { key:"skyr", name:"Skyr", short:"Skyr", cat:"dairy", grams:170, protein:19, kcal:110, carbs:7, fat:0, fiber:0, sugar:5, sodium:60, maxMult:2, match:"skyr" },
+    { key:"cottage", name:"Cottage cheese", short:"Cottage cheese", cat:"dairy", grams:200, protein:22, kcal:150, carbs:6, fat:2, fiber:0, sugar:5, sodium:700, maxMult:1.5, match:"cottage" },
+    { key:"eggs", name:"Eggs", short:"Eggs", cat:"egg", grams:null, unit:"egg", protein:6, kcal:72, carbs:0, fat:5, fiber:0, sugar:0, sodium:70, maxMult:5, match:"egg" },
+    { key:"chicken", name:"Chicken breast", short:"Chicken breast", cat:"meat", grams:120, protein:37, kcal:200, carbs:0, fat:4, fiber:0, sugar:0, sodium:90, maxMult:1.5, match:"chicken" },
+    { key:"tuna", name:"Tuna in water", short:"Tuna", cat:"meat", grams:120, protein:30, kcal:145, carbs:0, fat:1, fiber:0, sugar:0, sodium:400, maxMult:1.5, match:"tuna" },
+    { key:"shake", name:"Protein shake", short:"A protein shake", cat:"shake", grams:null, unit:"scoop", protein:25, kcal:120, carbs:3, fat:2, fiber:1, sugar:1, sodium:150, maxMult:2, match:"shake" },
+    { key:"tofu", name:"Tofu", short:"Tofu", cat:"plant", grams:150, protein:18, kcal:180, carbs:3, fat:10, fiber:2, sugar:1, sodium:20, maxMult:1.5, match:"tofu" },
+    { key:"lentils", name:"Lentils, cooked", short:"Lentils", cat:"plant", grams:250, protein:18, kcal:290, carbs:50, fat:1, fiber:16, sugar:4, sodium:10, maxMult:1.5, match:"lentil" },
+    { key:"edamame", name:"Edamame", short:"Edamame", cat:"plant", grams:150, protein:17, kcal:180, carbs:13, fat:8, fiber:8, sugar:3, sodium:10, maxMult:1.5, match:"edamame" },
+    { key:"milk", name:"Milk, big glass", short:"A big glass of milk", cat:"dairy", grams:400, protein:14, kcal:190, carbs:19, fat:7, fiber:0, sugar:19, sodium:170, maxMult:1.25, match:"milk" }
+  ];
+  function proteinFoodLabel(food, mult){
+    if (food.unit === "egg") return mult + (mult === 1 ? " egg" : " eggs");
+    if (food.unit === "scoop")
+      return food.name + " (" + mult + (mult === 1 ? " scoop" : " scoops") + ")";
+    return food.name + " (" + Math.round(food.grams * mult / 10) * 10 + "g)";
+  }
+  function proteinDayJitter(seedText){
+    var h = 0;
+    for (var i = 0; i < seedText.length; i++)
+      h = ((h << 5) - h + seedText.charCodeAt(i)) | 0;
+    return (Math.abs(h) % 100) / 100 * 9; /* 0 to 9, stable for the day */
+  }
+  /* Best portion of one food for this gap and calorie budget. */
+  function proteinPortion(food, gap, calLeft, jitter){
+    var target = Math.min(gap, 50); /* one top-up, not a whole day of protein */
+    var lean = calLeft < 250;
+    var mults = food.unit === "egg" ? [2, 3, 4, 5, 6]
+      : food.unit === "scoop" ? [0.5, 1, 1.5, 2]
+      : [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
+    var best = null;
+    mults.forEach(function(mult){
+      if (mult > food.maxMult + 0.001) return;
+      var protein = food.protein * mult;
+      var kcal = food.kcal * mult;
+      var score = Math.abs(protein - target) * 2.2
+        + Math.max(0, protein - target) * 1.2
+        + (kcal > calLeft ? (kcal - calLeft) * (lean ? 0.8 : 0.2) : 0)
+        + (lean ? kcal * 0.12 : 0)
+        + (calLeft <= 0 ? kcal * 0.25 : 0)
+        + (mult > 1.5 && food.unit !== "egg" ? (mult - 1.5) * 6 : 0)
+        + jitter;
+      if (!best || score < best.score) best = { mult: mult, score: score };
+    });
+    var m = best.mult;
+    function scaled(v){ return Math.round(v * m); }
+    return {
+      food: food, mult: m, score: best.score,
+      label: proteinFoodLabel(food, m),
+      protein: scaled(food.protein), kcal: scaled(food.kcal),
+      carbs: scaled(food.carbs), fat: scaled(food.fat),
+      fiber: scaled(food.fiber), sugar: scaled(food.sugar),
+      sodium: scaled(food.sodium)
+    };
+  }
+  function proteinSuggestions(gap, calLeft, dayKey, eatenNames){
+    var eaten = (eatenNames || []).join(" ").toLowerCase();
+    var scored = PROTEIN_FOODS.map(function(food){
+      var pick = proteinPortion(food, gap, calLeft,
+        proteinDayJitter(dayKey + ":" + food.key));
+      if (food.match && eaten.indexOf(food.match) >= 0) pick.score += 18;
+      return pick;
+    });
+    var chosen = [], usedCats = {};
+    while (chosen.length < 3 && scored.length){
+      var bestIdx = -1, bestScore = Infinity;
+      scored.forEach(function(pick, i){
+        var score = pick.score + (usedCats[pick.food.cat] ? 9 : 0);
+        if (score < bestScore){ bestScore = score; bestIdx = i; }
+      });
+      var next = scored.splice(bestIdx, 1)[0];
+      chosen.push(next);
+      usedCats[next.food.cat] = true;
+    }
+    return chosen;
+  }
+  function addProteinSuggestion(pick){
+    if (!hasPro()){ goTo("pro"); return; }
+    var now = new Date();
+    var hr = now.getHours();
+    var meal = {
+      id: "m" + now.getTime() + Math.random().toString(36).slice(2, 6),
+      date: todayKey(now),
+      time: now.toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit" }),
+      name: pick.label,
+      type: hr < 11 ? "Breakfast" : (hr < 15 ? "Lunch" : (hr < 21 ? "Dinner" : "Snack")),
+      kcal: pick.kcal, protein: pick.protein, carbs: pick.carbs,
+      fat: pick.fat, fiber: pick.fiber, sugar: pick.sugar,
+      sodium: pick.sodium,
+      count: null, ingredients: [],
+      recognitionItems: [], recognitionConfidence: null,
+      removedIngredients: [], addedIngredients: [],
+      portion: null, source: "coach", photo: null
+    };
+    state.meals.push(meal);
+    save();
+    renderToday();
+    toast("Added " + meal.name, "Undo", function(){
+      state.meals = state.meals.filter(function(x){ return x.id !== meal.id; });
+      save();
+      renderToday();
+    });
+  }
+  function renderProteinCoach(isPast, list, t, calLeft){
+    var card = $("proteinCoach"), teaser = $("proteinTeaser");
+    if (!card || !teaser) return;
+    var mt = macroTargets(state.target || 0);
+    var gap = Math.round(mt.protein - t.protein);
+    /* Nothing logged yet means the whole day is still ahead; the
+       coach waits for the first meal instead of nagging at 0. */
+    var show = !isPast && state.target > 0 && mt.protein > 0 && list.length > 0;
+    var proCard = show && hasPro();
+    var teaserCard = show && !hasPro() && gap >= 15;
+    card.classList.toggle("hidden", !proCard);
+    teaser.classList.toggle("hidden", !teaserCard);
+    $("page-today").classList.toggle("no-coach", !proCard && !teaserCard);
+    card.innerHTML = "";
+    teaser.innerHTML = "";
+    if (teaserCard){
+      teaser.setAttribute("aria-label", gap + "g protein short today. Pro suggests what to eat to hit your protein. See Pro");
+      teaser.innerHTML =
+        '<span class="pt-text"><strong>' + gap + 'g protein short today</strong>' +
+        '<span>Pro suggests what to eat to hit your protein.</span></span>' +
+        '<span class="pt-go">See Pro</span>';
+      return;
+    }
+    if (!proCard) return;
+    if (gap < 15){
+      card.innerHTML = '<p class="pc-label">Protein coach</p>' +
+        (gap > 0
+          ? '<h2>Nearly there &mdash; ' + gap + 'g protein to go</h2>' +
+            '<p class="pc-sub">A small top-up gets you there. Or leave it. Close counts.</p>'
+          : '<h2>Protein target hit. Nice work.</h2>' +
+            '<p class="pc-sub">You are at ' + fmt(t.protein) + 'g of ' + fmt(mt.protein) + 'g today.</p>');
+      return;
+    }
+    var picks = proteinSuggestions(gap, calLeft, todayKey(),
+      list.map(function(m){ return m.name; }));
+    var sub;
+    if (calLeft <= 0)
+      sub = "You are out of calories for today. These add the most protein for the fewest calories, if you still want a top-up.";
+    else if (calLeft < 250)
+      sub = "Only " + fmt(calLeft) + " calories left, so these are the leanest picks.";
+    else if (picks.length && picks[0].protein >= gap - 5)
+      sub = picks[0].food.short + " gets you there. Tap one to add it to today.";
+    else if (picks.every(function(pick){ return pick.kcal <= calLeft; }))
+      sub = "These get you closer and fit your " + fmt(calLeft) + " calories left. Tap one to add it to today.";
+    else
+      sub = "Tap one to add it to today. You can fix the numbers after.";
+    card.innerHTML = '<p class="pc-label">Protein coach</p>' +
+      '<h2>' + gap + 'g protein short today</h2>' +
+      '<p class="pc-sub">' + esc(sub) + '</p>' +
+      '<div class="pc-list"></div>' +
+      '<p class="pc-note">Rough numbers for typical foods. Check the packet if you have one.</p>';
+    var listBox = card.querySelector(".pc-list");
+    picks.forEach(function(pick){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pc-item";
+      btn.setAttribute("aria-label", "Add " + pick.label + ", " + pick.protein +
+        "g protein, " + pick.kcal + " calories, to today");
+      btn.innerHTML = '<span class="pc-item-text"><span class="pc-item-name">' +
+        esc(pick.label) + '</span><span class="pc-item-sub">' + pick.protein +
+        'g protein &middot; ' + fmt(pick.kcal) + ' cal</span></span>' +
+        '<span class="pc-add">+ Add</span>';
+      btn.addEventListener("click", function(){ addProteinSuggestion(pick); });
+      listBox.appendChild(btn);
+    });
+  }
+
   /* ---------------- gentle streak (free) ----------------
      Days in a row with at least one meal logged. Today not logged
      yet does not break it — the day is not over. No shame copy
@@ -9321,10 +9568,13 @@
 
   /* ---------------- weekly report (preview free, full in Pro) ----------------
      Shows on Today once a week: Monday, or the first open of a new
-     week, until closed. Averages are over the days actually logged,
-     and the card says so. Free sees days logged and average
-     calories; Pro also gets protein and its change, the best day,
-     and a copyable report. No blurred or invented numbers. */
+     week, until closed — for every setup-complete account, even
+     with no meals logged last week (that shows the honest empty
+     state below, free and Pro alike). Averages are over the days
+     actually logged, and the card says so. Free sees days logged
+     and average calories; Pro also gets protein and its change,
+     the best day, and a copyable report. No blurred or invented
+     numbers. */
   function mondayKeyOf(d){
     var date = new Date(d.getFullYear(), d.getMonth(), d.getDate());
     var dow = (date.getDay() + 6) % 7; /* Monday = 0 */
@@ -9365,9 +9615,9 @@
     var card = $("weeklyReport");
     var thisMonday = mondayKeyOf(new Date());
     var last = weekStats(addDaysKey(thisMonday, -7));
-    var hadHistory = state.meals.some(function(m){ return m.date < thisMonday; });
-    var due = !isPast && state.weeklyReportSeen !== thisMonday &&
-      (last.logged > 0 || hadHistory);
+    var setupComplete = !!(state.profile && state.target > 0);
+    var due = !isPast && setupComplete &&
+      state.weeklyReportSeen !== thisMonday;
     card.classList.toggle("hidden", !due);
     if (!due) return;
     var start = new Date(last.monday + "T12:00:00");
@@ -10158,6 +10408,146 @@
           return '<div class="prog-row"><div class="pr-date">' + esc(label) + '</div><span class="prog-pill neutral">' + esc(formatWeightKg(w.kg)) + "</span></div>";
         }).join("")
       : '<p class="small-note">No weight logged yet. Type today\u2019s weight above and tap Log.</p>';
+    renderPaceCard();
+  }
+
+
+  /* ---------------- weight pace prediction (Pro) ----------------
+     Pace comes from a straight-line fit through the weights logged
+     in the last 8 weeks. It needs at least 3 entries over at least
+     10 days; anything less, a flat pace, a pace pointing away from
+     the goal, or a pace too fast to trust gets a plain line and no
+     date. The date is a rough guess, and the card says so. Goal
+     weight is optional and set in Profile (stored in kg like every
+     other weight, shown in the person's units). */
+  function weightPace(entries, today){
+    var byDate = {};
+    (entries || []).forEach(function(w){
+      if (w && /^\d{4}-\d{2}-\d{2}$/.test(String(w.date || "")) && isFinite(Number(w.kg)))
+        byDate[w.date] = Number(w.kg);
+    });
+    var all = Object.keys(byDate).sort().map(function(date){
+      return { date: date, kg: byDate[date],
+               time: new Date(date + "T12:00:00").getTime() };
+    });
+    var current = all.length ? all[all.length - 1].kg : null;
+    var todayTime = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 12).getTime();
+    var recent = all.filter(function(w){
+      return w.time <= todayTime && w.time >= todayTime - 55 * 86400000;
+    });
+    var spanDays = recent.length > 1
+      ? Math.round((recent[recent.length - 1].time - recent[0].time) / 86400000) : 0;
+    if (recent.length < 3 || spanDays < 10)
+      return { enough: false, current: current, paceWeek: null,
+               count: recent.length, spanDays: spanDays };
+    var firstTime = recent[0].time;
+    var n = recent.length, sumX = 0, sumY = 0, sumXX = 0, sumXY = 0;
+    recent.forEach(function(w){
+      var x = (w.time - firstTime) / 86400000;
+      sumX += x; sumY += w.kg; sumXX += x * x; sumXY += x * w.kg;
+    });
+    var denom = n * sumXX - sumX * sumX;
+    var slope = denom > 0 ? (n * sumXY - sumX * sumY) / denom : 0; /* kg a day */
+    return { enough: true, current: current, paceWeek: slope * 7,
+             count: n, spanDays: spanDays };
+  }
+  function pacePrediction(entries, goalKg, goalType, today){
+    var pace = weightPace(entries, today);
+    var out = { state: "not-enough", current: pace.current, goal: goalKg || null,
+                paceWeek: pace.paceWeek, count: pace.count, date: null, weeks: null };
+    if (!goalKg){ out.state = "no-goal"; return out; }
+    if (pace.current != null && Math.abs(pace.current - goalKg) <= 0.5){
+      out.state = "at-goal"; return out;
+    }
+    if (pace.current != null &&
+        ((goalType === "lose" && pace.current < goalKg - 0.5) ||
+         (goalType === "gain" && pace.current > goalKg + 0.5))){
+      out.state = "passed"; return out;
+    }
+    if (!pace.enough || pace.current == null) return out;
+    if (Math.abs(pace.paceWeek) < 0.05){ out.state = "flat"; return out; }
+    if ((goalKg - pace.current) * pace.paceWeek < 0){
+      out.state = "wrong-way"; return out;
+    }
+    if (Math.abs(pace.paceWeek) > 1.5){ out.state = "too-fast"; return out; }
+    out.weeks = Math.abs(goalKg - pace.current) / Math.abs(pace.paceWeek);
+    if (out.weeks > 156){ out.state = "long-way"; return out; }
+    out.state = "date";
+    out.date = new Date(today.getFullYear(), today.getMonth(),
+      today.getDate() + Math.round(out.weeks * 7));
+    return out;
+  }
+  function goalWeightText(kg){
+    if (isImperialProfile()) return Math.round(kg * 2.20462) + " lb";
+    var v = Math.round(kg * 10) / 10;
+    return (v % 1 === 0 ? Math.round(v) : v) + " kg";
+  }
+  function paceAmountText(paceWeek){
+    var imp = isImperialProfile();
+    var v = Math.abs(paceWeek) * (imp ? 2.20462 : 1);
+    v = Math.round(v * 10) / 10;
+    return (v % 1 === 0 ? Math.round(v) : v) + (imp ? " lb" : " kg");
+  }
+  function renderPaceCard(){
+    var card = $("paceCard");
+    if (!card) return;
+    var profile = state.profile || {};
+    var pred = pacePrediction(state.weights || [], profile.goalWeightKg || null,
+      profile.goal || null, new Date());
+    var paceVal = pred.paceWeek == null ? "&mdash;"
+      : Math.abs(pred.paceWeek) < 0.05 ? "Steady"
+      : (pred.paceWeek < 0 ? "&darr; " : "&uarr; ") + paceAmountText(pred.paceWeek) + "/wk";
+    var stats = '<div class="pace-stats">' +
+      '<div class="pace-stat"><div class="pace-val">' +
+        (pred.current != null ? esc(formatWeightKg(pred.current)) : "&mdash;") +
+        '</div><div class="pace-name">Now</div></div>' +
+      '<div class="pace-stat"><div class="pace-val">' +
+        (pred.goal ? esc(goalWeightText(pred.goal)) : "Not set") +
+        '</div><div class="pace-name">Goal</div></div>' +
+      '<div class="pace-stat"><div class="pace-val">' + paceVal +
+        '</div><div class="pace-name">Pace</div></div></div>';
+    var head = "", sub = "", button = "";
+    if (pred.state === "no-goal"){
+      head = "When will you hit your goal weight?";
+      sub = "Set a goal weight in Profile. Then Pro shows your pace and roughly when you might get there.";
+      button = "Set goal weight";
+    } else if (pred.state === "at-goal"){
+      head = "You are at your goal weight";
+      sub = "Nice work. Keep logging now and then to stay on top of it.";
+    } else if (pred.state === "passed"){
+      head = "You have passed your goal weight";
+      sub = "Time for a new goal? You can change it in Profile.";
+      button = "Change goal weight";
+    } else if (pred.state === "flat"){
+      head = "Holding steady right now";
+      sub = "Your weight is barely moving, so there is no honest date to show yet. Keep logging and it will sharpen up.";
+    } else if (pred.state === "wrong-way"){
+      head = "Moving away from your goal right now";
+      sub = "No date to show yet. One week at a time &mdash; your pace updates as you log.";
+    } else if (pred.state === "too-fast"){
+      head = "That pace looks too fast to predict from";
+      sub = "Your logged weights are moving very fast. Check the numbers look right, and keep logging. A steadier pace gives a date we can trust.";
+    } else if (pred.state === "long-way"){
+      head = "A long road at this pace";
+      sub = "At " + paceAmountText(pred.paceWeek) + " a week, " + goalWeightText(pred.goal) +
+        " is years away. Small steady changes add up &mdash; keep logging and watch the pace move.";
+    } else if (pred.state === "date"){
+      var monthYear = pred.date.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+      head = "At this pace you hit " + goalWeightText(pred.goal) + " around " + monthYear + ".";
+      sub = "You are " + (pred.paceWeek < 0 ? "losing" : "gaining") + " about " +
+        paceAmountText(pred.paceWeek) + " a week, from your last " + pred.count + " weigh-ins.";
+    } else {
+      head = "Your pace is still forming";
+      sub = "Log your weight a few times and your prediction shows here. Three entries over at least 10 days is enough to start.";
+    }
+    card.innerHTML = '<p class="pace-label">Your pace</p>' +
+      '<h2>' + esc(head) + '</h2>' +
+      '<p class="pace-sub">' + sub + '</p>' + stats +
+      (button ? '<div class="btn-stack"><button type="button" class="ghost-btn" id="paceGoalBtn">' +
+        esc(button) + '</button></div>' : "") +
+      '<p class="pace-note">A rough guess from your logged weights, not a promise. Bodies do not move in straight lines.</p>';
+    var goalBtn = $("paceGoalBtn");
+    if (goalBtn) goalBtn.addEventListener("click", function(){ goTo("profile"); });
   }
 
   function wireProgress(){
@@ -10281,6 +10671,9 @@
       ["Units", units === "imperial" ? "ft / lb" : "cm / kg"],
       ["Height", heightText],
       ["Weight", weightText],
+      ["Goal weight", p.goalWeightKg
+        ? (units === "imperial" ? Math.round(p.goalWeightKg * 2.20462) + " lb" : p.goalWeightKg + " kg")
+        : "Not set"],
       ["Activity", ACTIVITY_TEXT[p.activity] || p.activity],
       ["Weight goal", p.goal === "keep" ? "Stay the same" : (GOAL_TEXT[p.goal] || p.goal)]
     ];
@@ -10357,7 +10750,7 @@
     /* The target numbers update right away as answers change, but they
        are only a preview — nothing is saved until the Save button at
        the bottom of the target card is tapped. */
-    ["editAge","editSex","editHeightCm","editWeightKg","editFeet","editInches","editWeightLbs"].forEach(function(id){
+    ["editAge","editSex","editHeightCm","editWeightKg","editFeet","editInches","editWeightLbs","editGoalWeightKg","editGoalWeightLbs"].forEach(function(id){
       $(id).addEventListener("input", previewTarget);
       $(id).addEventListener("change", previewTarget);
     });
@@ -10387,16 +10780,22 @@
         var cm = parseFloat($("editHeightCm").value), kg = parseFloat($("editWeightKg").value);
         if (!isNaN(cm)){ var ti = cm / 2.54; $("editFeet").value = Math.floor(ti / 12); $("editInches").value = Math.round(ti % 12); }
         if (!isNaN(kg)) $("editWeightLbs").value = Math.round(kg * 2.20462);
+        var goalKg = parseFloat($("editGoalWeightKg").value);
+        $("editGoalWeightLbs").value = isNaN(goalKg) ? "" : Math.round(goalKg * 2.20462);
       } else {
         var ft = parseFloat($("editFeet").value), inch = parseFloat($("editInches").value) || 0, lbs = parseFloat($("editWeightLbs").value);
         if (!isNaN(ft)) $("editHeightCm").value = Math.round((ft * 12 + inch) * 2.54);
         if (!isNaN(lbs)) $("editWeightKg").value = Math.round(lbs / 2.20462 * 10) / 10;
+        var goalLbs = parseFloat($("editGoalWeightLbs").value);
+        $("editGoalWeightKg").value = isNaN(goalLbs) ? "" : Math.round(goalLbs / 2.20462 * 10) / 10;
       }
     }
     $("editHeightMetric").classList.toggle("hidden", imp);
     $("editWeightMetric").classList.toggle("hidden", imp);
     $("editHeightImperial").classList.toggle("hidden", !imp);
     $("editWeightImperial").classList.toggle("hidden", !imp);
+    $("editGoalWeightMetric").classList.toggle("hidden", imp);
+    $("editGoalWeightImperial").classList.toggle("hidden", !imp);
   }
   function fillCalculator(){
     var p = state.profile;
@@ -10414,6 +10813,8 @@
     $("editFeet").value = ft;
     $("editInches").value = inch;
     $("editWeightLbs").value = Math.round(p.weight * 2.20462);
+    $("editGoalWeightKg").value = p.goalWeightKg || "";
+    $("editGoalWeightLbs").value = p.goalWeightKg ? Math.round(p.goalWeightKg * 2.20462) : "";
     toggleCalcUnits(false);
     syncProfileChoices();
   }
@@ -10436,11 +10837,25 @@
     if (isNaN(age) || age < 10 || age > 110) return { error: "Type your age, 10 to 110" };
     if (isNaN(heightCm) || heightCm < 100 || heightCm > 230) return { error: "Check your height" };
     if (isNaN(weightKg) || weightKg < 25 || weightKg > 350) return { error: "Check your weight" };
-    return { profile: {
+    /* Goal weight is optional: empty means none. Typed, it has to
+       be a believable weight; it never changes the calorie target. */
+    var goalRaw = String((units === "imperial"
+      ? $("editGoalWeightLbs").value : $("editGoalWeightKg").value) || "").trim();
+    var goalWeightKg = null;
+    if (goalRaw !== ""){
+      var goalVal = parseFloat(goalRaw);
+      goalWeightKg = units === "imperial" ? goalVal / 2.20462 : goalVal;
+      if (isNaN(goalWeightKg) || goalWeightKg < 25 || goalWeightKg > 300)
+        return { error: "Check your goal weight, or leave it empty" };
+      goalWeightKg = Math.round(goalWeightKg * 10) / 10;
+    }
+    var profile = {
       age: Math.round(age), gender: $("editSex").value, units: units,
       height: Math.round(heightCm * 10) / 10, weight: Math.round(weightKg * 10) / 10,
       activity: $("editActivity").value, goal: $("editGoal").value
-    } };
+    };
+    if (goalWeightKg) profile.goalWeightKg = goalWeightKg;
+    return { profile: profile };
   }
   /* Live preview only: updates the target card numbers the moment an
      answer changes. It never touches the saved profile or target, so
@@ -10551,12 +10966,12 @@
           ? "Your free trial ended. You are back on Free. 1 photo meal a day."
           : (deviceUsed
             ? ""
-            : "Free plan. 1 photo meal a day. Pro opens Progress, History and the full weekly report.")));
+            : "Free plan. 1 photo meal a day. Pro opens Progress, History, the weekly report and the protein coach.")));
     $("proBanner").classList.toggle("hidden", deviceUsed && !paid && !active);
     $("proStatus").textContent = paid
       ? "Pro is on. No payment was taken. This is still a test."
       : (active
-        ? "Your free trial is on. Progress, History and the full weekly report are open. Photo meals have no limit. When the timer runs out, you go back to Free."
+        ? "Your free trial is on. Progress, History, the weekly report and the protein coach are open. Photo meals have no limit. When the timer runs out, you go back to Free."
         : (state.proTrialUsed
           ? "Your free trial ended, so you are on Free. Today and Profile are open. You get 1 photo meal a day. Typing meals in has no limit."
           : (deviceUsed
