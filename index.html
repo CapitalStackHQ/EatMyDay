@@ -914,7 +914,6 @@
   .locked-icon svg{width:36px;height:36px;stroke:#111111;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .locked-card h2{font-size:28px;font-weight:800;line-height:1.2}
   .locked-card p{font-size:18px;color:#6B6B6B;line-height:1.55;margin-top:12px}
-  .locked-price{font-size:19px;font-weight:800;color:#111111;margin-top:16px;line-height:1.45}
   .pro-notice{background:#FFF7E6;border:1.5px solid #F59E0B;border-radius:16px;padding:15px 17px;font-size:17px;font-weight:700;line-height:1.5;color:#111111;margin-top:16px}
   label.is-locked{opacity:.55}
   button.is-timer:disabled{opacity:1;background:#F5F5F4;color:#111111;border-color:#111111;font-variant-numeric:tabular-nums}
@@ -1237,8 +1236,6 @@
   .price-card .pc-price small{font-size:.5em;font-weight:800;letter-spacing:0}
   .price-card .pc-equiv{display:block;white-space:nowrap;font-size:15.5px;font-weight:800;color:#B45309;line-height:1.35;min-height:1.35em}
   .price-card .pc-save{display:block;line-height:1.35;min-height:1.35em;margin-top:auto;padding-top:6px}
-  .locked-card .locked-price{color:#111111;font-size:18.5px;font-weight:800;margin-top:18px;line-height:1.45}
-  .locked-price span{white-space:nowrap}
   .billing-pill[aria-pressed="true"]{background:#111111;color:#FFFFFF}
   .unsubscribe-card{background:#FFFFFF;color:#111111}
   .unsubscribe-card p{color:#6B6B6B}
@@ -2398,9 +2395,7 @@
           <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
         </div>
         <h2 id="lockedHeading">Progress is in Pro</h2>
-        <p id="lockedText">Pro shows your last 7 days. You also get your weekly average, your goal date and the full weekly report.</p>
-        <p>Your meals are still saved. Today is still free. Paying only opens this page.</p>
-        <p class="locked-price"><span>$4.99/mo or $24.99/yr</span> <span>($2.08/mo)</span></p>
+        <p id="lockedText">See your last 7 days in a simple graph, your weekly average and when you should hit your goal weight. Pro also opens the full weekly report and the protein coach on Today.</p>
         <div class="btn-stack">
           <button type="button" class="big-btn buy-pro-btn" id="lockedBuyProBtn">Buy Pro</button>
           <button type="button" class="ghost-btn trial-btn" id="lockedTrialBtn">Start 7 day free trial</button>
@@ -5390,8 +5385,8 @@
     $("lockedTitle").textContent = isProgress ? "Progress" : "History";
     $("lockedHeading").textContent = (isProgress ? "Progress" : "History") + " is in Pro";
     $("lockedText").textContent = isProgress
-      ? "Pro shows your last 7 days. You also get your weekly average, your goal date and the full weekly report."
-      : "Pro shows meals from past days. You can download them as a file too.";
+      ? "See your last 7 days in a simple graph, your weekly average and when you should hit your goal weight. Pro also opens the full weekly report and the protein coach on Today."
+      : "Look back at meals from past days and download them as a file. Pro also opens Progress, the full weekly report and the protein coach.";
     /* Do not leave the person's progress/history sitting in the page
        behind the paywall; Pro renders it all again when unlocked. */
     ["progressToday", "progressChart", "calWeekList", "weekSummary", "weightChart",
