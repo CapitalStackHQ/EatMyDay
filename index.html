@@ -289,8 +289,9 @@
   }
   .setup-top{ display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:48px; }
   .setup-back{
+    display:inline-flex; align-items:center; gap:8px; line-height:1;
     background:none; border:none; color:#111111; font-size:18px; font-weight:700;
-    padding:10px 4px; margin-left:-4px;
+    padding:10px 4px; margin-left:-4px; min-height:48px;
   }
   .setup-back[hidden]{ visibility:hidden; }
   .setup-count{ font-size:16px; font-weight:700; color:#555555; white-space:nowrap; }
@@ -758,7 +759,9 @@
   .macro-box .mb-name{font-size:14px;color:var(--ink-soft);font-weight:700}
   .macro-box .mb-val{font-size:24px;font-weight:800;overflow-wrap:anywhere}
   .macro-box .mb-val small{font-size:14px}
-  .pro-actions{margin-top:16px}
+  .pro-help{margin-top:22px;padding:4px 12px 10px;text-align:center;font-size:17px;line-height:1.5;color:var(--ink)}
+  .pro-help a{display:inline-block;padding:12px 6px;margin:-12px -2px;color:var(--accent-dark);font-weight:800;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+  .pro-help a:focus-visible{outline:3px solid rgba(245,163,0,.55);outline-offset:2px;border-radius:6px}
   .pro-banner{background:var(--btn-bg);color:var(--btn-ink);border-radius:16px;padding:16px 18px;font-size:18px;font-weight:800;margin-top:16px}
   .pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
   .price-card{text-align:left;padding:18px 16px;border-radius:18px;border:2px solid var(--line);background:var(--surface);color:var(--ink);min-height:128px}
@@ -1599,12 +1602,12 @@
     .price-card .pc-price{font-size:42px}
     #page-pro.active{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:start}
     #page-pro .page-title,#page-pro .page-sub,#proNotice,#proBanner,
-    .pro-pricing,.pro-actions{grid-column:1/-1}
+    .pro-pricing,.pro-help{grid-column:1/-1}
     .pro-includes-head{grid-column:1}
     .pro-free-head{grid-column:2}
     .pro-includes{grid-column:1}
     .pro-free{grid-column:2}
-    .pro-actions{margin-top:20px}
+    .pro-help{margin-top:24px}
 
     /* Welcome / sign up / log in / setup / legal / recovery */
     .welcome-inner{max-width:560px;padding-top:10dvh}
@@ -1709,7 +1712,7 @@
     .pro-includes{grid-column:2;grid-row:6}
     .pro-free-head{grid-column:2;grid-row:7}
     .pro-free{grid-column:2;grid-row:8}
-    .pro-actions{grid-column:1/-1;grid-row:9}
+    .pro-help{grid-column:1/-1;grid-row:9}
     .price-card{min-height:168px}
     .price-card .pc-price{font-size:46px}
 
@@ -2481,7 +2484,7 @@
     </div>
     <div id="setupQuestions" class="hidden">
       <div class="setup-top">
-        <button type="button" class="setup-back" id="setupBackBtn" hidden><span class="back-arrow" aria-hidden="true">&larr;</span> Back</button>
+        <button type="button" class="setup-back" id="setupBackBtn" hidden><span class="back-arrow" aria-hidden="true">&larr;</span><span>Back</span></button>
         <span class="setup-count" id="setupCount">Question 1 of 8</span>
       </div>
       <div class="setup-progress" aria-hidden="true"><div class="setup-progress-fill" id="setupProgressFill" style="width:12.5%"></div></div>
@@ -2702,7 +2705,7 @@
 
     <!-- ===== ADD MEAL ===== -->
     <section class="page" id="page-add" aria-label="Add a meal">
-      <button type="button" class="back-to-today" id="backToTodayBtn"><span class="back-arrow" aria-hidden="true">&larr;</span><span>Back to Today</span></button>
+      <button type="button" class="back-to-today" id="backToTodayBtn" aria-label="Back to Today"><span class="back-arrow" aria-hidden="true">&larr;</span><span>Back</span></button>
       <h1 class="page-title" id="addTitle">Add a meal</h1>
       <p class="page-sub" id="addSub">Take a photo of your food and we guess the calories. Or scan a barcode for the label numbers. Check everything before you save it.</p>
 
@@ -3170,14 +3173,12 @@
         <li><span class="tick">✓</span><span>Calorie target</span></li>
       </ul></div>
 
-      <div class="pro-actions">
-        <button type="button" class="big-btn" id="proBackTodayBtn">Back to Today</button>
-      </div>
+      <p class="pro-help">You have questions? Check out <a href="?page=faq" id="proFaqBtn">FAQ</a> or <a href="mailto:eatmyday.support@gmail.com?subject=EatMyDay%20support">email us</a></p>
     </section>
 
     <!-- ===== ACCOUNT (opened from the avatar, not a bottom tab) ===== -->
     <section class="page" id="page-account" aria-label="Account">
-      <button type="button" class="account-back" id="accountBackBtn" aria-label="Back to the app"><span class="back-arrow" aria-hidden="true">&larr;</span><span>Back to the app</span></button>
+      <button type="button" class="account-back" id="accountBackBtn" aria-label="Back to the app"><span class="back-arrow" aria-hidden="true">&larr;</span><span>Back</span></button>
       <h1 class="page-title">Account</h1>
       <div class="card account-card">
         <div class="account-head">
@@ -3229,7 +3230,7 @@
 
     <!-- ===== EDIT PROFILE (opened from Account) ===== -->
     <section class="page" id="page-editprofile" aria-label="Edit profile">
-      <button type="button" class="account-back" id="editProfileBackBtn" aria-label="Back to Account"><span class="back-arrow" aria-hidden="true">&larr;</span><span>Back to Account</span></button>
+      <button type="button" class="account-back" id="editProfileBackBtn" aria-label="Back to Account"><span class="back-arrow" aria-hidden="true">&larr;</span><span>Back</span></button>
       <h1 class="page-title">Edit profile</h1>
       <div class="card account-card">
         <div class="edit-photo-head">
@@ -6491,7 +6492,7 @@
      with a saved login. Back returns to where they came from: Welcome,
      Account, or into the app for a deep link with a live session. */
   var legalOpen = false;
-  var legalReturn = "welcome"; /* "welcome" | "account" | "deeplink" */
+  var legalReturn = "welcome"; /* "welcome" | "account" | "pro" | "deeplink" */
   function legalPageFromUrl(){
     try {
       var page = new URLSearchParams(window.location.search).get("page");
@@ -6536,6 +6537,7 @@
       try { window.history.replaceState(null, "", window.location.pathname); } catch(e){}
     }
     if (legalReturn === "account" && currentAccount) showApp("account");
+    else if (legalReturn === "pro" && currentAccount) showApp("pro");
     else if (legalReturn === "deeplink" && currentAccount) routeAfterAuth(false, true);
     else showWelcome();
   }
@@ -6549,6 +6551,7 @@
     link("welcomeTermsBtn", "terms", "welcome");
     link("welcomePrivacyBtn", "privacy", "welcome");
     link("accountFaqBtn", "faq", "account");
+    link("proFaqBtn", "faq", "pro");
     link("accountTermsBtn", "terms", "account");
     link("accountPrivacyBtn", "privacy", "account");
     /* FAQ accordion: one answer open at a time. Tapping the open
@@ -8160,7 +8163,6 @@
     });
     $("todayPhotoBtn").addEventListener("click", openPhotoMeal);
     $("todayBarcodeBtn").addEventListener("click", function(){ resetAddForm(); goTo("add"); openBarcodePanel(); });
-    $("proBackTodayBtn").addEventListener("click", function(){ goTo("today"); });
     $("backToTodayBtn").addEventListener("click", function(){ resetAddForm(); goTo("today"); });
     $("lockedTodayBtn").addEventListener("click", function(){ goTo("today"); });
     $("backToTodayDayBtn").addEventListener("click", function(){ viewDayKey = null; renderToday(); });
