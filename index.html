@@ -564,28 +564,33 @@
   .status-card.warn .status-head,.status-card.toolittle .status-head{ color:var(--warn); }
   .status-diff{ font-size:clamp(36px,11vw,48px); font-weight:800; line-height:1.1; margin-top:6px; letter-spacing:-.02em; }
   .status-detail{ font-size:17px; color:var(--ink-soft); margin-top:6px; }
-  .chart-card{ margin-top:16px; padding:18px 12px 14px; }
-  .chart-goal-line{ font-size:15px; font-weight:700; color:var(--ink-soft); text-align:center; }
-  .chart{ position:relative; display:flex; gap:4px; height:290px; margin-top:8px; }
-  .chart::before{ content:""; position:absolute; left:0; right:0; top:50%; border-top:2.5px solid var(--line-strong); }
-  .chart-col{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; }
-  .chart-plot{ position:relative; flex:1; min-height:0; }
-  .chart-bar{ position:absolute; left:50%; transform:translateX(-50%); width:min(36px,72%); border-radius:7px; min-height:5px; }
-  .chart-bar.up{ bottom:50%; }
-  .chart-bar.down{ top:50%; }
+  .chart-card{ margin-top:16px; padding:16px 14px 14px; }
+  .chart-goal-line{ font-size:14px; font-weight:700; color:var(--ink-soft); text-align:center; text-wrap:balance; }
+  /* The goal line lives on the plot area only (day labels sit in their
+     own row below), so the line always lines up with where bars start. */
+  .chart{ margin-top:10px; }
+  .chart-plot-area{ position:relative; display:flex; gap:6px; height:188px; }
+  .chart-plot-area::before{ content:""; position:absolute; left:0; right:0; top:50%; z-index:1; border-top:2px solid var(--neutral-bar); transform:translateY(-1px); }
+  .chart-col{ position:relative; flex:1 1 0; min-width:0; }
+  .chart-col.is-today{ background:var(--surface-2); border-radius:12px; }
+  .chart-bar{ position:absolute; left:50%; z-index:2; transform:translateX(-50%); width:min(34px,70%); }
+  .chart-bar.up{ bottom:50%; border-radius:8px 8px 2px 2px; }
+  .chart-bar.down{ top:50%; border-radius:2px 2px 8px 8px; }
   .chart-bar.good{ background:var(--good); }
   .chart-bar.bad{ background:var(--bad); }
   .chart-bar.warn{ background:var(--warn); }
   .chart-bar.toolittle{ background:repeating-linear-gradient(45deg,var(--warn) 0 8px,var(--bad) 8px 16px); }
   .chart-bar.neutral{ background:var(--neutral-bar); }
   .chart-bar.today-bar{ outline:2.5px dashed var(--ink); outline-offset:2px; }
-  .chart-dot{ position:absolute; left:50%; top:50%; width:11px; height:11px; border-radius:50%; background:var(--surface); border:2.5px solid var(--neutral-bar); transform:translate(-50%,-50%); }
-  .chart-val{ position:absolute; left:50%; transform:translateX(-50%); font-size:12.5px; font-weight:800; white-space:nowrap; line-height:1; }
+  .chart-dot{ position:absolute; left:50%; top:50%; z-index:2; width:11px; height:11px; border-radius:50%; background:var(--surface); border:2.5px solid var(--neutral-bar); transform:translate(-50%,-50%); }
+  .chart-val{ position:absolute; left:50%; z-index:2; transform:translateX(-50%); font-size:13px; font-weight:800; white-space:nowrap; line-height:1; font-variant-numeric:tabular-nums; }
   .chart-val.good{ color:var(--good); } .chart-val.bad{ color:var(--bad); }
   .chart-val.warn,.chart-val.toolittle{ color:var(--warn); } .chart-val.neutral,.chart-val.none{ color:var(--ink-faint); }
-  .chart-day{ text-align:center; padding-top:9px; font-size:13px; font-weight:700; color:var(--ink-soft); line-height:1.25; }
+  .chart-days{ display:flex; gap:6px; margin-top:9px; }
+  .chart-day{ flex:1 1 0; min-width:0; text-align:center; font-size:13px; font-weight:700; color:var(--ink-soft); line-height:1.25; }
   .chart-day .d-num{ display:block; font-size:15px; color:var(--ink); }
   .chart-day.is-today{ color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
+  .chart-note{ font-size:15px; line-height:1.5; text-align:center; margin-top:12px; }
   .legend{ display:flex; flex-direction:column; gap:9px; margin-top:14px; font-size:16px; }
   .legend li{ display:flex; gap:10px; align-items:flex-start; }
   .swatch{ flex:0 0 20px; width:20px; height:20px; border-radius:5px; margin-top:2px; }
@@ -692,8 +697,8 @@
     .meal-card{ gap:10px; padding:10px; }
     .meal-card img, .meal-thumb-empty{ width:54px; height:54px; flex-basis:54px; }
     .nav-btn{ font-size:11.5px; }
-    .chart{ height:260px; }
-    .chart-val{ font-size:11.5px; }
+    .chart-plot-area{ height:172px; }
+    .chart-val{ font-size:12px; }
     .card{ padding:16px 14px; }
     .ring-card{ padding:22px 12px 18px; }
   }
@@ -1586,7 +1591,7 @@
     .prog-weight-head,.prog-weight,.prog-predict,.prog-legend-head,.prog-legend{grid-column:1/-1}
     .prog-log{grid-column:1}
     .prog-weekly{grid-column:2;margin-top:18px}
-    .chart{height:320px}
+    .chart-plot-area{height:216px}
     .legend{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
 
     /* History: last 7 days two across, past days two across */
@@ -1701,7 +1706,7 @@
     .prog-predict{grid-column:2;margin-top:16px}
     .prog-summary{grid-column:1}
     .prog-legend-head,.prog-legend{grid-column:1/-1}
-    .chart{height:340px}
+    .chart-plot-area{height:228px}
     .weight-line-wrap,.weight-days{max-width:620px}
 
     /* Profile: readable width, activity choices three across. */
@@ -1763,7 +1768,8 @@
     .remaining-ring{width:210px;height:210px;flex-basis:210px}
     .remaining-num{font-size:62px}
     .today-action{min-height:140px;font-size:19px}
-    .chart{height:380px}
+    .chart-plot-area{height:256px}
+    .chart-val{font-size:15px}
     .price-card .pc-price{font-size:50px}
     .welcome-inner{max-width:680px}
     #authScreen .auth-inner{max-width:580px}
@@ -2979,7 +2985,7 @@
       <div class="card chart-card prog-chart">
         <p class="chart-goal-line" id="chartGoalLine"></p>
         <div class="chart" id="progressChart" role="img" aria-label="Bar graph of the last 7 days compared with your daily calorie goal"></div>
-        <p class="small-note" style="text-align:center; margin-top:10px;">Bar up means over your goal. Bar down means under. A grey dot means you logged nothing that day. Today has a dashed outline. The day is not finished yet.</p>
+        <p class="small-note chart-note">Up is over your goal. Down is under.<br>Grey dot: nothing logged. Today is dashed.</p>
         <div id="calWeekList" style="margin-top:14px;"></div>
       </div>
 
@@ -11319,7 +11325,7 @@
     var goal = (state.profile && state.profile.goal) || "keep";
     var goalWord = goal === "gain" ? "gain weight" : (goal === "lose" ? "lose weight" : "keep the same weight");
     $("progressSub").textContent = "Your goal is to " + goalWord + ". Your daily target is " + fmt(state.target) + " calories.";
-    $("chartGoalLine").textContent = "The middle line is your goal. " + fmt(state.target) + " calories a day.";
+    $("chartGoalLine").textContent = "Middle line is your goal \u00B7 " + fmt(state.target) + " cal a day";
 
     /* last 7 days, oldest first, today last */
     var days = last7Days();
@@ -11333,34 +11339,44 @@
       (today.hasMeals ? '<div class="status-diff">' + esc(today.status.diffText) + ' <span style="font-size:20px;">calories</span></div>' : "") +
       '<p class="status-detail">' + esc(today.status.detail) + "</p>";
 
-    /* graph */
-    var maxAbs = 500;
+    /* graph. The scale is capped: past 1,200 calories over or under, the
+       bar stops growing (the number still shows the real amount). One
+       huge day, like today with one small meal logged, must not squash
+       a normal day like -314 into a tiny pill. Bars also get a minimum
+       height so a small difference still reads as a bar, and the number
+       always sits past the end of its bar, clear of the goal line. */
+    var rawMax = 0;
     days.forEach(function(day){
-      if (day.hasMeals) maxAbs = Math.max(maxAbs, Math.abs(day.status.diff));
+      if (day.hasMeals) rawMax = Math.max(rawMax, Math.abs(day.status.diff));
     });
-    $("progressChart").innerHTML = days.map(function(day){
+    var scaleMax = Math.min(1200, Math.max(600, rawMax));
+    var plotCols = [], dayCols = [];
+    days.forEach(function(day){
       var st = day.status;
       var dayLabel = day.date.toLocaleDateString("en-GB", { weekday:"short" }); /* today too: "Today" wraps in a 1/7 column; underline + dashed bar mark it */
       var inner;
       if (!day.hasMeals){
         inner = '<span class="chart-dot" aria-hidden="true"></span>' +
-          '<span class="chart-val none" style="bottom:calc(50% + 12px);">\u2014</span>';
+          '<span class="chart-val none" style="bottom:calc(50% + 11px);">\u2014</span>';
       } else if (st.diff === 0){
         inner = '<span class="chart-dot" style="border-color:var(--good); background:var(--good);" aria-hidden="true"></span>' +
-          '<span class="chart-val good" style="bottom:calc(50% + 12px);">0</span>';
+          '<span class="chart-val good" style="bottom:calc(50% + 11px);">0</span>';
       } else {
-        var h = Math.max(2.5, Math.abs(st.diff) / maxAbs * 40); /* % of plot height, capped so the number fits */
+        var h = Math.min(36, Math.max(7, Math.abs(st.diff) / scaleMax * 36)); /* % of plot height; 36 leaves room for the number */
         var up = st.diff > 0;
         inner = '<span class="chart-bar ' + st.kind + (up ? " up" : " down") + (day.isToday ? " today-bar" : "") +
             '" style="height:' + h + '%;" aria-hidden="true"></span>' +
           '<span class="chart-val ' + st.kind + '" style="' +
-            (up ? "bottom:calc(50% + " + h + "% + 6px);" : "top:calc(50% + " + h + "% + 6px);") + '">' +
+            (up ? "bottom:calc(50% + " + h + "% + 7px);" : "top:calc(50% + " + h + "% + 7px);") + '">' +
             esc(st.diffText) + "</span>";
       }
-      return '<div class="chart-col"><div class="chart-plot">' + inner + "</div>" +
-        '<div class="chart-day' + (day.isToday ? " is-today" : "") + '">' + esc(dayLabel) +
-        '<span class="d-num">' + day.date.getDate() + "</span></div></div>";
-    }).join("");
+      plotCols.push('<div class="chart-col' + (day.isToday ? " is-today" : "") + '">' + inner + "</div>");
+      dayCols.push('<div class="chart-day' + (day.isToday ? " is-today" : "") + '">' + esc(dayLabel) +
+        '<span class="d-num">' + day.date.getDate() + "</span></div>");
+    });
+    $("progressChart").innerHTML =
+      '<div class="chart-plot-area">' + plotCols.join("") + "</div>" +
+      '<div class="chart-days">' + dayCols.join("") + "</div>";
     $("progressChart").setAttribute("aria-label",
       "Bar graph of the last 7 days. " + days.map(function(day){
         var name = day.isToday ? "Today" : day.date.toLocaleDateString("en-GB", { weekday:"long" });
