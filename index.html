@@ -11766,7 +11766,7 @@
         btn.textContent = "Free trial ended";
         btn.disabled = true;
       } else if (deviceUsed){
-        btn.textContent = "Free trial already used on this device";
+        btn.textContent = "Free trial ended";
         btn.disabled = true;
       } else {
         btn.textContent = "Start 7 day free trial";
@@ -11846,7 +11846,7 @@
   function startTrial(source){
     if (state.pro || trialActive() || state.proTrialUsed) return;
     if (deviceTrialBlocksTrial()){
-      toast("Free trial already used on this device");
+      toast("Free trial ended");
       renderPro();
       return;
     }
@@ -11863,7 +11863,7 @@
       clearTimeout(timer);
       if (m) adoptDeviceTrialMarker(m);
       if (deviceTrialBlocksTrial()){
-        toast("Free trial already used on this device");
+        toast("Free trial ended");
         renderPro();
         return;
       }
@@ -11873,7 +11873,7 @@
   function beginTrial(source){
     if (state.pro || trialActive() || state.proTrialUsed) return;
     if (deviceTrialBlocksTrial()){
-      toast("Free trial already used on this device");
+      toast("Free trial ended");
       renderPro();
       return;
     }
