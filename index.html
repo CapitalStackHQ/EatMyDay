@@ -377,7 +377,7 @@
   .info-pop .info-pop-close{ flex:0 0 32px; width:32px; height:32px; min-width:32px; min-height:32px; display:inline-flex; align-items:center; justify-content:center; background:none; border:none; border-radius:50%; color:var(--ink-soft); font-size:22px; font-weight:700; line-height:1; padding:0; cursor:pointer; }
 
   /* ---------- app frame ---------- */
-  main.wrap{ padding-bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 28px); }
+  main.wrap{ padding-bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 14px); }
   .page{ display:none; }
   .page.active{ display:block; }
   .date-line{ font-size:17px; color:var(--ink-soft); font-weight:600; }
@@ -759,7 +759,7 @@
   .macro-box .mb-name{font-size:14px;color:var(--ink-soft);font-weight:700}
   .macro-box .mb-val{font-size:24px;font-weight:800;overflow-wrap:anywhere}
   .macro-box .mb-val small{font-size:14px}
-  .pro-help{margin-top:22px;padding:4px 12px 10px;text-align:center;font-size:17px;line-height:1.5;color:var(--ink)}
+  .pro-help{margin-top:18px;padding:2px 0 0;text-align:center;font-size:clamp(12px,3.8vw,17px);line-height:1.4;white-space:nowrap;color:var(--ink)}
   .pro-help a{display:inline-block;padding:12px 6px;margin:-12px -2px;color:var(--accent-dark);font-weight:800;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
   .pro-help a:focus-visible{outline:3px solid rgba(245,163,0,.55);outline-offset:2px;border-radius:6px}
   .pro-banner{background:var(--btn-bg);color:var(--btn-ink);border-radius:16px;padding:16px 18px;font-size:18px;font-weight:800;margin-top:16px}
@@ -1371,7 +1371,13 @@
   .today-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:30px}
   /* Fire streak in the header, left of the profile picture */
   .streak-pill{display:inline-flex;align-items:center;gap:5px;background:#FFF7E6;border:1.5px solid #F0D9A8;color:#111111;border-radius:999px;padding:6px 12px 6px 9px;font-size:17px;font-weight:800;line-height:1;white-space:nowrap;flex:0 0 auto}
-  .streak-pill svg{width:20px;height:20px;flex:0 0 20px;fill:#F97316;stroke:#C2410C;stroke-width:1.2;stroke-linejoin:round}
+  .streak-pill svg{width:20px;height:20px;flex:0 0 20px;fill:#EE3E2B;stroke:#B91C1C;stroke-width:1.2;stroke-linejoin:round}
+  /* No meal yet today: grey flame, streak not safe yet. A meal today turns it red. */
+  .streak-pill.is-waiting{background:#F3F4F6;border-color:#D1D5DB;color:#6B7280}
+  .streak-pill.is-waiting svg{fill:#9CA3AF;stroke:#6B7280}
+  html[data-theme="dark"] .streak-pill.is-waiting{background:#262626;border-color:#404040;color:#A3A3A3}
+  html[data-theme="dark"] .streak-pill.is-waiting svg{fill:#737373;stroke:#525252}
+  html[data-theme="dark"] .streak-pill:not(.is-waiting) svg{fill:#FF5A3C;stroke:#FCA5A5}
   .app-header .streak-pill{margin-left:auto}
   .app-header .streak-pill:not(.hidden) + .header-account{margin-left:0}
   @media (max-width:430px){
@@ -1539,7 +1545,7 @@
   /* ---------- tablet: 700px and up ---------- */
   @media (min-width:700px){
     .wrap{max-width:820px;padding:28px 32px 0}
-    main.wrap{padding-bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 36px)}
+    main.wrap{padding-bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 20px)}
     .bottom-nav-inner{max-width:820px}
     .nav-btn{font-size:14px}
     .page-title{font-size:42px}
@@ -1607,7 +1613,7 @@
     .pro-free-head{grid-column:2}
     .pro-includes{grid-column:1}
     .pro-free{grid-column:2}
-    .pro-help{margin-top:24px}
+    .pro-help{margin-top:18px}
 
     /* Welcome / sign up / log in / setup / legal / recovery */
     .welcome-inner{max-width:560px;padding-top:10dvh}
@@ -2280,14 +2286,14 @@
     <article id="legalTerms" aria-labelledby="legalTermsTitle">
       <h1 id="legalTermsTitle" tabindex="-1">Terms of Service</h1>
       <p class="legal-updated">Last updated: 14 December 2026</p>
-      <p class="legal-lead">These are the rules for using EatMyDay. They are written in plain words on purpose. If you use the app, you agree to them.</p>
+      <p class="legal-lead">These are the rules for EatMyDay. Use the app and you agree to them.</p>
 
       <h2>What EatMyDay does</h2>
-      <p>EatMyDay helps you keep track of what you eat. You can snap a photo of a meal, scan a barcode, save your usual meals for one-tap adding, or type a meal in yourself. The app then shows calories and protein, carbs and fat for your day, and a daily calorie target worked out from your answers when you set up. Pro also suggests foods to help you hit your protein for the day, and shows your goal date and roughly when you might reach a goal weight you set.</p>
+      <p>EatMyDay keeps track of what you eat. Snap a photo of a meal. Or scan a barcode. Or type it in. Meals you eat a lot can be saved as usuals and added with one tap. The app shows your calories for the day, plus protein, carbs and fat. Your daily target comes from the answers you gave at setup. Pro suggests food to help you hit your protein. It also shows a goal date, a rough guess at when you might reach your goal weight.</p>
 
       <h2>The numbers are estimates</h2>
-      <p>Calorie and macro numbers in EatMyDay are <strong>estimates, and they can be wrong</strong>. A photo cannot see everything on the plate. Barcode numbers come from a product database and can be out of date or wrong for your packet. Typed-in meals depend on the numbers you type. Portions vary, recipes vary, and labels are not always exact.</p>
-      <p>The protein suggestions use rough numbers for typical foods, and the goal date is a rough guess from the weights you logged. Neither is a promise. When the exact number matters, check the label on the food. EatMyDay is not medical advice and does not replace a doctor or a dietitian. Talk to a doctor before making big changes to how you eat, and never use the app to eat dangerously little.</p>
+      <p>Calorie and macro numbers in EatMyDay are <strong>estimates, and they can be wrong</strong>. A photo cannot see everything on the plate. Barcode numbers come from a product database and can be out of date or wrong for your packet. Typed-in meals depend on the numbers you type. Portions and recipes change things too. Labels can be wrong.</p>
+      <p>Protein suggestions use rough numbers for typical foods. The goal date is a rough guess from the weights you logged. Neither is a promise. Need the exact number? Check the label on the food. EatMyDay is not medical advice and does not replace a doctor or a dietitian. Talk to a doctor before making big changes to how you eat, and never use the app to eat dangerously little.</p>
 
       <h2>Your account</h2>
       <ul>
@@ -2298,37 +2304,37 @@
       </ul>
 
       <h2>The free plan</h2>
-      <p>The free account is yours to keep. On Free you get the Today and Profile pages, <strong>1 saved photo meal a day</strong>, and as many typed-in meals and barcode scans as you want. Your usual meals, your streak and a short weekly report preview are free too. Progress, History, looking back at past days, the full weekly report, the protein coach and the goal date prediction are Pro features.</p>
+      <p>The free account is yours to keep. Free gives you the Today and Profile pages and <strong>1 saved photo meal a day</strong>. Typed-in meals and barcode scans have no limit. Your usual meals and your streak are free. So is a short weekly report. Progress and History are Pro. So are past days, the full weekly report, the protein coach and the goal date.</p>
 
       <h2>Pro and the free trial</h2>
-      <p>Pro adds photo meals with no daily limit, the Progress and History pages, the full weekly report, the protein coach on Today, and the goal date prediction in Progress. Pro costs <strong>$4.99/mo</strong> or <strong>$24.99/yr ($2.08/mo)</strong>. These are <strong>launch prices</strong>. They may go up later for new subscribers. If you are already subscribed, your price stays the same while you stay subscribed. There is a <strong>7 day free trial</strong>, once per account and once per device.</p>
-      <div class="legal-note"><p>Payments are not switched on yet. Right now, Buy Pro and the free trial are test unlocks: no money is taken and no card is asked for.</p></div>
+      <p>Pro takes the daily limit off photo meals. It opens Progress and History too. The full weekly report, the protein coach on Today and the goal date in Progress are Pro as well. Pro costs <strong>$4.99/mo</strong> or <strong>$24.99/yr ($2.08/mo)</strong>. These are <strong>launch prices</strong>. They may go up later for new subscribers. If you are already subscribed, your price stays the same while you stay subscribed. There is a <strong>7 day free trial</strong>, once per account and once per device.</p>
+      <div class="legal-note"><p>Payments are not switched on yet. Buy Pro and the free trial are just a test for now. No money is taken. No card is asked for.</p></div>
       <p>When paid Pro starts, the price will always be shown before you buy. A paid plan renews on its own until you cancel. Cancelling stops the next payment, and Pro stays on until the end of the time you already paid for. You can unsubscribe inside the app, on the Pro page.</p>
 
       <h2>Refunds</h2>
       <p>Once paid Pro is switched on: if you change your mind, email <a href="mailto:eatmyday.support@gmail.com">eatmyday.support@gmail.com</a> within <strong>7 days of your first Pro payment</strong> and we will refund that payment in full.</p>
-      <p>After those 7 days, we refund only when something went wrong on our side &mdash; for example, you were charged twice, you paid but Pro did not unlock, or you were charged after cancelling. Email us and we will sort it out.</p>
+      <p>After those 7 days, we refund only if something went wrong on our side. Say you were charged twice. Or you paid and Pro never turned on. Or you were charged after cancelling. Email us and we will sort it out.</p>
       <p>Refunds go back to the payment method you paid with. When a payment is refunded, Pro ends.</p>
 
-      <h2>Use the app fairly</h2>
+      <h2>Do not misuse the app</h2>
       <ul>
         <li>Do not try to break into the app, other people's accounts, or the systems behind it.</li>
         <li>Do not make fake accounts to get extra free trials or extra free photo meals.</li>
-        <li>Do not use the app in a way that harms other people or stops the app working for them.</li>
+        <li>Do not use the app to hurt other people, or to stop it working for them.</li>
       </ul>
       <p>If an account is used this way, we may close it.</p>
 
       <h2>Your data, and deleting your account</h2>
-      <p>What we collect and why is explained in the Privacy Policy. You can delete your account inside the app, on the Account page. Deleting removes your account and your saved data for good. There is no undo.</p>
+      <p>The Privacy Policy says what we collect and why. You can delete your account inside the app, on the Account page. Deleting removes your account and everything you saved. You can't undo it.</p>
 
       <h2>Changes to the app and to these terms</h2>
-      <p>EatMyDay is still growing. Features may change, and the app may stop one day. If these terms change, the new version will be posted on this page with a new date at the top. If you keep using the app after a change, you agree to the new terms.</p>
+      <p>EatMyDay will change. Features may change too, and the app may stop one day. If these terms change, the new version goes on this page with a new date at the top. Keep using the app after a change and you agree to the new terms.</p>
 
       <h2>If something goes wrong</h2>
-      <p>We do our best to keep EatMyDay working and the numbers sensible, but we cannot promise the app will always be available or always be right. Decisions you make about food and health are your own. As far as the law allows, we are not responsible for losses that come from using the app or from relying on its estimates.</p>
+      <p>We try to keep EatMyDay working. We cannot promise it will always be up, or always right. What you eat is your call. As far as the law allows, we are not responsible for losses that come from using the app or trusting its estimates.</p>
 
       <h2>Which country's law</h2>
-      <p>These terms are governed by the law of Bulgaria.</p>
+      <p>Bulgarian law applies to these terms.</p>
 
       <h2>Talk to us</h2>
       <p>Questions about these terms, or anything else? Email us at <a href="mailto:eatmyday.support@gmail.com">eatmyday.support@gmail.com</a>.</p>
@@ -2339,10 +2345,10 @@
     <article id="legalPrivacy" class="hidden" aria-labelledby="legalPrivacyTitle">
       <h1 id="legalPrivacyTitle" tabindex="-1">Privacy Policy</h1>
       <p class="legal-updated">Last updated: 14 December 2026</p>
-      <p class="legal-lead">This page says what EatMyDay collects, why, and what you can do about it. Plain words, no small print tricks.</p>
+      <p class="legal-lead">This page says what EatMyDay collects, why, and what you can do about it.</p>
 
       <h2>The short version</h2>
-      <p>We collect only what the app needs to work: your account, your setup answers, and the meals you save. <strong>We do not sell your personal data. There are no ads.</strong> Meal photos are checked on your own device and are not saved to your account.</p>
+      <p>We collect what the app needs to work. Your account. Your setup answers. The meals you save. <strong>We do not sell your personal data. There are no ads.</strong> Meal photos are checked on your own device and are not saved to your account.</p>
 
       <h2>What we collect</h2>
       <ul>
@@ -2351,34 +2357,34 @@
         <li><strong>Your setup answers</strong>: age, sex, height, weight, your goal weight if you set one, how active you are, and your goal. These work out your daily calorie target.</li>
         <li><strong>Your meals</strong>: what you saved, with calories, protein, carbs and fat, plus any weight entries you add.</li>
         <li><strong>Your profile picture</strong>, only if you add one.</li>
-        <li><strong>Your plan</strong>: whether you are on Free, Pro or the free trial, and how many free photo meals you have used today.</li>
+        <li><strong>Your plan</strong>: Free, Pro or free trial, and how many free photo meals you used today.</li>
       </ul>
 
       <h2>Your password</h2>
       <p>Passwords are handled by Supabase Auth, the login service behind EatMyDay. <strong>We never see your password and we do not store it in plain text.</strong> If you sign in with Google, Google checks who you are and we never see that password either.</p>
 
       <h2>Meal photos</h2>
-      <p>When you snap a meal, the photo is checked <strong>in your browser, on your device</strong>, to guess the food and the portion size. The photo itself is not sent to us and is not saved to your account. Only the meal numbers you choose to save are kept. The one exception is a profile picture: if you add one, that picture is saved to your account so it shows on every device.</p>
+      <p>When you snap a meal, the photo is checked <strong>in your browser, on your device</strong>. That is how the app guesses the food and the portion size. The photo itself is not sent to us and is not saved to your account. Only the meal numbers you choose to save are kept. The one exception is a profile picture: if you add one, that picture is saved to your account so it shows on every device.</p>
 
       <h2>Where your data lives</h2>
-      <p>Your account and saved data live in your cloud account with <strong>Supabase</strong>, so logging in on another phone or computer brings everything back. When you scan a barcode, only the barcode number is sent to <strong>Open Food Facts</strong>, a public product database, to look the product up. No account details go with it.</p>
-      <p>The app itself is hosted on <strong>GitHub Pages</strong>. <strong>Google</strong> is involved only if you use Sign in with Google. These services process your data only to run EatMyDay.</p>
+      <p>Your account and saved data live with <strong>Supabase</strong>. Log in on another phone or computer and everything comes back. When you scan a barcode, only the barcode number is sent to <strong>Open Food Facts</strong>, a public product database, to look the product up. No account details go with it.</p>
+      <p>The app itself is hosted on <strong>GitHub Pages</strong>. <strong>Google</strong> only comes into it if you use Sign in with Google. These services only get your data to run EatMyDay.</p>
 
       <h2>On your device</h2>
-      <p>The app saves small bits of information in your browser: your login (so Remember me works), your settings (including your light or dark mode choice, which is also saved to your account so it follows you to another device), a copy of your data so the app still opens offline, and a marker that the free trial was used on this device. These are not used for ads or tracking you around the web. Clearing your browser data removes them and logs you out.</p>
+      <p>The app saves a few things in your browser. Your login, so Remember me works. Your settings, including light or dark mode. That choice is saved to your account too, so it follows you to another device. A copy of your data, so the app still opens offline. And a marker that the free trial was used on this device. None of this is used for ads, or to follow you around the web. Clear your browser data and it all goes. You get logged out too.</p>
 
       <h2>What we never do</h2>
       <ul>
         <li>We do not sell your personal data.</li>
         <li>We do not show ads.</li>
-        <li>We do not share your data with anyone except the services above that run the app, unless the law makes us.</li>
+        <li>We do not share your data with anyone else. The services above are the only exception, unless the law makes us share it.</li>
       </ul>
 
       <h2>Your choices</h2>
-      <p>You can change your email, password and profile picture in the app, under Account and Edit profile. You can also <strong>delete your account</strong> there. Deleting removes your account and your saved data for good, with no undo. If you want to know what we hold about you, or want it removed another way, contact us using the email below.</p>
+      <p>You can change your email, password and profile picture in the app, under Account and Edit profile. You can also <strong>delete your account</strong> there. Deleting removes your account and everything you saved. You can't undo it. Want to know what we hold about you? Or want it removed another way? Email us. The address is below.</p>
 
       <h2>Keeping your data safe</h2>
-      <p>Each account can only open its own data, and we take reasonable care to protect it. No system on the internet is perfect, so we cannot promise your data can never be reached by someone else. A strong password that you do not reuse elsewhere is the best protection you control.</p>
+      <p>Your account can only open its own data. We look after it, but no system is perfect. We cannot promise nobody else will ever get in. Use a strong password, and do not reuse it elsewhere. That part is in your hands.</p>
 
       <h2>Children</h2>
       <p>EatMyDay is not made for children under 13, and they should not make an account.</p>
@@ -2399,32 +2405,32 @@
       <div class="faq-list">
         <div class="faq-item">
           <button type="button" class="faq-q" id="faqQ1" aria-expanded="false" aria-controls="faqA1"><span>Is Free really free forever?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-          <div class="faq-a" id="faqA1" role="region" aria-labelledby="faqQ1"><div class="faq-a-inner"><p>Yes. No card needed. You get your calorie target, unlimited barcode scans, unlimited manual meals, your usual meals, and 1 photo meal a day. Pro is optional.</p></div></div>
+          <div class="faq-a" id="faqA1" role="region" aria-labelledby="faqQ1"><div class="faq-a-inner"><p>Yes. No card needed. You get your calorie target and 1 photo meal a day. Barcode scans and typed-in meals have no limit. Your usual meals are free too. Pro is up to you.</p></div></div>
         </div>
 
         <div class="faq-item">
           <button type="button" class="faq-q" id="faqQ2" aria-expanded="false" aria-controls="faqA2"><span>How is my calorie target calculated?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-          <div class="faq-a" id="faqA2" role="region" aria-labelledby="faqQ2"><div class="faq-a-inner"><p>From your age, height, weight, activity level, and goal. It's a solid starting estimate. If your weight isn't moving after 2 weeks, adjust your target a little in Profile.</p></div></div>
+          <div class="faq-a" id="faqA2" role="region" aria-labelledby="faqQ2"><div class="faq-a-inner"><p>From your age, height, weight, how active you are, and your goal. It is a starting point, not an exact number. Weight not moving after 2 weeks? Nudge your target a little in Profile.</p></div></div>
         </div>
 
         <div class="faq-item">
           <button type="button" class="faq-q" id="faqQ3" aria-expanded="false" aria-controls="faqA3"><span>How accurate are photo meals?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-          <div class="faq-a" id="faqA3" role="region" aria-labelledby="faqQ3"><div class="faq-a-inner"><p>They're estimates, not perfect. Good for a quick guess when you don't want to type everything, especially for mixed plates and eating out. If you want it exact, use barcode or type it in manually.</p></div></div>
+          <div class="faq-a" id="faqA3" role="region" aria-labelledby="faqQ3"><div class="faq-a-inner"><p>They are guesses. Good ones, most of the time, but not exact. Handy when you do not want to type everything out, like a mixed plate or eating out. Want it exact? Scan the barcode, or type it in.</p></div></div>
         </div>
 
         <div class="faq-item">
           <button type="button" class="faq-q" id="faqQ4" aria-expanded="false" aria-controls="faqA4"><span>What happens when my free trial ends?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-          <div class="faq-a" id="faqA4" role="region" aria-labelledby="faqQ4"><div class="faq-a-inner"><p>You get Pro free for 7 days. No card is taken, so nothing is charged when it ends. You just drop back to Free, and everything you logged stays.</p></div></div>
+          <div class="faq-a" id="faqA4" role="region" aria-labelledby="faqQ4"><div class="faq-a-inner"><p>You get Pro free for 7 days. No card is taken, so nothing is charged when it ends. You go back to Free. Everything you logged stays.</p></div></div>
         </div>
 
         <div class="faq-item">
           <button type="button" class="faq-q" id="faqQ5" aria-expanded="false" aria-controls="faqA5"><span>If I cancel Pro, do I lose my meals?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-          <div class="faq-a" id="faqA5" role="region" aria-labelledby="faqQ5"><div class="faq-a-inner"><p>No. You keep your account and everything you logged. You just go back to Free limits, so you lose unlimited photos and full History and Progress.</p></div></div>
+          <div class="faq-a" id="faqA5" role="region" aria-labelledby="faqQ5"><div class="faq-a-inner"><p>No. Your account stays. So does everything you logged. You go back to the Free limits, so photo meals go back to 1 a day and History and Progress lock again.</p></div></div>
         </div>
 
         <div class="faq-item">
           <button type="button" class="faq-q" id="faqQ6" aria-expanded="false" aria-controls="faqA6"><span>Do I need to weigh all my food?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-          <div class="faq-a" id="faqA6" role="region" aria-labelledby="faqQ6"><div class="faq-a-inner"><p>No. That's the point of the app. Use barcodes for packaged food, usual meals for stuff you eat a lot, and photo meals when you're lazy. Weighing helps for accuracy, but you don't have to.</p></div></div>
+          <div class="faq-a" id="faqA6" role="region" aria-labelledby="faqQ6"><div class="faq-a-inner"><p>No. That is the point of the app. Scan packaged food. Save the stuff you eat a lot as usuals. Take a photo when you feel lazy. Weighing food helps, but you do not have to.</p></div></div>
         </div>
       </div>
     </article>
@@ -3019,7 +3025,7 @@
           <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
         </div>
         <h2 id="lockedHeading">Progress is in Pro</h2>
-        <p id="lockedText">See your last 7 days in a simple graph, your weekly average and when you should hit your goal weight. Pro also opens the full weekly report and the protein coach on Today.</p>
+        <p id="lockedText">Your last 7 days in a graph. Your weekly average. When you might hit your goal weight. Pro also opens the full weekly report and the protein coach on Today.</p>
         <div class="btn-stack">
           <button type="button" class="big-btn buy-pro-btn" id="lockedBuyProBtn">Buy Pro</button>
           <button type="button" class="ghost-btn trial-btn" id="lockedTrialBtn">Start 7 day free trial</button>
@@ -3054,7 +3060,7 @@
         <div id="editGoalWeightMetric" class="goal-field"><label class="goal-label" for="editGoalWeightKg">Goal weight (kg)<button type="button" class="info-dot" data-goal-info aria-label="About saving your goal weight" aria-expanded="false">i</button></label><input class="text-input" id="editGoalWeightKg" type="number" inputmode="decimal" min="25" max="300" placeholder="Optional" /><div class="info-pop hidden" id="goalWeightInfo" role="status"><span>Tap &ldquo;Save profile &amp; update Today&rdquo; below, or your goal weight won&rsquo;t save.</span><button type="button" class="info-pop-close" id="goalWeightInfoClose" aria-label="Close">&times;</button></div></div>
         <div id="editGoalWeightImperial" class="goal-field hidden"><label class="goal-label" for="editGoalWeightLbs">Goal weight (lbs)<button type="button" class="info-dot" data-goal-info aria-label="About saving your goal weight" aria-expanded="false">i</button></label><input class="text-input" id="editGoalWeightLbs" type="number" inputmode="decimal" min="55" max="660" placeholder="Optional" /></div>
       </div>
-      <p class="field-help" style="margin-top:10px;">Goal weight is optional. Pro uses it in Progress to show your pace and when you might get there. Leave it empty if you do not want one.</p>
+      <p class="field-help" style="margin-top:10px;">Optional. Pro uses it in Progress to show your pace and when you might get there. Leave it empty if you like.</p>
 
       <h2 class="section-head">Activity level</h2>
       <div class="activity-list" role="group" aria-label="Activity level">
@@ -3120,10 +3126,10 @@
     <!-- ===== PRO ===== -->
     <section class="page" id="page-pro" aria-label="Pro">
       <h1 class="page-title">Pro</h1>
-      <p class="page-sub">Photo meals with no daily limit. Progress, History, the full weekly report and the protein coach open too.</p>
+      <p class="page-sub">Photo meals with no daily limit. Progress and History open too. Same for the full weekly report and the protein coach.</p>
 
       <p class="pro-notice hidden" id="proNotice" role="status"></p>
-      <div class="pro-banner" id="proBanner">Free plan. 1 photo meal a day. Pro opens Progress, History, the weekly report and the protein coach.</div>
+      <div class="pro-banner" id="proBanner">Free plan. 1 photo meal a day. Pro opens Progress and History. It opens the weekly report and the protein coach too.</div>
 
       <div class="card pro-pricing" style="margin-top:16px;padding:22px 20px;">
         <div class="pro-badges"><span class="trial-badge" id="trialBadge">7 DAYS FREE</span><span class="launch-badge">Launch price</span></div>
@@ -3169,7 +3175,7 @@
         <li><span class="tick">✓</span><span>Type in as many meals as you want</span></li>
         <li><span class="tick">✓</span><span>Scan barcodes, no limit</span></li>
         <li><span class="tick">✓</span><span>Your usual meals, one tap to add</span></li>
-        <li><span class="tick">✓</span><span>Weekly report preview and your streak</span></li>
+        <li><span class="tick">✓</span><span>Short weekly report and your streak</span></li>
         <li><span class="tick">✓</span><span>Calorie target</span></li>
       </ul></div>
 
@@ -3195,7 +3201,7 @@
         <button type="button" class="danger-btn" id="deleteAccountBtn">Delete account</button>
         <div class="delete-confirm hidden" id="deleteConfirmWrap">
           <p style="font-weight:800;font-size:20px;">Delete your account?</p>
-          <p class="small-note" style="margin:8px 0 16px;">This deletes your account for good. Your meals and weight go too. There is no undo.</p>
+          <p class="small-note" style="margin:8px 0 16px;">This deletes your account, your meals and your weight. You can't undo it.</p>
           <div class="form-block" id="deletePasswordWrap">
             <label class="field-label" for="deletePassword">Type your password to prove it is you</label>
             <div class="pw-row">
@@ -3212,7 +3218,7 @@
           <p class="auth-info hidden" id="deleteForgotInfo" role="status"></p>
           <p class="error-text hidden" id="deleteError" role="alert"></p>
           <div class="btn-stack" style="margin-top:0;">
-            <button type="button" class="danger-btn armed" id="confirmDeleteBtn" disabled>Delete my account for good</button>
+            <button type="button" class="danger-btn armed" id="confirmDeleteBtn" disabled>Delete account</button>
             <button type="button" class="ghost-btn" id="cancelDeleteBtn">Cancel</button>
           </div>
         </div>
@@ -5357,9 +5363,9 @@
     if (navigator.onLine === false || /failed to fetch|network/i.test(msg))
       return "You are offline. Connect to the internet, then tap the link in your email again.";
     if (/code verifier|verifier/i.test(msg))
-      return "That link was opened in a different browser than the one that asked for it, so it cannot finish here. Type your email and we will send a new link. Open the new link in this same browser.";
+      return "You opened that link in a different browser, so it will not work here. Type your email and we will send a new link. Open the new link in this same browser.";
     if (recoveryIntent && recoveryIntent.code)
-      return "That link has expired, was already used, or was opened in a different browser than the one that asked for it. Type your email and we will send a new link. Open the new link in this same browser.";
+      return "That link has expired. Or it was already used. Or you opened it in a different browser. Type your email and we will send a new link. Open the new link in this same browser.";
     return "That link has expired or was already used. Type your email and we will send a new link.";
   }
   /* Push the whole account (profile, meals, weight, history, Pro state,
@@ -6254,7 +6260,7 @@
   }
   function showProUpgrade(reason){
     proUpgradeNotice = reason === "photo"
-      ? "You used your free photo meal today. Pro has no photo limit. It also opens Progress, History and the full weekly report."
+      ? "You used your free photo meal today. Pro has no photo limit. Progress, History and the full weekly report open with it too."
       : "";
     goTo("pro");
   }
@@ -6269,8 +6275,8 @@
     $("lockedTitle").textContent = isProgress ? "Progress" : "History";
     $("lockedHeading").textContent = (isProgress ? "Progress" : "History") + " is in Pro";
     $("lockedText").textContent = isProgress
-      ? "See your last 7 days in a simple graph, your weekly average and when you should hit your goal weight. Pro also opens the full weekly report and the protein coach on Today."
-      : "Look back at meals from past days and download them as a file. Pro also opens Progress, the full weekly report and the protein coach.";
+      ? "Your last 7 days in a graph. Your weekly average. When you might hit your goal weight. Pro also opens the full weekly report and the protein coach on Today."
+      : "Look back at meals from past days. Download them as a file if you want. Pro also opens Progress, the full weekly report and the protein coach.";
     /* Do not leave the person's progress/history sitting in the page
        behind the paywall; Pro renders it all again when unlocked. */
     ["progressToday", "progressChart", "calWeekList", "weekSummary", "weightChart",
@@ -7006,7 +7012,7 @@
     resetForgotButton($("forgotPasswordDeleteBtn"));
     syncDeleteConfirmMode();
     var btn = $("confirmDeleteBtn");
-    btn.textContent = "Delete my account for good";
+    btn.textContent = "Delete account";
     $("cancelDeleteBtn").disabled = false;
     updateDeleteGate();
   }
@@ -7432,7 +7438,7 @@
         });
         $("cancelDeleteBtn").disabled = false;
         resetForgotButton($("forgotPasswordDeleteBtn"));
-        btn.textContent = "Delete my account for good";
+        btn.textContent = "Delete account";
         updateDeleteGate();
         authError("deleteError", message);
       }
@@ -8727,7 +8733,7 @@
   function loadRecognitionModels(onProgress){
     if (recognitionModelsPromise) return recognitionModelsPromise;
     function progress(text){ if (onProgress) onProgress(text); }
-    progress("Downloading what the app needs");
+    progress("Downloading the photo checker");
     recognitionModelsPromise = loadClassicScript(
       "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js", "tf",
       "https://unpkg.com/@tensorflow/tfjs@4.22.0/dist/tf.min.js",
@@ -8745,7 +8751,7 @@
           settlePromise(withTimeout(window.tf.loadLayersModel(
             "https://storage.googleapis.com/tfjs-models/tfjs/mobilenet_v1_1.0_224/model.json",
             { onProgress: function(fraction){
-                progress("Downloading what the app needs " + Math.round(fraction * 100) + "%");
+                progress("Downloading the photo checker " + Math.round(fraction * 100) + "%");
               } }
           ), 90000)),
           settlePromise(withTimeout(window.cocoSsd.load({ base:"lite_mobilenet_v2" }), 90000))
@@ -10538,8 +10544,8 @@
     if (gap < 15){
       card.innerHTML = '<p class="pc-label">Protein coach</p>' +
         (gap > 0
-          ? '<h2>Nearly there &mdash; ' + gap + 'g protein to go</h2>' +
-            '<p class="pc-sub">A small top-up gets you there. Or leave it. Close counts.</p>'
+          ? '<h2>Nearly there. ' + gap + 'g protein to go</h2>' +
+            '<p class="pc-sub">A little more gets you there. Or leave it. Close counts.</p>'
           : '<h2>Protein target hit. Nice work.</h2>' +
             '<p class="pc-sub">You are at ' + fmt(t.protein) + 'g of ' + fmt(mt.protein) + 'g today.</p>');
       return;
@@ -10548,9 +10554,9 @@
       list.map(function(m){ return m.name; }));
     var sub;
     if (calLeft <= 0)
-      sub = "You are out of calories for today. These add the most protein for the fewest calories, if you still want a top-up.";
+      sub = "You are out of calories today. Still want more protein? These add the most for the fewest calories.";
     else if (calLeft < 250)
-      sub = "Only " + fmt(calLeft) + " calories left, so these are the leanest picks.";
+      sub = "Only " + fmt(calLeft) + " calories left. These fit best.";
     else if (picks.length && picks[0].protein >= gap - 5)
       sub = picks[0].food.short + " gets you there. Tap one to add it to today.";
     else if (picks.every(function(pick){ return pick.kcal <= calLeft; }))
@@ -10599,11 +10605,15 @@
     var pill = $("streakPill");
     if (!pill) return;
     var n = streakDays();
+    var loggedToday = state.meals.some(function(m){ return m.date === todayKey(); });
     pill.classList.toggle("hidden", n < 1);
+    pill.classList.toggle("is-waiting", !loggedToday);
     if (n >= 1){
       $("streakText").textContent = n;
-      pill.setAttribute("aria-label", n + (n === 1 ? " day streak" : " days in a row"));
-      pill.title = n + (n === 1 ? " day streak" : " days in a row");
+      var label = n + (n === 1 ? " day streak" : " days in a row") +
+        (loggedToday ? "" : ". Log a meal today to keep it");
+      pill.setAttribute("aria-label", label);
+      pill.title = label;
     }
   }
 
@@ -10673,7 +10683,7 @@
     if (!last.logged){
       $("weeklyTitle").textContent = "Your first weekly report is coming";
       $("weeklySub").textContent =
-        "Log a few days and your first report lands Monday. No pressure \u2014 one meal at a time.";
+        "Log meals on a few days. Your first report comes Monday.";
       upgrade.classList.add("hidden");
       copyBtn.classList.add("hidden");
       return;
@@ -10713,13 +10723,13 @@
       : "";
     var summary;
     if (state.target > 0 && Math.abs(last.avgKcal - state.target) <= state.target * 0.1)
-      summary = "Right around your goal. Nice and steady.";
+      summary = "Right around your goal.";
     else if (state.target > 0 && last.avgKcal < state.target)
       summary = "Under your goal on average.";
     else if (state.target > 0)
       summary = "Over your goal on average. One week is just one week.";
     else
-      summary = "Here is how the week went.";
+      summary = "Here is last week.";
     $("weeklySub").textContent = range + ". " + summary +
       " Averages are over the " + last.logged + (last.logged === 1 ? " day" : " days") + " you logged.";
     stats.innerHTML =
@@ -11197,11 +11207,11 @@
         s.kind = "good"; s.word = "Goal reached";
         s.head = "You reached your goal today";
         s.detail = "You have eaten " + fmt(eaten) + " of your " + fmt(target) + " calories" +
-          (diff > 0 ? ". That is " + fmt(diff) + " over. Good for gaining weight." : ". Exactly your goal.");
+          (diff > 0 ? ". That is " + fmt(diff) + " over. That helps if you want to gain weight." : ". Exactly your goal.");
       } else if (goal === "lose" && diff > 0){
         s.kind = "bad"; s.word = "Over your goal";
         s.head = "Over your goal today";
-        s.detail = "You have eaten " + fmt(eaten) + " calories, which is " + fmt(diff) + " over your " + fmt(target) + " goal. Tomorrow is a new day.";
+        s.detail = "You have eaten " + fmt(eaten) + " calories. That is " + fmt(diff) + " over your " + fmt(target) + " goal.";
       } else if (goal === "lose" && eaten >= floor){
         s.kind = "good"; s.word = "Looking good";
         s.head = "Looking good today";
@@ -11759,39 +11769,39 @@
       button = "Set goal weight";
     } else if (pred.state === "at-goal"){
       head = "You are at your goal weight";
-      sub = "Nice work. Keep logging now and then to stay on top of it.";
+      sub = "Nice work. Keep logging now and then.";
     } else if (pred.state === "passed"){
       head = "You have passed your goal weight";
       sub = "Time for a new goal? You can change it in Profile.";
       button = "Change goal weight";
     } else if (pred.state === "flat"){
-      head = "Holding steady right now";
-      sub = "Your weight is barely moving, so there is no honest date to show yet. Keep logging and it will sharpen up.";
+      head = "Your weight is holding steady";
+      sub = "Your weight is barely moving. There is no honest date to show yet. Keep logging your weight.";
     } else if (pred.state === "wrong-way"){
-      head = "Moving away from your goal right now";
-      sub = "No date to show yet. One week at a time &mdash; your pace updates as you log.";
+      head = "Moving away from your goal";
+      sub = "No date to show yet. Keep logging. Your pace updates as you go.";
     } else if (pred.state === "too-fast"){
-      head = "That pace looks too fast to predict from";
-      sub = "Your logged weights are moving very fast. Check the numbers look right, and keep logging. A steadier pace gives a date we can trust.";
+      head = "That pace is too fast to guess from";
+      sub = "Your weight is moving very fast. Check the numbers are right. Keep logging. A steadier pace gives a date worth trusting.";
     } else if (pred.state === "long-way"){
-      head = "A long road at this pace";
+      head = "A long way off at this pace";
       sub = "At " + paceAmountText(pred.paceWeek) + " a week, " + goalWeightText(pred.goal) +
-        " is years away. Small steady changes add up &mdash; keep logging and watch the pace move.";
+        " is years away. Keep logging and watch the pace. Small changes move it.";
     } else if (pred.state === "date"){
       var monthYear = pred.date.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
       head = "At this pace you hit " + goalWeightText(pred.goal) + " around " + monthYear + ".";
       sub = "You are " + (pred.paceWeek < 0 ? "losing" : "gaining") + " about " +
         paceAmountText(pred.paceWeek) + " a week, from your last " + pred.count + " weigh-ins.";
     } else {
-      head = "Your pace is still forming";
-      sub = "Log your weight a few times and your prediction shows here. Three entries over at least 10 days is enough to start.";
+      head = "Not enough weigh-ins yet";
+      sub = "Log your weight a few times. Then your date shows here. Three entries over at least 10 days is enough to start.";
     }
     card.innerHTML = '<p class="pace-label">Your goal date</p>' +
       '<h2>' + esc(head) + '</h2>' +
       '<p class="pace-sub">' + sub + '</p>' + stats +
       (button ? '<div class="btn-stack"><button type="button" class="ghost-btn" id="paceGoalBtn">' +
         esc(button) + '</button></div>' : "") +
-      '<p class="pace-note">A rough guess from your logged weights, not a promise. Bodies do not move in straight lines.</p>';
+      '<p class="pace-note">A rough guess from your logged weights. Not a promise. Weight rarely moves in a straight line.</p>';
     var goalBtn = $("paceGoalBtn");
     if (goalBtn) goalBtn.addEventListener("click", function(){ goTo("profile"); });
   }
@@ -11979,7 +11989,7 @@
   }
 
   var GOAL_NOTES = {
-    lose: "About 500 cal under what you burn. Slow and steady.",
+    lose: "About 500 cal under what you burn.",
     keep: "About what you burn each day.",
     gain: "About 300 cal over what you burn."
   };
@@ -12298,12 +12308,12 @@
           ? "Your free trial ended. You are back on Free. 1 photo meal a day."
           : (deviceUsed
             ? ""
-            : "Free plan. 1 photo meal a day. Pro opens Progress, History, the weekly report and the protein coach.")));
+            : "Free plan. 1 photo meal a day. Pro opens Progress and History. It opens the weekly report and the protein coach too.")));
     $("proBanner").classList.toggle("hidden", deviceUsed && !paid && !active);
     $("proStatus").textContent = paid
       ? "Pro is on. No payment was taken. This is still a test."
       : (active
-        ? "Your free trial is on. Progress, History, the weekly report and the protein coach are open. Photo meals have no limit. When the timer runs out, you go back to Free."
+        ? "Your free trial is on. Progress and History are open. So are the weekly report and the protein coach. Photo meals have no limit. When the timer runs out, you go back to Free."
         : (state.proTrialUsed
           ? "Your free trial ended, so you are on Free. 1 photo meal a day. Typing meals in has no limit."
           : (deviceUsed
