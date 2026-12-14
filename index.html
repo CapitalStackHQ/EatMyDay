@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#FAFAF9" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <!-- Security policy for the browser. Inline code/styles are part of this
      single file, so they are allowed; everything else is locked to this
@@ -155,6 +156,23 @@
     SUPABASE_URL: "https://mgwrlbefxpqupumrnkio.supabase.co",
     SUPABASE_ANON_KEY: "sb_publishable_d3BPtcsSGP3XEE17pEEP8w_DM3b6NDb"
   };
+</script>
+<script>
+  /* Dark mode choice, applied before first paint so there is no flash
+     of the wrong theme. The choice lives on this device (so it is
+     remembered across log out) and in the cloud account data (so it
+     follows the person to another device). White is the default. */
+  (function applySavedThemeEarly(){
+    try {
+      if (window.localStorage.getItem("eatMyDayTheme.v1") === "dark"){
+        document.documentElement.setAttribute("data-theme", "dark");
+        var cs = document.querySelector('meta[name="color-scheme"]');
+        if (cs) cs.setAttribute("content", "dark");
+        var tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.setAttribute("content", "#101012");
+      }
+    } catch(e){}
+  })();
 </script>
 <style>
   :root{
@@ -1743,6 +1761,394 @@
     .legal-inner{max-width:820px}
     .unsubscribe-card{max-width:600px}
   }
+
+  /* ===== Account: Dark mode row + Help / Contact Support ===== */
+  .theme-row{display:flex;align-items:center;gap:14px;margin-top:16px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 6px rgba(0,0,0,.04)}
+  .theme-row-text{flex:1;min-width:0}
+  .theme-row-title{font-size:19px;font-weight:800;line-height:1.25;color:var(--ink)}
+  .theme-row-sub{font-size:15px;font-weight:600;color:var(--ink-soft);margin-top:2px;line-height:1.4}
+  .theme-switch{flex:0 0 auto;width:58px;height:34px;min-height:34px;padding:3px;border:2px solid var(--line-strong);border-radius:999px;background:var(--surface-3);display:flex;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .theme-switch .theme-knob{width:24px;height:24px;border-radius:50%;background:#FFFFFF;border:1.5px solid var(--line-strong);box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .18s ease}
+  .theme-switch[aria-checked="true"]{background:var(--accent);border-color:var(--accent)}
+  .theme-switch[aria-checked="true"] .theme-knob{transform:translateX(24px);border-color:rgba(0,0,0,.15)}
+  .theme-switch:focus-visible{outline:3px solid rgba(245,163,0,.55);outline-offset:2px}
+  .support-btn{margin-top:12px;text-decoration:none}
+  @media (prefers-reduced-motion: reduce){ .theme-switch .theme-knob{transition:none} }
+
+  /* ============================================================
+     DARK MODE (Account > Dark mode; white is the default).
+     Same layout and words, dark surfaces, light text, amber
+     accents stay. Everything below only applies when the saved
+     choice sets data-theme="dark" on <html> before first paint.
+     ============================================================ */
+  html[data-theme="dark"]{
+    color-scheme:dark;
+    background:#101012;
+    --bg:#101012;
+    --surface:#1C1C1F;
+    --surface-2:#26262A;
+    --surface-3:#333338;
+    --ink:#F5F5F4;
+    --ink-soft:#B8B8BC;
+    --ink-faint:#9A9AA0;
+    --line:#2E2E33;
+    --line-strong:#45454C;
+    --primary:#F5F5F4;
+    --forest:#F5F5F4;
+    --primary-soft:#26262A;
+    --btn-bg:#F5F5F4;
+    --btn-ink:#111111;
+    --track:#333338;
+    --danger:#FF6B61;
+    --charcoal:#F5F5F4;
+    --charcoal-ink:#111111;
+    --protein:#FF7A7E; --protein-bg:#3A1F22; --accent:#F5A300; --accent-dark:#FBBF24; --accent-bg:#33270F;
+    --carbs:#FBBF24; --carbs-bg:#33270F;
+    --fat:#A78BFA; --fat-bg:#2A2340;
+    --good:#4ADE80; --good-bg:#17301F;
+    --bad:#FF6B61; --bad-bg:#3A1F1D;
+    --warn:#FBBF24; --warn-bg:#33270F;
+    --neutral-bar:#6B6B72;
+  }
+  html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+  html[data-theme="dark"] #welcomeScreen,
+  html[data-theme="dark"] #authScreen,
+  html[data-theme="dark"] #setupScreen,
+  html[data-theme="dark"] #recoveryScreen,
+  html[data-theme="dark"] #legalScreen,
+  html[data-theme="dark"] #bootLoading{background:var(--bg);color:var(--ink)}
+
+  /* cards and white surfaces become dark cards */
+  html[data-theme="dark"] .card,
+  html[data-theme="dark"] .auth-card,
+  html[data-theme="dark"] .faq-item,
+  html[data-theme="dark"] .meal-card,
+  html[data-theme="dark"] .macro-row,
+  html[data-theme="dark"] .nutri-box,
+  html[data-theme="dark"] .macro-box,
+  html[data-theme="dark"] .today-action,
+  html[data-theme="dark"] .add-choice,
+  html[data-theme="dark"] .mini-btn,
+  html[data-theme="dark"] .ghost-btn,
+  html[data-theme="dark"] .choice,
+  html[data-theme="dark"] #setupScreen .choice,
+  html[data-theme="dark"] .text-input,
+  html[data-theme="dark"] #setupScreen .text-input,
+  html[data-theme="dark"] .activity-choice,
+  html[data-theme="dark"] .goal-choice,
+  html[data-theme="dark"] .price-card,
+  html[data-theme="dark"] .billing-pill,
+  html[data-theme="dark"] .usual-chip,
+  html[data-theme="dark"] .protein-teaser,
+  html[data-theme="dark"] .empty-box,
+  html[data-theme="dark"] .photo-drop,
+  html[data-theme="dark"] .count-btn,
+  html[data-theme="dark"] .ingredient-list li,
+  html[data-theme="dark"] .unsubscribe-card,
+  html[data-theme="dark"] .welcome-btn.secondary,
+  html[data-theme="dark"] .setup-skip,
+  html[data-theme="dark"] .danger-btn,
+  html[data-theme="dark"] .theme-row{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:none}
+  html[data-theme="dark"] .ghost-btn,
+  html[data-theme="dark"] .mini-btn,
+  html[data-theme="dark"] .text-input,
+  html[data-theme="dark"] #setupScreen .text-input,
+  html[data-theme="dark"] .choice,
+  html[data-theme="dark"] #setupScreen .choice,
+  html[data-theme="dark"] .goal-choice,
+  html[data-theme="dark"] .billing-pill,
+  html[data-theme="dark"] .count-btn,
+  html[data-theme="dark"] .photo-drop,
+  html[data-theme="dark"] .empty-box,
+  html[data-theme="dark"] .welcome-btn.secondary,
+  html[data-theme="dark"] .setup-skip{border-color:var(--line-strong)}
+  html[data-theme="dark"] .text-input::placeholder,
+  html[data-theme="dark"] #setupScreen .text-input::placeholder,
+  html[data-theme="dark"] #authScreen .auth-field .text-input::placeholder{color:var(--ink-faint)}
+  html[data-theme="dark"] .text-input:focus,
+  html[data-theme="dark"] #setupScreen .text-input:focus{border-color:var(--ink);outline-color:rgba(245,163,0,.45)}
+  html[data-theme="dark"] .text-input:disabled{background:var(--surface-2);color:var(--ink-faint);border-color:var(--line)}
+  html[data-theme="dark"] #authScreen .auth-field .text-input{background:var(--surface-2);color:var(--ink)}
+  html[data-theme="dark"] #authScreen .auth-field .text-input:focus{background:var(--surface);border-color:var(--ink);box-shadow:0 0 0 3px rgba(245,163,0,.3)}
+
+  /* inset / tinted surfaces */
+  html[data-theme="dark"] .units-toggle,
+  html[data-theme="dark"] .meal-pill,
+  html[data-theme="dark"] .meal-card img,
+  html[data-theme="dark"] .meal-thumb-empty,
+  html[data-theme="dark"] .locked-icon,
+  html[data-theme="dark"] .google-auth-btn,
+  html[data-theme="dark"] .week-day .wd-num,
+  html[data-theme="dark"] .barcode-product,
+  html[data-theme="dark"] .pc-item,
+  html[data-theme="dark"] .pace-stat,
+  html[data-theme="dark"] .macro-track,
+  html[data-theme="dark"] .setup-progress,
+  html[data-theme="dark"] .nav-btn.active{background:var(--surface-2);color:var(--ink)}
+  html[data-theme="dark"] .barcode-product,
+  html[data-theme="dark"] .pc-item,
+  html[data-theme="dark"] .pace-stat{border-color:var(--line)}
+  html[data-theme="dark"] .meal-thumb-empty svg,
+  html[data-theme="dark"] .locked-icon svg,
+  html[data-theme="dark"] .add-choice svg,
+  html[data-theme="dark"] .photo-drop svg{stroke:var(--ink)}
+  html[data-theme="dark"] .today-action svg{color:var(--ink)}
+  html[data-theme="dark"] .auth-info,
+  html[data-theme="dark"] .claim-box,
+  html[data-theme="dark"] .plan-pill,
+  html[data-theme="dark"] .photo-allowance,
+  html[data-theme="dark"] .pro-notice,
+  html[data-theme="dark"] .legal-note,
+  html[data-theme="dark"] .welcome-note,
+  html[data-theme="dark"] .past-day-bar,
+  html[data-theme="dark"] .streak-pill,
+  html[data-theme="dark"] .launch-badge,
+  html[data-theme="dark"] .activity-choice[aria-pressed="true"],
+  html[data-theme="dark"] .price-card[aria-pressed="true"],
+  html[data-theme="dark"] .add-choice[aria-expanded="true"]{background:var(--accent-bg);color:var(--ink);border-color:#6B4E12}
+  html[data-theme="dark"] .photo-allowance.used{background:var(--accent-bg);border-color:var(--accent)}
+  html[data-theme="dark"] .plan-pill{color:var(--accent-dark)}
+  html[data-theme="dark"] .launch-badge{color:var(--accent-dark)}
+  html[data-theme="dark"] .legal-note p{color:var(--ink)}
+  html[data-theme="dark"] button.is-timer:disabled{background:var(--accent-bg);color:var(--accent-dark);border-color:var(--accent)}
+
+  /* main buttons: near-white with black text, amber stays the accent */
+  html[data-theme="dark"] .big-btn,
+  html[data-theme="dark"] .continue-btn,
+  html[data-theme="dark"] .welcome-btn.primary,
+  html[data-theme="dark"] .today-action.primary,
+  html[data-theme="dark"] .choice[aria-pressed="true"],
+  html[data-theme="dark"] #setupScreen .choice[aria-pressed="true"],
+  html[data-theme="dark"] .goal-choice[aria-pressed="true"],
+  html[data-theme="dark"] .billing-pill[aria-pressed="true"],
+  html[data-theme="dark"] .units-toggle button[aria-pressed="true"],
+  html[data-theme="dark"] .mini-btn.solid,
+  html[data-theme="dark"] .pc-add,
+  html[data-theme="dark"] .protein-teaser .pt-go,
+  html[data-theme="dark"] .past-day-bar button,
+  html[data-theme="dark"] .week-day.is-selected .wd-num,
+  html[data-theme="dark"] .toast{background:var(--btn-bg);color:var(--btn-ink);border-color:var(--btn-bg)}
+  html[data-theme="dark"] .today-action.primary svg{color:var(--btn-ink)}
+  html[data-theme="dark"] .today-action.primary .today-action-sub{color:#B45309}
+  html[data-theme="dark"] .toast-action{color:#B45309}
+  html[data-theme="dark"] .plan-badge,
+  html[data-theme="dark"] .trial-badge{background:var(--accent);color:#111111}
+  html[data-theme="dark"] .pro-banner,
+  html[data-theme="dark"] .weekly-card,
+  html[data-theme="dark"] .weekly-report{background:var(--surface-2);color:var(--ink);border-color:var(--line)}
+  html[data-theme="dark"] .weekly-report .wr-sub{color:var(--ink-soft)}
+  html[data-theme="dark"] .weekly-report .wr-stat .wr-val small,
+  html[data-theme="dark"] .weekly-report .wr-stat .wr-name,
+  html[data-theme="dark"] .wr-dismiss{color:var(--ink-faint)}
+  html[data-theme="dark"] .wr-dismiss:active{color:var(--ink)}
+  html[data-theme="dark"] .weekly-report .big-btn{background:var(--accent);color:#111111;border-color:var(--accent)}
+  html[data-theme="dark"] .weekly-report .ghost-btn,
+  html[data-theme="dark"] .wr-copy{color:var(--ink);border-color:var(--line-strong)}
+  html[data-theme="dark"] .avatar-preview,
+  html[data-theme="dark"] .header-account{background:var(--surface-3);color:var(--ink);border-color:var(--line-strong)}
+  html[data-theme="dark"] .avatar-preview svg,
+  html[data-theme="dark"] .header-account svg{stroke:var(--ink)}
+  html[data-theme="dark"] .setup-progress-fill{background:var(--accent)}
+  html[data-theme="dark"] .goal-slider::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--accent) var(--fill,50%),var(--surface-3) var(--fill,50%))}
+  html[data-theme="dark"] .goal-slider::-moz-range-track{background:var(--surface-3)}
+  html[data-theme="dark"] .goal-slider::-moz-range-progress{background:var(--accent)}
+  html[data-theme="dark"] .goal-slider::-webkit-slider-thumb{background:var(--accent);border-color:var(--surface)}
+  html[data-theme="dark"] .goal-slider::-moz-range-thumb{background:var(--accent);border-color:var(--surface)}
+  html[data-theme="dark"] .goal-slider:focus-visible{outline-color:rgba(245,163,0,.6)}
+
+  /* headings and strong text */
+  html[data-theme="dark"] .page-title,
+  html[data-theme="dark"] .app-brand,
+  html[data-theme="dark"] .setup-question,
+  html[data-theme="dark"] .setup-intro h1,
+  html[data-theme="dark"] .setup-result .big-number,
+  html[data-theme="dark"] .setup-result .result-lead,
+  html[data-theme="dark"] .goal-weight-big,
+  html[data-theme="dark"] .remaining-num,
+  html[data-theme="dark"] .remaining-center .eaten-num,
+  html[data-theme="dark"] .macro-val,
+  html[data-theme="dark"] .nutri-box .n-val,
+  html[data-theme="dark"] .macro-box .mb-val,
+  html[data-theme="dark"] .meal-name,
+  html[data-theme="dark"] .meal-kcal,
+  html[data-theme="dark"] .target-num,
+  html[data-theme="dark"] .price-card .pc-price,
+  html[data-theme="dark"] .protein-coach h2,
+  html[data-theme="dark"] .pace-card h2,
+  html[data-theme="dark"] .pace-val,
+  html[data-theme="dark"] .legal-inner strong,
+  html[data-theme="dark"] .faq-q,
+  html[data-theme="dark"] #authScreen .field-label,
+  html[data-theme="dark"] .week-day.is-today .wd-name,
+  html[data-theme="dark"] .week-day.is-selected .wd-name,
+  html[data-theme="dark"] .weight-day.is-today,
+  html[data-theme="dark"] .plan-details li{color:var(--ink)}
+  html[data-theme="dark"] .price-card:disabled{color:var(--ink);-webkit-text-fill-color:var(--ink)}
+
+  /* softer text */
+  html[data-theme="dark"] .page-sub,
+  html[data-theme="dark"] .small-note,
+  html[data-theme="dark"] .welcome-sub,
+  html[data-theme="dark"] .auth-sub,
+  html[data-theme="dark"] .setup-help,
+  html[data-theme="dark"] .setup-kicker,
+  html[data-theme="dark"] .setup-count,
+  html[data-theme="dark"] .setup-result .big-label,
+  html[data-theme="dark"] .setup-intro p,
+  html[data-theme="dark"] .unit-field label,
+  html[data-theme="dark"] .legal-lead,
+  html[data-theme="dark"] .legal-inner p,
+  html[data-theme="dark"] .legal-inner li,
+  html[data-theme="dark"] .legal-cross,
+  html[data-theme="dark"] .account-legal a,
+  html[data-theme="dark"] .welcome-legal a,
+  html[data-theme="dark"] .legal-inner .faq-a p,
+  html[data-theme="dark"] .macro-left,
+  html[data-theme="dark"] .meal-sub,
+  html[data-theme="dark"] .meal-meta,
+  html[data-theme="dark"] .usual-chip .uc-sub,
+  html[data-theme="dark"] .usuals-hint,
+  html[data-theme="dark"] .usuals-edit,
+  html[data-theme="dark"] .pc-sub,
+  html[data-theme="dark"] .pc-item-sub,
+  html[data-theme="dark"] .pc-note,
+  html[data-theme="dark"] .pace-sub,
+  html[data-theme="dark"] .pace-note,
+  html[data-theme="dark"] .barcode-product .bp-brand,
+  html[data-theme="dark"] .barcode-product .bp-source,
+  html[data-theme="dark"] .locked-card p,
+  html[data-theme="dark"] .locked-inline p,
+  html[data-theme="dark"] .unsubscribe-card p,
+  html[data-theme="dark"] .goal-weight-delta,
+  html[data-theme="dark"] .goal-scale,
+  html[data-theme="dark"] .goal-weight-big small,
+  html[data-theme="dark"] .plan-details li span:first-child,
+  html[data-theme="dark"] .auth-switch,
+  html[data-theme="dark"] .remember-row{color:var(--ink-soft)}
+  html[data-theme="dark"] .date-line,
+  html[data-theme="dark"] .remaining-label,
+  html[data-theme="dark"] .remaining-meta,
+  html[data-theme="dark"] .remaining-meta strong,
+  html[data-theme="dark"] .remaining-center .eaten-label,
+  html[data-theme="dark"] .macro-val span,
+  html[data-theme="dark"] .nutri-box .n-name,
+  html[data-theme="dark"] .meal-kcal small,
+  html[data-theme="dark"] .meal-time,
+  html[data-theme="dark"] .nav-btn,
+  html[data-theme="dark"] .auth-note,
+  html[data-theme="dark"] .auth-social p,
+  html[data-theme="dark"] .legal-updated,
+  html[data-theme="dark"] .welcome-legal,
+  html[data-theme="dark"] .account-legal,
+  html[data-theme="dark"] .pace-name,
+  html[data-theme="dark"] .pw-toggle,
+  html[data-theme="dark"] #authScreen .pw-toggle{color:var(--ink-faint)}
+
+  /* links and quiet buttons */
+  html[data-theme="dark"] .forgot-link,
+  html[data-theme="dark"] #authScreen .forgot-link,
+  html[data-theme="dark"] .auth-switch button,
+  html[data-theme="dark"] .recovery-back button,
+  html[data-theme="dark"] .account-back,
+  html[data-theme="dark"] .setup-back,
+  html[data-theme="dark"] .setup-change,
+  html[data-theme="dark"] .legal-back,
+  html[data-theme="dark"] .legal-cross a,
+  html[data-theme="dark"] .legal-inner p a,
+  html[data-theme="dark"] .pw-toggle[aria-pressed="true"],
+  html[data-theme="dark"] .meal-delete:active{color:var(--ink)}
+  html[data-theme="dark"] .feature-list .tick,
+  html[data-theme="dark"] .activity-choice .check,
+  html[data-theme="dark"] .price-card .pc-save,
+  html[data-theme="dark"] .price-card .pc-equiv,
+  html[data-theme="dark"] .today-action-sub,
+  html[data-theme="dark"] .pace-label,
+  html[data-theme="dark"] .goal-modal-card .goal-hit-weight,
+  html[data-theme="dark"] .boot-brand span,
+  html[data-theme="dark"] .legal-brand span{color:var(--accent-dark)}
+  html[data-theme="dark"] .faq-chevron{stroke:var(--accent-dark)}
+  html[data-theme="dark"] .faq-q:active{background:var(--surface-2)}
+  html[data-theme="dark"] .plan-details li{border-bottom-color:var(--line)}
+  html[data-theme="dark"] .legal-cross{border-top-color:var(--line)}
+
+  /* danger, errors, warnings */
+  html[data-theme="dark"] .account-actions .danger-btn{color:#FF8A80;border-color:#5C2B28;background:var(--surface)}
+  html[data-theme="dark"] .danger-btn.armed,
+  html[data-theme="dark"] .account-actions .danger-btn.armed,
+  html[data-theme="dark"] .unsubscribe-card .danger-btn.armed{background:#D92D20;border-color:#D92D20;color:#FFFFFF}
+  html[data-theme="dark"] .delete-confirm{background:var(--bad-bg);border-color:var(--bad)}
+  html[data-theme="dark"] .error-text,
+  html[data-theme="dark"] #setupScreen .error-text{color:#FF8A80}
+  html[data-theme="dark"] .goal-warning{background:var(--good-bg);color:#86EFAC}
+  html[data-theme="dark"] .goal-warning.warn-mild{background:var(--accent-bg);color:#FCD34D}
+  html[data-theme="dark"] .goal-warning.warn-strong{background:#3A2410;color:#FDBA74}
+  html[data-theme="dark"] .goal-warning.warn-max{background:var(--bad-bg);color:#FCA5A5}
+
+  /* charts, ring, macros */
+  html[data-theme="dark"] .ring-track{stroke:var(--surface-3)}
+  html[data-theme="dark"] .ring-fill{stroke:var(--accent)}
+  html[data-theme="dark"] .weight-axis{stroke:var(--line)}
+  html[data-theme="dark"] .weight-guide{stroke:var(--ink-faint)}
+  html[data-theme="dark"] .weight-line{stroke:var(--accent)}
+  html[data-theme="dark"] .weight-point-btn::before{background:var(--accent);border-color:var(--surface)}
+  html[data-theme="dark"] .weight-point-btn.is-selected::before{background:var(--accent);border-color:var(--ink)}
+  html[data-theme="dark"] .weight-tip{background:var(--ink);color:var(--bg)}
+  html[data-theme="dark"] .cal-week-row .cw-fill{background:var(--accent)}
+  html[data-theme="dark"] .chart-bar.today-bar{outline-color:var(--ink)}
+  html[data-theme="dark"] .macro-row.protein .macro-head span:first-child{color:var(--protein)}
+  html[data-theme="dark"] .macro-row.carbs .macro-head span:first-child{color:var(--carbs)}
+  html[data-theme="dark"] .macro-row.fat .macro-head span:first-child{color:var(--fat)}
+  html[data-theme="dark"] .macro-row.protein .macro-fill,
+  html[data-theme="dark"] .macro-row.protein .macro-dot{background:var(--protein)}
+  html[data-theme="dark"] .macro-row.carbs .macro-fill,
+  html[data-theme="dark"] .macro-row.carbs .macro-dot{background:var(--carbs)}
+  html[data-theme="dark"] .macro-row.fat .macro-fill,
+  html[data-theme="dark"] .macro-row.fat .macro-dot{background:var(--fat)}
+  html[data-theme="dark"] .macro-box.protein .mb-name{color:var(--protein)}
+  html[data-theme="dark"] .macro-box.carbs .mb-name{color:var(--accent-dark)}
+  html[data-theme="dark"] .macro-box.fat .mb-name{color:var(--fat)}
+  html[data-theme="dark"] .pc-label{color:var(--protein)}
+
+  /* nav, spinners, stars, checkboxes */
+  html[data-theme="dark"] .bottom-nav{background:var(--surface);border-color:var(--line)}
+  html[data-theme="dark"] .nav-btn.active{color:var(--ink)}
+  html[data-theme="dark"] .boot-spinner,
+  html[data-theme="dark"] .recognition-spinner{border-color:var(--line);border-top-color:var(--accent)}
+  html[data-theme="dark"] .usual-chip-remove{background:var(--ink);color:var(--bg);border-color:var(--surface)}
+  html[data-theme="dark"] .usuals-chips.is-managing .usual-chip{border-color:var(--line-strong)}
+  html[data-theme="dark"] .meal-star svg{stroke:var(--line-strong)}
+  html[data-theme="dark"] .meal-star.is-usual svg{fill:var(--accent);stroke:var(--accent-dark)}
+  html[data-theme="dark"] .usual-chip .uc-star{fill:var(--accent);stroke:var(--accent-dark)}
+  html[data-theme="dark"] .claim-box input[type="checkbox"],
+  html[data-theme="dark"] .remember-label input[type="checkbox"]{accent-color:var(--accent)}
+  html[data-theme="dark"] .info-dot{background:var(--ink-faint);color:var(--bg)}
+
+  /* bigger screens: welcome card + mouse hover */
+  @media (min-width:1024px){
+    html[data-theme="dark"] .welcome-inner{background:var(--surface);border-color:var(--line);box-shadow:none}
+    html[data-theme="dark"] .bottom-nav{border-bottom-color:var(--line)}
+  }
+  @media (min-width:1024px) and (hover:hover){
+    html[data-theme="dark"] .nav-btn:hover{background:var(--surface-2);color:var(--ink)}
+    html[data-theme="dark"] .big-btn:hover,
+    html[data-theme="dark"] .continue-btn:hover,
+    html[data-theme="dark"] .welcome-btn.primary:hover,
+    html[data-theme="dark"] .today-action.primary:hover,
+    html[data-theme="dark"] .choice[aria-pressed="true"]:hover,
+    html[data-theme="dark"] .goal-choice[aria-pressed="true"]:hover{background:#E7E7E7;border-color:#E7E7E7}
+    html[data-theme="dark"] .ghost-btn:hover,
+    html[data-theme="dark"] .welcome-btn.secondary:hover,
+    html[data-theme="dark"] .add-choice:hover,
+    html[data-theme="dark"] .today-action:hover,
+    html[data-theme="dark"] .price-card:hover,
+    html[data-theme="dark"] .meal-card:hover,
+    html[data-theme="dark"] .pc-item:hover,
+    html[data-theme="dark"] .protein-teaser:hover{background:var(--surface-2);border-color:var(--line-strong)}
+    html[data-theme="dark"] .choice:hover,
+    html[data-theme="dark"] .activity-choice:hover,
+    html[data-theme="dark"] .goal-choice:hover{border-color:var(--line-strong)}
+    html[data-theme="dark"] .header-account:hover{background:var(--surface-3)}
+  }
 </style>
 </head>
 <body>
@@ -1927,7 +2333,7 @@
       <p>The app itself is hosted on <strong>GitHub Pages</strong>. <strong>Google</strong> is involved only if you use Sign in with Google. These services process your data only to run EatMyDay.</p>
 
       <h2>On your device</h2>
-      <p>The app saves small bits of information in your browser: your login (so Remember me works), your settings, a copy of your data so the app still opens offline, and a marker that the free trial was used on this device. These are not used for ads or tracking you around the web. Clearing your browser data removes them and logs you out.</p>
+      <p>The app saves small bits of information in your browser: your login (so Remember me works), your settings (including your light or dark mode choice, which is also saved to your account so it follows you to another device), a copy of your data so the app still opens offline, and a marker that the free trial was used on this device. These are not used for ads or tracking you around the web. Clearing your browser data removes them and logs you out.</p>
 
       <h2>What we never do</h2>
       <ul>
@@ -2789,6 +3195,14 @@
           </div>
         </div>
       </div>
+      <div class="theme-row">
+        <div class="theme-row-text">
+          <p class="theme-row-title" id="darkModeLabel">Dark mode</p>
+          <p class="theme-row-sub">Easier on your eyes at night.</p>
+        </div>
+        <button type="button" class="theme-switch" id="darkModeToggle" role="switch" aria-checked="false" aria-labelledby="darkModeLabel"><span class="theme-knob" aria-hidden="true"></span></button>
+      </div>
+      <a class="ghost-btn support-btn" href="mailto:eatmyday.support@gmail.com?subject=EatMyDay%20support&amp;body=What%20happened%3F%0A%0A%0AWhat%20phone%20are%20you%20using%3F%0A">Help / Contact Support</a>
       <p class="account-legal"><a href="?page=faq" id="accountFaqBtn">FAQ</a> &middot; <a href="?page=terms" id="accountTermsBtn">Terms of Service</a> &middot; <a href="?page=privacy" id="accountPrivacyBtn">Privacy Policy</a></p>
     </section>
 
@@ -4428,8 +4842,49 @@
      Each account owns its own data (profile, target, meals, weights, Pro
      flag). `state` always points at the logged-in account's data, so every
      screen below works per account without knowing about accounts. */
-  function blankData(){ return { profile: null, target: 0, meals: [], deletedMeals: [], weights: [], usuals: [], dismissedUsuals: [], weeklyReportSeen: null, pro: false, proTrialEndsAt: null, proTrialUsed: false, billing: "monthly", setupDraft: null, photoMealUsage: { date: null, count: 0 }, goalCelebratedKg: null, passwordPromptSeen: false, hasPassword: false, resetAt: 0, updatedAt: 0 }; }
+  function blankData(){ return { profile: null, target: 0, meals: [], deletedMeals: [], weights: [], usuals: [], dismissedUsuals: [], weeklyReportSeen: null, pro: false, proTrialEndsAt: null, proTrialUsed: false, billing: "monthly", setupDraft: null, photoMealUsage: { date: null, count: 0 }, goalCelebratedKg: null, passwordPromptSeen: false, hasPassword: false, theme: null, resetAt: 0, updatedAt: 0 }; }
   var state = blankData();
+
+  /* ---------------- dark mode ----------------
+     White is the default. The choice is kept in two places: on this
+     device (eatMyDayTheme.v1, read before first paint at the top of
+     this file, so no flash and it survives log out) and in the
+     account data (state.theme, synced to the cloud row, so logging
+     in on another device brings the choice with it). */
+  var THEME_KEY = "eatMyDayTheme.v1";
+  function currentTheme(){
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+  function applyTheme(theme){
+    var dark = theme === "dark";
+    if (dark) document.documentElement.setAttribute("data-theme", "dark");
+    else document.documentElement.removeAttribute("data-theme");
+    var cs = document.querySelector('meta[name="color-scheme"]');
+    if (cs) cs.setAttribute("content", dark ? "dark" : "light");
+    var tc = document.querySelector('meta[name="theme-color"]');
+    if (tc) tc.setAttribute("content", dark ? "#101012" : "#FAFAF9");
+    var toggle = document.getElementById("darkModeToggle");
+    if (toggle) toggle.setAttribute("aria-checked", dark ? "true" : "false");
+  }
+  function setThemeChoice(theme){
+    applyTheme(theme);
+    try { window.localStorage.setItem(THEME_KEY, theme); } catch(e){}
+    if (currentAccount){
+      state.theme = theme;
+      save(); /* device cache + cloud account, like everything else */
+    }
+  }
+  /* On login the account's saved choice wins and is written to this
+     device too. An account that never chose keeps whatever this
+     device already shows. */
+  function syncThemeFromAccount(){
+    if (state.theme === "dark" || state.theme === "light"){
+      applyTheme(state.theme);
+      try { window.localStorage.setItem(THEME_KEY, state.theme); } catch(e){}
+    } else {
+      applyTheme(currentTheme());
+    }
+  }
   var setupSel = { gender: null, units: null, activity: null, goal: null };
   var setupGoalWeightKg = null;   /* slider answer on the last setup question */
   var setupGoalSkipped = false;   /* true only when "Skip for now" was tapped */
@@ -5335,6 +5790,7 @@
       out.goalCelebratedKg = (isFinite(celebratedKg) && celebratedKg >= 25 && celebratedKg <= 300)
         ? Math.round(celebratedKg * 10) / 10 : null;
       out.passwordPromptSeen = !!d.passwordPromptSeen;
+      out.theme = (d.theme === "dark" || d.theme === "light") ? d.theme : null;
       out.hasPassword = !!d.hasPassword;
       out.deletedMeals = Array.isArray(d.deletedMeals) ? d.deletedMeals.slice(0, 2000).map(function(t){
         if (!t || typeof t !== "object") return null;
@@ -5439,6 +5895,10 @@
        popup never repeats for the same goal value */
     if (!out.goalCelebratedKg && older.goalCelebratedKg && !(older === cloud ? cloudPre : localPre))
       out.goalCelebratedKg = older.goalCelebratedKg;
+    /* dark/light choice: newest copy wins; if it never chose, keep
+       the other copy's choice so logging in elsewhere keeps it */
+    if (!out.theme && older.theme && !(older === cloud ? cloudPre : localPre))
+      out.theme = older.theme;
     out.hasPassword = !!(cloud.hasPassword || local.hasPassword);
     out.passwordPromptSeen = !!(cloud.passwordPromptSeen || local.passwordPromptSeen);
     out.proTrialUsed = !!(cloud.proTrialUsed || local.proTrialUsed);
@@ -5534,6 +5994,7 @@
     acct.email = cleanText(acct.email, 254);
     currentAccount = acct;
     state = normalizeData(acct.data);
+    syncThemeFromAccount();
     reconcileHasPassword();
     trialWasActive = trialActive();
     acct.data = state;
@@ -6536,6 +6997,7 @@
     /* Let a long email break before the @ (and after dots), never mid-word. */
     $("accountEmail").innerHTML = esc(currentAccount.email).replace("@", "<wbr />@").replace(/\./g, ".<wbr />");
     $("accountPlan").textContent = state.pro ? "Pro" : (trialActive() ? "Pro trial" : "Free plan");
+    $("darkModeToggle").setAttribute("aria-checked", currentTheme() === "dark" ? "true" : "false");
     $("removeAccountPhotoBtn").classList.toggle("hidden", !currentAccount.photo);
     $("aEmail").value = currentAccount.email;
     ["curPassword","newPassword","confirmNewPassword"].forEach(function(id){ $(id).value = ""; });
@@ -6654,6 +7116,9 @@
     });
     $("accountBackBtn").addEventListener("click", function(){ goTo(accountReturnPage || "today"); });
     $("editProfileBtn").addEventListener("click", function(){ goTo("editprofile"); });
+    $("darkModeToggle").addEventListener("click", function(){
+      setThemeChoice(currentTheme() === "dark" ? "light" : "dark");
+    });
     $("editProfileBackBtn").addEventListener("click", function(){ goTo("account"); });
     function onAccountPhoto(ev){
       var picked = ev.target.files && ev.target.files[0];
