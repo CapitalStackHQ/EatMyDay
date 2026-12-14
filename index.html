@@ -606,12 +606,29 @@
   .plan-details li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #e3e3e3;font-size:18px;color:#111}
   .plan-details li span:first-child{color:#555}
   .plan-details li span:last-child{font-weight:800;text-align:right}
-  .weight-chart{display:flex;align-items:flex-end;gap:6px;height:130px;margin-top:14px}
-  .weight-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
-  .weight-bar{width:min(34px,80%);background:var(--ink);border-radius:7px 7px 0 0;min-height:4px}
-  .weight-bar.empty{background:var(--track)}
-  .weight-val{font-size:12px;font-weight:800;white-space:nowrap;margin-bottom:5px}
-  .weight-day{font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-top:7px;white-space:nowrap}
+  /* Weight line chart: dots joined up and down, tap a dot for that day */
+  .weight-chart{margin-top:6px}
+  .weight-line-wrap{position:relative;max-width:560px;margin:0 auto}
+  .weight-line-svg{display:block;width:100%;height:auto}
+  .weight-grid{stroke:#E7E7E7;stroke-width:2}
+  .weight-area{fill:#F5A300;opacity:.12}
+  .weight-line{fill:none;stroke:#111111;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+  .weight-arrow{fill:#111111}
+  .weight-missing{position:absolute;width:16px;height:4px;border-radius:999px;background:#D4D4D4;transform:translate(-50%,-50%);pointer-events:none}
+  .weight-point-btn{position:absolute;width:44px;height:44px;min-width:44px;min-height:44px;margin:0;padding:0;border:none;background:transparent;transform:translate(-50%,-50%);cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}
+  .weight-point-btn::before{content:"";position:absolute;left:50%;top:50%;width:15px;height:15px;border-radius:50%;background:#111111;border:3px solid #FFFFFF;box-shadow:0 1px 5px rgba(0,0,0,.28);transform:translate(-50%,-50%);transition:transform .15s ease,background .15s ease}
+  .weight-point-btn.is-selected::before{width:19px;height:19px;background:#F5A300;border-color:#111111}
+  .weight-point-btn:focus-visible{outline:3px solid rgba(245,163,0,.65);outline-offset:1px}
+  .weight-tip{position:absolute;z-index:5;transform:translate(-50%,calc(-100% - 16px));background:#111111;color:#FFFFFF;border-radius:12px;padding:8px 13px;font-size:15px;font-weight:700;line-height:1.3;text-align:center;white-space:nowrap;pointer-events:none;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+  .weight-tip small{display:block;font-size:12.5px;font-weight:600;color:#D4D4D4}
+  .weight-tip::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#111111;border-bottom:none}
+  .weight-tip.below{transform:translate(-50%,16px)}
+  .weight-tip.below::after{top:auto;bottom:100%;border-top:none;border-bottom:7px solid #111111}
+  .weight-days{display:flex;max-width:560px;margin:2px auto 0}
+  .weight-day{flex:1 1 0;min-width:0;text-align:center;font-size:13px;font-weight:700;color:var(--ink-soft);white-space:nowrap}
+  .weight-day.is-today{color:#111111;text-decoration:underline;text-underline-offset:3px}
+  .weight-day.no-weight{color:var(--ink-faint);font-weight:600}
+  @media (prefers-reduced-motion: reduce){ .weight-point-btn::before{transition:none} }
   .cal-week-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}
   .cal-week-row:last-child{border-bottom:none}
   .cal-week-row .cw-day{flex:0 0 92px;font-weight:700}
@@ -813,8 +830,6 @@
   .billing-pill[aria-pressed="true"]{background:#111111;color:#FFFFFF}
   .danger-btn{background:#FFFFFF;border-color:#D4D4D4;color:#111111}
   .danger-btn.armed{background:#D92D20;border-color:#D92D20;color:#FFFFFF}
-  .weight-bar{background:#111111}
-  .weight-bar.empty{background:#E7E7E7}
   .cal-week-row .cw-fill{background:#111111}
   .chart-bar.today-bar{outline-color:#111111}
   .bottom-nav{background:#FFFFFF;border-top:1px solid #E7E7E7}
@@ -956,6 +971,21 @@
   .unsubscribe-card .error-text{margin:14px 0 0}
   .unsubscribe-card .btn-stack{margin-top:20px}
   .unsubscribe-card .danger-btn.armed{color:#FFFFFF}
+  /* Goal-weight celebration popup + short confetti fall */
+  .goal-modal-card{position:relative;z-index:2;text-align:center;animation:goal-pop-in .25s ease-out}
+  .goal-modal-card .goal-hit-weight{font-size:19px;font-weight:800;color:#B45309;margin-top:14px}
+  @keyframes goal-pop-in{ from{opacity:0;transform:translateY(10px) scale(.97)} to{opacity:1;transform:none} }
+  .confetti{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+  .confetti span{position:absolute;top:-18px;width:9px;height:15px;border-radius:2px;opacity:0;animation:confetti-fall linear forwards}
+  @keyframes confetti-fall{
+    0%{opacity:1;transform:translate3d(0,0,0) rotate(0deg)}
+    85%{opacity:1}
+    100%{opacity:0;transform:translate3d(var(--drift,0px),105vh,0) rotate(680deg)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .goal-modal-card{animation:none}
+    .confetti{display:none}
+  }
   /* Forgot password: a plain link under the password box, and the
      screen the reset link in the email opens. Same look as Log in. */
   .forgot-row{text-align:right;margin:-8px 0 14px}
@@ -1251,8 +1281,6 @@
   .ingredient-list li{background:#F5F5F5;border-color:#E7E7E7}
   .weekly-card{background:#111111;border-color:#111111;color:#FFFFFF}
   .weekly-label{color:#FBBF24}
-  .weight-bar{background:#111111}
-  .weight-bar.empty{background:#E7E7E7}
   .cal-week-row .cw-fill{background:#F5A300}
   .chart-bar.today-bar{outline-color:#111111}
   .status-card{background:#FFFFFF}
@@ -1322,8 +1350,19 @@
 
   /* ---------- streak, weekly report, usual meals, barcode ---------- */
   .today-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:30px}
-  .streak-pill{display:inline-flex;align-items:center;gap:6px;background:#FFF7E6;border:1px solid #F0D9A8;color:#92400E;border-radius:999px;padding:5px 12px 5px 9px;font-size:14px;font-weight:800;white-space:nowrap}
-  .streak-pill svg{width:16px;height:16px;fill:#F5A300;stroke:#B45309;stroke-width:1.4;stroke-linejoin:round}
+  /* Fire streak in the header, left of the profile picture */
+  .streak-pill{display:inline-flex;align-items:center;gap:5px;background:#FFF7E6;border:1.5px solid #F0D9A8;color:#111111;border-radius:999px;padding:6px 12px 6px 9px;font-size:17px;font-weight:800;line-height:1;white-space:nowrap;flex:0 0 auto}
+  .streak-pill svg{width:20px;height:20px;flex:0 0 20px;fill:#F97316;stroke:#C2410C;stroke-width:1.2;stroke-linejoin:round}
+  .app-header .streak-pill{margin-left:auto}
+  .app-header .streak-pill:not(.hidden) + .header-account{margin-left:0}
+  @media (max-width:430px){
+    .app-header{gap:8px}
+    .app-logo{width:38px;height:38px;flex-basis:38px}
+    .app-brand{font-size:30px}
+    .header-account{width:48px;height:48px;min-height:48px;flex-basis:48px}
+    .streak-pill{padding:5px 10px 5px 8px;font-size:16px}
+    .streak-pill svg{width:18px;height:18px;flex-basis:18px}
+  }
   .weekly-report{position:relative;background:#111111;border:1px solid #111111;color:#FFFFFF;border-radius:18px;padding:20px;margin-top:14px}
   .weekly-report .wr-label{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:#FBBF24;text-transform:uppercase}
   .weekly-report h2{font-size:23px;font-weight:800;line-height:1.2;margin-top:6px;padding-right:36px}
@@ -1586,7 +1625,7 @@
     /* Top bar: logo and account (the app header) sit in the same
        bar as the five page buttons, which used to be bottom tabs. */
     .bottom-nav{top:0;bottom:auto;height:72px;border-top:none;border-bottom:1px solid #E7E7E7;padding-bottom:0}
-    .bottom-nav-inner{max-width:1160px;height:72px;padding:0 112px 0 256px}
+    .bottom-nav-inner{max-width:1160px;height:72px;padding:0 196px 0 256px}
     .nav-btn{flex-direction:row;gap:9px;min-height:48px;margin:12px 4px;padding:10px 8px;font-size:16.5px;border-radius:14px}
     .nav-btn svg{width:23px;height:23px}
     .app-header{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(1160px,100%);height:72px;padding:0 32px;z-index:51;pointer-events:none}
@@ -1639,7 +1678,7 @@
     .prog-summary{grid-column:1}
     .prog-legend-head,.prog-legend{grid-column:1/-1}
     .chart{height:340px}
-    .weight-chart{height:210px}
+    .weight-line-wrap,.weight-days{max-width:620px}
 
     /* Profile: readable width, activity choices three across. */
     #page-profile{max-width:920px;margin:0 auto}
@@ -1690,7 +1729,7 @@
     .small-note{font-size:17px}
     .card{padding:26px}
     .bottom-nav{height:80px}
-    .bottom-nav-inner{max-width:1280px;height:80px;padding:0 128px 0 280px}
+    .bottom-nav-inner{max-width:1280px;height:80px;padding:0 212px 0 280px}
     .nav-btn{min-height:54px;margin:13px 5px;font-size:18px}
     .nav-btn svg{width:26px;height:26px}
     .app-header{width:min(1280px,100%);height:80px;padding:0 40px}
@@ -2142,6 +2181,7 @@
     <header class="app-header">
       <span class="app-logo" aria-hidden="true"></span>
       <p class="app-brand">EatMy<span>Day</span></p>
+      <p class="streak-pill hidden" id="streakPill" role="img" aria-label="Day streak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3-1.5 4.5-2.8 6C8 10.4 7 11.8 7 13.5a5 5 0 0 0 10 0c0-1.5-.7-2.8-1.6-4-.3 1-1 1.8-2 2.3.4-2.8-.3-6-1.4-8.8z"></path></svg><span id="streakText" aria-hidden="true"></span></p>
       <button type="button" class="header-account" id="headerAccountBtn" aria-label="Your account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"></path></svg></button>
     </header>
 
@@ -2149,7 +2189,6 @@
     <section class="page" id="page-today" aria-label="Today">
       <div class="today-top">
         <p class="date-line" id="todayDate"></p>
-        <p class="streak-pill hidden" id="streakPill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3-1.5 4.5-2.8 6C8 10.4 7 11.8 7 13.5a5 5 0 0 0 10 0c0-1.5-.7-2.8-1.6-4-.3 1-1 1.8-2 2.3.4-2.8-.3-6-1.4-8.8z"></path></svg><span id="streakText"></span></p>
       </div>
       <h1 class="page-title" id="todayTitle">Today</h1>
       <div class="week-strip" id="weekStrip" role="group" aria-label="Pick a day"></div>
@@ -2883,6 +2922,20 @@
     <div class="btn-stack">
       <button type="button" class="big-btn" id="passwordPromptSetBtn">Set a password</button>
       <button type="button" class="ghost-btn" id="passwordPromptLaterBtn">Later</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== GOAL WEIGHT REACHED POPUP ===== -->
+<div class="unsubscribe-modal hidden" id="goalReachedModal">
+  <div class="confetti" id="goalConfetti" aria-hidden="true"></div>
+  <div class="unsubscribe-card goal-modal-card" role="dialog" aria-modal="true" aria-labelledby="goalReachedTitle">
+    <h2 id="goalReachedTitle">You reached your goal weight</h2>
+    <p class="goal-hit-weight" id="goalReachedWeight"></p>
+    <p>Nice work. Want to set a new goal?</p>
+    <div class="btn-stack">
+      <button type="button" class="big-btn" id="goalReachedChangeBtn">Change goal weight</button>
+      <button type="button" class="ghost-btn" id="goalReachedLaterBtn">Not now</button>
     </div>
   </div>
 </div>
@@ -4379,7 +4432,7 @@
      Each account owns its own data (profile, target, meals, weights, Pro
      flag). `state` always points at the logged-in account's data, so every
      screen below works per account without knowing about accounts. */
-  function blankData(){ return { profile: null, target: 0, meals: [], deletedMeals: [], weights: [], usuals: [], dismissedUsuals: [], weeklyReportSeen: null, pro: false, proTrialEndsAt: null, proTrialUsed: false, billing: "monthly", setupDraft: null, photoMealUsage: { date: null, count: 0 }, passwordPromptSeen: false, hasPassword: false, resetAt: 0, updatedAt: 0 }; }
+  function blankData(){ return { profile: null, target: 0, meals: [], deletedMeals: [], weights: [], usuals: [], dismissedUsuals: [], weeklyReportSeen: null, pro: false, proTrialEndsAt: null, proTrialUsed: false, billing: "monthly", setupDraft: null, photoMealUsage: { date: null, count: 0 }, goalCelebratedKg: null, passwordPromptSeen: false, hasPassword: false, resetAt: 0, updatedAt: 0 }; }
   var state = blankData();
   var setupSel = { gender: null, units: null, activity: null, goal: null };
   var setupGoalWeightKg = null;   /* slider answer on the last setup question */
@@ -5282,6 +5335,9 @@
       out.usuals = Array.isArray(d.usuals) ? d.usuals.slice(0, 24).map(cleanUsual).filter(Boolean) : [];
       out.dismissedUsuals = cleanTextList(d.dismissedUsuals, 50, 160);
       out.weeklyReportSeen = /^\d{4}-\d{2}-\d{2}$/.test(String(d.weeklyReportSeen || "")) ? d.weeklyReportSeen : null;
+      var celebratedKg = Number(d.goalCelebratedKg);
+      out.goalCelebratedKg = (isFinite(celebratedKg) && celebratedKg >= 25 && celebratedKg <= 300)
+        ? Math.round(celebratedKg * 10) / 10 : null;
       out.passwordPromptSeen = !!d.passwordPromptSeen;
       out.hasPassword = !!d.hasPassword;
       out.deletedMeals = Array.isArray(d.deletedMeals) ? d.deletedMeals.slice(0, 2000).map(function(t){
@@ -5383,6 +5439,10 @@
       .sort(function(a, b){ return (b.uses || 0) - (a.uses || 0); }).slice(0, 24);
     out.dismissedUsuals = (cloud.dismissedUsuals || []).concat(local.dismissedUsuals || [])
       .filter(function(v, i, arr){ return arr.indexOf(v) === i; }).slice(0, 50);
+    /* a goal already celebrated on either copy stays celebrated, so the
+       popup never repeats for the same goal value */
+    if (!out.goalCelebratedKg && older.goalCelebratedKg && !(older === cloud ? cloudPre : localPre))
+      out.goalCelebratedKg = older.goalCelebratedKg;
     out.hasPassword = !!(cloud.hasPassword || local.hasPassword);
     out.passwordPromptSeen = !!(cloud.passwordPromptSeen || local.passwordPromptSeen);
     out.proTrialUsed = !!(cloud.proTrialUsed || local.proTrialUsed);
@@ -5758,6 +5818,7 @@
   function updateHeaderAvatar(){
     var btn = $("headerAccountBtn");
     if (!btn) return;
+    renderStreak(); /* header fire stays right on every page */
     setAvatar(btn, currentAccount);
     btn.setAttribute("aria-label", "Your account");
   }
@@ -7484,7 +7545,7 @@
     $("mealsTitle").textContent = isPast ? "Food that day" : "Today's food";
     /* Read-only on a past day: no photo/barcode/manual choices, just a way back. */
     $("todayActions").classList.toggle("hidden", isPast);
-    renderStreak(isPast);
+    renderStreak();
     renderWeeklyReport(isPast);
     renderUsuals(isPast);
     $("pastDayBar").classList.toggle("hidden", !isPast);
@@ -10051,10 +10112,20 @@
     while (logged[key]){ n++; key = addDaysKey(key, -1); }
     return n;
   }
-  function renderStreak(isPast){
-    var n = isPast ? 0 : streakDays();
-    $("streakPill").classList.toggle("hidden", n < 2);
-    if (n >= 2) $("streakText").textContent = n + " days in a row";
+  function renderStreak(){
+    /* Header fire: shows from the first day a meal is logged (1),
+       grows each day in a row, and goes away once a full day passes
+       with no meal. streakDays() already counts that way: today not
+       logged yet still counts back from yesterday. */
+    var pill = $("streakPill");
+    if (!pill) return;
+    var n = streakDays();
+    pill.classList.toggle("hidden", n < 1);
+    if (n >= 1){
+      $("streakText").textContent = n;
+      pill.setAttribute("aria-label", n + (n === 1 ? " day streak" : " days in a row"));
+      pill.title = n + (n === 1 ? " day streak" : " days in a row");
+    }
   }
 
   /* ---------------- weekly report (preview free, full in Pro) ----------------
@@ -10864,6 +10935,38 @@
     }).join("") + '<p class="field-help" style="margin-top:10px;">Your daily goal is ' + fmt(state.target) + ' calories.</p>';
   }
 
+  /* Which day's dot is picked on the weight line, and whether its
+     little label is showing. Kept outside the render so tapping a
+     dot, logging a weight or coming back to Progress keeps the pick
+     while that day is still in the last 7 days. */
+  var selectedWeightDate = null;
+  var weightTipShown = true;
+
+  /* Points for the weight line, in a 700 x 260 box. One x slot per
+     day, oldest first. A day with no weight gets no point, so the
+     line only joins days that were really logged back to back and
+     breaks honestly over a gap. The y scale pads above and below
+     the logged weights, so a small move looks small. One weight, or
+     the same weight every day, sits in the middle. */
+  function weightLinePoints(days){
+    var top = 54, bottom = 222;
+    var vals = days.filter(function(d){ return d.kg != null; })
+      .map(function(d){ return d.kg; });
+    var lo = null, hi = null;
+    if (vals.length){
+      var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+      var pad = Math.max(0.5, (max - min) * 0.3);
+      lo = min - pad; hi = max + pad;
+    }
+    return days.map(function(day, i){
+      var x = 50 + i * 100;
+      if (day.kg == null || lo == null) return { x: x, y: null };
+      var y = hi > lo ? bottom - (day.kg - lo) / (hi - lo) * (bottom - top)
+                      : (top + bottom) / 2;
+      return { x: x, y: Math.round(y * 10) / 10 };
+    });
+  }
+
   function renderWeightSection(){
     var imp = isImperialProfile();
     $("weightLogLabel").textContent = "Weight today (" + (imp ? "lb" : "kg") + ")";
@@ -10876,32 +10979,187 @@
       var key = todayKey(d);
       days.push({ date:d, key:key, kg:(key in byDate ? byDate[key] : null), isToday:i === 0 });
     }
-    var vals = days.filter(function(d){ return d.kg != null; }).map(function(d){ return d.kg; });
-    var max = vals.length ? Math.max.apply(null, vals) : 1;
-    var min = vals.length ? Math.min.apply(null, vals) : 0;
-    $("weightChart").innerHTML = days.map(function(day){
-      var label = day.date.toLocaleDateString("en-GB", { weekday:"short" });
+    var loggedDays = days.filter(function(d){ return d.kg != null; });
+    /* the picked day: the one tapped, else the newest logged day */
+    var picked = null;
+    loggedDays.forEach(function(d){ if (d.key === selectedWeightDate) picked = d; });
+    if (!picked && loggedDays.length) picked = loggedDays[loggedDays.length - 1];
+    selectedWeightDate = picked ? picked.key : null;
+
+    var pts = weightLinePoints(days);
+    var baseline = 222;
+    var svg = '<svg class="weight-line-svg" viewBox="0 0 700 260" aria-hidden="true" focusable="false">' +
+      [54, 138, baseline].map(function(y){
+        return '<line class="weight-grid" x1="20" x2="680" y1="' + y + '" y2="' + y + '"/>';
+      }).join("");
+    /* soft fill + line for each run of back-to-back logged days */
+    var segments = [];
+    for (var j = 0; j < days.length - 1; j++){
+      if (pts[j].y != null && pts[j + 1].y != null) segments.push([j, j + 1]);
+    }
+    segments.forEach(function(seg){
+      var a = pts[seg[0]], b = pts[seg[1]];
+      svg += '<polygon class="weight-area" points="' + a.x + ',' + a.y + ' ' +
+        b.x + ',' + b.y + ' ' + b.x + ',' + baseline + ' ' + a.x + ',' + baseline + '"/>';
+    });
+    segments.forEach(function(seg){
+      var a = pts[seg[0]], b = pts[seg[1]];
+      svg += '<line class="weight-line" x1="' + a.x + '" y1="' + a.y +
+        '" x2="' + b.x + '" y2="' + b.y + '"/>';
+    });
+    /* little arrowhead on the newest stretch, pointing the way the
+       weight last moved */
+    if (segments.length){
+      var last = segments[segments.length - 1];
+      var p1 = pts[last[0]], p2 = pts[last[1]];
+      var ang = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+      var back = 32, spread = 0.5;
+      var tipX = p2.x + Math.cos(ang) * 12, tipY = p2.y + Math.sin(ang) * 12;
+      var lx = tipX - Math.cos(ang - spread) * back, ly = tipY - Math.sin(ang - spread) * back;
+      var rx = tipX - Math.cos(ang + spread) * back, ry = tipY - Math.sin(ang + spread) * back;
+      svg += '<polygon class="weight-arrow" points="' +
+        tipX.toFixed(1) + ',' + tipY.toFixed(1) + ' ' +
+        lx.toFixed(1) + ',' + ly.toFixed(1) + ' ' +
+        rx.toFixed(1) + ',' + ry.toFixed(1) + '"/>';
+    }
+    svg += "</svg>";
+
+    var dots = days.map(function(day, i){
+      var leftPct = (pts[i].x / 700 * 100).toFixed(2) + "%";
       if (day.kg == null){
-        return '<div class="weight-col"><span class="weight-val" style="color:var(--ink-faint);">—</span>' +
-          '<span class="weight-bar empty" style="height:8px;"></span><span class="weight-day">' + esc(label) + "</span></div>";
+        return '<span class="weight-missing" style="left:' + leftPct +
+          ';top:' + (baseline / 260 * 100).toFixed(2) + '%;" aria-hidden="true"></span>';
       }
-      var h = vals.length > 1 && max > min ? 35 + Math.round((day.kg - min) / (max - min) * 60) : 70;
-      return '<div class="weight-col"><span class="weight-val">' + esc(formatWeightKg(day.kg)) + "</span>" +
-        '<span class="weight-bar" style="height:' + h + '%;"></span><span class="weight-day">' + esc(label) + "</span></div>";
+      var full = day.date.toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long" });
+      var isPicked = picked && day.key === picked.key;
+      return '<button type="button" class="weight-point-btn' + (isPicked ? " is-selected" : "") +
+        '" data-weight-day="' + day.key + '" aria-pressed="' + (isPicked ? "true" : "false") +
+        '" aria-label="' + esc(full + ", " + formatWeightKg(day.kg)) +
+        '" style="left:' + leftPct + ';top:' + (pts[i].y / 260 * 100).toFixed(2) + '%;"></button>';
     }).join("");
-    $("weightNote").textContent = vals.length >= 2
-      ? "Weights you logged in the last 7 days."
+
+    var tip = "";
+    if (picked && weightTipShown){
+      var pi = days.indexOf(picked);
+      var tipDate = picked.isToday ? "Today" :
+        picked.date.toLocaleDateString("en-GB", { weekday:"short", day:"numeric", month:"short" });
+      tip = '<div class="weight-tip' + (pts[pi].y < 105 ? " below" : "") +
+        '" role="status" style="left:clamp(72px,' + (pts[pi].x / 700 * 100).toFixed(2) +
+        '%,calc(100% - 72px));top:' + (pts[pi].y / 260 * 100).toFixed(2) + '%;">' +
+        '<small>' + esc(tipDate) + "</small>" + esc(formatWeightKg(picked.kg)) + "</div>";
+    }
+
+    var labels = '<div class="weight-days" aria-hidden="true">' + days.map(function(day){
+      var label = day.date.toLocaleDateString("en-GB", { weekday:"short" });
+      return '<span class="weight-day' + (day.isToday ? " is-today" : "") +
+        (day.kg == null ? " no-weight" : "") + '">' + esc(label) + "</span>";
+    }).join("") + "</div>";
+
+    var summary = loggedDays.length
+      ? "Weight line for the last 7 days. " + loggedDays.map(function(day){
+          var name = day.isToday ? "Today" :
+            day.date.toLocaleDateString("en-GB", { weekday:"long" });
+          return name + " " + formatWeightKg(day.kg);
+        }).join(", ") + ". Tap a dot to see that day."
+      : "No weight logged in the last 7 days.";
+    $("weightChart").innerHTML =
+      '<div class="weight-line-wrap" role="group" aria-label="' + esc(summary) + '">' +
+      svg + dots + tip + "</div>" + labels;
+
+    Array.prototype.forEach.call(
+      $("weightChart").querySelectorAll("[data-weight-day]"), function(btn){
+        function pick(refocus){
+          var key = btn.getAttribute("data-weight-day");
+          if (key === selectedWeightDate && weightTipShown) return;
+          selectedWeightDate = key;
+          weightTipShown = true;
+          renderWeightSection();
+          if (refocus){
+            var again = $("weightChart").querySelector(
+              '[data-weight-day="' + key + '"]');
+            if (again) again.focus({ preventScroll: true });
+          }
+        }
+        btn.addEventListener("click", function(ev){ ev.stopPropagation(); pick(true); });
+        btn.addEventListener("focus", function(){ pick(false); });
+      });
+
+    $("weightNote").textContent = loggedDays.length >= 2
+      ? "Tap a dot to see what you weighed that day."
       : "Log your weight on a few days. Then you will see it move here.";
-    var logged = (state.weights || []).slice().sort(function(a,b){ return a.date < b.date ? 1 : -1; }).slice(0, 7);
-    $("weightList").innerHTML = logged.length
-      ? logged.map(function(w){
-          var label = new Date(w.date + "T12:00:00").toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long" });
-          return '<div class="prog-row"><div class="pr-date">' + esc(label) + '</div><span class="prog-pill neutral">' + esc(formatWeightKg(w.kg)) + "</span></div>";
-        }).join("")
+
+    /* the date + weight row under the chart follows the picked dot;
+       with nothing logged this week it falls back to the newest
+       weight there is, so the row never shows a made-up number */
+    var rowDay = picked;
+    if (!rowDay){
+      var older = (state.weights || []).slice()
+        .sort(function(a,b){ return a.date < b.date ? 1 : -1; })[0];
+      if (older) rowDay = { key: older.date, kg: older.kg,
+        date: new Date(older.date + "T12:00:00") };
+    }
+    $("weightList").innerHTML = rowDay
+      ? '<div class="prog-row"><div class="pr-date">' +
+        esc(rowDay.date.toLocaleDateString("en-GB",
+          { weekday:"long", day:"numeric", month:"long" })) +
+        '</div><span class="prog-pill neutral">' + esc(formatWeightKg(rowDay.kg)) + "</span></div>"
       : '<p class="small-note">No weight logged yet. Type today\u2019s weight above and tap Log.</p>';
     renderPaceCard();
   }
 
+  /* Has this weigh-in just reached the goal? Only when a goal weight
+     is set, the new weight is at or past it in the right direction
+     (losing: at or under it, gaining: at or over it), the weigh-in
+     before today had not already got there, and this goal value has
+     not been celebrated before. "Keep the same" follows whichever
+     side the last weigh-in was on; with no weigh-in before, only
+     landing right on the goal counts. */
+  function goalReachedNow(prevKg, newKg, goalKg, goalType, celebratedKg){
+    if (!goalKg || !isFinite(goalKg) || !isFinite(newKg)) return false;
+    if (celebratedKg && Math.abs(celebratedKg - goalKg) <= 0.05) return false;
+    var eps = 0.05;
+    function reached(kg){
+      if (kg == null || !isFinite(kg)) return false;
+      if (goalType === "lose") return kg <= goalKg + eps;
+      if (goalType === "gain") return kg >= goalKg - eps;
+      if (prevKg != null && prevKg > goalKg + eps) return kg <= goalKg + eps;
+      if (prevKg != null && prevKg < goalKg - eps) return kg >= goalKg - eps;
+      return Math.abs(kg - goalKg) <= eps;
+    }
+    return reached(newKg) && !reached(prevKg);
+  }
+
+  var confettiTimer = null;
+  function showGoalReached(kg){
+    $("goalReachedWeight").textContent = formatWeightKg(kg);
+    var modal = $("goalReachedModal");
+    modal.classList.remove("hidden");
+    var box = $("goalConfetti");
+    box.innerHTML = "";
+    var reduced = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduced){
+      var colours = ["#F5A300", "#111111", "#1E9E4A", "#E5484D", "#7C5CFC", "#FBBF24"];
+      for (var i = 0; i < 42; i++){
+        var piece = document.createElement("span");
+        piece.style.left = (Math.random() * 100) + "%";
+        piece.style.background = colours[i % colours.length];
+        piece.style.animationDuration = (1.5 + Math.random() * 0.7) + "s";
+        piece.style.animationDelay = (Math.random() * 0.35) + "s";
+        piece.style.setProperty("--drift", Math.round(Math.random() * 120 - 60) + "px");
+        if (i % 3 === 0){ piece.style.width = "7px"; piece.style.height = "7px"; piece.style.borderRadius = "50%"; }
+        box.appendChild(piece);
+      }
+      if (confettiTimer) clearTimeout(confettiTimer);
+      confettiTimer = setTimeout(function(){ box.innerHTML = ""; }, 2600);
+    }
+    $("goalReachedLaterBtn").focus({ preventScroll: true });
+  }
+  function hideGoalReached(){
+    $("goalReachedModal").classList.add("hidden");
+    $("goalConfetti").innerHTML = "";
+    if (confettiTimer){ clearTimeout(confettiTimer); confettiTimer = null; }
+  }
 
   /* ---------------- weight pace prediction (Pro) ----------------
      Pace comes from a straight-line fit through the weights logged
@@ -11042,22 +11300,70 @@
   }
 
   function wireProgress(){
-    $("logWeightBtn").addEventListener("click", function(){
+    $("logWeightBtn").addEventListener("click", function(ev){
+      ev.stopPropagation(); /* logging shows today's label; the tap-elsewhere handler below must not hide it again */
       var v = parseFloat($("weightLogInput").value);
       if (isNaN(v) || v <= 0){ toast("Type your weight. Then tap Log"); $("weightLogInput").focus(); return; }
       var kg = isImperialProfile() ? v / 2.20462 : v;
       if (kg < 25 || kg > 350){ toast("That weight looks wrong. Check it"); return; }
       kg = Math.round(kg * 10) / 10;
       var key = todayKey();
+      /* the weigh-in before today, for the goal check: re-logging
+         today replaces today's number, so today itself never counts
+         as "already reached it" */
+      var prev = (state.weights || []).filter(function(w){ return w.date < key; })
+        .sort(function(a,b){ return a.date < b.date ? 1 : -1; })[0];
+      var profile = state.profile || {};
+      var reached = goalReachedNow(prev ? prev.kg : null, kg,
+        profile.goalWeightKg || null, profile.goal || null,
+        state.goalCelebratedKg || null);
       state.weights = (state.weights || []).filter(function(w){ return w.date !== key; });
       state.weights.push({ date:key, kg:kg });
+      if (reached) state.goalCelebratedKg = profile.goalWeightKg;
       save();
       $("weightLogInput").value = "";
+      selectedWeightDate = key;
+      weightTipShown = true;
       renderWeightSection();
-      toast("Weight logged: " + formatWeightKg(kg));
+      if (reached) showGoalReached(kg);
+      else toast("Weight logged: " + formatWeightKg(kg));
+    });
+
+    /* Tapping anywhere that is not a dot puts the little label away.
+       The picked day and the row under the chart stay as they are. */
+    document.addEventListener("click", function(ev){
+      if (!weightTipShown) return;
+      if (ev.target.closest && ev.target.closest(".weight-point-btn")) return;
+      var tip = document.querySelector(".weight-tip");
+      if (!tip) return;
+      weightTipShown = false;
+      tip.remove();
+    });
+
+    $("goalReachedLaterBtn").addEventListener("click", function(){
+      hideGoalReached();
+      $("logWeightBtn").focus({ preventScroll: true });
+    });
+    $("goalReachedModal").addEventListener("click", function(ev){
+      if (ev.target === $("goalReachedModal")) hideGoalReached();
+    });
+    document.addEventListener("keydown", function(ev){
+      if (ev.key === "Escape" && !$("goalReachedModal").classList.contains("hidden"))
+        hideGoalReached();
+    });
+    $("goalReachedChangeBtn").addEventListener("click", function(){
+      hideGoalReached();
+      goTo("profile");
+      /* land right on the goal weight box, ready to type the new one */
+      setTimeout(function(){
+        var box = isImperialProfile() ? $("editGoalWeightLbs") : $("editGoalWeightKg");
+        if (!box) return;
+        box.scrollIntoView({ block: "center" });
+        box.focus({ preventScroll: true });
+        if (box.select) box.select();
+      }, 60);
     });
   }
-
 
   /* ---------------- history: real logged days only, no demo data ---------------- */
   function renderHistory(){
