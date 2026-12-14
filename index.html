@@ -1047,6 +1047,24 @@
   .legal-done{margin-top:26px}
   .account-legal{margin-top:26px;text-align:center;font-size:15px;color:#8A8A8A}
   .account-legal a{color:#6B6B6B;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}
+  /* FAQ: tap a question, the answer slides open (~200ms) and any
+     other open answer closes. One open at a time. */
+  .faq-list{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+  .faq-item{background:#FFFFFF;border:1px solid #E7E7E7;border-radius:18px;box-shadow:0 1px 6px rgba(0,0,0,.04);overflow:hidden}
+  .faq-q{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;min-height:62px;padding:17px 18px;background:none;border:none;font:inherit;font-size:18px;font-weight:800;line-height:1.35;color:#111111;text-align:left;cursor:pointer}
+  .faq-q span{flex:1}
+  .faq-q:active{background:#FAFAF9}
+  .faq-q:focus-visible{outline:3px solid rgba(245,163,0,.55);outline-offset:-3px}
+  .faq-chevron{flex:0 0 auto;width:22px;height:22px;fill:none;stroke:#B45309;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+  .faq-item.open .faq-chevron{transform:rotate(180deg)}
+  .faq-a{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .22s ease,visibility 0s linear .22s}
+  .faq-item.open .faq-a{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .22s ease,visibility 0s}
+  .faq-a-inner{overflow:hidden;min-height:0}
+  .legal-inner .faq-a p{margin:0;padding:0 18px 18px;font-size:17px;line-height:1.6;color:#444444;opacity:0;transform:translateY(-4px);transition:opacity .2s ease,transform .2s ease}
+  .faq-item.open .faq-a p{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    .faq-chevron,.faq-a,.legal-inner .faq-a p{transition:none}
+  }
   @media (max-width:380px){
     #authScreen .auth-inner{padding-left:14px;padding-right:14px}
     .auth-card{padding:26px 18px 24px;border-radius:28px}
@@ -1814,6 +1832,43 @@
       <p>Questions about your data, or want it removed? Email us at <a href="mailto:eatmyday.support@gmail.com">eatmyday.support@gmail.com</a>.</p>
 
       <p class="legal-cross">See also our <a href="?page=terms" id="legalToTerms">Terms of Service</a>.</p>
+    </article>
+
+    <article id="legalFaq" class="hidden" aria-labelledby="legalFaqTitle">
+      <h1 id="legalFaqTitle" tabindex="-1">Questions</h1>
+      <p class="legal-lead">Tap a question to see the answer.</p>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faqQ1" aria-expanded="false" aria-controls="faqA1"><span>Is Free really free forever?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
+          <div class="faq-a" id="faqA1" role="region" aria-labelledby="faqQ1"><div class="faq-a-inner"><p>Yes. No card needed. You get your calorie target, unlimited barcode scans, unlimited manual meals, your usual meals, and 1 photo meal a day. Pro is optional.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faqQ2" aria-expanded="false" aria-controls="faqA2"><span>How is my calorie target calculated?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
+          <div class="faq-a" id="faqA2" role="region" aria-labelledby="faqQ2"><div class="faq-a-inner"><p>From your age, height, weight, activity level, and goal. It's a solid starting estimate. If your weight isn't moving after 2 weeks, adjust your target a little in Profile.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faqQ3" aria-expanded="false" aria-controls="faqA3"><span>How accurate are photo meals?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
+          <div class="faq-a" id="faqA3" role="region" aria-labelledby="faqQ3"><div class="faq-a-inner"><p>They're estimates, not perfect. Good for a quick guess when you don't want to type everything, especially for mixed plates and eating out. If you want it exact, use barcode or type it in manually.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faqQ4" aria-expanded="false" aria-controls="faqA4"><span>What happens when my free trial ends?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
+          <div class="faq-a" id="faqA4" role="region" aria-labelledby="faqQ4"><div class="faq-a-inner"><p>You get Pro free for 7 days. No card is taken, so nothing is charged when it ends. You just drop back to Free, and everything you logged stays.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faqQ5" aria-expanded="false" aria-controls="faqA5"><span>If I cancel Pro, do I lose my meals?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
+          <div class="faq-a" id="faqA5" role="region" aria-labelledby="faqQ5"><div class="faq-a-inner"><p>No. You keep your account and everything you logged. You just go back to Free limits, so you lose unlimited photos and full History and Progress.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faqQ6" aria-expanded="false" aria-controls="faqA6"><span>Do I need to weigh all my food?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
+          <div class="faq-a" id="faqA6" role="region" aria-labelledby="faqQ6"><div class="faq-a-inner"><p>No. That's the point of the app. Use barcodes for packaged food, usual meals for stuff you eat a lot, and photo meals when you're lazy. Weighing helps for accuracy, but you don't have to.</p></div></div>
+        </div>
+      </div>
     </article>
 
     <button type="button" class="big-btn legal-done" id="legalDoneBtn">Back</button>
@@ -2602,7 +2657,7 @@
           </div>
         </div>
       </div>
-      <p class="account-legal"><a href="?page=terms" id="accountTermsBtn">Terms of Service</a> &middot; <a href="?page=privacy" id="accountPrivacyBtn">Privacy Policy</a></p>
+      <p class="account-legal"><a href="?page=faq" id="accountFaqBtn">FAQ</a> &middot; <a href="?page=terms" id="accountTermsBtn">Terms of Service</a> &middot; <a href="?page=privacy" id="accountPrivacyBtn">Privacy Policy</a></p>
     </section>
 
     <!-- ===== EDIT PROFILE (opened from Account) ===== -->
@@ -2760,9 +2815,9 @@
   var page = null;
   try {
     page = new URLSearchParams(window.location.search).get("page");
-    if (page !== "terms" && page !== "privacy"){
+    if (page !== "terms" && page !== "privacy" && page !== "faq"){
       var hash = String(window.location.hash || "").replace(/^#\/?/, "").toLowerCase();
-      page = (hash === "terms" || hash === "privacy") ? hash : null;
+      page = (hash === "terms" || hash === "privacy" || hash === "faq") ? hash : null;
     }
   } catch(e){ page = null; }
   /* A reset or Google link wins over a legal link, as in the main code. */
@@ -2793,9 +2848,11 @@
     hideScreens(["bootLoading","welcomeScreen","authScreen","recoveryScreen","setupScreen","app"]);
     var terms = document.getElementById("legalTerms");
     var privacy = document.getElementById("legalPrivacy");
+    var faq = document.getElementById("legalFaq");
     if (terms) terms.classList.toggle("hidden", page !== "terms");
     if (privacy) privacy.classList.toggle("hidden", page !== "privacy");
-    document.title = (page === "terms" ? "Terms of Service" : "Privacy Policy") + " \u2014 EatMyDay";
+    if (faq) faq.classList.toggle("hidden", page !== "faq");
+    document.title = (page === "terms" ? "Terms of Service" : page === "privacy" ? "Privacy Policy" : "Questions") + " \u2014 EatMyDay";
     var legal = document.getElementById("legalScreen");
     if (legal) legal.classList.remove("hidden");
   }
@@ -5611,9 +5668,9 @@
   function legalPageFromUrl(){
     try {
       var page = new URLSearchParams(window.location.search).get("page");
-      if (page === "terms" || page === "privacy") return page;
+      if (page === "terms" || page === "privacy" || page === "faq") return page;
       var hash = String(window.location.hash || "").replace(/^#\/?/, "").toLowerCase();
-      if (hash === "terms" || hash === "privacy") return hash;
+      if (hash === "terms" || hash === "privacy" || hash === "faq") return hash;
     } catch(e){}
     return null;
   }
@@ -5634,17 +5691,18 @@
     document.body.classList.remove("account-open");
     $("legalTerms").classList.toggle("hidden", which !== "terms");
     $("legalPrivacy").classList.toggle("hidden", which !== "privacy");
+    $("legalFaq").classList.toggle("hidden", which !== "faq");
     $("legalScreen").classList.remove("hidden");
     var backLabel = legalReturn === "account" ? "Back to Account"
       : (legalReturn === "deeplink" && currentAccount) ? "Back to the app" : "Back";
     $("legalBackLabel").textContent = backLabel;
     $("legalDoneBtn").textContent = backLabel;
-    document.title = (which === "terms" ? "Terms of Service" : "Privacy Policy") + " — EatMyDay";
+    document.title = (which === "terms" ? "Terms of Service" : which === "privacy" ? "Privacy Policy" : "Questions") + " — EatMyDay";
     if (!skipUrl){
       try { window.history.pushState(null, "", window.location.pathname + "?page=" + which); } catch(e){}
     }
     window.scrollTo(0, 0);
-    $(which === "terms" ? "legalTermsTitle" : "legalPrivacyTitle").focus();
+    $(which === "terms" ? "legalTermsTitle" : which === "privacy" ? "legalPrivacyTitle" : "legalFaqTitle").focus();
   }
   function closeLegal(skipUrl){
     legalOpen = false;
@@ -5666,8 +5724,26 @@
     }
     link("welcomeTermsBtn", "terms", "welcome");
     link("welcomePrivacyBtn", "privacy", "welcome");
+    link("accountFaqBtn", "faq", "account");
     link("accountTermsBtn", "terms", "account");
     link("accountPrivacyBtn", "privacy", "account");
+    /* FAQ accordion: one answer open at a time. Tapping the open
+       question closes it; opening another closes the previous. */
+    var faqItems = document.querySelectorAll(".faq-item");
+    Array.prototype.forEach.call(faqItems, function(item){
+      var btn = item.querySelector(".faq-q");
+      btn.addEventListener("click", function(){
+        var wasOpen = item.classList.contains("open");
+        Array.prototype.forEach.call(faqItems, function(other){
+          other.classList.remove("open");
+          other.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+        });
+        if (!wasOpen){
+          item.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
     /* Cross-links keep the same way back. */
     link("legalToPrivacy", "privacy", null);
     link("legalToTerms", "terms", null);
