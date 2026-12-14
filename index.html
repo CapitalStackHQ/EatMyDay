@@ -250,7 +250,7 @@
   }
   .choice[aria-pressed="true"]{ background:var(--btn-bg); color:var(--btn-ink); }
   .form-block{ margin-bottom:26px; }
-  .error-text{ color:var(--ink); font-weight:700; font-size:17px; margin-top:14px; }
+  .error-text{ color:var(--ink); font-weight:700; font-size:17px; margin:0 0 14px; }
   .toast{
     position:fixed; left:14px; right:14px; margin:0 auto;
     bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 14px);
@@ -467,7 +467,7 @@
   .ingredient-list li.possible-chip{ border-style:dashed; background:transparent; }
   .recognition-note{ color:var(--ink-soft); font-size:15px; margin-top:10px; }
   .recognition-privacy{ color:var(--ink-faint); font-size:14px; margin-top:16px; }
-  .estimate-card{ margin-top:22px; }
+  .estimate-card{ margin-top:0; }
   .estimate-head{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:6px; }
   .estimate-head .e-name{ font-size:22px; font-weight:800; min-width:0; overflow-wrap:anywhere; }
   .nutri-edit-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
@@ -1710,11 +1710,11 @@
       <p class="legal-lead">These are the rules for using EatMyDay. They are written in plain words on purpose. If you use the app, you agree to them.</p>
 
       <h2>What EatMyDay does</h2>
-      <p>EatMyDay helps you keep track of what you eat. You can snap a photo of a meal, scan a barcode, save your usual meals for one-tap adding, or type a meal in yourself. The app then shows calories and protein, carbs and fat for your day, and a daily calorie target worked out from your answers when you set up. Pro also suggests foods to help you hit your protein for the day, and shows your weight pace and roughly when you might reach a goal weight you set.</p>
+      <p>EatMyDay helps you keep track of what you eat. You can snap a photo of a meal, scan a barcode, save your usual meals for one-tap adding, or type a meal in yourself. The app then shows calories and protein, carbs and fat for your day, and a daily calorie target worked out from your answers when you set up. Pro also suggests foods to help you hit your protein for the day, and shows your goal date and roughly when you might reach a goal weight you set.</p>
 
       <h2>The numbers are estimates</h2>
       <p>Calorie and macro numbers in EatMyDay are <strong>estimates, and they can be wrong</strong>. A photo cannot see everything on the plate. Barcode numbers come from a product database and can be out of date or wrong for your packet. Typed-in meals depend on the numbers you type. Portions vary, recipes vary, and labels are not always exact.</p>
-      <p>The protein suggestions use rough numbers for typical foods, and the weight pace is a rough guess from the weights you logged. Neither is a promise. When the exact number matters, check the label on the food. EatMyDay is not medical advice and does not replace a doctor or a dietitian. Talk to a doctor before making big changes to how you eat, and never use the app to eat dangerously little.</p>
+      <p>The protein suggestions use rough numbers for typical foods, and the goal date is a rough guess from the weights you logged. Neither is a promise. When the exact number matters, check the label on the food. EatMyDay is not medical advice and does not replace a doctor or a dietitian. Talk to a doctor before making big changes to how you eat, and never use the app to eat dangerously little.</p>
 
       <h2>Your account</h2>
       <ul>
@@ -1725,10 +1725,10 @@
       </ul>
 
       <h2>The free plan</h2>
-      <p>The free account is yours to keep. On Free you get the Today and Profile pages, <strong>1 saved photo meal a day</strong>, and as many typed-in meals and barcode scans as you want. Your usual meals, your streak and a short weekly report preview are free too. Progress, History, looking back at past days, the full weekly report, the protein coach and the weight pace prediction are Pro features.</p>
+      <p>The free account is yours to keep. On Free you get the Today and Profile pages, <strong>1 saved photo meal a day</strong>, and as many typed-in meals and barcode scans as you want. Your usual meals, your streak and a short weekly report preview are free too. Progress, History, looking back at past days, the full weekly report, the protein coach and the goal date prediction are Pro features.</p>
 
       <h2>Pro and the free trial</h2>
-      <p>Pro adds photo meals with no daily limit, the Progress and History pages, the full weekly report, the protein coach on Today, and the weight pace prediction in Progress. Pro costs <strong>$4.99/mo</strong> or <strong>$24.99/yr (= $2.08/mo)</strong>. These are <strong>launch prices</strong>. They may go up later for new subscribers. If you are already subscribed, your price stays the same while you stay subscribed. There is a <strong>7 day free trial</strong>, once per account and once per device.</p>
+      <p>Pro adds photo meals with no daily limit, the Progress and History pages, the full weekly report, the protein coach on Today, and the goal date prediction in Progress. Pro costs <strong>$4.99/mo</strong> or <strong>$24.99/yr ($2.08/mo)</strong>. These are <strong>launch prices</strong>. They may go up later for new subscribers. If you are already subscribed, your price stays the same while you stay subscribed. There is a <strong>7 day free trial</strong>, once per account and once per device.</p>
       <div class="legal-note"><p>Payments are not switched on yet. Right now, Buy Pro and the free trial are test unlocks: no money is taken and no card is asked for.</p></div>
       <p>When paid Pro starts, the price will always be shown before you buy. A paid plan renews on its own until you cancel. Cancelling stops the next payment, and Pro stays on until the end of the time you already paid for. You can unsubscribe inside the app, on the Pro page.</p>
 
@@ -2292,15 +2292,18 @@
         </div>
       </div>
 
-      <button type="button" class="big-btn" id="manualBtn">Type the numbers in myself</button>
       <p class="error-text hidden" id="addError" role="alert"></p>
 
-      <div id="estimateWrap" class="hidden">
+      <!-- The number boxes are always on the form: type them in by
+           hand, or a photo guess / barcode fills them in. Either way
+           they stay editable, and Save works once a name and calories
+           are there. -->
+      <div id="estimateWrap">
         <div class="card estimate-card">
           <div class="estimate-head">
-            <span class="e-name" id="estimateName">Your meal</span>
+            <span class="e-name" id="estimateName">The numbers</span>
           </div>
-          <p class="small-note" id="estimateNote">This is a guess. Tap any number to fix it.</p>
+          <p class="small-note" id="estimateNote">Type the numbers in. Calories matter most. The rest are up to you.</p>
           <div class="nutri-edit-grid">
             <div><label for="nKcal">Calories (kcal)</label><input class="text-input" id="nKcal" type="number" inputmode="numeric" min="0" max="20000" /></div>
             <div><label for="nProtein">Protein (g)</label><input class="text-input" id="nProtein" type="number" inputmode="decimal" min="0" max="2000" /></div>
@@ -2318,7 +2321,7 @@
         <button type="button" class="ghost-btn hidden" id="deleteMealBtn">Delete this meal</button>
         <button type="button" class="ghost-btn hidden" id="cancelEditBtn">Cancel</button>
       </div>
-      <p class="field-help" id="saveHint" style="text-align:center;">Add a photo first. Or scan a barcode. Or type the name and numbers yourself. Then Save will work.</p>
+      <p class="field-help" id="saveHint" style="text-align:center;">Type the name and calories. Then Save will work.</p>
       </div>
     </section>
 
@@ -2395,9 +2398,9 @@
           <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
         </div>
         <h2 id="lockedHeading">Progress is in Pro</h2>
-        <p id="lockedText">Pro shows your last 7 days. You also get your weekly average, your weight pace and the full weekly report.</p>
+        <p id="lockedText">Pro shows your last 7 days. You also get your weekly average, your goal date and the full weekly report.</p>
         <p>Your meals are still saved. Today is still free. Paying only opens this page.</p>
-        <p class="locked-price"><span>$4.99/mo or $24.99/yr</span> <span>(= $2.08/mo)</span></p>
+        <p class="locked-price"><span>$4.99/mo or $24.99/yr</span> <span>($2.08/mo)</span></p>
         <div class="btn-stack">
           <button type="button" class="big-btn buy-pro-btn" id="lockedBuyProBtn">Buy Pro</button>
           <button type="button" class="ghost-btn trial-btn" id="lockedTrialBtn">Start 7 day free trial</button>
@@ -2515,7 +2518,7 @@
           <button type="button" class="price-card" id="pillYearly" aria-pressed="false">
             <span class="pc-name" style="display:block;">Yearly</span>
             <span class="pc-price" style="display:block;">$24.99<small>/yr</small></span>
-            <span class="pc-equiv">= $2.08/mo</span>
+            <span class="pc-equiv">$2.08/mo</span>
             <span class="pc-save">Save 58%</span>
           </button>
         </div>
@@ -2537,7 +2540,7 @@
         <li><span class="tick">✓</span><span>History page, with past meals</span></li>
         <li><span class="tick">✓</span><span>Full weekly report every Monday</span></li>
         <li><span class="tick">✓</span><span>Protein coach: what to eat to hit your protein</span></li>
-        <li><span class="tick">✓</span><span>Weight pace: when you might hit your goal weight</span></li>
+        <li><span class="tick">✓</span><span>Your goal date: when you might hit your goal weight</span></li>
         <li><span class="tick">✓</span><span>Everything in Free</span></li>
       </ul></div>
 
@@ -5387,7 +5390,7 @@
     $("lockedTitle").textContent = isProgress ? "Progress" : "History";
     $("lockedHeading").textContent = (isProgress ? "Progress" : "History") + " is in Pro";
     $("lockedText").textContent = isProgress
-      ? "Pro shows your last 7 days. You also get your weekly average, your weight pace and the full weekly report."
+      ? "Pro shows your last 7 days. You also get your weekly average, your goal date and the full weekly report."
       : "Pro shows meals from past days. You can download them as a file too.";
     /* Do not leave the person's progress/history sitting in the page
        behind the paywall; Pro renders it all again when unlocked. */
@@ -7229,11 +7232,12 @@
     $("mealType").value = hr < 11 ? "Breakfast" : (hr < 15 ? "Lunch" : (hr < 21 ? "Dinner" : "Snack"));
     $("photoEmpty").classList.remove("hidden");
     $("photoPreviewWrap").classList.add("hidden");
-    $("estimateWrap").classList.add("hidden");
+    ["nKcal","nProtein","nCarbs","nFat","nFiber","nSugar","nSodium"].forEach(function(id){ $(id).value = ""; });
+    $("estimateName").textContent = "The numbers";
+    $("estimateNote").textContent = "Type the numbers in. Calories matter most. The rest are up to you.";
     $("addError").classList.add("hidden");
     $("saveMealBtn").textContent = "Save this meal";
-    $("saveMealBtn").disabled = true;
-    $("saveHint").classList.remove("hidden");
+    updateSaveState();
     $("deleteMealBtn").classList.add("hidden");
     $("cancelEditBtn").classList.add("hidden");
     setManualFormOpen(false);
@@ -7255,15 +7259,24 @@
     }
     updatePhotoAllowanceUI();
   }
+  /* Save works as soon as a name and calories are in the boxes,
+     however they got there: typed, photo guess, barcode or edit.
+     Until then the hint under Save says what is missing. */
+  function updateSaveState(){
+    var ready = !!$("mealName").value.trim() && numVal("nKcal") > 0;
+    $("saveMealBtn").disabled = !ready;
+    $("saveHint").classList.toggle("hidden", ready);
+    if (!estimateSource || estimateSource === "manual"){
+      $("estimateName").textContent = $("mealName").value.trim() || "The numbers";
+    }
+  }
   function fillEstimate(name, e, note){
     $("estimateName").textContent = name;
     $("estimateNote").textContent = note || "Tap any number to fix it.";
     $("nKcal").value = e.kcal; $("nProtein").value = e.protein; $("nCarbs").value = e.carbs;
     $("nFat").value = e.fat; $("nFiber").value = e.fiber; $("nSugar").value = e.sugar; $("nSodium").value = e.sodium;
-    $("estimateWrap").classList.remove("hidden");
     setManualFormOpen(true);
-    $("saveMealBtn").disabled = false;
-    $("saveHint").classList.add("hidden");
+    updateSaveState();
   }
   function startEdit(id, fromPage){
     editingReturn = fromPage || "today";
@@ -7579,9 +7592,10 @@
     if (estimateSource === "photo" || estimateSource === "saved"){
       estimateSource = null;
       $("mealName").value = "";
-      $("estimateWrap").classList.add("hidden");
-      $("saveMealBtn").disabled = true;
-      $("saveHint").classList.remove("hidden");
+      ["nKcal","nProtein","nCarbs","nFat","nFiber","nSugar","nSodium"].forEach(function(id){ $(id).value = ""; });
+      $("estimateName").textContent = "The numbers";
+      $("estimateNote").textContent = "Type the numbers in. Calories matter most. The rest are up to you.";
+      updateSaveState();
       if (!editingId) setManualFormOpen(false);
     }
   }
@@ -8961,9 +8975,12 @@
     function typeMealNameInstead(){
       recognitionToken++;           /* a late result must not overwrite typing */
       stopRecognitionTicker();
+      recognition = null;           /* typed by hand: not a photo meal */
+      estimateSource = "manual";
       $("recognitionPanel").classList.add("hidden");
-      $("portionBlock").classList.add("hidden");
+      syncPortionBlock();
       setManualFormOpen(true);
+      updateSaveState();
       $("addTitle").scrollIntoView({ block:"start" });
       setTimeout(function(){ $("mealName").focus({ preventScroll:true }); }, 80);
     }
@@ -8971,7 +8988,16 @@
     $("recognitionTypeInsteadBtn").addEventListener("click", typeMealNameInstead);
     $("recognitionManualCaloriesBtn").addEventListener("click", function(){
       if (!$("mealName").value.trim()){ typeMealNameInstead(); return; }
-      $("manualBtn").click();
+      recognitionToken++;
+      stopRecognitionTicker();
+      recognition = null;
+      estimateSource = "manual";
+      $("recognitionPanel").classList.add("hidden");
+      syncPortionBlock();
+      setManualFormOpen(true);
+      updateSaveState();
+      $("estimateWrap").scrollIntoView({ block:"start" });
+      $("nKcal").focus();
     });
     $("addIngredientBtn").addEventListener("click", function(){
       if (!recognition) return;
@@ -9034,29 +9060,15 @@
       });
     });
 
-    $("manualBtn").addEventListener("click", function(){
-      var name = $("mealName").value.trim();
-      var err = $("addError");
-      if (!name){
-        err.textContent = "Type the meal name first. For example, \u201Cchicken rice\u201D. Then type the numbers in.";
-        err.classList.remove("hidden");
-        $("mealName").focus();
-        return;
-      }
-      err.classList.add("hidden");
-      recognitionToken++;
-      recognition = null;
-      estimateSource = "manual";
-      $("recognitionPanel").classList.add("hidden");
-      syncPortionBlock();
-      fillEstimate(name, { kcal:0, protein:0, carbs:0, fat:0, fiber:0, sugar:0, sodium:0 },
-        "Type the numbers in. Calories matter most. Then tap Save this meal.");
-      $("estimateWrap").scrollIntoView({ block:"start" });
-      $("nKcal").focus();
+    /* The boxes are always on the form, so typing the name and
+       calories is all it takes to light Save up. */
+    ["mealName", "nKcal"].forEach(function(id){
+      $(id).addEventListener("input", updateSaveState);
     });
 
     $("saveMealBtn").addEventListener("click", function(){
-      var name = $("mealName").value.trim() || "Meal";
+      var name = $("mealName").value.trim();
+      if (!name){ toast("Type the meal name first, then tap Save"); $("mealName").focus(); return; }
       if (numVal("nKcal") <= 0){ toast("Type the calories first, then tap Save"); $("nKcal").focus(); return; }
       /* A photo meal is one saved from photo recognition. Editing a
          saved meal only counts again if a fresh photo was taken;
@@ -10548,7 +10560,7 @@
       head = "Your pace is still forming";
       sub = "Log your weight a few times and your prediction shows here. Three entries over at least 10 days is enough to start.";
     }
-    card.innerHTML = '<p class="pace-label">Your pace</p>' +
+    card.innerHTML = '<p class="pace-label">Your goal date</p>' +
       '<h2>' + esc(head) + '</h2>' +
       '<p class="pace-sub">' + sub + '</p>' + stats +
       (button ? '<div class="btn-stack"><button type="button" class="ghost-btn" id="paceGoalBtn">' +
