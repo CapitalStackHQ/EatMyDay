@@ -13,7 +13,7 @@
      forms cannot post anywhere else. Note: frame-ancestors cannot be
      set from a meta tag and GitHub Pages cannot send custom headers,
      so clickjacking headers would need a custom domain host. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://unpkg.com https://storage.googleapis.com https://huggingface.co https://*.huggingface.co https://*.hf.co; worker-src 'self' blob:; child-src 'self' blob:; media-src 'self' blob: data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://unpkg.com https://storage.googleapis.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org; worker-src 'self' blob:; child-src 'self' blob:; media-src 'self' blob: data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'" />
 <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAwFBMVEUeHh4hIR8oJyYxLys4Mic4NzVCPDJZSCxIQDRnUi50WzFmUS59YjRIRkRQTkxYVlRSUE5gXltjYF5pZ2NxbWp0cW18eXWHaTaXdTmPbzejfTyBfXilf0Crgz2yiD6FgXy3i0GuhkDHl0PSnkXYo0fssUr7u03iqkn/wlCLiIOQjYiWkoydmZOinpimopysp6GxrKW4s6y9t7DCvbXJw7vTzMTZ08ve2dHNyMDi29Lp4tnw6N7z7OL+9On+/PLv6eDEcpoAAAAESklEQVRYw7WXa3eiMBCGc2lqaxcRuwW0ttjWuqJQUQiKB8f//6+W+yXgpduz+dBgT+bJO5NJMkEAcPj3BoAu24dnCegH0yetAIQ/BfxYwXUuf1+BEOLwO4B4fcIwzL6+qwAgWJuKdMsYkxTDCU4y2gFwXMmU9p/t1XrtWKpMify1h2sBAPsFpeqGb+znwUAZGLbLXZVSs1VGEwAHi7KVv3okqGhUsfyVRJYhXAbAViZL36SxHc7s456avk17PlwCwIbI0UhUMcU47clyq5A1nAfAChm+jOotF4Lk7QLZcA4ANrJ2rLC8JTc35BbfFAziOmgJpwGwRrZbid2oo3W7w7u3ipC1I2hIAFmCgo8XHq6MfokBemeS/CSZBhu7cEJBKA18mpkngMmDpkWA92ocqK+yYzsATBr0a9F77+qaNq4DkBQwFVoBW+ws09kzAeijqw+10f00D2HaGS7m0AKAx55fBDBZejLtjmLAH1zThXcDuU3BFrkqSvMmn/GPNtKHr91PkrmQ8ZUdKiUUADAkXq4gzgCvI/1ViwCkllJcfmoCQmYvKrPEHZ5+Jq10IfswHHoUAeARXxJSGH3MkvaBE7fKSDCfbEAEmBIX7ZGWAobinkBeX20AZPWrslipI3gU209IFFic7MvcQWvREwAQspWKmu01si8nxrmKR4eGgoKAuvVdnM51P5vd58aVbOh5ZCsAfMLzGOJi1ZAy0oZjLXc/ZcR/GSd5JuQucOozUT/qjEejN314X2rH+TJQVwSQCEAEgK693N3quo5FMuUi4MApZ9Udk3S6/qvz0NXHBJcHQtIzTj1BQUB2vYYL+vCl03nT9EpcU0qU9b6gIGTrR2EFELp70V7H+rhTIjNnFJfuxb0gLRfNNOi86PpbRzRH6PmLNfbC78G6FEByFdp8prXkl/OkNFJ5xXzaHKnPZno+Ny7d85klAg4BcR9rtiQDjLMMIpUQ7JIYhvUDRX7a1EMYj49206QZgpUhNY80cMj2rm6P0s2UKqgkEwvoV/NEihbSdEr52fi3eaagyrAsemwBwBfZ9oUQoMl8/l49SZIsCuiy7ViPUuE3F3fD+3w2LS+79MtVWaVYq95MHlovC/kJCken4rQIf2pvuGjTuJnC7FwkwVPFg8jr6TwBFCIIGgRUPXW5Hg4yC/JzCecx+IjvuiKG8r7Xr1WbdcBRkoJaOj18ft5Xfyt7me3hNAACSdqaVQtaO6eMoMcCqFW8Yo107FPPbRxu6eIwx2O9fd2gWaUdVGRsF8ItmXxE/0ZP4YUqLUZsWFRnLoV7jpncYdS5otCMLxmTMot7Czl1BTPZXHNbIsb+qlI3LZYZkS2X853r7Th3LYUwo73aPlHuQ7hRJUKY1OtJjBJJ3RwblXa6FOjUCycaH3iOvVhYjheceXKcffLEj1JI/tRnbQH866Pvvzz7TrTwIiC8NPQE4Iq3+zniNa/3cw3gL7hCVnmoWLgeAAAAAElFTkSuQmCC" />
 <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
 <meta name="description" content="EatMyDay. Take a photo of your meal to get a calorie guess. Add it to your day." />
@@ -1258,6 +1258,61 @@
   .price-card.is-locked-other{opacity:.45}
   .trial-badge.hidden + .pricing-grid{margin-top:0}
 
+
+  /* ---------- streak, weekly report, usual meals, barcode ---------- */
+  .today-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:30px}
+  .streak-pill{display:inline-flex;align-items:center;gap:6px;background:#FFF7E6;border:1px solid #F0D9A8;color:#92400E;border-radius:999px;padding:5px 12px 5px 9px;font-size:14px;font-weight:800;white-space:nowrap}
+  .streak-pill svg{width:16px;height:16px;fill:#F5A300;stroke:#B45309;stroke-width:1.4;stroke-linejoin:round}
+  .weekly-report{position:relative;background:#111111;border:1px solid #111111;color:#FFFFFF;border-radius:18px;padding:20px;margin-top:14px}
+  .weekly-report .wr-label{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:#FBBF24;text-transform:uppercase}
+  .weekly-report h2{font-size:23px;font-weight:800;line-height:1.2;margin-top:6px;padding-right:36px}
+  .weekly-report .wr-sub{font-size:16px;color:#D4D4D4;margin-top:6px;line-height:1.45}
+  .wr-dismiss{position:absolute;top:10px;right:10px;width:40px;height:44px;min-height:44px;border:none;background:transparent;color:#A3A3A3;font-size:24px;font-weight:600;line-height:1;padding:0;cursor:pointer}
+  .wr-dismiss:active{color:#FFFFFF}
+  .wr-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:16px}
+  .wr-stat .wr-val{font-size:27px;font-weight:800;line-height:1.1;white-space:nowrap}
+  .wr-stat .wr-val small{font-size:15px;font-weight:700;color:#A3A3A3}
+  .wr-stat .wr-name{font-size:13.5px;font-weight:700;color:#A3A3A3;margin-top:3px;line-height:1.35}
+  .weekly-report .btn-stack{margin-top:18px}
+  .weekly-report .big-btn{background:#FFFFFF;color:#111111;border-color:#FFFFFF;border-radius:16px;min-height:56px;font-size:18px}
+  .weekly-report .ghost-btn{color:#FFFFFF;border-color:#525252;border-radius:16px;min-height:56px;font-size:18px}
+  .weekly-report .ghost-btn:disabled{opacity:.55}
+  .wr-copy{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:48px;padding:10px 18px;border:1.5px solid #525252;border-radius:14px;background:transparent;color:#FFFFFF;font-size:16px;font-weight:800;cursor:pointer}
+  .wr-copy svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .usuals-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 4px}
+  .usuals-head h2{font-size:24px;font-weight:800}
+  .usuals-edit{background:none;border:none;color:#6B6B6B;font-size:16px;font-weight:800;padding:8px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+  .usuals-hint{font-size:15px;color:#8A8A8A;margin-bottom:12px}
+  .usuals-chips{display:flex;flex-wrap:wrap;gap:10px}
+  .usual-chip-wrap{position:relative;max-width:100%}
+  .usual-chip{display:flex;align-items:center;gap:10px;max-width:100%;min-height:58px;padding:9px 16px 9px 13px;background:#FFFFFF;border:1px solid #E7E7E7;border-radius:16px;color:#111111;text-align:left;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.04)}
+  .usual-chip:active{transform:scale(.98)}
+  .usual-chip .uc-star{width:20px;height:20px;flex:0 0 20px;fill:#F5A300;stroke:#B45309;stroke-width:1.4;stroke-linejoin:round}
+  .usual-chip .uc-clock{width:20px;height:20px;flex:0 0 20px;stroke:#A3A3A3;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .usual-chip .uc-text{min-width:0}
+  .usual-chip .uc-name{display:block;font-size:16.5px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+  .usual-chip .uc-sub{display:block;font-size:13.5px;font-weight:600;color:#8A8A8A;margin-top:1px;white-space:nowrap}
+  .usual-chip-remove{position:absolute;top:-7px;right:-7px;width:26px;height:26px;min-height:26px;border-radius:50%;border:2px solid #FFFFFF;background:#111111;color:#FFFFFF;font-size:15px;font-weight:700;line-height:1;padding:0;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:1}
+  .usuals-chips.is-managing .usual-chip-remove{display:flex}
+  .usuals-chips.is-managing .usual-chip{border-color:#D4D4D4}
+  .meal-row .meal-card{padding-right:92px}
+  .meal-star{position:absolute;right:44px;top:50%;transform:translateY(-50%);width:40px;height:44px;min-height:44px;border:none;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .meal-star svg{width:23px;height:23px;fill:none;stroke:#C9C9C9;stroke-width:1.8;stroke-linejoin:round}
+  .meal-star.is-usual svg{fill:#F5A300;stroke:#B45309}
+  .toast-action{background:none;border:none;color:#FBBF24;font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:4px 2px 4px 12px;cursor:pointer;min-height:32px}
+  .barcode-product{margin-top:16px;background:#FAFAF9;border:1px solid #E7E7E7;border-radius:14px;padding:14px 16px}
+  .barcode-product .bp-name{font-size:20px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+  .barcode-product .bp-brand{font-size:15px;font-weight:600;color:#6B6B6B;margin-top:2px;overflow-wrap:anywhere}
+  .barcode-product .bp-source{font-size:14px;color:#8A8A8A;margin-top:8px;line-height:1.4}
+  .amount-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .amount-grid.one{grid-template-columns:1fr}
+  .code-row{display:flex;gap:10px}
+  .code-row .text-input{flex:1;min-width:0}
+  .code-row .mini-btn{flex:0 0 auto;min-height:56px;padding:10px 20px;border-radius:14px}
+  @media (prefers-reduced-motion: reduce){
+    .usual-chip:active{transform:none}
+  }
+
   /* ============================================================
      BIGGER SCREENS: tablet, laptop, desktop and TV.
      Everything below lives inside min-width queries, so the
@@ -1292,7 +1347,7 @@
     .nutri-box{padding:16px 8px}
     .today-actions{gap:14px}
     .today-action{min-height:118px;font-size:18px}
-    .meal-card{padding:14px 56px 14px 14px}
+    .meal-card{padding:14px 92px 14px 14px}
     .meal-card img,.meal-thumb-empty{width:64px;height:64px;flex-basis:64px}
 
     /* Add a meal: choices two across, wider number grids */
@@ -1300,7 +1355,9 @@
     .add-choice{min-height:92px;padding:18px}
     .photo-preview img{max-height:440px}
     .nutri-edit-grid{grid-template-columns:repeat(3,1fr);gap:14px}
-    #qrStartWrap .btn-stack{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    #qrStartWrap .btn-stack,#barcodeStartWrap .btn-stack{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .add-choice-manual{grid-column:1/-1}
+    .wr-stats{grid-template-columns:repeat(4,1fr)}
 
     /* Progress: log weight and weekly average side by side */
     #page-progress.active{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:start}
@@ -1384,14 +1441,19 @@
     /* Today: calories and macros on the left, add-meal buttons
        and today's food on the right. */
     #page-today.active{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:30px;align-items:start}
-    #page-today .date-line,#page-today .page-title,#page-today .week-strip{grid-column:1/-1}
-    #page-today .remaining-card{grid-column:1;grid-row:4}
-    #page-today .today-actions{grid-column:2;grid-row:4;margin-top:14px}
-    #page-today .macros-card{grid-column:1;grid-row:5/span 3;margin-top:22px}
-    #page-today .meals-head{grid-column:2;grid-row:5;margin:22px 0 12px}
-    #todayMeals{grid-column:2;grid-row:6}
-    #todayMealsNote{grid-column:2;grid-row:7}
-    #pastDayBar{grid-column:1;grid-row:8}
+    #page-today .today-top,#page-today .page-title,#page-today .week-strip,#weeklyReport{grid-column:1/-1}
+    #weeklyReport{grid-row:4}
+    #page-today .remaining-card{grid-column:1;grid-row:5}
+    #page-today .today-actions{grid-column:2;grid-row:5;margin-top:14px}
+    #page-today .macros-card{grid-column:1;grid-row:6/span 4;margin-top:22px}
+    #usualsSection{grid-column:2;grid-row:6}
+    #page-today .meals-head{grid-column:2;grid-row:7;margin:22px 0 12px}
+    #todayMeals{grid-column:2;grid-row:8}
+    #todayMealsNote{grid-column:2;grid-row:9}
+    #page-today.no-usuals .meals-head{grid-row:6}
+    #page-today.no-usuals #todayMeals{grid-row:7}
+    #page-today.no-usuals #todayMealsNote{grid-row:8}
+    #pastDayBar{grid-column:1;grid-row:10}
     .remaining-ring{width:190px;height:190px;flex-basis:190px}
     .today-action{min-height:128px}
 
@@ -1572,10 +1634,10 @@
       <p class="legal-lead">These are the rules for using EatMyDay. They are written in plain words on purpose. If you use the app, you agree to them.</p>
 
       <h2>What EatMyDay does</h2>
-      <p>EatMyDay helps you keep track of what you eat. You can snap a photo of a meal, scan a QR code, or type a meal in yourself. The app then shows calories and protein, carbs and fat for your day, and a daily calorie target worked out from your answers when you set up.</p>
+      <p>EatMyDay helps you keep track of what you eat. You can snap a photo of a meal, scan a barcode or QR code, save your usual meals for one-tap adding, or type a meal in yourself. The app then shows calories and protein, carbs and fat for your day, and a daily calorie target worked out from your answers when you set up.</p>
 
       <h2>The numbers are estimates</h2>
-      <p>Calorie and macro numbers in EatMyDay are <strong>estimates, and they can be wrong</strong>. A photo cannot see everything on the plate. QR codes and typed-in meals depend on the information behind them. Portions vary, recipes vary, and labels are not always exact.</p>
+      <p>Calorie and macro numbers in EatMyDay are <strong>estimates, and they can be wrong</strong>. A photo cannot see everything on the plate. Barcode numbers come from a product database and can be out of date or wrong for your packet. QR codes and typed-in meals depend on the information behind them. Portions vary, recipes vary, and labels are not always exact.</p>
       <p>When the exact number matters, check the label on the food. EatMyDay is not medical advice and does not replace a doctor or a dietitian. Talk to a doctor before making big changes to how you eat, and never use the app to eat dangerously little.</p>
 
       <h2>Your account</h2>
@@ -1587,10 +1649,10 @@
       </ul>
 
       <h2>The free plan</h2>
-      <p>The free account is yours to keep. On Free you get the Today and Profile pages, <strong>1 saved photo meal a day</strong>, and as many typed-in meals and QR scans as you want. Progress, History and looking back at past days are Pro features.</p>
+      <p>The free account is yours to keep. On Free you get the Today and Profile pages, <strong>1 saved photo meal a day</strong>, and as many typed-in meals, barcode scans and QR scans as you want. Your usual meals, your streak and a short weekly report preview are free too. Progress, History, looking back at past days and the full weekly report are Pro features.</p>
 
       <h2>Pro and the free trial</h2>
-      <p>Pro costs <strong>$4.99 a month</strong> or <strong>$24.99 a year</strong>. There is a <strong>7 day free trial</strong>, once per account and once per device.</p>
+      <p>Pro adds photo meals with no daily limit, the Progress and History pages, and the full weekly report. Pro costs <strong>$4.99 a month</strong> or <strong>$24.99 a year</strong>. There is a <strong>7 day free trial</strong>, once per account and once per device.</p>
       <div class="legal-note"><p>Payments are not switched on yet. Right now, Buy Pro and the free trial are test unlocks: no money is taken and no card is asked for.</p></div>
       <p>When paid Pro starts, the price will always be shown before you buy. A paid plan renews on its own until you cancel. Cancelling stops the next payment, and Pro stays on until the end of the time you already paid for. You can unsubscribe inside the app, on the Pro page.</p>
 
@@ -1650,7 +1712,8 @@
       <p>When you snap a meal, the photo is checked <strong>in your browser, on your device</strong>, to guess the food and the portion size. The photo itself is not sent to us and is not saved to your account. Only the meal numbers you choose to save are kept. The one exception is a profile picture: if you add one, that picture is saved to your account so it shows on every device.</p>
 
       <h2>Where your data lives</h2>
-      <p>Your account and saved data live in your cloud account with <strong>Supabase</strong>, so logging in on another phone or computer brings everything back. The app itself is hosted on <strong>GitHub Pages</strong>. <strong>Google</strong> is involved only if you use Sign in with Google. These services process your data only to run EatMyDay.</p>
+      <p>Your account and saved data live in your cloud account with <strong>Supabase</strong>, so logging in on another phone or computer brings everything back. When you scan a barcode, only the barcode number is sent to <strong>Open Food Facts</strong>, a public product database, to look the product up. No account details go with it.</p>
+      <p>The app itself is hosted on <strong>GitHub Pages</strong>. <strong>Google</strong> is involved only if you use Sign in with Google. These services process your data only to run EatMyDay.</p>
 
       <h2>On your device</h2>
       <p>The app saves small bits of information in your browser: your login (so Remember me works), your settings, a copy of your data so the app still opens offline, and a marker that the free trial was used on this device. These are not used for ads or tracking you around the web. Clearing your browser data removes them and logs you out.</p>
@@ -1859,9 +1922,28 @@
 
     <!-- ===== TODAY ===== -->
     <section class="page" id="page-today" aria-label="Today">
-      <p class="date-line" id="todayDate"></p>
+      <div class="today-top">
+        <p class="date-line" id="todayDate"></p>
+        <p class="streak-pill hidden" id="streakPill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3-1.5 4.5-2.8 6C8 10.4 7 11.8 7 13.5a5 5 0 0 0 10 0c0-1.5-.7-2.8-1.6-4-.3 1-1 1.8-2 2.3.4-2.8-.3-6-1.4-8.8z"></path></svg><span id="streakText"></span></p>
+      </div>
       <h1 class="page-title" id="todayTitle">Today</h1>
       <div class="week-strip" id="weekStrip" role="group" aria-label="Pick a day"></div>
+
+      <!-- Weekly report: shows once a week (Monday, or the first open
+           of a new week) until it is closed. Free sees a short version;
+           the full report is Pro. Filled in by renderWeeklyReport(). -->
+      <div class="weekly-report hidden" id="weeklyReport">
+        <button type="button" class="wr-dismiss" id="weeklyDismissBtn" aria-label="Close the weekly report">&times;</button>
+        <p class="wr-label">Your week</p>
+        <h2 id="weeklyTitle">Last week</h2>
+        <p class="wr-sub" id="weeklySub"></p>
+        <div class="wr-stats" id="weeklyStats"></div>
+        <div class="btn-stack hidden" id="weeklyUpgrade">
+          <button type="button" class="big-btn buy-pro-btn" id="weeklyBuyProBtn">Buy Pro</button>
+          <button type="button" class="ghost-btn trial-btn" id="weeklyTrialBtn">Start 7 day free trial</button>
+        </div>
+        <button type="button" class="wr-copy hidden" id="weeklyCopyBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>Copy my report</button>
+      </div>
 
       <div class="card remaining-card">
         <div class="remaining-side">
@@ -1897,9 +1979,9 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
           <span>Photo<br />meal<span class="today-action-sub" id="todayPhotoSub">1 free photo meal today</span></span>
         </button>
-        <button type="button" class="today-action" id="todayQrBtn">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"></path></svg>
-          <span>Scan<br />QR</span>
+        <button type="button" class="today-action" id="todayBarcodeBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M18 6v12M21 6v12" stroke-width="2.4"></path></svg>
+          <span>Scan<br />barcode</span>
         </button>
         <button type="button" class="today-action" id="todayManualBtn">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
@@ -1907,22 +1989,28 @@
         </button>
       </div>
 
+      <div id="usualsSection" class="hidden">
+        <div class="usuals-head"><h2>Your usuals</h2><button type="button" class="usuals-edit" id="usualsEditBtn">Edit</button></div>
+        <p class="usuals-hint" id="usualsHint">Tap one to add it to today. Star a meal below to keep it here.</p>
+        <div class="usuals-chips" id="usualsChips"></div>
+      </div>
+
       <div class="meals-head"><h2 id="mealsTitle">Today's food</h2><span class="meals-count" id="mealsCount">0 today</span></div>
       <div id="todayMeals"></div>
-      <p class="small-note" id="todayMealsNote" style="margin-top:14px; text-align:center;">Tap a meal to fix its numbers. Tap × to delete it.<br />Tomorrow starts at 0 again.</p>
+      <p class="small-note" id="todayMealsNote" style="margin-top:14px; text-align:center;">Tap a meal to fix its numbers. Tap the star to save it as a usual. Tap × to delete it.<br />Tomorrow starts at 0 again.</p>
     </section>
 
     <!-- ===== ADD MEAL ===== -->
     <section class="page" id="page-add" aria-label="Add a meal">
       <button type="button" class="back-to-today" id="backToTodayBtn">&larr; Back to Today</button>
       <h1 class="page-title" id="addTitle">Add a meal</h1>
-      <p class="page-sub" id="addSub">Take a photo of your food. Or pick one from your gallery. We guess what it is, how big the portion is, and how many calories it has. Check the guess before you save it.</p>
+      <p class="page-sub" id="addSub">Take a photo of your food and we guess the calories. Or scan a barcode for the label numbers. Check everything before you save it.</p>
 
       <div style="margin-top:22px;">
-        <p class="photo-allowance" id="photoAllowanceNote">You get 1 free photo meal today. Typing a meal in yourself is free. QR codes are free too.</p>
+        <p class="photo-allowance" id="photoAllowanceNote">You get 1 free photo meal today. Typing a meal in yourself is free. Barcode and QR scans are free too.</p>
         <div id="photoLockedCard" class="card locked-inline hidden">
           <h2>Free photo meal used today</h2>
-          <p>That was your free photo meal for today. You can still type meals in. QR codes still work. Pro removes the photo limit and opens Progress and History.</p>
+          <p>That was your free photo meal for today. You can still type meals in. Barcode and QR scans still work. Pro removes the photo limit and opens Progress, History and the full weekly report.</p>
           <div class="btn-stack">
             <button type="button" class="big-btn buy-pro-btn" id="photoBuyProBtn">Buy Pro</button>
             <button type="button" class="ghost-btn trial-btn" id="photoTrialBtn">Start 7 day free trial</button>
@@ -1939,11 +2027,15 @@
             <span><span class="ac-title">Choose from gallery</span><span class="ac-sub">Pick a food photo you already took</span></span>
             <input type="file" id="galleryInput" class="picker-input" accept="image/*" aria-label="Choose a photo of your meal from your gallery" />
           </label>
+          <button type="button" class="add-choice" id="barcodeBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M18 6v12M21 6v12" stroke-width="2.4"></path></svg>
+            <span><span class="ac-title">Scan barcode</span><span class="ac-sub">For packets, tins and bottles</span></span>
+          </button>
           <button type="button" class="add-choice" id="qrBtn">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"></path></svg>
             <span><span class="ac-title">Scan QR code</span><span class="ac-sub">For packets with a QR code</span></span>
           </button>
-          <button type="button" class="add-choice" id="addManualBtn" aria-expanded="false" aria-controls="manualMealForm">
+          <button type="button" class="add-choice add-choice-manual" id="addManualBtn" aria-expanded="false" aria-controls="manualMealForm">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             <span><span class="ac-title">Add meal manually</span><span class="ac-sub">Type the name and numbers yourself</span></span>
           </button>
@@ -2025,6 +2117,75 @@
              gallery inputs have no capture attribute, so the photo picker
              opens. Each input sits inside its label, filling it, so the
              tap itself opens the native picker (see .picker-input). -->
+
+
+        <!-- Barcode scan panel. Free and unlimited, like QR: it never
+             uses the free photo meal. The code is looked up in the
+             Open Food Facts product database; numbers stay editable. -->
+        <div id="barcodePanel" class="card qr-panel hidden">
+          <h2>Scan the barcode</h2>
+          <p class="small-note">Take a close photo of the barcode on the packet. We look the product up and fill in the numbers. Then tell us how much you ate.</p>
+
+          <div id="barcodeStartWrap">
+            <div class="btn-stack" style="margin-top:14px;">
+              <label class="big-btn" for="barcodeCameraInput">Scan with camera<input type="file" id="barcodeCameraInput" class="picker-input" accept="image/*" capture="environment" aria-label="Take a photo of the barcode on the food packet" /></label>
+              <label class="ghost-btn" for="barcodeGalleryInput">Choose a barcode photo<input type="file" id="barcodeGalleryInput" class="picker-input" accept="image/*" aria-label="Choose a picture of a barcode from your gallery" /></label>
+              <button type="button" class="ghost-btn" id="barcodeTypeBtn">Type the barcode numbers</button>
+              <button type="button" class="ghost-btn" id="barcodeCloseBtn">Close</button>
+            </div>
+            <div id="barcodeCodeWrap" class="hidden" style="margin-top:16px;">
+              <label class="field-label" for="barcodeCodeInput">Barcode numbers</label>
+              <div class="code-row">
+                <input class="text-input" id="barcodeCodeInput" type="text" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="For example: 3017620422003" />
+                <button type="button" class="mini-btn solid" id="barcodeLookupBtn">Look it up</button>
+              </div>
+              <p class="field-help">They are printed under the barcode lines.</p>
+            </div>
+          </div>
+
+          <p class="small-note hidden" id="barcodeLoading" style="margin-top:14px;font-weight:700;" aria-live="polite">Looking it up&hellip;</p>
+          <p class="error-text hidden" id="barcodeError" role="alert"></p>
+
+          <div id="barcodeResult" class="hidden">
+            <div class="barcode-product" id="barcodeProductBox">
+              <p class="bp-name" id="barcodeProductName"></p>
+              <p class="bp-brand hidden" id="barcodeProductBrand"></p>
+              <p class="bp-source" id="barcodeSourceNote">Numbers from the product label database. Check the packet.</p>
+            </div>
+            <p class="small-note" id="barcodeResultNote" style="margin-top:14px;"></p>
+
+            <div class="form-block" style="margin-top:18px;">
+              <label class="field-label" for="barcodeName">Food name</label>
+              <input class="text-input" id="barcodeName" type="text" autocomplete="off" maxlength="120" placeholder="For example: Nutella" />
+            </div>
+
+            <div class="amount-grid" id="barcodeAmountGrid">
+              <div>
+                <label class="field-label" for="barcodeGrams">How many grams?</label>
+                <input class="text-input grams-input" id="barcodeGrams" type="number" inputmode="decimal" min="1" max="5000" placeholder="For example: 150" autocomplete="off" />
+              </div>
+              <div id="barcodeServingsWrap">
+                <label class="field-label" for="barcodeServings" id="barcodeServingsLabel">Or how many servings?</label>
+                <input class="text-input grams-input" id="barcodeServings" type="number" inputmode="decimal" min="0" max="100" step="0.5" placeholder="1" autocomplete="off" />
+              </div>
+            </div>
+            <p class="field-help" id="barcodeAmountHelp">Check the packet if you can. Guessing is fine too. A slice of bread is about 40g. An apple is about 180g.</p>
+
+            <span class="field-label" style="margin-top:18px;">Nutrition per 100g <span style="font-weight:500; color:var(--ink-soft);">(from the database or the label)</span></span>
+            <div class="nutri-edit-grid" style="margin-top:8px;">
+              <div><label for="bKcal">Calories per 100g *</label><input class="text-input" id="bKcal" type="number" inputmode="decimal" min="0" placeholder="e.g. 250" max="1000" /></div>
+              <div><label for="bProtein">Protein per 100g (g)</label><input class="text-input" id="bProtein" type="number" inputmode="decimal" min="0" max="100" /></div>
+              <div><label for="bCarbs">Carbs per 100g (g)</label><input class="text-input" id="bCarbs" type="number" inputmode="decimal" min="0" max="100" /></div>
+              <div><label for="bFat">Fat per 100g (g)</label><input class="text-input" id="bFat" type="number" inputmode="decimal" min="0" max="100" /></div>
+              <div><label for="bFiber">Fibre per 100g (g)</label><input class="text-input" id="bFiber" type="number" inputmode="decimal" min="0" max="100" /></div>
+              <div><label for="bSugar">Sugar per 100g (g)</label><input class="text-input" id="bSugar" type="number" inputmode="decimal" min="0" max="100" /></div>
+              <div><label for="bSodium">Sodium per 100g (mg)</label><input class="text-input" id="bSodium" type="number" inputmode="decimal" min="0" max="40000" /></div>
+            </div>
+            <div class="btn-stack">
+              <button type="button" class="big-btn" id="barcodeCalcBtn">Work out the calories</button>
+            </div>
+          </div>
+        </div>
 
         <!-- QR scan panel -->
         <div id="qrPanel" class="card qr-panel hidden">
@@ -2121,11 +2282,12 @@
         </div>
       </div>
       <div class="btn-stack">
+        <button type="button" class="ghost-btn hidden" id="usualToggleBtn" aria-pressed="false">Save as a usual</button>
         <button type="button" class="big-btn" id="saveMealBtn" disabled>Save this meal</button>
         <button type="button" class="ghost-btn hidden" id="deleteMealBtn">Delete this meal</button>
         <button type="button" class="ghost-btn hidden" id="cancelEditBtn">Cancel</button>
       </div>
-      <p class="field-help" id="saveHint" style="text-align:center;">Add a photo first. Or scan a QR code. Or type the name and numbers yourself. Then Save will work.</p>
+      <p class="field-help" id="saveHint" style="text-align:center;">Add a photo first. Or scan a barcode or QR code. Or type the name and numbers yourself. Then Save will work.</p>
       </div>
     </section>
 
@@ -2197,7 +2359,7 @@
           <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
         </div>
         <h2 id="lockedHeading">Progress is in Pro</h2>
-        <p id="lockedText">Pro shows your last 7 days. You also get your weekly average and your weight.</p>
+        <p id="lockedText">Pro shows your last 7 days. You also get your weekly average, your weight and the full weekly report.</p>
         <p>Your meals are still saved. Today is still free. Paying only opens this page.</p>
         <div class="btn-stack">
           <button type="button" class="big-btn buy-pro-btn" id="lockedBuyProBtn">Buy Pro</button>
@@ -2296,10 +2458,10 @@
     <!-- ===== PRO ===== -->
     <section class="page" id="page-pro" aria-label="Pro">
       <h1 class="page-title">Pro</h1>
-      <p class="page-sub">Photo meals with no daily limit. Progress and History open too.</p>
+      <p class="page-sub">Photo meals with no daily limit. Progress, History and the full weekly report open too.</p>
 
       <p class="pro-notice hidden" id="proNotice" role="status"></p>
-      <div class="pro-banner" id="proBanner">Free plan. 1 photo meal a day. Pro opens Progress and History too.</div>
+      <div class="pro-banner" id="proBanner">Free plan. 1 photo meal a day. Pro opens Progress, History and the full weekly report.</div>
 
       <div class="card pro-pricing" style="margin-top:16px;padding:22px 20px;">
         <span class="trial-badge" id="trialBadge">7 DAYS FREE</span>
@@ -2332,6 +2494,7 @@
         <li><span class="tick">✓</span><span>Photo meals, as many as you want</span></li>
         <li><span class="tick">✓</span><span>Progress page, with your weight</span></li>
         <li><span class="tick">✓</span><span>History page, with past meals</span></li>
+        <li><span class="tick">✓</span><span>Full weekly report every Monday</span></li>
         <li><span class="tick">✓</span><span>Everything in Free</span></li>
       </ul></div>
 
@@ -2341,7 +2504,9 @@
         <li><span class="tick">✓</span><span>Today and Profile pages</span></li>
         <li><span class="tick">✓</span><span>1 photo meal a day</span></li>
         <li><span class="tick">✓</span><span>Type in as many meals as you want</span></li>
-        <li><span class="tick">✓</span><span>Scan as many QR codes as you want</span></li>
+        <li><span class="tick">✓</span><span>Scan barcodes and QR codes, no limit</span></li>
+        <li><span class="tick">✓</span><span>Your usual meals, one tap to add</span></li>
+        <li><span class="tick">✓</span><span>Weekly report preview and your streak</span></li>
         <li><span class="tick">✓</span><span>Calorie target</span></li>
       </ul></div>
 
@@ -2350,9 +2515,9 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
           <span>Photo meal</span>
         </button>
-        <button type="button" class="today-action" id="proQrBtn" style="min-height:72px;">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"></path></svg>
-          <span>Scan QR</span>
+        <button type="button" class="today-action" id="proBarcodeBtn" style="min-height:72px;">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M18 6v12M21 6v12" stroke-width="2.4"></path></svg>
+          <span>Scan barcode</span>
         </button>
       </div>
     </section>
@@ -2531,7 +2696,7 @@
   </div>
 </div>
 
-<div id="toast" class="toast hidden" role="status"></div>
+<div id="toast" class="toast hidden" role="status"><span id="toastText"></span><button type="button" class="toast-action hidden" id="toastAction"></button></div>
 
 <!-- QR decoding for browsers without a built-in barcode scanner. If this
      cannot load, the app still offers typing the label numbers by hand. -->
@@ -3948,7 +4113,7 @@
      Each account owns its own data (profile, target, meals, weights, Pro
      flag). `state` always points at the logged-in account's data, so every
      screen below works per account without knowing about accounts. */
-  function blankData(){ return { profile: null, target: 0, meals: [], weights: [], pro: false, proTrialEndsAt: null, proTrialUsed: false, billing: "monthly", setupDraft: null, photoMealUsage: { date: null, count: 0 }, passwordPromptSeen: false, hasPassword: false }; }
+  function blankData(){ return { profile: null, target: 0, meals: [], weights: [], usuals: [], dismissedUsuals: [], weeklyReportSeen: null, pro: false, proTrialEndsAt: null, proTrialUsed: false, billing: "monthly", setupDraft: null, photoMealUsage: { date: null, count: 0 }, passwordPromptSeen: false, hasPassword: false }; }
   var state = blankData();
   var setupSel = { gender: null, units: null, activity: null, goal: null };
   var pendingTarget = 0;
@@ -3956,7 +4121,7 @@
   var qrScannedName = null;  /* food name found inside a scanned code, if any */
   var portion = 1;
   var recognition = null;    /* {items, confidence, alternatives, countKnown} */
-  var estimateSource = null; /* photo, manual, qr, or saved */
+  var estimateSource = null; /* photo, manual, qr, barcode, usual, or saved */
   var recognitionToken = 0;  /* ignores results for a photo already replaced */
   var recognitionModelsPromise = null;
   var clipSessionPromise = null;
@@ -4492,7 +4657,7 @@
     accountsStore.accounts.forEach(function(a){
       if (a.cloud || !a.data) return;
       var d = normalizeData(a.data);
-      if (!(d.profile || d.target > 0 || d.meals.length || d.weights.length || d.pro || d.setupDraft)) return;
+      if (!(d.profile || d.target > 0 || d.meals.length || d.weights.length || d.usuals.length || d.pro || d.setupDraft)) return;
       if (!best || a.id === accountsStore.sessionId) best = a;
     });
     return best ? { data: normalizeData(JSON.parse(JSON.stringify(best.data))), localId: best.id } : null;
@@ -4714,8 +4879,28 @@
       addedIngredients: cleanTextList(m.addedIngredients, 40, 60),
       portion: (m.portion != null && isFinite(Number(m.portion)))
         ? Math.round(Math.min(1.4, Math.max(0.08, Number(m.portion))) * 1000) / 1000 : null,
-      source: ["photo","manual","qr","saved"].indexOf(m.source) >= 0 ? m.source : "manual",
+      source: ["photo","manual","qr","barcode","usual","saved"].indexOf(m.source) >= 0 ? m.source : "manual",
       photo: safePhotoUrl(m.photo)
+    };
+  }
+  /* A usual meal is a saved meal template (no date, no photo), kept
+     in the account data so it syncs like everything else. Same
+     untrusted-data rules as meals: capped text, clamped numbers. */
+  function cleanUsual(u){
+    if (!u || typeof u !== "object") return null;
+    var name = cleanText(u.name, 120);
+    if (!name) return null;
+    return {
+      id: cleanText(u.id, 64) || ("u" + Math.random().toString(36).slice(2)),
+      name: name,
+      type: ["Breakfast","Lunch","Dinner","Snack"].indexOf(u.type) >= 0 ? u.type : "",
+      kcal: cleanNum(u.kcal, 0, 20000), protein: cleanNum(u.protein, 0, 2000),
+      carbs: cleanNum(u.carbs, 0, 2000), fat: cleanNum(u.fat, 0, 2000),
+      fiber: cleanNum(u.fiber, 0, 500), sugar: cleanNum(u.sugar, 0, 2000),
+      sodium: cleanNum(u.sodium, 0, 100000),
+      ingredients: cleanTextList(u.ingredients, 40, 60),
+      uses: cleanNum(u.uses, 0, 100000),
+      lastUsed: /^\d{4}-\d{2}-\d{2}$/.test(String(u.lastUsed || "")) ? u.lastUsed : null
     };
   }
   function cleanProfile(p){
@@ -4763,6 +4948,9 @@
           goal: ["lose","keep","gain"].indexOf(sd.goal) >= 0 ? sd.goal : null
         };
       }
+      out.usuals = Array.isArray(d.usuals) ? d.usuals.slice(0, 24).map(cleanUsual).filter(Boolean) : [];
+      out.dismissedUsuals = cleanTextList(d.dismissedUsuals, 50, 160);
+      out.weeklyReportSeen = /^\d{4}-\d{2}-\d{2}$/.test(String(d.weeklyReportSeen || "")) ? d.weeklyReportSeen : null;
       out.passwordPromptSeen = !!d.passwordPromptSeen;
       out.hasPassword = !!d.hasPassword;
       if (d.photoMealUsage && typeof d.photoMealUsage === "object"){
@@ -4800,7 +4988,7 @@
       var legacyRaw = localStorage.getItem(STORE_KEY);
       if (legacyRaw){
         var legacy = normalizeData(JSON.parse(legacyRaw));
-        if (legacy.profile || legacy.target > 0 || legacy.meals.length || legacy.weights.length || legacy.pro) legacyData = legacy;
+        if (legacy.profile || legacy.target > 0 || legacy.meals.length || legacy.weights.length || legacy.usuals.length || legacy.pro) legacyData = legacy;
       }
     } catch(e){}
     if (!cloudConfigured){
@@ -5050,8 +5238,8 @@
     note.textContent = hasPro()
       ? (state.pro ? "Pro is on. Photo meals have no daily limit." : "Free trial is on. Photo meals have no daily limit.")
       : (used
-        ? "Free photo meal used today. Typing meals in is still free. QR codes are free too."
-        : "You get 1 free photo meal today. Typing a meal in yourself is free. QR codes are free too.");
+        ? "Free photo meal used today. Typing meals in is still free. Barcode and QR scans are free too."
+        : "You get 1 free photo meal today. Typing a meal in yourself is free. Barcode and QR scans are free too.");
     note.classList.toggle("used", blocked);
     $("photoLockedCard").classList.toggle("hidden", !(blocked && !pendingPhoto) || manualFormIsOpen());
     ["photoCameraChoice", "galleryChoice"].forEach(function(id){
@@ -5065,7 +5253,7 @@
   }
   function showProUpgrade(reason){
     proUpgradeNotice = reason === "photo"
-      ? "You used your free photo meal today. Pro has no photo limit. It also opens Progress and History. Typing meals in stays free."
+      ? "You used your free photo meal today. Pro has no photo limit. It also opens Progress, History and the full weekly report. Typing meals in stays free."
       : "";
     goTo("pro");
   }
@@ -5080,7 +5268,7 @@
     $("lockedTitle").textContent = isProgress ? "Progress" : "History";
     $("lockedHeading").textContent = (isProgress ? "Progress" : "History") + " is in Pro";
     $("lockedText").textContent = isProgress
-      ? "Pro shows your last 7 days. You also get your weekly average and your weight."
+      ? "Pro shows your last 7 days. You also get your weekly average, your weight and the full weekly report."
       : "Pro shows meals from past days. You can download them as a file too.";
     /* Do not leave the person's progress/history sitting in the page
        behind the paywall; Pro renders it all again when unlocked. */
@@ -6279,12 +6467,18 @@
     });
   }
   var toastTimer = null;
-  function toast(msg){
+  var toastActionFn = null;
+  function toast(msg, actionLabel, actionFn){
     var t = $("toast");
-    t.textContent = msg;
+    $("toastText").textContent = msg;
+    var btn = $("toastAction");
+    toastActionFn = (actionLabel && actionFn) ? actionFn : null;
+    btn.textContent = actionLabel || "";
+    btn.classList.toggle("hidden", !toastActionFn);
     t.classList.remove("hidden");
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ t.classList.add("hidden"); }, 2600);
+    toastTimer = setTimeout(function(){ t.classList.add("hidden"); toastActionFn = null; },
+      toastActionFn ? 5000 : 2600);
   }
   function numVal(id){
     var v = parseFloat($(id).value);
@@ -6682,8 +6876,11 @@
     $("todayTitle").textContent = isPast ? viewDate.toLocaleDateString("en-GB", { weekday:"long" }) : "Today";
     $("macrosTitle").textContent = isPast ? "Protein, carbs and fat that day" : "Protein, carbs and fat today";
     $("mealsTitle").textContent = isPast ? "Food that day" : "Today's food";
-    /* Read-only on a past day: no photo/QR/manual choices, just a way back. */
+    /* Read-only on a past day: no photo/barcode/manual choices, just a way back. */
     $("todayActions").classList.toggle("hidden", isPast);
+    renderStreak(isPast);
+    renderWeeklyReport(isPast);
+    renderUsuals(isPast);
     $("pastDayBar").classList.toggle("hidden", !isPast);
     $("todayMealsNote").classList.toggle("hidden", isPast);
     var strip = $("weekStrip");
@@ -6751,7 +6948,7 @@
     if (!list.length){
       box.innerHTML = isPast
         ? '<div class="empty-box">Nothing logged that day. Everything stays at 0.</div>'
-        : '<div class="empty-box">No meals yet. Tap Photo meal or Add manually to start.</div>';
+        : '<div class="empty-box">No meals yet. Tap Photo meal, Scan barcode or Add manually to start.</div>';
       return;
     }
     box.innerHTML = "";
@@ -6778,6 +6975,15 @@
       if (!isPast){
         btn.setAttribute("aria-label", "Change " + m.name + ", " + fmt(m.kcal) + " calories");
         btn.addEventListener("click", function(){ startEdit(m.id, "today"); });
+        var star = document.createElement("button");
+        star.type = "button";
+        var isUsual = !!findUsualForMeal(m);
+        star.className = "meal-star" + (isUsual ? " is-usual" : "");
+        star.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"></path></svg>';
+        star.setAttribute("aria-pressed", isUsual ? "true" : "false");
+        star.setAttribute("aria-label", (isUsual ? "Remove " : "Save ") + m.name + (isUsual ? " from your usuals" : " as a usual meal"));
+        star.addEventListener("click", function(){ toggleUsualForMeal(m); });
+        row.appendChild(star);
         var del = document.createElement("button");
         del.type = "button";
         del.className = "meal-delete";
@@ -6803,9 +7009,9 @@
       setTimeout(function(){ $("addTitle").scrollIntoView({ block:"start" }); $("mealName").focus({ preventScroll:true }); }, 60);
     });
     $("todayPhotoBtn").addEventListener("click", openPhotoMeal);
-    $("todayQrBtn").addEventListener("click", function(){ resetAddForm(); goTo("add"); openQrPanel(); });
+    $("todayBarcodeBtn").addEventListener("click", function(){ resetAddForm(); goTo("add"); openBarcodePanel(); });
     $("proPhotoBtn").addEventListener("click", openPhotoMeal);
-    $("proQrBtn").addEventListener("click", function(){ resetAddForm(); goTo("add"); openQrPanel(); });
+    $("proBarcodeBtn").addEventListener("click", function(){ resetAddForm(); goTo("add"); openBarcodePanel(); });
     $("backToTodayBtn").addEventListener("click", function(){ resetAddForm(); goTo("today"); });
     $("lockedTodayBtn").addEventListener("click", function(){ goTo("today"); });
     $("backToTodayDayBtn").addEventListener("click", function(){ viewDayKey = null; renderToday(); });
@@ -6859,7 +7065,16 @@
     $("recognitionFailure").classList.add("hidden");
     $("recognitionAlternativesWrap").classList.add("hidden");
     $("addTitle").textContent = "Add a meal";
-    $("addSub").textContent = "Take a photo of your food. Or pick one from your gallery. We guess what it is, how big the portion is, and how many calories it has. Check the guess before you save it.";
+    $("addSub").textContent = "Take a photo of your food and we guess the calories. Or scan a barcode for the label numbers. Check everything before you save it.";
+    $("barcodePanel").classList.add("hidden");
+    $("barcodeResult").classList.add("hidden");
+    $("barcodeError").classList.add("hidden");
+    $("barcodeLoading").classList.add("hidden");
+    $("barcodeCodeWrap").classList.add("hidden");
+    barcodeLookupToken++;
+    barcodeServingGrams = null;
+    ["barcodeCodeInput","barcodeName","barcodeGrams","barcodeServings","bKcal","bProtein","bCarbs","bFat","bFiber","bSugar","bSodium"].forEach(function(id){ $(id).value = ""; });
+    $("usualToggleBtn").classList.add("hidden");
     $("qrPanel").classList.add("hidden");
     $("qrResult").classList.add("hidden");
     $("qrError").classList.add("hidden");
@@ -6953,6 +7168,7 @@
       ? "These are the saved numbers. Change the count and they update. Or tap a number and type your own."
       : null);
     estimateSource = recognition ? "saved" : "manual";
+    syncUsualToggleBtn();
     syncPortionBlock();
     setManualFormOpen(true); /* editing always shows the form */
     $("saveMealBtn").textContent = "Save changes";
@@ -8540,6 +8756,7 @@
     err.classList.remove("hidden");
   }
   function openQrPanel(){
+    $("barcodePanel").classList.add("hidden");
     $("qrPanel").classList.remove("hidden");
     $("qrError").classList.add("hidden");
     $("qrPanel").scrollIntoView({ block:"start" });
@@ -8838,8 +9055,9 @@
         goTo(backTo);
         return;
       }
-      if (pendingPhoto || recognition || estimateSource === "qr" ||
-          !$("qrPanel").classList.contains("hidden")){
+      if (pendingPhoto || recognition || estimateSource === "qr" || estimateSource === "barcode" ||
+          !$("qrPanel").classList.contains("hidden") ||
+          !$("barcodePanel").classList.contains("hidden")){
         resetAddForm();
       } else {
         setManualFormOpen(false);
@@ -8947,7 +9165,7 @@
       if (numVal("nKcal") <= 0){ toast("Type the calories first, then tap Save"); $("nKcal").focus(); return; }
       /* A photo meal is one saved from photo recognition. Editing a
          saved meal only counts again if a fresh photo was taken;
-         manual and QR meals never count against the free photo. */
+         manual, QR, barcode and usual meals never count against it. */
       var isPhotoMeal = estimateSource === "photo" && (!editingId || newPhotoTaken);
       if (isPhotoMeal && !canUsePhotoMeal()){
         var limitErr = $("addError");
@@ -9024,6 +9242,768 @@
       goTo(backTo2);
     });
     $("cancelEditBtn").addEventListener("click", function(){ var b = editingReturn; resetAddForm(); goTo(b); });
+  }
+
+  /* ---------------- usual meals (free) ----------------
+     Star any saved meal and it waits on Today as a one-tap chip.
+     Meals eaten often (3+ times in 45 days) surface on their own
+     with a clock instead of a star; Edit takes either kind off the
+     list. Usuals live in the account data, so they sync to the
+     cloud row and survive log out / log in like meals do. */
+  var USUALS_MAX = 24;
+  var usualsManageMode = false;
+  function usualKey(name, kcal){
+    return String(name || "").trim().toLowerCase() + "|" + Math.round(kcal || 0);
+  }
+  function findUsualForMeal(m){
+    var key = usualKey(m.name, m.kcal);
+    var found = null;
+    (state.usuals || []).forEach(function(u){
+      if (usualKey(u.name, u.kcal) === key) found = u;
+    });
+    return found;
+  }
+  function usualFromMeal(m){
+    return {
+      id: "u" + Date.now() + Math.random().toString(36).slice(2, 7),
+      name: String(m.name || "Meal").slice(0, 120),
+      type: m.type || "",
+      kcal: m.kcal || 0, protein: m.protein || 0, carbs: m.carbs || 0,
+      fat: m.fat || 0, fiber: m.fiber || 0, sugar: m.sugar || 0,
+      sodium: m.sodium || 0,
+      ingredients: Array.isArray(m.ingredients) ? m.ingredients.slice(0, 40) : [],
+      uses: 0, lastUsed: null
+    };
+  }
+  function refreshUsualUI(fromEdit){
+    renderToday();
+    if (fromEdit) syncUsualToggleBtn();
+  }
+  function toggleUsualForMeal(m, fromEdit){
+    state.usuals = state.usuals || [];
+    var existing = findUsualForMeal(m);
+    if (existing){
+      var index = state.usuals.indexOf(existing);
+      state.usuals.splice(index, 1);
+      save();
+      refreshUsualUI(fromEdit);
+      toast("Removed from your usuals", "Undo", function(){
+        state.usuals.splice(Math.min(index, state.usuals.length), 0, existing);
+        save();
+        refreshUsualUI(fromEdit);
+      });
+      return;
+    }
+    if (state.usuals.length >= USUALS_MAX){
+      toast("Your usuals are full (" + USUALS_MAX + "). Take one off first, in Edit.");
+      return;
+    }
+    state.usuals.push(usualFromMeal(m));
+    save();
+    refreshUsualUI(fromEdit);
+    toast("Saved to your usuals. One tap adds it next time.");
+  }
+  function frequentUsuals(){
+    var cutoff = addDaysKey(todayKey(), -45);
+    var starred = {};
+    (state.usuals || []).forEach(function(u){ starred[usualKey(u.name, u.kcal)] = true; });
+    var dismissed = {};
+    (state.dismissedUsuals || []).forEach(function(k){ dismissed[k] = true; });
+    var groups = {};
+    state.meals.forEach(function(m){
+      if (m.date < cutoff) return;
+      var key = usualKey(m.name, m.kcal);
+      if (starred[key] || dismissed[key]) return;
+      if (!groups[key]) groups[key] = { meal: m, count: 0 };
+      groups[key].count++;
+      if (m.date >= groups[key].meal.date) groups[key].meal = m;
+    });
+    return Object.keys(groups)
+      .map(function(k){ return groups[k]; })
+      .filter(function(g){ return g.count >= 3; })
+      .sort(function(a, b){ return b.count - a.count; });
+  }
+  function usualItems(){
+    var starred = (state.usuals || []).slice().sort(function(a, b){
+      if ((b.uses || 0) !== (a.uses || 0)) return (b.uses || 0) - (a.uses || 0);
+      return String(b.lastUsed || "") < String(a.lastUsed || "") ? -1 : 1;
+    }).map(function(u){ return { meal: u, starred: true }; });
+    var frequent = frequentUsuals().map(function(g){
+      return { meal: g.meal, starred: false, count: g.count };
+    });
+    return starred.concat(frequent).slice(0, 8);
+  }
+  function addUsualToToday(item){
+    var m = item.meal;
+    var now = new Date();
+    var hr = now.getHours();
+    var meal = {
+      id: "m" + now.getTime() + Math.random().toString(36).slice(2, 6),
+      date: todayKey(now),
+      time: now.toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit" }),
+      name: m.name,
+      type: m.type || (hr < 11 ? "Breakfast" : (hr < 15 ? "Lunch" : (hr < 21 ? "Dinner" : "Snack"))),
+      kcal: m.kcal || 0, protein: m.protein || 0, carbs: m.carbs || 0,
+      fat: m.fat || 0, fiber: m.fiber || 0, sugar: m.sugar || 0,
+      sodium: m.sodium || 0,
+      count: null,
+      ingredients: Array.isArray(m.ingredients) ? m.ingredients.slice() : [],
+      recognitionItems: [], recognitionConfidence: null,
+      removedIngredients: [], addedIngredients: [],
+      portion: null, source: "usual", photo: null
+    };
+    state.meals.push(meal);
+    if (item.starred){
+      m.uses = (m.uses || 0) + 1;
+      m.lastUsed = meal.date;
+    }
+    save();
+    renderToday();
+    toast("Added " + meal.name, "Undo", function(){
+      state.meals = state.meals.filter(function(x){ return x.id !== meal.id; });
+      save();
+      renderToday();
+    });
+  }
+  function removeUsualItem(item){
+    if (item.starred){
+      var index = state.usuals.indexOf(item.meal);
+      if (index >= 0) state.usuals.splice(index, 1);
+      save();
+      renderToday();
+      toast("Taken off your usuals", "Undo", function(){
+        state.usuals.splice(Math.min(Math.max(index, 0), state.usuals.length), 0, item.meal);
+        save();
+        renderToday();
+      });
+    } else {
+      var key = usualKey(item.meal.name, item.meal.kcal);
+      state.dismissedUsuals = state.dismissedUsuals || [];
+      if (state.dismissedUsuals.indexOf(key) === -1) state.dismissedUsuals.push(key);
+      if (state.dismissedUsuals.length > 50)
+        state.dismissedUsuals = state.dismissedUsuals.slice(-50);
+      save();
+      renderToday();
+      toast("Taken off your usuals", "Undo", function(){
+        state.dismissedUsuals = state.dismissedUsuals.filter(function(k){ return k !== key; });
+        save();
+        renderToday();
+      });
+    }
+  }
+  function renderUsuals(isPast){
+    var section = $("usualsSection");
+    var items = isPast ? [] : usualItems();
+    section.classList.toggle("hidden", !items.length);
+    $("page-today").classList.toggle("no-usuals", !items.length);
+    if (!items.length){ usualsManageMode = false; return; }
+    $("usualsEditBtn").textContent = usualsManageMode ? "Done" : "Edit";
+    $("usualsHint").textContent = usualsManageMode
+      ? "Tap the \u00D7 on a meal to take it off this list. Your saved meals stay."
+      : "Tap one to add it to today. Star a meal below to keep it here.";
+    var box = $("usualsChips");
+    box.className = "usuals-chips" + (usualsManageMode ? " is-managing" : "");
+    box.innerHTML = "";
+    items.forEach(function(item){
+      var wrap = document.createElement("span");
+      wrap.className = "usual-chip-wrap";
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "usual-chip";
+      chip.setAttribute("aria-label", usualsManageMode
+        ? "Take " + item.meal.name + " off your usuals"
+        : "Add " + item.meal.name + ", " + fmt(item.meal.kcal) + " calories, to today");
+      var icon = document.createElement("span");
+      icon.innerHTML = item.starred
+        ? '<svg class="uc-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"></path></svg>'
+        : '<svg class="uc-clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>';
+      var text = document.createElement("span");
+      text.className = "uc-text";
+      var name = document.createElement("span");
+      name.className = "uc-name";
+      name.textContent = item.meal.name;
+      var sub = document.createElement("span");
+      sub.className = "uc-sub";
+      sub.textContent = fmt(item.meal.kcal) + " cal" +
+        (item.meal.type ? " \u00B7 " + item.meal.type : "") +
+        (!item.starred && item.count ? " \u00B7 eaten " + item.count + " times" : "");
+      text.appendChild(name);
+      text.appendChild(sub);
+      chip.appendChild(icon);
+      chip.appendChild(text);
+      var longPressed = false;
+      var pressTimer = null;
+      chip.addEventListener("pointerdown", function(){
+        longPressed = false;
+        pressTimer = setTimeout(function(){
+          longPressed = true;
+          if (!usualsManageMode){ usualsManageMode = true; renderUsuals(false); }
+        }, 550);
+      });
+      ["pointerup", "pointerleave", "pointercancel"].forEach(function(ev){
+        chip.addEventListener(ev, function(){ if (pressTimer) clearTimeout(pressTimer); });
+      });
+      chip.addEventListener("contextmenu", function(ev){ ev.preventDefault(); });
+      chip.addEventListener("click", function(){
+        if (longPressed){ longPressed = false; return; }
+        if (usualsManageMode) removeUsualItem(item);
+        else addUsualToToday(item);
+      });
+      var remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "usual-chip-remove";
+      remove.textContent = "\u00D7";
+      remove.setAttribute("aria-label", "Take " + item.meal.name + " off your usuals");
+      remove.addEventListener("click", function(ev){
+        ev.stopPropagation();
+        removeUsualItem(item);
+      });
+      wrap.appendChild(chip);
+      wrap.appendChild(remove);
+      box.appendChild(wrap);
+    });
+  }
+  function syncUsualToggleBtn(){
+    var btn = $("usualToggleBtn");
+    if (!btn) return;
+    if (!editingId){ btn.classList.add("hidden"); return; }
+    var probe = { name: $("mealName").value.trim(), kcal: numVal("nKcal") };
+    var isUsual = !!findUsualForMeal(probe);
+    btn.classList.remove("hidden");
+    btn.textContent = isUsual
+      ? "\u2605 Saved as a usual \u2014 tap to remove"
+      : "\u2606 Save as a usual";
+    btn.setAttribute("aria-pressed", isUsual ? "true" : "false");
+  }
+
+  /* ---------------- gentle streak (free) ----------------
+     Days in a row with at least one meal logged. Today not logged
+     yet does not break it — the day is not over. No shame copy
+     when it ends; the pill simply goes away. */
+  function streakDays(){
+    var logged = {};
+    state.meals.forEach(function(m){ logged[m.date] = true; });
+    var key = todayKey();
+    if (!logged[key]) key = addDaysKey(key, -1);
+    var n = 0;
+    while (logged[key]){ n++; key = addDaysKey(key, -1); }
+    return n;
+  }
+  function renderStreak(isPast){
+    var n = isPast ? 0 : streakDays();
+    $("streakPill").classList.toggle("hidden", n < 2);
+    if (n >= 2) $("streakText").textContent = n + " days in a row";
+  }
+
+  /* ---------------- weekly report (preview free, full in Pro) ----------------
+     Shows on Today once a week: Monday, or the first open of a new
+     week, until closed. Averages are over the days actually logged,
+     and the card says so. Free sees days logged and average
+     calories; Pro also gets protein and its change, the best day,
+     and a copyable report. No blurred or invented numbers. */
+  function mondayKeyOf(d){
+    var date = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    var dow = (date.getDay() + 6) % 7; /* Monday = 0 */
+    date.setDate(date.getDate() - dow);
+    return todayKey(date);
+  }
+  function addDaysKey(key, n){
+    var d = new Date(key + "T12:00:00");
+    d.setDate(d.getDate() + n);
+    return todayKey(d);
+  }
+  function weekStats(mondayKey){
+    var days = [];
+    for (var i = 0; i < 7; i++){
+      var key = addDaysKey(mondayKey, i);
+      var list = mealsOn(key);
+      days.push({ key: key, list: list, totals: totals(list) });
+    }
+    var logged = days.filter(function(d){ return d.list.length > 0; });
+    var sumKcal = 0, sumProtein = 0, best = null;
+    logged.forEach(function(d){
+      sumKcal += d.totals.kcal;
+      sumProtein += d.totals.protein;
+      if (!best) best = d;
+      else if (state.target > 0){
+        if (Math.abs(d.totals.kcal - state.target) < Math.abs(best.totals.kcal - state.target)) best = d;
+      } else if (d.totals.protein > best.totals.protein) best = d;
+    });
+    return {
+      monday: mondayKey, days: days, logged: logged.length,
+      avgKcal: logged.length ? Math.round(sumKcal / logged.length) : 0,
+      avgProtein: logged.length ? Math.round(sumProtein / logged.length) : 0,
+      best: best
+    };
+  }
+  var weeklyReportText = "";
+  function renderWeeklyReport(isPast){
+    var card = $("weeklyReport");
+    var thisMonday = mondayKeyOf(new Date());
+    var last = weekStats(addDaysKey(thisMonday, -7));
+    var hadHistory = state.meals.some(function(m){ return m.date < thisMonday; });
+    var due = !isPast && state.weeklyReportSeen !== thisMonday &&
+      (last.logged > 0 || hadHistory);
+    card.classList.toggle("hidden", !due);
+    if (!due) return;
+    var start = new Date(last.monday + "T12:00:00");
+    var end = new Date(addDaysKey(last.monday, 6) + "T12:00:00");
+    var range = start.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) +
+      " \u2013 " + end.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+    var stats = $("weeklyStats");
+    var upgrade = $("weeklyUpgrade");
+    var copyBtn = $("weeklyCopyBtn");
+    stats.innerHTML = "";
+    weeklyReportText = "";
+    if (!last.logged){
+      $("weeklyTitle").textContent = "Your first weekly report is coming";
+      $("weeklySub").textContent =
+        "Log a few days and your first report lands Monday. No pressure \u2014 one meal at a time.";
+      upgrade.classList.add("hidden");
+      copyBtn.classList.add("hidden");
+      return;
+    }
+    $("weeklyTitle").textContent = "Last week";
+    function stat(value, unit, name){
+      return '<div class="wr-stat"><div class="wr-val">' + value +
+        (unit ? ' <small>' + unit + "</small>" : "") +
+        '</div><div class="wr-name">' + name + "</div></div>";
+    }
+    if (!hasPro()){
+      $("weeklySub").textContent = range + ". Averages are over the days you logged.";
+      stats.innerHTML =
+        stat(last.logged + " of 7", "", "Days logged") +
+        stat(fmt(last.avgKcal), "cal", "Average a day");
+      upgrade.classList.remove("hidden");
+      copyBtn.classList.add("hidden");
+      renderUpgradeButtons();
+      return;
+    }
+    var prev = weekStats(addDaysKey(thisMonday, -14));
+    var proteinNote = "a day";
+    var proteinChange = "";
+    if (prev.logged > 0 && prev.avgProtein > 0){
+      var pct = Math.round((last.avgProtein - prev.avgProtein) / prev.avgProtein * 100);
+      pct = Math.max(-999, Math.min(999, pct));
+      proteinChange = pct > 0 ? "up " + pct + "% on the week before"
+        : (pct < 0 ? "down " + (-pct) + "% on the week before"
+        : "the same as the week before");
+      proteinNote = proteinChange;
+    }
+    var bestDay = last.best
+      ? new Date(last.best.key + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short" })
+      : "\u2014";
+    var bestFull = last.best
+      ? new Date(last.best.key + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long" })
+      : "";
+    var summary;
+    if (state.target > 0 && Math.abs(last.avgKcal - state.target) <= state.target * 0.1)
+      summary = "Right around your goal. Nice and steady.";
+    else if (state.target > 0 && last.avgKcal < state.target)
+      summary = "Under your goal on average.";
+    else if (state.target > 0)
+      summary = "Over your goal on average. One week is just one week.";
+    else
+      summary = "Here is how the week went.";
+    $("weeklySub").textContent = range + ". " + summary +
+      " Averages are over the " + last.logged + (last.logged === 1 ? " day" : " days") + " you logged.";
+    stats.innerHTML =
+      stat(fmt(last.avgKcal), "cal", state.target > 0
+        ? "Average a day \u00B7 goal " + fmt(state.target)
+        : "Average a day") +
+      stat(fmt(last.avgProtein) + "g", "", "Protein " + proteinNote) +
+      stat(last.logged + " of 7", "", "Days logged") +
+      stat(bestDay, "", last.best
+        ? "Best day \u00B7 " + fmt(last.best.totals.kcal) + " cal, closest to your goal"
+        : "Best day");
+    upgrade.classList.add("hidden");
+    copyBtn.classList.remove("hidden");
+    var streak = streakDays();
+    weeklyReportText = [
+      "My EatMyDay week (" + range + ")",
+      "Average: " + fmt(last.avgKcal) + " calories a day" +
+        (state.target > 0 ? " (goal " + fmt(state.target) + ")" : ""),
+      "Protein: " + fmt(last.avgProtein) + "g a day" +
+        (proteinChange ? ", " + proteinChange : ""),
+      "Days logged: " + last.logged + " of 7",
+      last.best ? "Best day: " + bestFull + ", " + fmt(last.best.totals.kcal) + " calories" : "",
+      streak >= 2 ? "Streak: " + streak + " days in a row" : ""
+    ].filter(Boolean).join("\n");
+  }
+  function copyWeeklyReport(){
+    if (!weeklyReportText) return;
+    function done(){ toast("Report copied. Paste it anywhere."); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = weeklyReportText;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ toast("Copy did not work on this phone. Screenshot the card instead."); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(weeklyReportText).then(done).catch(fallback);
+    else fallback();
+  }
+
+  /* ---------------- barcode scanning (free, unlimited) ----------------
+     Same camera pattern as QR: a photo of the code, decoded on the
+     phone (built-in detector first, a pinned decoder library as
+     fallback), then the number is looked up in Open Food Facts.
+     Only the barcode number leaves the phone. Everything the
+     database says is treated as untrusted: text is capped and shown
+     as plain text, numbers are clamped to what food can contain,
+     and every number stays editable before saving. Barcode meals
+     never use the free photo meal. */
+  var barcodeLookupToken = 0;
+  var barcodeServingGrams = null;
+  var barcodeFromDatabase = false;
+  function openBarcodePanel(){
+    $("qrPanel").classList.add("hidden");
+    $("barcodePanel").classList.remove("hidden");
+    $("barcodeError").classList.add("hidden");
+    $("barcodePanel").scrollIntoView({ block: "start" });
+  }
+  function barcodeShowError(msg){
+    var err = $("barcodeError");
+    err.textContent = msg;
+    err.classList.remove("hidden");
+  }
+  function cleanBarcodeCode(v){
+    var digits = String(v || "").replace(/\D/g, "");
+    return [8, 12, 13, 14].indexOf(digits.length) >= 0 ? digits : null;
+  }
+  function decodeWithQuagga(canvas){
+    return loadClassicScript(
+      "https://cdn.jsdelivr.net/npm/@ericblade/quagga2@1.8.4/dist/quagga.min.js", "Quagga",
+      "https://unpkg.com/@ericblade/quagga2@1.8.4/dist/quagga.min.js",
+      "sha384-IkRTkdAeAAAqE2ct5zNAfMiX8+H35pGJp8j7+ZFwh7PKaJh5eunsOFAb9l6Z9R7r"
+    ).then(function(Quagga){
+      return withTimeout(new Promise(function(resolve){
+        try {
+          Quagga.decodeSingle({
+            src: canvas.toDataURL("image/jpeg", 0.92),
+            numOfWorkers: 0,
+            inputStream: { size: 1600 },
+            locator: { patchSize: "medium", halfSample: true },
+            decoder: { readers: ["ean_reader", "ean_8_reader", "upc_reader", "upc_e_reader", "code_128_reader"] },
+            locate: true
+          }, function(result){
+            var code = result && result.codeResult && result.codeResult.code;
+            resolve(code ? String(code) : null);
+          });
+        } catch(e){ resolve(null); }
+      }), 20000);
+    }).catch(function(){ return null; });
+  }
+  function decodeBarcodeImageFile(file){
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      var max = 1600, scale = Math.min(1, max / Math.max(img.width, img.height));
+      var canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      $("barcodeLoading").textContent = "Reading the barcode\u2026";
+      $("barcodeLoading").classList.remove("hidden");
+      function finish(code, sawQr){
+        if (code){
+          var clean = cleanBarcodeCode(code);
+          if (clean){ lookupBarcode(clean); return; }
+        }
+        $("barcodeLoading").classList.add("hidden");
+        if (sawQr)
+          barcodeShowError("That looks like a QR code, not a barcode. Tap \u201CScan QR code\u201D below the choices instead. Or type the barcode numbers here.");
+        else
+          barcodeShowError("No barcode found in that picture. Take a closer, straight-on photo of the lines. Or type the numbers under the barcode.");
+        $("barcodeCodeWrap").classList.remove("hidden");
+      }
+      var detector = makeBarcodeDetector();
+      var nativeTry = detector
+        ? detector.detect(canvas).then(function(codes){
+            var sawQr = false, found = null;
+            (codes || []).forEach(function(c){
+              if (c.format === "qr_code") sawQr = true;
+              else if (!found && c.rawValue) found = c.rawValue;
+            });
+            return { code: found, sawQr: sawQr };
+          }).catch(function(){ return { code: null, sawQr: false }; })
+        : Promise.resolve({ code: null, sawQr: false });
+      nativeTry.then(function(r){
+        if (r.code){ finish(r.code, false); return; }
+        decodeWithQuagga(canvas).then(function(code){ finish(code, r.sawQr); });
+      });
+    };
+    img.onerror = function(){
+      URL.revokeObjectURL(url);
+      barcodeShowError("That picture would not open. Try another one. Or type the barcode numbers.");
+      $("barcodeCodeWrap").classList.remove("hidden");
+    };
+    img.src = url;
+  }
+  function offNum(n, key){
+    var v = n ? Number(n[key]) : NaN;
+    return isFinite(v) ? v : null;
+  }
+  function parseOffProduct(p){
+    if (!p || typeof p !== "object") return null;
+    var n = (p.nutriments && typeof p.nutriments === "object") ? p.nutriments : {};
+    var kcal = offNum(n, "energy-kcal_100g");
+    if (kcal == null){
+      var kj = offNum(n, "energy_100g");
+      if (kj != null) kcal = kj / 4.184;
+    }
+    var sodium = offNum(n, "sodium_100g");
+    if (sodium != null) sodium = sodium * 1000; /* database stores grams */
+    else {
+      var salt = offNum(n, "salt_100g");
+      if (salt != null) sodium = salt * 400; /* salt g -> sodium mg */
+    }
+    var per100 = {
+      kcal: kcal,
+      protein: offNum(n, "proteins_100g"),
+      carbs: offNum(n, "carbohydrates_100g"),
+      fat: offNum(n, "fat_100g"),
+      fiber: offNum(n, "fiber_100g"),
+      sugar: offNum(n, "sugars_100g"),
+      sodium: sodium
+    };
+    var caps = { kcal: 1000, protein: 100, carbs: 100, fat: 100, fiber: 100, sugar: 100, sodium: 40000 };
+    for (var k in caps){
+      if (per100[k] != null)
+        per100[k] = Math.min(caps[k], Math.max(0, per100[k]));
+    }
+    var servingGrams = Number(p.serving_quantity);
+    if (!isFinite(servingGrams) || servingGrams < 1 || servingGrams > 5000){
+      var m = String(p.serving_size || "").match(/(\d+(?:[.,]\d+)?)\s*(g|ml)\b/i);
+      servingGrams = m ? parseFloat(m[1].replace(",", ".")) : null;
+      if (servingGrams != null && (servingGrams < 1 || servingGrams > 5000)) servingGrams = null;
+    }
+    return {
+      name: cleanText(p.product_name || p.product_name_en || p.generic_name, 120).trim(),
+      brand: cleanText(p.brands, 80).split(",")[0].trim(),
+      per100: per100,
+      servingGrams: servingGrams ? Math.round(servingGrams * 10) / 10 : null,
+      servingLabel: cleanText(p.serving_size, 40).trim()
+    };
+  }
+  function lookupBarcode(code){
+    var token = ++barcodeLookupToken;
+    $("barcodeError").classList.add("hidden");
+    $("barcodeResult").classList.add("hidden");
+    $("barcodeLoading").textContent = "Looking it up\u2026";
+    $("barcodeLoading").classList.remove("hidden");
+    var fields = "product_name,product_name_en,generic_name,brands,nutriments,serving_size,serving_quantity";
+    var url = "https://world.openfoodfacts.org/api/v2/product/" +
+      encodeURIComponent(code) + ".json?fields=" + fields;
+    var controller = (window.AbortController) ? new AbortController() : null;
+    var timer = controller ? setTimeout(function(){ controller.abort(); }, 12000) : null;
+    fetch(url, controller ? { signal: controller.signal } : {})
+      .then(function(res){
+        if (timer) clearTimeout(timer);
+        if (!res.ok) throw new Error("lookup failed");
+        return res.json();
+      })
+      .then(function(json){
+        if (token !== barcodeLookupToken) return;
+        var product = (json && json.status === 1) ? parseOffProduct(json.product) : null;
+        if (product && (product.name || product.per100.kcal != null))
+          showBarcodeResult(product, code, null);
+        else
+          showBarcodeResult(null, code, "notfound");
+      })
+      .catch(function(){
+        if (timer) clearTimeout(timer);
+        if (token !== barcodeLookupToken) return;
+        showBarcodeResult(null, code, "offline");
+      });
+  }
+  function showBarcodeResult(product, code, reason){
+    $("barcodeLoading").classList.add("hidden");
+    barcodeFromDatabase = !!product;
+    var nameEl = $("barcodeProductName");
+    var brandEl = $("barcodeProductBrand");
+    var note = $("barcodeResultNote");
+    var p = product ? product.per100 : {};
+    function setField(id, v){ $(id).value = (v == null ? "" : Math.round(v * 10) / 10); }
+    setField("bKcal", p.kcal); setField("bProtein", p.protein); setField("bCarbs", p.carbs);
+    setField("bFat", p.fat); setField("bFiber", p.fiber); setField("bSugar", p.sugar);
+    setField("bSodium", p.sodium);
+    if (product){
+      var displayName = product.name || ("Product " + code);
+      nameEl.textContent = displayName;
+      brandEl.textContent = product.brand || "";
+      brandEl.classList.toggle("hidden", !product.brand);
+      $("barcodeSourceNote").textContent =
+        "Numbers from the product label database. Check the packet.";
+      var mealName = displayName;
+      if (product.brand && displayName.toLowerCase().indexOf(product.brand.toLowerCase()) === -1)
+        mealName = product.brand + " " + displayName;
+      $("barcodeName").value = mealName.slice(0, 120);
+      note.textContent = p.kcal != null
+        ? "Check the numbers against the packet. Then tell us how much you ate."
+        : "We found the product, but it has no nutrition numbers. Copy them from the label below. They are usually under \u201Cper 100g\u201D.";
+    } else if (reason === "offline"){
+      nameEl.textContent = "No connection";
+      brandEl.classList.add("hidden");
+      $("barcodeSourceNote").textContent = "Barcode " + code;
+      $("barcodeName").value = "";
+      note.textContent = "We could not look it up \u2014 you seem to be offline. Type the name and copy the numbers from the label. Or try again when you are back online.";
+    } else {
+      nameEl.textContent = "Not in the database";
+      brandEl.classList.add("hidden");
+      $("barcodeSourceNote").textContent = "Barcode " + code;
+      $("barcodeName").value = "";
+      note.textContent = "We could not find that barcode. Type the name and copy the numbers from the label. They are usually under \u201Cper 100g\u201D.";
+    }
+    barcodeServingGrams = product ? product.servingGrams : null;
+    var hasServing = !!barcodeServingGrams;
+    $("barcodeServingsWrap").classList.toggle("hidden", !hasServing);
+    $("barcodeAmountGrid").classList.toggle("one", !hasServing);
+    if (hasServing){
+      $("barcodeServingsLabel").textContent = "Or how many servings?" +
+        (product.servingLabel ? " (" + product.servingLabel + ")" : "");
+      $("barcodeGrams").value = barcodeServingGrams;
+      $("barcodeServings").value = 1;
+    } else {
+      $("barcodeGrams").value = 100;
+      $("barcodeServings").value = "";
+    }
+    $("barcodeResult").classList.remove("hidden");
+    $("barcodeResult").scrollIntoView({ block: "start" });
+    var focusEl = !product ? $("barcodeName")
+      : (p.kcal != null ? $("barcodeGrams") : $("bKcal"));
+    setTimeout(function(){ focusEl.focus({ preventScroll: true }); }, 350);
+  }
+
+  function wireNewFeatures(){
+    /* Toast action (Undo) */
+    $("toastAction").addEventListener("click", function(){
+      var fn = toastActionFn;
+      toastActionFn = null;
+      $("toast").classList.add("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      if (fn) fn();
+    });
+    /* Usuals */
+    $("usualsEditBtn").addEventListener("click", function(){
+      usualsManageMode = !usualsManageMode;
+      renderUsuals(false);
+    });
+    $("usualToggleBtn").addEventListener("click", function(){
+      var name = $("mealName").value.trim();
+      if (!name || numVal("nKcal") <= 0){
+        toast("Type the name and calories first, then save it as a usual");
+        return;
+      }
+      toggleUsualForMeal({
+        name: name, type: $("mealType").value,
+        kcal: numVal("nKcal"), protein: numVal("nProtein"), carbs: numVal("nCarbs"),
+        fat: numVal("nFat"), fiber: numVal("nFiber"), sugar: numVal("nSugar"),
+        sodium: numVal("nSodium"),
+        ingredients: recognition ? recognitionIngredients() : []
+      }, true);
+    });
+    ["mealName", "nKcal"].forEach(function(id){
+      $(id).addEventListener("input", function(){ if (editingId) syncUsualToggleBtn(); });
+    });
+    /* Weekly report */
+    $("weeklyDismissBtn").addEventListener("click", function(){
+      state.weeklyReportSeen = mondayKeyOf(new Date());
+      save();
+      renderWeeklyReport(false);
+    });
+    $("weeklyCopyBtn").addEventListener("click", copyWeeklyReport);
+    $("weeklyBuyProBtn").addEventListener("click", function(){ buyPro("weekly"); });
+    $("weeklyTrialBtn").addEventListener("click", function(){ startTrial("weekly"); });
+    /* Barcode */
+    $("barcodeBtn").addEventListener("click", openBarcodePanel);
+    $("barcodeCloseBtn").addEventListener("click", function(){
+      barcodeLookupToken++;
+      $("barcodePanel").classList.add("hidden");
+    });
+    $("barcodeTypeBtn").addEventListener("click", function(){
+      $("barcodeCodeWrap").classList.remove("hidden");
+      $("barcodeCodeInput").focus();
+    });
+    function lookupTypedCode(){
+      var code = cleanBarcodeCode($("barcodeCodeInput").value);
+      if (!code){
+        barcodeShowError("That does not look like a barcode number. It is usually 8, 12 or 13 numbers, printed under the lines.");
+        $("barcodeCodeInput").focus();
+        return;
+      }
+      lookupBarcode(code);
+    }
+    $("barcodeLookupBtn").addEventListener("click", lookupTypedCode);
+    $("barcodeCodeInput").addEventListener("keydown", function(ev){
+      if (ev.key === "Enter"){ ev.preventDefault(); lookupTypedCode(); }
+    });
+    ["barcodeCameraInput", "barcodeGalleryInput"].forEach(function(id){
+      $(id).addEventListener("change", function(){
+        var picked = this.files && this.files[0];
+        var file = picked;
+        try { if (picked) file = picked.slice(0, picked.size, picked.type); } catch(e){}
+        this.value = "";
+        if (file){
+          $("barcodeError").classList.add("hidden");
+          decodeBarcodeImageFile(file);
+        }
+      });
+    });
+    $("barcodeGrams").addEventListener("input", function(){
+      if (!barcodeServingGrams) return;
+      var grams = parseFloat(this.value);
+      $("barcodeServings").value = (!isNaN(grams) && grams > 0)
+        ? Math.round(grams / barcodeServingGrams * 100) / 100 : "";
+    });
+    $("barcodeServings").addEventListener("input", function(){
+      if (!barcodeServingGrams) return;
+      var servings = parseFloat(this.value);
+      $("barcodeGrams").value = (!isNaN(servings) && servings > 0)
+        ? Math.round(servings * barcodeServingGrams * 10) / 10 : "";
+    });
+    $("barcodeCalcBtn").addEventListener("click", function(){
+      var grams = parseFloat($("barcodeGrams").value);
+      var kcal100 = parseFloat($("bKcal").value);
+      if (isNaN(grams) || grams <= 0 || grams > 5000){
+        barcodeShowError("Type how many grams you ate. For example, 150.");
+        $("barcodeGrams").focus();
+        return;
+      }
+      if (isNaN(kcal100) || kcal100 <= 0){
+        barcodeShowError("Type the calories per 100g from the label. For example, 250.");
+        $("bKcal").focus();
+        return;
+      }
+      $("barcodeError").classList.add("hidden");
+      var f = grams / 100;
+      function scaled(id){ var v = parseFloat($(id).value); return isNaN(v) ? 0 : Math.round(v * f); }
+      var name = $("barcodeName").value.trim() || "Scanned food";
+      $("mealName").value = name.slice(0, 120);
+      recognitionToken++;
+      recognition = null;
+      estimateSource = "barcode";
+      $("recognitionPanel").classList.add("hidden");
+      syncPortionBlock();
+      fillEstimate(name, {
+        kcal: Math.round(kcal100 * f),
+        protein: scaled("bProtein"), carbs: scaled("bCarbs"), fat: scaled("bFat"),
+        fiber: scaled("bFiber"), sugar: scaled("bSugar"), sodium: scaled("bSodium")
+      });
+      $("estimateNote").textContent = barcodeFromDatabase
+        ? "From " + fmt(grams) + "g. Numbers from the product label database. Check the packet. Tap any number to fix it before you save."
+        : "From " + fmt(grams) + "g at " + fmt(kcal100) + " calories per 100g. Tap any number to fix it before you save.";
+      $("addError").classList.add("hidden");
+      $("barcodePanel").classList.add("hidden");
+      $("estimateWrap").scrollIntoView({ block: "start" });
+      toast(fmt(grams) + "g = " + fmt(kcal100 * f) + " calories");
+    });
   }
 
   /* ---------------- progress ----------------
@@ -9649,7 +10629,7 @@
       /* On the locked Progress/History screen, a finished trial button
          only wastes space, so hide it there. The Pro screen still
          shows that the trial ended. */
-      btn.classList.toggle("hidden", paid || (btn.id === "lockedTrialBtn" && ended));
+      btn.classList.toggle("hidden", paid || ((btn.id === "lockedTrialBtn" || btn.id === "weeklyTrialBtn") && ended));
       btn.classList.toggle("is-timer", !paid && active);
       btn.classList.toggle("is-ended", ended);
       if (active){
@@ -9708,12 +10688,12 @@
           ? "Your free trial ended. You are back on Free. 1 photo meal a day."
           : (deviceUsed
             ? ""
-            : "Free plan. 1 photo meal a day. Pro opens Progress and History too.")));
+            : "Free plan. 1 photo meal a day. Pro opens Progress, History and the full weekly report.")));
     $("proBanner").classList.toggle("hidden", deviceUsed && !paid && !active);
     $("proStatus").textContent = paid
       ? "Pro is on. No payment was taken. This is still a test."
       : (active
-        ? "Your free trial is on. Progress and History are open. Photo meals have no limit. When the timer runs out, you go back to Free."
+        ? "Your free trial is on. Progress, History and the full weekly report are open. Photo meals have no limit. When the timer runs out, you go back to Free."
         : (state.proTrialUsed
           ? "Your free trial ended, so you are on Free. Today and Profile are open. You get 1 photo meal a day. Typing meals in has no limit."
           : (deviceUsed
@@ -9734,6 +10714,7 @@
     renderPro();
     toast("Pro activated");
     if (source === "locked") goTo(lockedReturnPage || "progress");
+    if (source === "weekly") renderToday();
   }
   function startTrial(source){
     if (state.pro || trialActive() || state.proTrialUsed) return;
@@ -9780,8 +10761,10 @@
     save();
     renderPro();
     toast("Free trial started. Pro is on for 7 days");
-    /* Show the countdown where the trial button was. */
+    /* Show the countdown where the trial button was. From the weekly
+       teaser, stay on Today: the full report replaces the teaser. */
     if (source === "locked" || source === "photo") goTo("pro");
+    if (source === "weekly") renderToday();
   }
   function wirePro(){
     $("pillMonthly").addEventListener("click", function(){ if (hasPro()) return; state.billing = "monthly"; save(); renderPro(); });
@@ -9998,6 +10981,7 @@
   wireSetup();
   wireToday();
   wireAdd();
+  wireNewFeatures();
   wireHistory();
   wireGoal();
   wireProgress();
