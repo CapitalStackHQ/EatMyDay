@@ -758,6 +758,7 @@
   .macro-box .mb-name{font-size:14px;color:var(--ink-soft);font-weight:700}
   .macro-box .mb-val{font-size:24px;font-weight:800;overflow-wrap:anywhere}
   .macro-box .mb-val small{font-size:14px}
+  .pro-actions{margin-top:16px}
   .pro-banner{background:var(--btn-bg);color:var(--btn-ink);border-radius:16px;padding:16px 18px;font-size:18px;font-weight:800;margin-top:16px}
   .pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
   .price-card{text-align:left;padding:18px 16px;border-radius:18px;border:2px solid var(--line);background:var(--surface);color:var(--ink);min-height:128px}
@@ -785,7 +786,7 @@
   .history-day-cal{text-align:right;flex:0 0 auto}
   .history-day-cal .hd-num{font-size:34px;font-weight:800;line-height:1}
   .history-day-cal .hd-unit{font-size:14px;color:var(--ink-soft);font-weight:600}
-  .back-to-today{background:none;border:none;padding:8px 0;min-height:48px;font-size:18px;font-weight:800;color:var(--ink)}
+  .back-to-today{display:inline-flex;align-items:center;gap:8px;background:none;border:none;padding:8px 0;min-height:48px;font-size:18px;font-weight:800;line-height:1;color:var(--ink)}
   @media (max-width:380px){
     .remaining-card{gap:12px;padding:18px 14px}
     .remaining-ring{width:112px;height:112px;flex-basis:112px}
@@ -955,7 +956,7 @@
   /* Account is its own page (not a bottom tab): no app header, no bottom nav */
   body.account-open .app-header, body.account-open .bottom-nav{display:none}
   body.account-open main.wrap{padding-bottom:calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
-  .account-back{display:inline-flex;align-items:center;gap:8px;background:none;border:none;padding:12px 8px 12px 0;margin-left:-2px;min-height:52px;font-size:19px;font-weight:800;color:#111111;text-align:left}
+  .account-back{display:inline-flex;align-items:center;gap:8px;line-height:1;background:none;border:none;padding:12px 8px 12px 0;margin-left:-2px;min-height:52px;font-size:19px;font-weight:800;color:#111111;text-align:left}
   .account-back:active{transform:scale(.99)}
   .text-input:disabled{background:#F5F5F5;color:#A3A3A3;border-color:#E7E7E7}
   .pw-toggle:disabled{opacity:.45}
@@ -1096,8 +1097,10 @@
      straight from a link (?page=terms / ?page=privacy) with no login. */
   #legalScreen{background:#FAFAF9;color:#111111;min-height:100dvh;box-sizing:border-box}
   .legal-inner{max-width:640px;margin:0 auto;box-sizing:border-box;padding:18px 20px calc(36px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
-  .legal-back{display:inline-flex;align-items:center;gap:8px;background:none;border:none;padding:12px 8px 12px 0;margin-left:-2px;min-height:52px;font-size:19px;font-weight:800;color:#111111;text-align:left;cursor:pointer}
+  .legal-back{display:inline-flex;align-items:center;gap:8px;line-height:1;background:none;border:none;padding:12px 8px 12px 0;margin-left:-2px;min-height:52px;font-size:19px;font-weight:800;color:#111111;text-align:left;cursor:pointer}
   .legal-back:active{transform:scale(.99)}
+  /* Arrow glyph sits low in the font; lift it to the middle of the B. */
+  .back-arrow{display:inline-flex;align-items:center;height:1em;line-height:1;transform:translateY(-.09em)}
   .legal-back:focus-visible,.legal-cross a:focus-visible,.account-legal a:focus-visible{outline:3px solid rgba(245,163,0,.55);outline-offset:2px;border-radius:6px}
   .legal-brand{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:10px}
   .legal-brand span{color:#B45309}
@@ -1117,7 +1120,6 @@
   .legal-cross a{color:#111111;font-weight:800;text-decoration:underline;text-underline-offset:3px}
   .legal-inner p a{color:#111111;font-weight:800;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
   .legal-inner p a:focus-visible{outline:3px solid rgba(245,163,0,.55);outline-offset:2px;border-radius:6px}
-  .legal-done{margin-top:26px}
   .account-legal{margin-top:26px;text-align:center;font-size:15px;color:#8A8A8A}
   .account-legal a{color:#6B6B6B;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}
   /* FAQ: tap a question, the answer slides open (~200ms) and any
@@ -1242,7 +1244,7 @@
   .ring-track{stroke:#F0EDE8}
   .remaining-center .eaten-num{font-size:26px;letter-spacing:-.01em;color:#111111;white-space:nowrap}
   .remaining-center .eaten-label{font-size:12px;font-weight:800;letter-spacing:.14em;color:#8A8A8A}
-  .macros-card{background:transparent;border:none;box-shadow:none;padding:0;margin-top:14px}
+  .macros-card{background:transparent;border:none;box-shadow:none;padding:0 8px;margin-top:14px;box-sizing:border-box}
   .macros-card h2{font-size:21px}
   .macro-bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
   .macro-row{margin:0;background:#FFFFFF;border:1px solid #E7E7E7;border-radius:18px;padding:14px 12px;min-width:0}
@@ -1618,7 +1620,6 @@
     #setupScreen .setup-step[data-step="5"] .setup-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
     .legal-inner{max-width:760px;padding:32px 36px calc(48px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
     .legal-inner p,.legal-inner li{font-size:18.5px}
-    .legal-done{max-width:360px}
 
     /* Popups: a proper card, not phone-narrow */
     .unsubscribe-modal{padding:40px 24px}
@@ -2270,7 +2271,7 @@
      is what goes into Google's Branding page. -->
 <div id="legalScreen" class="hidden">
   <div class="legal-inner">
-    <button type="button" class="legal-back" id="legalBackBtn"><span aria-hidden="true">&larr;</span> <span id="legalBackLabel">Back</span></button>
+    <button type="button" class="legal-back" id="legalBackBtn"><span class="back-arrow" aria-hidden="true">&larr;</span><span id="legalBackLabel">Back</span></button>
     <p class="legal-brand">EatMy<span>Day</span></p>
 
     <article id="legalTerms" aria-labelledby="legalTermsTitle">
@@ -2425,7 +2426,6 @@
       </div>
     </article>
 
-    <button type="button" class="big-btn legal-done" id="legalDoneBtn">Back</button>
   </div>
 </div>
 
@@ -2481,7 +2481,7 @@
     </div>
     <div id="setupQuestions" class="hidden">
       <div class="setup-top">
-        <button type="button" class="setup-back" id="setupBackBtn" hidden>&larr; Back</button>
+        <button type="button" class="setup-back" id="setupBackBtn" hidden><span class="back-arrow" aria-hidden="true">&larr;</span> Back</button>
         <span class="setup-count" id="setupCount">Question 1 of 8</span>
       </div>
       <div class="setup-progress" aria-hidden="true"><div class="setup-progress-fill" id="setupProgressFill" style="width:12.5%"></div></div>
@@ -2702,12 +2702,12 @@
 
     <!-- ===== ADD MEAL ===== -->
     <section class="page" id="page-add" aria-label="Add a meal">
-      <button type="button" class="back-to-today" id="backToTodayBtn">&larr; Back to Today</button>
+      <button type="button" class="back-to-today" id="backToTodayBtn"><span class="back-arrow" aria-hidden="true">&larr;</span><span>Back to Today</span></button>
       <h1 class="page-title" id="addTitle">Add a meal</h1>
       <p class="page-sub" id="addSub">Take a photo of your food and we guess the calories. Or scan a barcode for the label numbers. Check everything before you save it.</p>
 
       <div style="margin-top:22px;">
-        <p class="photo-allowance" id="photoAllowanceNote">You get 1 free photo meal today. Barcode scans are free too.</p>
+        <p class="photo-allowance" id="photoAllowanceNote">You get 1 free photo meal today. Barcode scans are free forever.</p>
         <div id="photoLockedCard" class="card locked-inline hidden">
           <h2>Free photo meal used today</h2>
           <p>Pro removes the photo limit and opens Progress, History and the full weekly report.</p>
@@ -2885,7 +2885,7 @@
       <!-- Manual meal form: hidden until "Add meal manually" is tapped
            (or a photo guess / barcode result / meal edit needs it). -->
       <div id="manualMealForm" class="hidden">
-      <button type="button" class="back-to-today" id="manualBackBtn">&larr; Back</button>
+      <button type="button" class="back-to-today" id="manualBackBtn"><span class="back-arrow" aria-hidden="true">&larr;</span><span>Back</span></button>
       <div class="form-block" style="margin-top:4px;">
         <label class="field-label" for="mealName">Meal name</label>
         <input class="text-input" id="mealName" type="text" placeholder="For example: chicken salad, cheese burger…" autocomplete="off" maxlength="120" />
@@ -3170,21 +3170,14 @@
         <li><span class="tick">✓</span><span>Calorie target</span></li>
       </ul></div>
 
-      <div class="today-actions pro-actions" style="grid-template-columns:1fr 1fr;">
-        <button type="button" class="today-action primary" id="proPhotoBtn" style="min-height:72px;">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-          <span>Photo meal</span>
-        </button>
-        <button type="button" class="today-action" id="proBarcodeBtn" style="min-height:72px;">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M18 6v12M21 6v12" stroke-width="2.4"></path></svg>
-          <span>Scan barcode</span>
-        </button>
+      <div class="pro-actions">
+        <button type="button" class="big-btn" id="proBackTodayBtn">Back to Today</button>
       </div>
     </section>
 
     <!-- ===== ACCOUNT (opened from the avatar, not a bottom tab) ===== -->
     <section class="page" id="page-account" aria-label="Account">
-      <button type="button" class="account-back" id="accountBackBtn" aria-label="Back to the app"><span aria-hidden="true">&larr;</span> Back to the app</button>
+      <button type="button" class="account-back" id="accountBackBtn" aria-label="Back to the app"><span class="back-arrow" aria-hidden="true">&larr;</span><span>Back to the app</span></button>
       <h1 class="page-title">Account</h1>
       <div class="card account-card">
         <div class="account-head">
@@ -3236,7 +3229,7 @@
 
     <!-- ===== EDIT PROFILE (opened from Account) ===== -->
     <section class="page" id="page-editprofile" aria-label="Edit profile">
-      <button type="button" class="account-back" id="editProfileBackBtn" aria-label="Back to Account"><span aria-hidden="true">&larr;</span> Back to Account</button>
+      <button type="button" class="account-back" id="editProfileBackBtn" aria-label="Back to Account"><span class="back-arrow" aria-hidden="true">&larr;</span><span>Back to Account</span></button>
       <h1 class="page-title">Edit profile</h1>
       <div class="card account-card">
         <div class="edit-photo-head">
@@ -6245,8 +6238,8 @@
     note.textContent = hasPro()
       ? (state.pro ? "Pro is on. Photo meals have no daily limit." : "Free trial is on. Photo meals have no daily limit.")
       : (used
-        ? "Free photo meal used today. Barcode scans are free too."
-        : "You get 1 free photo meal today. Barcode scans are free too.");
+        ? "Free photo meal used today. Barcode scans are free forever."
+        : "You get 1 free photo meal today. Barcode scans are free forever.");
     note.classList.toggle("used", blocked);
     $("photoLockedCard").classList.toggle("hidden", !(blocked && !pendingPhoto) || manualFormIsOpen());
     ["photoCameraChoice", "galleryChoice"].forEach(function(id){
@@ -6527,10 +6520,7 @@
     $("legalPrivacy").classList.toggle("hidden", which !== "privacy");
     $("legalFaq").classList.toggle("hidden", which !== "faq");
     $("legalScreen").classList.remove("hidden");
-    var backLabel = legalReturn === "account" ? "Back to Account"
-      : (legalReturn === "deeplink" && currentAccount) ? "Back to the app" : "Back";
-    $("legalBackLabel").textContent = backLabel;
-    $("legalDoneBtn").textContent = backLabel;
+    $("legalBackLabel").textContent = "Back";
     document.title = (which === "terms" ? "Terms of Service" : which === "privacy" ? "Privacy Policy" : "Questions") + " — EatMyDay";
     if (!skipUrl){
       try { window.history.pushState(null, "", window.location.pathname + "?page=" + which); } catch(e){}
@@ -6582,7 +6572,6 @@
     link("legalToPrivacy", "privacy", null);
     link("legalToTerms", "terms", null);
     $("legalBackBtn").addEventListener("click", function(){ closeLegal(); });
-    $("legalDoneBtn").addEventListener("click", function(){ closeLegal(); });
     document.addEventListener("keydown", function(ev){
       if (ev.key === "Escape" && legalOpen) closeLegal();
     });
@@ -8171,8 +8160,7 @@
     });
     $("todayPhotoBtn").addEventListener("click", openPhotoMeal);
     $("todayBarcodeBtn").addEventListener("click", function(){ resetAddForm(); goTo("add"); openBarcodePanel(); });
-    $("proPhotoBtn").addEventListener("click", openPhotoMeal);
-    $("proBarcodeBtn").addEventListener("click", function(){ resetAddForm(); goTo("add"); openBarcodePanel(); });
+    $("proBackTodayBtn").addEventListener("click", function(){ goTo("today"); });
     $("backToTodayBtn").addEventListener("click", function(){ resetAddForm(); goTo("today"); });
     $("lockedTodayBtn").addEventListener("click", function(){ goTo("today"); });
     $("backToTodayDayBtn").addEventListener("click", function(){ viewDayKey = null; renderToday(); });
@@ -12687,8 +12675,7 @@
         return loadCloudAccount(session.user, null).then(function(){
           if (legalOpen){
             /* Reading Terms/Privacy: Back now leads into the app. */
-            $("legalBackLabel").textContent = "Back to the app";
-            $("legalDoneBtn").textContent = "Back to the app";
+            $("legalBackLabel").textContent = "Back";
             return;
           }
           if (bootMovedOn()) return;
