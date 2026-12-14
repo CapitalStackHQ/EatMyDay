@@ -327,6 +327,29 @@
     .setup-progress-fill{ transition:none; }
     .continue-btn:active{ transform:none; }
   }
+  /* goal-weight slider (last setup question) */
+  .goal-weight-big{ font-size:clamp(56px,16vw,80px); font-weight:800; line-height:1.05; letter-spacing:-.02em; color:#111111; text-align:center; margin-top:18px; }
+  .goal-weight-big small{ font-size:26px; font-weight:700; color:#555555; }
+  .goal-weight-delta{ text-align:center; font-size:19px; font-weight:700; color:#555555; margin-top:6px; min-height:26px; }
+  .goal-slider{ -webkit-appearance:none; appearance:none; width:100%; height:44px; background:transparent; margin-top:26px; cursor:pointer; }
+  .goal-slider::-webkit-slider-runnable-track{ height:8px; border-radius:999px; background:linear-gradient(to right,#111111 var(--fill,50%),#e6e6e6 var(--fill,50%)); }
+  .goal-slider::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:36px; height:36px; border-radius:50%; background:#111111; border:4px solid #ffffff; box-shadow:0 2px 10px rgba(0,0,0,.35); margin-top:-14px; }
+  .goal-slider::-moz-range-track{ height:8px; border-radius:999px; background:#e6e6e6; }
+  .goal-slider::-moz-range-progress{ height:8px; border-radius:999px; background:#111111; }
+  .goal-slider::-moz-range-thumb{ width:28px; height:28px; border-radius:50%; background:#111111; border:4px solid #ffffff; box-shadow:0 2px 10px rgba(0,0,0,.35); }
+  .goal-slider:focus-visible{ outline:3px solid #111111; outline-offset:4px; border-radius:12px; }
+  .goal-scale{ display:flex; justify-content:space-between; font-size:15px; font-weight:700; color:#555555; margin-top:2px; }
+  .goal-warning{ margin-top:22px; padding:14px 16px; border-radius:14px; font-size:17px; font-weight:700; line-height:1.35; background:#e9f6ec; color:#14532d; }
+  .goal-warning.warn-mild{ background:#fff4d6; color:#7a5200; }
+  .goal-warning.warn-strong{ background:#ffe8d6; color:#8a3c00; }
+  .goal-warning.warn-max{ background:#fdecea; color:#8c1d18; }
+  .setup-skip{ display:flex; align-items:center; justify-content:center; width:100%; min-height:56px; margin-top:12px; padding:14px 24px; box-sizing:border-box; background:#ffffff; color:#111111; border:2px solid #111111; border-radius:16px; font-size:19px; font-weight:800; text-align:center; }
+  .setup-skip:active{ transform:scale(.99); }
+  /* small grey "i" beside the Profile goal-weight box + its popup */
+  .info-dot{ display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; margin-left:6px; padding:0; border:none; border-radius:50%; background:#9a9a9a; color:#ffffff; font-size:14px; font-weight:800; font-style:italic; line-height:1; vertical-align:middle; cursor:pointer; }
+  .info-dot:focus-visible{ outline:3px solid var(--ink); outline-offset:2px; }
+  .info-pop{ display:flex; align-items:flex-start; gap:10px; margin-top:10px; padding:13px 15px; background:var(--surface); border:1.5px solid var(--line); border-radius:14px; font-size:16px; font-weight:600; color:var(--ink); line-height:1.4; }
+  .info-pop .info-pop-close{ flex:0 0 auto; background:none; border:none; color:var(--ink-soft); font-size:22px; font-weight:700; line-height:1; padding:2px 4px; cursor:pointer; }
 
   /* ---------- app frame ---------- */
   main.wrap{ padding-bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 28px); }
@@ -1976,7 +1999,7 @@
   <div class="setup-inner">
     <div id="setupIntro" class="setup-intro">
       <h1 id="setupIntroTitle">EatMyDay</h1>
-      <p id="setupIntroText">Answer 7 questions. We work out how many calories to aim for each day.</p>
+      <p id="setupIntroText">Answer 8 questions. We work out how many calories to aim for each day.</p>
       <div class="setup-footer">
         <button type="button" class="continue-btn" id="startSetupBtn">Start setup</button>
       </div>
@@ -1984,9 +2007,9 @@
     <div id="setupQuestions" class="hidden">
       <div class="setup-top">
         <button type="button" class="setup-back" id="setupBackBtn" hidden>&larr; Back</button>
-        <span class="setup-count" id="setupCount">Question 1 of 7</span>
+        <span class="setup-count" id="setupCount">Question 1 of 8</span>
       </div>
-      <div class="setup-progress" aria-hidden="true"><div class="setup-progress-fill" id="setupProgressFill" style="width:14.3%"></div></div>
+      <div class="setup-progress" aria-hidden="true"><div class="setup-progress-fill" id="setupProgressFill" style="width:12.5%"></div></div>
 
       <p class="setup-kicker" id="setupKicker">About you</p>
 
@@ -2062,7 +2085,7 @@
         <!-- 7: goal -->
         <div class="setup-step" data-step="6">
           <span class="setup-question" id="goalLabel">What is your weight goal?</span>
-          <p class="setup-help">Last one. You can change it later.</p>
+          <p class="setup-help">Nearly done. You can change it later.</p>
           <div class="setup-choices" role="group" aria-labelledby="goalLabel">
             <button type="button" class="choice" data-goal="lose" aria-pressed="false">Lose weight<span class="choice-desc">Eat less than you burn</span></button>
             <button type="button" class="choice" data-goal="keep" aria-pressed="false">Stay the same weight<span class="choice-desc">Stay about the same weight</span></button>
@@ -2070,9 +2093,21 @@
           </div>
         </div>
 
+        <!-- 8: goal weight, picked with a slider -->
+        <div class="setup-step" data-step="7">
+          <span class="setup-question" id="goalWeightLabel">What weight do you want to reach?</span>
+          <p class="setup-help">Slide the dot to pick. You can change this later in Profile.</p>
+          <div class="goal-weight-big"><span id="goalWeightValue">70</span> <small id="goalWeightUnit">kg</small></div>
+          <p class="goal-weight-delta" id="goalWeightDelta"></p>
+          <input type="range" class="goal-slider" id="goalWeightSlider" min="40" max="100" step="0.5" value="70" aria-labelledby="goalWeightLabel" />
+          <div class="goal-scale" aria-hidden="true"><span id="goalScaleMin">40 kg</span><span id="goalScaleMax">100 kg</span></div>
+          <p class="goal-warning" id="goalWeightWarning" role="status"></p>
+        </div>
+
         <div class="setup-footer">
           <p class="error-text hidden" id="setupError" role="alert"></p>
           <button type="submit" class="continue-btn" id="continueBtn">Continue</button>
+          <button type="button" class="setup-skip hidden" id="skipGoalWeightBtn">Skip for now</button>
         </div>
       </form>
     </div>
@@ -2538,9 +2573,10 @@
         <div id="editWeightMetric"><label for="editWeightKg">Weight (kg)</label><input class="text-input" id="editWeightKg" type="number" inputmode="decimal" max="300" /></div>
         <div id="editHeightImperial" class="hidden"><label>Height (ft / in)</label><div style="display:flex;gap:8px;"><input class="text-input" id="editFeet" type="number" inputmode="numeric" aria-label="Feet" placeholder="ft" max="7" /><input class="text-input" id="editInches" type="number" inputmode="decimal" aria-label="Inches" placeholder="in" max="11" /></div></div>
         <div id="editWeightImperial" class="hidden"><label for="editWeightLbs">Weight (lbs)</label><input class="text-input" id="editWeightLbs" type="number" inputmode="decimal" max="660" /></div>
-        <div id="editGoalWeightMetric"><label for="editGoalWeightKg">Goal weight (kg)</label><input class="text-input" id="editGoalWeightKg" type="number" inputmode="decimal" min="25" max="300" placeholder="Optional" /></div>
-        <div id="editGoalWeightImperial" class="hidden"><label for="editGoalWeightLbs">Goal weight (lbs)</label><input class="text-input" id="editGoalWeightLbs" type="number" inputmode="decimal" min="55" max="660" placeholder="Optional" /></div>
+        <div id="editGoalWeightMetric"><label for="editGoalWeightKg">Goal weight (kg)<button type="button" class="info-dot" data-goal-info aria-label="About saving your goal weight" aria-expanded="false">i</button></label><input class="text-input" id="editGoalWeightKg" type="number" inputmode="decimal" min="25" max="300" placeholder="Optional" /></div>
+        <div id="editGoalWeightImperial" class="hidden"><label for="editGoalWeightLbs">Goal weight (lbs)<button type="button" class="info-dot" data-goal-info aria-label="About saving your goal weight" aria-expanded="false">i</button></label><input class="text-input" id="editGoalWeightLbs" type="number" inputmode="decimal" min="55" max="660" placeholder="Optional" /></div>
       </div>
+      <div class="info-pop hidden" id="goalWeightInfo" role="status"><span>Tap &ldquo;Save profile &amp; update Today&rdquo; below, or your goal weight won&rsquo;t save.</span><button type="button" class="info-pop-close" id="goalWeightInfoClose" aria-label="Close">&times;</button></div>
       <p class="field-help" style="margin-top:10px;">Goal weight is optional. Pro uses it in Progress to show your pace and when you might get there. Leave it empty if you do not want one.</p>
 
       <h2 class="section-head">Activity level</h2>
@@ -4338,9 +4374,11 @@
      Each account owns its own data (profile, target, meals, weights, Pro
      flag). `state` always points at the logged-in account's data, so every
      screen below works per account without knowing about accounts. */
-  function blankData(){ return { profile: null, target: 0, meals: [], weights: [], usuals: [], dismissedUsuals: [], weeklyReportSeen: null, pro: false, proTrialEndsAt: null, proTrialUsed: false, billing: "monthly", setupDraft: null, photoMealUsage: { date: null, count: 0 }, passwordPromptSeen: false, hasPassword: false }; }
+  function blankData(){ return { profile: null, target: 0, meals: [], deletedMeals: [], weights: [], usuals: [], dismissedUsuals: [], weeklyReportSeen: null, pro: false, proTrialEndsAt: null, proTrialUsed: false, billing: "monthly", setupDraft: null, photoMealUsage: { date: null, count: 0 }, passwordPromptSeen: false, hasPassword: false, resetAt: 0, updatedAt: 0 }; }
   var state = blankData();
   var setupSel = { gender: null, units: null, activity: null, goal: null };
+  var setupGoalWeightKg = null;   /* slider answer on the last setup question */
+  var setupGoalSkipped = false;   /* true only when "Skip for now" was tapped */
   var pendingTarget = 0;
   var pendingPhoto = null;   /* data URL, in memory until saved */
   var portion = 1;
@@ -4434,6 +4472,8 @@
   var cloudSyncInFlight = false;
   var cloudSyncAgain = false;
   var cloudSyncState = "synced"; /* synced | syncing | offline — shown on the Account screen */
+  var cloudLoadedFor = null; /* account id whose cloud row has been fetched + merged this session; syncing before that could push a blank/stale copy over the real row */
+  var cloudRefreshInFlight = false;
   var PENDING_CLAIM_KEY = "eatMyDayPendingClaim.v1";
   function isCloudMode(){ return cloudConfigured && !!(window.supabase && window.supabase.createClient); }
   function setCloudSyncState(s){ cloudSyncState = s; }
@@ -4798,8 +4838,37 @@
     if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
     cloudSyncTimer = setTimeout(function(){ cloudSyncTimer = null; syncCloudNow(); }, 700);
   }
+  /* Entered on the cached copy (offline start, or the cloud fetch
+     failed): before anything is pushed up, fetch the cloud row and
+     merge it with what is on this device, so a stale cache can never
+     overwrite newer meals from another device — and meals added here
+     while offline are kept by the merge, then synced. */
+  function refreshCloudThenSync(){
+    if (cloudRefreshInFlight || !isCloudAccount() || !isCloudMode()) return Promise.resolve(false);
+    cloudRefreshInFlight = true;
+    var acctId = currentAccount.id;
+    return getSupabase().auth.getSession().then(function(res){
+      var session = res && res.data ? res.data.session : null;
+      if (!session || !session.user || session.user.id !== acctId) throw new Error("no-session");
+      return loadCloudAccount(session.user, null);
+    }).then(function(){
+      cloudRefreshInFlight = false;
+      if (!$("app").classList.contains("hidden")){
+        if (document.querySelector("#page-today.active")) renderToday();
+        if (document.querySelector("#page-profile.active")) renderGoal();
+        if (document.querySelector("#page-progress.active") && hasPro()) renderProgress();
+        if (document.querySelector("#page-history.active") && hasPro()) renderHistory();
+      }
+      return syncCloudNow();
+    }).catch(function(){
+      cloudRefreshInFlight = false;
+      setCloudSyncState("offline");
+      return false;
+    });
+  }
   function syncCloudNow(){
     if (!isCloudAccount() || !isCloudMode()) return Promise.resolve(false);
+    if (cloudLoadedFor !== currentAccount.id) return refreshCloudThenSync();
     if (cloudSyncInFlight){ cloudSyncAgain = true; return Promise.resolve(false); }
     cloudSyncInFlight = true;
     setCloudSyncState("syncing");
@@ -4831,6 +4900,8 @@
      for the next account created on this device. */
   function clearSetupForm(){
     setupSel = { gender: null, units: null, activity: null, goal: null };
+    setupGoalWeightKg = null;
+    setupGoalSkipped = false;
     setupEditing = false;
     pendingTarget = 0;
     ["fAge", "fHeight", "fHeightFt", "fHeightIn", "fWeight"].forEach(function(id){
@@ -4985,6 +5056,21 @@
           ? cachedSame.hasPassword : null);
       if (hasPassword === true && providers.indexOf("email") === -1)
         providers.push("email");
+      /* Never replace one copy with the other: merge the cloud row
+         with this device's cached copy of the same account. Meals
+         added here that had not synced yet (app closed or updated
+         inside the sync delay, or added offline) used to be thrown
+         away at this exact point, because the older cloud row simply
+         overwrote the cache. The merge keeps every meal from both
+         sides; deletions travel as tombstones so they stay deleted. */
+      var cloudData = row ? normalizeData(row.data) : null;
+      var localData = cachedSame ? normalizeData(cachedSame.data) : null;
+      var mergedData;
+      if (cloudData && localData) mergedData = mergeData(cloudData, localData);
+      else if (cloudData) mergedData = cloudData;
+      else if (claimData && localData) mergedData = mergeData(normalizeData(JSON.parse(JSON.stringify(claimData))), localData);
+      else if (claimData) mergedData = normalizeData(JSON.parse(JSON.stringify(claimData)));
+      else mergedData = localData || blankData();
       var acct = {
         id: user.id,
         cloud: true,
@@ -4992,9 +5078,9 @@
         hasPassword: hasPassword,
         username: (row && row.username) || email || (row && row.email) || "",
         email: email || (row && row.email) || "",
-        photo: safePhotoUrl((row && row.photo) || (pending && pending.photo) || meta.avatar_url || meta.picture || null),
+        photo: safePhotoUrl((row && row.photo) || (cachedSame && cachedSame.photo) || (pending && pending.photo) || meta.avatar_url || meta.picture || null),
         createdAt: out.fresh.created_at || user.created_at || (row && row.created_at) || new Date().toISOString(),
-        data: row ? normalizeData(row.data) : (claimData ? normalizeData(JSON.parse(JSON.stringify(claimData))) : blankData())
+        data: mergedData
       };
       /* The data copy always matches the decided answer, so the
          next sync writes the truth to the cloud row. */
@@ -5010,6 +5096,7 @@
       });
       accountsStore.accounts.push(acct);
       if (!row && claimData) clearClaimedLocal(claimLocalId);
+      cloudLoadedFor = user.id;
       applyAccount(acct);
       setCloudSyncState("synced");
       /* Write back when the row is new, a claimed picture needs
@@ -5017,7 +5104,12 @@
          that last one is what fixes accounts made before this flag
          existed, the first time they log in with their password. */
       var rowKnowsPassword = !!(row && row.data && row.data.hasPassword);
-      if (!row || (pending && pending.photo && !(row && row.photo)) ||
+      /* The merge brought something the cloud row does not have yet
+         (meals from this device, a deletion, a newer profile): push
+         the merged copy straight back so the cloud catches up. */
+      var mergeChangedCloud = !!(cloudData &&
+        JSON.stringify(normalizeData(acct.data)) !== JSON.stringify(cloudData));
+      if (!row || mergeChangedCloud || (pending && pending.photo && !(row && row.photo)) ||
           (hasPassword === true && !rowKnowsPassword)){
         return syncCloudNow().then(function(){ return acct; });
       }
@@ -5107,7 +5199,8 @@
       portion: (m.portion != null && isFinite(Number(m.portion)))
         ? Math.round(Math.min(1.4, Math.max(0.08, Number(m.portion))) * 1000) / 1000 : null,
       source: ["photo","manual","barcode","usual","saved","coach"].indexOf(m.source) >= 0 ? m.source : "manual", /* meals from the old scanner read as manual */
-      photo: safePhotoUrl(m.photo)
+      photo: safePhotoUrl(m.photo),
+      updatedAt: (typeof m.updatedAt === "number" && isFinite(m.updatedAt) && m.updatedAt > 0) ? m.updatedAt : 0
     };
   }
   /* A usual meal is a saved meal template (no date, no photo), kept
@@ -5175,7 +5268,10 @@
           gender: ["female","male"].indexOf(sd.gender) >= 0 ? sd.gender : null,
           units: ["metric","imperial"].indexOf(sd.units) >= 0 ? sd.units : null,
           activity: ["sedentary","light","moderate","active","very"].indexOf(sd.activity) >= 0 ? sd.activity : null,
-          goal: ["lose","keep","gain"].indexOf(sd.goal) >= 0 ? sd.goal : null
+          goal: ["lose","keep","gain"].indexOf(sd.goal) >= 0 ? sd.goal : null,
+          goalWeightKg: (isFinite(Number(sd.goalWeightKg)) && Number(sd.goalWeightKg) >= 25 && Number(sd.goalWeightKg) <= 300)
+            ? Math.round(Number(sd.goalWeightKg) * 10) / 10 : null,
+          goalWeightSkipped: !!sd.goalWeightSkipped
         };
       }
       out.usuals = Array.isArray(d.usuals) ? d.usuals.slice(0, 24).map(cleanUsual).filter(Boolean) : [];
@@ -5183,6 +5279,15 @@
       out.weeklyReportSeen = /^\d{4}-\d{2}-\d{2}$/.test(String(d.weeklyReportSeen || "")) ? d.weeklyReportSeen : null;
       out.passwordPromptSeen = !!d.passwordPromptSeen;
       out.hasPassword = !!d.hasPassword;
+      out.deletedMeals = Array.isArray(d.deletedMeals) ? d.deletedMeals.slice(0, 2000).map(function(t){
+        if (!t || typeof t !== "object") return null;
+        var id = cleanText(t.id, 64);
+        var at = Number(t.at);
+        if (!id || !isFinite(at) || at <= 0) return null;
+        return { id: id, at: at };
+      }).filter(Boolean) : [];
+      out.resetAt = (typeof d.resetAt === "number" && isFinite(d.resetAt) && d.resetAt > 0) ? d.resetAt : 0;
+      out.updatedAt = (typeof d.updatedAt === "number" && isFinite(d.updatedAt) && d.updatedAt > 0) ? d.updatedAt : 0;
       if (d.photoMealUsage && typeof d.photoMealUsage === "object"){
         out.photoMealUsage = {
           date: /^\d{4}-\d{2}-\d{2}$/.test(String(d.photoMealUsage.date || "")) ? d.photoMealUsage.date : null,
@@ -5191,6 +5296,109 @@
       }
     }
     return out;
+  }
+  function dataIsBlank(d){
+    return !d || (!d.profile && !(d.target > 0) &&
+      !(d.meals && d.meals.length) && !(d.weights && d.weights.length));
+  }
+  /* Merge two copies of one account's data (cloud row + this device's
+     cache) so nothing logged on either side is ever lost:
+     - meals, weights and usuals are unioned by id/date; the newest
+       edit of the same meal wins;
+     - a deleted meal stays deleted via its tombstone;
+     - "Delete everything" stamps resetAt, so a stale copy cannot
+       resurrect what was wiped;
+     - profile/target/Pro come from whichever copy changed last;
+     - a blank copy never beats a copy that has anything in it.
+     This is what makes meals survive site updates, reloads, offline
+     spells, log out/in and switching devices. */
+  function mergeData(cloudRaw, localRaw){
+    var cloud = normalizeData(cloudRaw);
+    var local = normalizeData(localRaw);
+    if (dataIsBlank(local) && !local.resetAt) return cloud;
+    if (dataIsBlank(cloud) && !cloud.resetAt) return local;
+    var resetAt = Math.max(cloud.resetAt || 0, local.resetAt || 0);
+    var cloudPre = resetAt > 0 && (cloud.resetAt || 0) < resetAt;
+    var localPre = resetAt > 0 && (local.resetAt || 0) < resetAt;
+    var newer = (local.updatedAt || 0) > (cloud.updatedAt || 0) ? local : cloud;
+    var older = newer === local ? cloud : local;
+    if (cloudPre && !localPre){ newer = local; older = cloud; }
+    if (localPre && !cloudPre){ newer = cloud; older = local; }
+    var out = normalizeData(JSON.parse(JSON.stringify(newer)));
+    out.resetAt = resetAt;
+    out.updatedAt = Math.max(cloud.updatedAt || 0, local.updatedAt || 0);
+    if (!out.profile && older.profile && !(older === cloud ? cloudPre : localPre)){
+      out.profile = older.profile;
+      if (!(out.target > 0)) out.target = older.target;
+    }
+    /* deletion tombstones from both sides */
+    var tomb = {};
+    [cloud, local].forEach(function(d){
+      (d.deletedMeals || []).forEach(function(t){
+        if (!tomb[t.id] || t.at > tomb[t.id]) tomb[t.id] = t.at;
+      });
+    });
+    out.deletedMeals = Object.keys(tomb).map(function(id){ return { id: id, at: tomb[id] }; })
+      .sort(function(a, b){ return b.at - a.at; }).slice(0, 2000);
+    /* meals: union by id, newest edit wins, cloud wins a tie */
+    var byId = {};
+    function addMeals(d, preReset){
+      (d.meals || []).forEach(function(m){
+        if (preReset && !((m.updatedAt || 0) > resetAt)) return;
+        if (tomb[m.id] && tomb[m.id] >= (m.updatedAt || 0)) return;
+        var cur = byId[m.id];
+        if (!cur || (m.updatedAt || 0) > (cur.updatedAt || 0)) byId[m.id] = m;
+      });
+    }
+    addMeals(cloud, cloudPre);
+    addMeals(local, localPre);
+    out.meals = Object.keys(byId).map(function(id){ return byId[id]; })
+      .sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+    /* weights: union by date, newer copy wins a clash */
+    var weightByDate = {};
+    function addWeights(d, preReset, overwrite){
+      if (preReset) return;
+      (d.weights || []).forEach(function(w){
+        if (overwrite || !weightByDate[w.date]) weightByDate[w.date] = w;
+      });
+    }
+    addWeights(older, older === cloud ? cloudPre : localPre, false);
+    addWeights(newer, newer === cloud ? cloudPre : localPre, true);
+    out.weights = Object.keys(weightByDate).map(function(k){ return weightByDate[k]; })
+      .sort(function(a, b){ return a.date < b.date ? -1 : 1; });
+    /* usuals: union by id */
+    var usualById = {};
+    function addUsuals(d, preReset){
+      if (preReset) return;
+      (d.usuals || []).forEach(function(u){ if (!usualById[u.id]) usualById[u.id] = u; });
+    }
+    addUsuals(newer, newer === cloud ? cloudPre : localPre);
+    addUsuals(older, older === cloud ? cloudPre : localPre);
+    out.usuals = Object.keys(usualById).map(function(id){ return usualById[id]; })
+      .sort(function(a, b){ return (b.uses || 0) - (a.uses || 0); }).slice(0, 24);
+    out.dismissedUsuals = (cloud.dismissedUsuals || []).concat(local.dismissedUsuals || [])
+      .filter(function(v, i, arr){ return arr.indexOf(v) === i; }).slice(0, 50);
+    out.hasPassword = !!(cloud.hasPassword || local.hasPassword);
+    out.passwordPromptSeen = !!(cloud.passwordPromptSeen || local.passwordPromptSeen);
+    out.proTrialUsed = !!(cloud.proTrialUsed || local.proTrialUsed);
+    var trialEnds = Math.max(cloud.proTrialEndsAt || 0, local.proTrialEndsAt || 0);
+    out.proTrialEndsAt = trialEnds > 0 ? trialEnds : null;
+    if (out.proTrialEndsAt) out.proTrialUsed = true;
+    var seen = [cloud.weeklyReportSeen, local.weeklyReportSeen].filter(Boolean).sort();
+    out.weeklyReportSeen = seen.length ? seen[seen.length - 1] : null;
+    var usage = [cloud.photoMealUsage, local.photoMealUsage].filter(function(u){ return u && u.date; })
+      .sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : (a.count || 0) - (b.count || 0)); });
+    if (usage.length) out.photoMealUsage = usage[usage.length - 1];
+    return out;
+  }
+  /* Remember a deleted meal so merging an older copy (cloud or
+     another device) cannot bring it back. */
+  function recordDeletedMeal(id){
+    if (!id) return;
+    state.deletedMeals = (state.deletedMeals || []).filter(function(t){ return t.id !== id; });
+    state.deletedMeals.push({ id: id, at: Date.now() });
+    if (state.deletedMeals.length > 2000)
+      state.deletedMeals = state.deletedMeals.slice(state.deletedMeals.length - 2000);
   }
   function persistAccounts(){
     /* A Remember-me-unticked session must not survive closing the
@@ -5201,7 +5409,25 @@
       sessionId: currentSessionOnly ? null : accountsStore.sessionId
     };
     try { localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(stored)); return true; }
-    catch(e){ return false; }
+    catch(e){
+      /* Storage full (meal photos are the big part): cache the same
+         accounts with meal photos left out, so the meals themselves —
+         today and every past day — still survive a reload or update.
+         The photos stay in the cloud copy and merge back on login. */
+      try {
+        var slim = JSON.parse(JSON.stringify(stored));
+        slim.accounts.forEach(function(a){
+          if (a.data && Array.isArray(a.data.meals))
+            a.data.meals.forEach(function(m){ m.photo = null; });
+        });
+        try { localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(slim)); return true; }
+        catch(e2){
+          slim.accounts.forEach(function(a){ a.photo = null; });
+          localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(slim));
+          return true;
+        }
+      } catch(e3){ return false; }
+    }
   }
   function load(){
     try {
@@ -5235,6 +5461,7 @@
   }
   function save(){
     if (!currentAccount) return false;
+    state.updatedAt = Date.now();
     reconcileHasPassword();
     currentAccount.data = state;
     var ok = persistAccounts();
@@ -6539,6 +6766,7 @@
         accountsStore.accounts = accountsStore.accounts.filter(function(a){ return a.id !== leavingId; });
       }
       clearSetupForm();
+      cloudLoadedFor = null;
       recoverySessionUser = null;
       recoverySessionIsReset = false;
       recoveryDone = false;
@@ -6780,7 +7008,7 @@
   }
 
   /* ---------------- setup: one question at a time ---------------- */
-  var SETUP_TOTAL = 7;
+  var SETUP_TOTAL = 8;
   var setupStep = 0;
   var setupEditing = false;   /* true when changing answers from My Goal */
 
@@ -6795,6 +7023,8 @@
     });
     $("setupCount").textContent = "Question " + (setupStep + 1) + " of " + SETUP_TOTAL;
     $("setupProgressFill").style.width = ((setupStep + 1) / SETUP_TOTAL * 100) + "%";
+    $("skipGoalWeightBtn").classList.toggle("hidden", setupStep !== SETUP_TOTAL - 1);
+    if (setupStep === SETUP_TOTAL - 1) initGoalWeightSlider();
     $("setupBackBtn").hidden = false;
     clearSetupError();
     window.scrollTo(0, 0);
@@ -6857,6 +7087,72 @@
     if (n === 6 && !setupSel.goal) return "Pick your goal. Then tap Continue.";
     return null;
   }
+  /* Last setup question: pick a goal weight by sliding a dot.
+     The range sits around the weight they just gave (±40%, kept
+     inside safe absolute bounds) and starts at that weight, or at
+     the goal they already picked. A short plain line under the
+     slider says how the pick compares with the usual healthy
+     range for their height — three steps each side, fitted to
+     losing or gaining — and it never blocks Continue. */
+  function goalWeightWarning(goalKg, heightCm){
+    var m = heightCm / 100;
+    var bmi = goalKg / (m * m);
+    if (bmi < 16) return { cls: "warn-max", text: "That is well under a healthy weight for your height. We do not recommend going any lower." };
+    if (bmi < 17) return { cls: "warn-strong", text: "That is under the usual healthy range. A slightly higher goal would be safer." };
+    if (bmi < 18.5) return { cls: "warn-mild", text: "That is a little under the usual healthy range. Still fine for most people, just keep an eye on it." };
+    if (bmi < 25) return { cls: "", text: "That is inside the usual healthy range for your height. Good pick." };
+    if (bmi < 30) return { cls: "warn-mild", text: "That is a little over the usual healthy range. No problem yet, just so you know." };
+    if (bmi < 35) return { cls: "warn-strong", text: "That is over the usual healthy range. A lower goal would be healthier." };
+    return { cls: "warn-max", text: "That is well over a healthy weight for your height. We do not recommend going any higher." };
+  }
+  function initGoalWeightSlider(){
+    var slider = $("goalWeightSlider");
+    var currentKg = weightKgFromInputs();
+    if (isNaN(currentKg) || currentKg <= 0)
+      currentKg = (state.profile && state.profile.weight) || 70;
+    var imp = isImperial();
+    var toDisp = function(kg){ return imp ? kg * 2.20462 : kg; };
+    var minKg = Math.max(25, Math.round(currentKg * 0.6));
+    var maxKg = Math.min(300, Math.round(currentKg * 1.4));
+    if (maxKg - minKg < 10) maxKg = minKg + 10;
+    var startKg = setupGoalWeightKg || currentKg;
+    startKg = Math.min(maxKg, Math.max(minKg, startKg));
+    slider.min = imp ? Math.round(toDisp(minKg)) : minKg;
+    slider.max = imp ? Math.round(toDisp(maxKg)) : maxKg;
+    slider.step = imp ? 1 : 0.5;
+    slider.value = imp ? Math.round(toDisp(startKg)) : Math.round(startKg * 2) / 2;
+    $("goalWeightUnit").textContent = imp ? "lb" : "kg";
+    $("goalScaleMin").textContent = slider.min + " " + (imp ? "lb" : "kg");
+    $("goalScaleMax").textContent = slider.max + " " + (imp ? "lb" : "kg");
+    updateGoalWeightSlider();
+  }
+  function updateGoalWeightSlider(){
+    var slider = $("goalWeightSlider");
+    var imp = isImperial();
+    var disp = parseFloat(slider.value);
+    var goalKg = imp ? disp / 2.20462 : disp;
+    setupGoalWeightKg = Math.round(goalKg * 10) / 10;
+    setupGoalSkipped = false;
+    $("goalWeightValue").textContent = imp ? Math.round(disp) : (Math.round(disp * 10) / 10);
+    var fill = (disp - parseFloat(slider.min)) / (parseFloat(slider.max) - parseFloat(slider.min)) * 100;
+    slider.style.setProperty("--fill", fill + "%");
+    var currentKg = weightKgFromInputs();
+    if (isNaN(currentKg) || currentKg <= 0)
+      currentKg = (state.profile && state.profile.weight) || goalKg;
+    var diffKg = goalKg - currentKg;
+    var diffDisp = Math.abs(imp ? diffKg * 2.20462 : diffKg);
+    var diffText = imp ? Math.round(diffDisp) + " lb" : (Math.round(diffDisp * 10) / 10) + " kg";
+    $("goalWeightDelta").textContent =
+      Math.abs(diffKg) < 0.25 ? "Same as you weigh now" :
+      (diffKg < 0 ? diffText + " to lose" : diffText + " to gain");
+    var heightCm = heightCmFromInputs();
+    if (isNaN(heightCm) || heightCm <= 0)
+      heightCm = (state.profile && state.profile.height) || 170;
+    var warn = goalWeightWarning(goalKg, heightCm);
+    var box = $("goalWeightWarning");
+    box.textContent = warn.text;
+    box.className = "goal-warning" + (warn.cls ? " " + warn.cls : "");
+  }
   function finishSetup(){
     var age = parseFloat($("fAge").value);
     var height = Math.round(heightCmFromInputs() * 10) / 10;
@@ -6867,7 +7163,17 @@
       height: height, weight: weight,
       activity: setupSel.activity, goal: setupSel.goal
     };
-    if (prevGoalWeightKg) state.profile.goalWeightKg = prevGoalWeightKg;
+    /* The slider answer saves straight into the profile goal weight
+       (and syncs to the cloud with save() below), so Profile and
+       Your goal date already have it. "Skip for now" leaves it
+       empty to add later in Profile — unless they are only changing
+       answers, where skipping keeps the goal they already had. */
+    if (setupGoalWeightKg && !setupGoalSkipped)
+      state.profile.goalWeightKg = setupGoalWeightKg;
+    else if (setupGoalSkipped && !setupEditing)
+      delete state.profile.goalWeightKg;
+    else if (prevGoalWeightKg)
+      state.profile.goalWeightKg = prevGoalWeightKg;
     if (isImperial()){
       state.profile.heightFt = parseFloat($("fHeightFt").value);
       state.profile.heightIn = parseFloat($("fHeightIn").value) || 0;
@@ -6888,7 +7194,12 @@
       "<li><span>Calories you burn in a day</span><span>" + fmt(plan.tdee) + " cal</span></li>" +
       "<li><span>Protein</span><span>" + plan.protein + "g a day</span></li>" +
       "<li><span>Carbs</span><span>" + plan.carbs + "g a day</span></li>" +
-      "<li><span>Fat</span><span>" + plan.fat + "g a day</span></li>";
+      "<li><span>Fat</span><span>" + plan.fat + "g a day</span></li>" +
+      (state.profile.goalWeightKg
+        ? "<li><span>Goal weight</span><span>" + (isImperial()
+            ? Math.round(state.profile.goalWeightKg * 2.20462) + " lb"
+            : state.profile.goalWeightKg + " kg") + "</span></li>"
+        : "");
     state.setupDraft = null;
     save();
     $("setupIntro").classList.add("hidden");
@@ -6906,7 +7217,8 @@
       heightFt: $("fHeightFt").value, heightIn: $("fHeightIn").value,
       weight: $("fWeight").value,
       gender: setupSel.gender, units: setupSel.units,
-      activity: setupSel.activity, goal: setupSel.goal
+      activity: setupSel.activity, goal: setupSel.goal,
+      goalWeightKg: setupGoalWeightKg, goalWeightSkipped: setupGoalSkipped
     };
     save();
   }
@@ -6928,6 +7240,8 @@
     var d = state.setupDraft || {};
     setupEditing = false;
     setupSel = { gender: d.gender || null, units: d.units || null, activity: d.activity || null, goal: d.goal || null };
+    setupGoalWeightKg = d.goalWeightKg || null;
+    setupGoalSkipped = !!d.goalWeightSkipped;
     $("fAge").value = d.age || "";
     $("fHeight").value = d.height || "";
     $("fHeightFt").value = d.heightFt || "";
@@ -6972,6 +7286,19 @@
       $(id).addEventListener("input", function(){ clearSetupError(); captureSetupDraft(); });
     });
 
+    $("goalWeightSlider").addEventListener("input", function(){
+      clearSetupError();
+      updateGoalWeightSlider();
+      captureSetupDraft();
+    });
+    /* Skip the goal-weight question: no goal weight is saved, and it
+       can be added later in Profile. */
+    $("skipGoalWeightBtn").addEventListener("click", function(){
+      setupGoalSkipped = true;
+      setupGoalWeightKg = null;
+      finishSetup();
+    });
+
     /* Continue: check this one answer, then show the next question. */
     $("setupForm").addEventListener("submit", function(ev){
       ev.preventDefault();
@@ -7012,6 +7339,8 @@
     if (!state.profile) return;
     var p = state.profile;
     setupEditing = true;
+    setupGoalWeightKg = p.goalWeightKg || null;
+    setupGoalSkipped = false;
     $("setupKicker").textContent = "Change your answers";
     setupSel = { gender: p.gender, units: p.units || "metric", activity: p.activity, goal: p.goal };
     $("fAge").value = p.age;
@@ -7061,7 +7390,7 @@
     } else {
       if (!state.profile && !state.setupDraft) clearSetupForm();
       $("setupIntroTitle").textContent = "Welcome to EatMyDay";
-      $("setupIntroText").textContent = "Your account is ready. Now 7 questions, one at a time. We use your answers to work out your daily calories.";
+      $("setupIntroText").textContent = "Your account is ready. Now 8 questions, one at a time. We use your answers to work out your daily calories.";
       $("setupQuestions").classList.add("hidden");
       $("setupIntro").classList.remove("hidden");
     }
@@ -7266,6 +7595,7 @@
         del.textContent = "\u00D7";
         del.setAttribute("aria-label", "Delete " + m.name);
         del.addEventListener("click", function(){
+          recordDeletedMeal(m.id);
           state.meals = state.meals.filter(function(x){ return x.id !== m.id; });
           save();
           toast("Meal deleted");
@@ -9242,6 +9572,7 @@
             m.portion = data.portion;
             if (newPhotoTaken) m.source = data.source;
             m.photo = pendingPhoto;
+            m.updatedAt = Date.now();
           }
         });
         if (!save()) toast("Saved. Storage is full, so the photo might not stay");
@@ -9250,6 +9581,7 @@
         var now = new Date();
         var meal = {
           id: "m" + now.getTime(),
+          updatedAt: now.getTime(),
           date: todayKey(now),
           time: now.toLocaleTimeString("en-GB", { hour:"numeric", minute:"2-digit" }),
           photo: pendingPhoto
@@ -9271,6 +9603,7 @@
 
     $("deleteMealBtn").addEventListener("click", function(){
       if (!editingId) return;
+      recordDeletedMeal(editingId);
       state.meals = state.meals.filter(function(m){ return m.id !== editingId; });
       save();
       toast("Meal deleted");
@@ -9387,7 +9720,7 @@
       ingredients: Array.isArray(m.ingredients) ? m.ingredients.slice() : [],
       recognitionItems: [], recognitionConfidence: null,
       removedIngredients: [], addedIngredients: [],
-      portion: null, source: "usual", photo: null
+      portion: null, source: "usual", photo: null, updatedAt: now.getTime()
     };
     state.meals.push(meal);
     if (item.starred){
@@ -9397,6 +9730,7 @@
     save();
     renderToday();
     toast("Added " + meal.name, "Undo", function(){
+      recordDeletedMeal(meal.id);
       state.meals = state.meals.filter(function(x){ return x.id !== meal.id; });
       save();
       renderToday();
@@ -9620,12 +9954,13 @@
       count: null, ingredients: [],
       recognitionItems: [], recognitionConfidence: null,
       removedIngredients: [], addedIngredients: [],
-      portion: null, source: "coach", photo: null
+      portion: null, source: "coach", photo: null, updatedAt: now.getTime()
     };
     state.meals.push(meal);
     save();
     renderToday();
     toast("Added " + meal.name, "Undo", function(){
+      recordDeletedMeal(meal.id);
       state.meals = state.meals.filter(function(x){ return x.id !== meal.id; });
       save();
       renderToday();
@@ -10881,14 +11216,19 @@
          (and the add-a-password popup having been seen) survives. */
       var hadPassword = state.hasPassword;
       var promptSeen = state.passwordPromptSeen;
+      var wipedIds = (state.meals || []).map(function(m){ return m.id; });
       state = blankData();
       state.hasPassword = hadPassword;
       state.passwordPromptSeen = promptSeen;
+      state.resetAt = Date.now();
+      state.deletedMeals = wipedIds.map(function(id){ return { id: id, at: state.resetAt }; });
       save();
       wipeArmed = false;
       btn.textContent = "Delete everything";
       btn.classList.remove("armed");
       setupSel = { gender: null, units: null, activity: null, goal: null };
+      setupGoalWeightKg = null;
+      setupGoalSkipped = false;
       setupEditing = false;
       $("setupKicker").textContent = "About you";
       ["fAge","fHeight","fHeightFt","fHeightIn","fWeight"].forEach(function(id){ $(id).value = ""; });
@@ -10906,6 +11246,30 @@
       $(id).addEventListener("change", previewTarget);
     });
     $("saveProfileBtn").addEventListener("click", function(){ if (saveCalculator()) goTo("today"); });
+    /* The little grey "i" beside the goal weight box: the goal only
+       saves when the Save button below is tapped. */
+    function setGoalInfo(open){
+      $("goalWeightInfo").classList.toggle("hidden", !open);
+      Array.prototype.forEach.call(document.querySelectorAll("[data-goal-info]"), function(b){
+        b.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-goal-info]"), function(b){
+      b.addEventListener("click", function(ev){
+        ev.preventDefault();
+        ev.stopPropagation();
+        setGoalInfo($("goalWeightInfo").classList.contains("hidden"));
+      });
+    });
+    $("goalWeightInfoClose").addEventListener("click", function(){ setGoalInfo(false); });
+    document.addEventListener("click", function(ev){
+      if ($("goalWeightInfo").classList.contains("hidden")) return;
+      if (ev.target.closest && (ev.target.closest("#goalWeightInfo") || ev.target.closest("[data-goal-info]"))) return;
+      setGoalInfo(false);
+    });
+    document.addEventListener("keydown", function(ev){
+      if (ev.key === "Escape") setGoalInfo(false);
+    });
     Array.prototype.forEach.call(document.querySelectorAll("[data-profile-units]"), function(b){
       b.addEventListener("click", function(){
         if ($("editUnits").value === b.getAttribute("data-profile-units")) return;
@@ -11420,6 +11784,7 @@
   function offlineCloudFallback(id){
     var cached = cachedCloudAccount(id || accountsStore.sessionId);
     if (!cached) return false;
+    cloudLoadedFor = null; /* cached copy only: merge with the cloud before any sync */
     applyAccount(cached);
     setCloudSyncState("offline");
     routeAfterAuth(false, true);
