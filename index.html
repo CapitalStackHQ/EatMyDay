@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#FAFAF9" />
+<!-- Add to home screen: manifest.json, sw.js, icon-192.png and
+     icon-512.png sit next to this file on the site (same folder).
+     Until they are uploaded the app works exactly as before: the
+     manifest link just finds nothing and the service worker
+     registration below fails quietly. -->
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="EatMyDay" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <!-- Security policy for the browser. Inline code/styles are part of this
      single file, so they are allowed; everything else is locked to this
@@ -173,6 +184,32 @@
       }
     } catch(e){}
   })();
+</script>
+<script>
+  /* Add to home screen. Chrome/Android fires beforeinstallprompt
+     once, early, and only if the manifest + service worker files
+     are on the site. Catch it here, before the main code loads,
+     and keep it for the "Put EatMyDay on your home screen" card
+     on Today. Registering sw.js is guarded: if the file is not
+     uploaded yet (or the browser has no service workers), nothing
+     breaks and the app runs as a normal web page. The worker
+     itself never caches this page, so updates still show up
+     straight away. */
+  window.EATMYDAY_INSTALL_PROMPT = null;
+  window.addEventListener("beforeinstallprompt", function(ev){
+    ev.preventDefault();
+    window.EATMYDAY_INSTALL_PROMPT = ev;
+  });
+  window.addEventListener("appinstalled", function(){
+    window.EATMYDAY_INSTALL_PROMPT = null;
+  });
+  if ("serviceWorker" in navigator){
+    window.addEventListener("load", function(){
+      try {
+        navigator.serviceWorker.register("sw.js").catch(function(){});
+      } catch(e){}
+    });
+  }
 </script>
 <style>
   :root{
@@ -1485,6 +1522,47 @@
     .usual-chip .uc-sub{font-size:12px}
   }
   .toast-action{background:none;border:none;color:#FBBF24;font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:4px 2px 4px 12px;cursor:pointer;min-height:32px}
+
+  /* ---------- add to home screen card (Today, after the first meal) ---------- */
+  .install-card{position:relative;display:flex;gap:14px;align-items:center;margin-top:14px;padding:16px 46px 16px 16px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 6px rgba(0,0,0,.04)}
+  .install-card .app-logo{width:48px;height:48px;flex:0 0 48px;border-radius:14px}
+  .install-text{flex:1;min-width:0}
+  .install-text h2{font-size:19px;font-weight:800;line-height:1.25;color:var(--ink)}
+  .install-text p{font-size:15.5px;font-weight:600;color:var(--ink-soft);margin-top:2px;line-height:1.4}
+  .install-steps{margin-top:10px;padding-left:22px;list-style:decimal;font-size:16px;font-weight:700;line-height:1.45;color:var(--ink)}
+  .install-steps li{margin-top:4px}
+  .install-add{flex:0 0 auto;min-height:52px;padding:12px 22px;background:var(--btn-bg);color:var(--btn-ink);border:2px solid var(--btn-bg);border-radius:14px;font-size:17px;font-weight:800;cursor:pointer}
+  .install-add:active{transform:scale(.98)}
+  .install-dismiss{position:absolute;top:6px;right:6px;width:40px;height:44px;min-height:44px;border:none;background:transparent;color:var(--ink-faint);font-size:24px;font-weight:600;line-height:1;padding:0;cursor:pointer}
+  @media (max-width:430px){
+    .install-card{flex-wrap:wrap;gap:11px;padding:14px 42px 14px 14px}
+    .install-card .app-logo{width:42px;height:42px;flex-basis:42px}
+    .install-text{flex:1 1 calc(100% - 60px)}
+    .install-text h2{font-size:17.5px}
+    .install-add{flex:1 1 100%;order:3;padding:12px 16px}
+  }
+
+  /* ---------- first meal screen (once, right after setup) ---------- */
+  #firstMealScreen{background:var(--bg);color:var(--ink);min-height:100dvh}
+  .first-meal-inner{max-width:560px;margin:0 auto;padding:26px 20px calc(26px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));min-height:100dvh;display:flex;flex-direction:column;box-sizing:border-box}
+  .first-meal-brand{display:flex;align-items:center;gap:12px}
+  .first-meal-main{margin-top:9vh}
+  .first-meal-main h1{font-size:37px;font-weight:800;letter-spacing:-.02em;line-height:1.12}
+  .first-meal-main p{font-size:19px;color:var(--ink-soft);margin-top:14px;line-height:1.5}
+  .first-meal-actions{margin-top:auto;padding-top:40px;display:flex;flex-direction:column;gap:12px}
+  .first-meal-photo{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:74px;padding:16px 20px;background:var(--btn-bg);color:var(--btn-ink);border:2px solid var(--btn-bg);border-radius:16px;font-size:21px;font-weight:800;text-align:center;cursor:pointer;box-sizing:border-box}
+  .first-meal-photo:active{transform:scale(.99)}
+  .first-meal-photo svg{width:30px;height:30px;flex:0 0 30px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  #firstMealScreen .ghost-btn{border-radius:16px;background:var(--surface);min-height:60px;font-size:18px}
+  .first-meal-note{text-align:center;color:var(--ink-soft);font-size:15.5px;font-weight:600}
+  .first-meal-later{align-self:center;background:none;border:none;color:var(--ink-soft);font-size:17px;font-weight:700;min-height:48px;padding:8px 18px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+  @media (min-width:700px){
+    .first-meal-inner{max-width:620px;padding-left:32px;padding-right:32px}
+    .first-meal-main h1{font-size:44px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .install-add:active,.first-meal-photo:active{transform:none}
+  }
   .barcode-product{margin-top:16px;background:#FAFAF9;border:1px solid #E7E7E7;border-radius:14px;padding:14px 16px}
   .barcode-product .bp-name{font-size:20px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
   .barcode-product .bp-brand{font-size:15px;font-weight:600;color:#6B6B6B;margin-top:2px;overflow-wrap:anywhere}
@@ -1665,27 +1743,28 @@
     /* Today: calories and macros on the left, add-meal buttons
        and today's food on the right. */
     #page-today.active{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:30px;align-items:start}
-    #page-today .today-top,#page-today .page-title,#page-today .week-strip,#weeklyReport{grid-column:1/-1}
-    #weeklyReport{grid-row:4}
-    #page-today .remaining-card{grid-column:1;grid-row:5}
-    #page-today .today-actions{grid-column:2;grid-row:5;margin-top:14px}
-    #page-today .macros-card{grid-column:1;grid-row:6/span 4;margin-top:22px}
-    #proteinCoach,#proteinTeaser{grid-column:2;grid-row:6}
-    #usualsSection{grid-column:2;grid-row:7}
-    #page-today .meals-head{grid-column:2;grid-row:8;margin:22px 0 12px}
-    #todayMeals{grid-column:2;grid-row:9}
-    #todayMealsNote{grid-column:2;grid-row:10}
-    #page-today.no-usuals .meals-head{grid-row:7}
-    #page-today.no-usuals #todayMeals{grid-row:8}
-    #page-today.no-usuals #todayMealsNote{grid-row:9}
-    #page-today.no-coach #usualsSection{grid-row:6}
-    #page-today.no-coach .meals-head{grid-row:7}
-    #page-today.no-coach #todayMeals{grid-row:8}
-    #page-today.no-coach #todayMealsNote{grid-row:9}
-    #page-today.no-coach.no-usuals .meals-head{grid-row:6}
-    #page-today.no-coach.no-usuals #todayMeals{grid-row:7}
-    #page-today.no-coach.no-usuals #todayMealsNote{grid-row:8}
-    #pastDayBar{grid-column:1;grid-row:10}
+    #page-today .today-top,#page-today .page-title,#page-today .week-strip,#weeklyReport,#installCard{grid-column:1/-1}
+    #installCard{grid-row:4}
+    #weeklyReport{grid-row:5}
+    #page-today .remaining-card{grid-column:1;grid-row:6}
+    #page-today .today-actions{grid-column:2;grid-row:6;margin-top:14px}
+    #page-today .macros-card{grid-column:1;grid-row:7/span 4;margin-top:22px}
+    #proteinCoach,#proteinTeaser{grid-column:2;grid-row:7}
+    #usualsSection{grid-column:2;grid-row:8}
+    #page-today .meals-head{grid-column:2;grid-row:9;margin:22px 0 12px}
+    #todayMeals{grid-column:2;grid-row:10}
+    #todayMealsNote{grid-column:2;grid-row:11}
+    #page-today.no-usuals .meals-head{grid-row:8}
+    #page-today.no-usuals #todayMeals{grid-row:9}
+    #page-today.no-usuals #todayMealsNote{grid-row:10}
+    #page-today.no-coach #usualsSection{grid-row:7}
+    #page-today.no-coach .meals-head{grid-row:8}
+    #page-today.no-coach #todayMeals{grid-row:9}
+    #page-today.no-coach #todayMealsNote{grid-row:10}
+    #page-today.no-coach.no-usuals .meals-head{grid-row:7}
+    #page-today.no-coach.no-usuals #todayMeals{grid-row:8}
+    #page-today.no-coach.no-usuals #todayMealsNote{grid-row:9}
+    #pastDayBar{grid-column:1;grid-row:11}
     .remaining-ring{width:190px;height:190px;flex-basis:190px}
     .today-action{min-height:128px}
 
@@ -2619,6 +2698,35 @@
   </div>
 </div>
 
+<!-- ================= FIRST MEAL: once, right after setup =================
+     A brand-new account that just finished setup and has never
+     logged a meal lands here instead of Today: one big photo
+     button, a smaller "add it another way", and a quiet Later.
+     Shown once only (firstMealPromptSeen in the account data);
+     skipping never brings it back on the next log in. -->
+<div id="firstMealScreen" class="hidden">
+  <div class="first-meal-inner">
+    <div class="first-meal-brand">
+      <span class="app-logo" aria-hidden="true"></span>
+      <p class="app-brand">EatMy<span>Day</span></p>
+    </div>
+    <div class="first-meal-main">
+      <h1 id="firstMealTitle" tabindex="-1">Your target is <span id="firstMealTarget">0</span> calories. Now snap your first meal.</h1>
+      <p>Take a photo of your food. We guess the calories. You check them before you save.</p>
+    </div>
+    <div class="first-meal-actions">
+      <label class="first-meal-photo" id="firstMealPhotoChoice" for="firstMealPhotoInput">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+        <span>Take a photo of your meal</span>
+        <input type="file" id="firstMealPhotoInput" class="picker-input" accept="image/*" capture="environment" aria-label="Take a photo of your first meal" />
+      </label>
+      <p class="first-meal-note" id="firstMealNote">You get 1 free photo meal today.</p>
+      <button type="button" class="ghost-btn" id="firstMealOtherBtn">Add it another way</button>
+      <button type="button" class="first-meal-later" id="firstMealLaterBtn">Later</button>
+    </div>
+  </div>
+</div>
+
 <!-- ================= APP ================= -->
 <div id="app" class="hidden">
   <main class="wrap">
@@ -2637,6 +2745,25 @@
       </div>
       <h1 class="page-title" id="todayTitle">Today</h1>
       <div class="week-strip" id="weekStrip" role="group" aria-label="Pick a day"></div>
+
+      <!-- Add to home screen: shows once the first meal is saved,
+           until it is added or closed. Closing it once means it
+           never comes back (account data + this device). Android/
+           Chrome gets the real install prompt on Add; iPhone gets
+           the two Share steps. Filled in by renderInstallCard(). -->
+      <div class="install-card hidden" id="installCard">
+        <span class="app-logo" aria-hidden="true"></span>
+        <div class="install-text">
+          <h2>Put EatMyDay on your home screen</h2>
+          <p id="installCardSub">One tap opens it, like an app. No hunting for the tab.</p>
+          <ol class="install-steps hidden" id="installSteps">
+            <li>Tap <strong>Share</strong> at the bottom of Safari.</li>
+            <li>Tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li>
+          </ol>
+        </div>
+        <button type="button" class="install-add" id="installAddBtn">Add</button>
+        <button type="button" class="install-dismiss" id="installDismissBtn" aria-label="Not now. Do not show this again">&times;</button>
+      </div>
 
       <!-- Weekly report: shows once a week (Monday, or the first open
            of a new week) until it is closed. Free sees a short version;
@@ -3418,7 +3545,7 @@
   if (recovery || window.EATMYDAY_OAUTH_ERROR || window.EATMYDAY_OAUTH_CODE ||
       window.EATMYDAY_AUTH_LINK_ERROR) page = null;
   if (recovery){
-    hideScreens(["bootLoading","welcomeScreen","authScreen","legalScreen","setupScreen","app"]);
+    hideScreens(["bootLoading","welcomeScreen","authScreen","legalScreen","setupScreen","firstMealScreen","app"]);
     var title = document.getElementById("recoveryTitle");
     var sub = document.getElementById("recoverySub");
     var form = document.getElementById("recoveryForm");
@@ -3439,7 +3566,7 @@
     var screen = document.getElementById("recoveryScreen");
     if (screen) screen.classList.remove("hidden");
   } else if (page){
-    hideScreens(["bootLoading","welcomeScreen","authScreen","recoveryScreen","setupScreen","app"]);
+    hideScreens(["bootLoading","welcomeScreen","authScreen","recoveryScreen","setupScreen","firstMealScreen","app"]);
     var terms = document.getElementById("legalTerms");
     var privacy = document.getElementById("legalPrivacy");
     var faq = document.getElementById("legalFaq");
@@ -4876,7 +5003,7 @@
      Each account owns its own data (profile, target, meals, weights, Pro
      flag). `state` always points at the logged-in account's data, so every
      screen below works per account without knowing about accounts. */
-  function blankData(){ return { profile: null, target: 0, meals: [], deletedMeals: [], weights: [], usuals: [], dismissedUsuals: [], weeklyReportSeen: null, pro: false, proTrialEndsAt: null, proTrialUsed: false, billing: "monthly", setupDraft: null, photoMealUsage: { date: null, count: 0 }, goalCelebratedKg: null, passwordPromptSeen: false, hasPassword: false, theme: null, resetAt: 0, updatedAt: 0 }; }
+  function blankData(){ return { profile: null, target: 0, meals: [], deletedMeals: [], weights: [], usuals: [], dismissedUsuals: [], weeklyReportSeen: null, pro: false, proTrialEndsAt: null, proTrialUsed: false, billing: "monthly", setupDraft: null, photoMealUsage: { date: null, count: 0 }, goalCelebratedKg: null, passwordPromptSeen: false, hasPassword: false, theme: null, firstMealPromptSeen: false, firstMealSaved: false, installCardPending: false, installCardDismissed: false, resetAt: 0, updatedAt: 0 }; }
   var state = blankData();
 
   /* ---------------- dark mode ----------------
@@ -4924,6 +5051,7 @@
   var setupGoalSkipped = false;   /* true only when "Skip for now" was tapped */
   var pendingTarget = 0;
   var pendingPhoto = null;   /* data URL, in memory until saved */
+  var handlePhotoFileRef = null; /* set by wireAdd; the first-meal screen feeds its photo through the same path */
   var portion = 1;
   var recognition = null;    /* {items, confidence, alternatives, countKnown} */
   var estimateSource = null; /* photo, manual, barcode, usual, or saved */
@@ -5257,6 +5385,7 @@
     hideBootLoading();
     $("app").classList.add("hidden");
     $("setupScreen").classList.add("hidden");
+    $("firstMealScreen").classList.add("hidden");
     $("welcomeScreen").classList.add("hidden");
     $("authScreen").classList.add("hidden");
     $("legalScreen").classList.add("hidden"); legalOpen = false;
@@ -5824,6 +5953,13 @@
       out.goalCelebratedKg = (isFinite(celebratedKg) && celebratedKg >= 25 && celebratedKg <= 300)
         ? Math.round(celebratedKg * 10) / 10 : null;
       out.passwordPromptSeen = !!d.passwordPromptSeen;
+      out.firstMealPromptSeen = !!d.firstMealPromptSeen;
+      /* Anyone who already has meals has saved their first one, so
+         existing accounts never get the first-meal screen or the
+         home screen card out of the blue. */
+      out.firstMealSaved = !!d.firstMealSaved || out.meals.length > 0;
+      out.installCardDismissed = !!d.installCardDismissed;
+      out.installCardPending = !!d.installCardPending && !out.installCardDismissed;
       out.theme = (d.theme === "dark" || d.theme === "light") ? d.theme : null;
       out.hasPassword = !!d.hasPassword;
       out.deletedMeals = Array.isArray(d.deletedMeals) ? d.deletedMeals.slice(0, 2000).map(function(t){
@@ -5935,6 +6071,12 @@
       out.theme = older.theme;
     out.hasPassword = !!(cloud.hasPassword || local.hasPassword);
     out.passwordPromptSeen = !!(cloud.passwordPromptSeen || local.passwordPromptSeen);
+    /* Seen/done flags from either copy win, so the first-meal screen
+       and the home screen card never repeat on another device. */
+    out.firstMealPromptSeen = !!(cloud.firstMealPromptSeen || local.firstMealPromptSeen);
+    out.firstMealSaved = !!(cloud.firstMealSaved || local.firstMealSaved) || out.meals.length > 0;
+    out.installCardDismissed = !!(cloud.installCardDismissed || local.installCardDismissed);
+    out.installCardPending = !!(cloud.installCardPending || local.installCardPending) && !out.installCardDismissed;
     out.proTrialUsed = !!(cloud.proTrialUsed || local.proTrialUsed);
     var trialEnds = Math.max(cloud.proTrialEndsAt || 0, local.proTrialEndsAt || 0);
     out.proTrialEndsAt = trialEnds > 0 ? trialEnds : null;
@@ -6463,6 +6605,7 @@
     hideBootLoading();
     $("app").classList.add("hidden");
     $("setupScreen").classList.add("hidden");
+    $("firstMealScreen").classList.add("hidden");
     $("recoveryScreen").classList.add("hidden");
     $("welcomeScreen").classList.add("hidden");
     $("legalScreen").classList.add("hidden"); legalOpen = false;
@@ -6485,6 +6628,7 @@
     hideBootLoading();
     $("app").classList.add("hidden");
     $("setupScreen").classList.add("hidden");
+    $("firstMealScreen").classList.add("hidden");
     $("recoveryScreen").classList.add("hidden");
     $("authScreen").classList.add("hidden");
     $("legalScreen").classList.add("hidden"); legalOpen = false;
@@ -6525,6 +6669,7 @@
     hideBootLoading();
     $("app").classList.add("hidden");
     $("setupScreen").classList.add("hidden");
+    $("firstMealScreen").classList.add("hidden");
     $("recoveryScreen").classList.add("hidden");
     $("authScreen").classList.add("hidden");
     $("welcomeScreen").classList.add("hidden");
@@ -7523,7 +7668,12 @@
   }
   var toastTimer = null;
   var toastActionFn = null;
+  var pendingMealDelete = null; /* meal deleted, Undo still tappable; tombstone not written yet */
   function toast(msg, actionLabel, actionFn){
+    /* A new toast replaces the "Meal deleted. Undo" bar, so Undo is
+       gone: write the deletion tombstone now, like the 5 seconds
+       running out. */
+    if (pendingMealDelete && msg !== "Meal deleted") finalizePendingMealDelete();
     var t = $("toast");
     $("toastText").textContent = msg;
     var btn = $("toastAction");
@@ -7538,6 +7688,224 @@
   function numVal(id){
     var v = parseFloat($(id).value);
     return isNaN(v) ? 0 : Math.max(0, Math.round(v));
+  }
+
+  /* ---------------- delete with Undo (meals) ----------------
+     Deleting a meal takes it off the screen straight away and
+     shows "Meal deleted. Undo" for about 5 seconds. No "are you
+     sure" popup. The deletion tombstone (what stops an older copy
+     on another device bringing the meal back when data merges)
+     is only written once the Undo window ends, the bar is
+     replaced, or the app is hidden/closed. Undo puts the exact
+     meal back: same id, photo, date and numbers. The free photo
+     count does not change either way: deleting a photo meal never
+     gave the free photo back, and undoing does not spend it
+     again. Removing a usual already works the same way (see
+     removeUsualItem / toggleUsualForMeal). Account deletion and
+     unsubscribe keep their password checks, untouched. */
+  function finalizePendingMealDelete(){
+    if (!pendingMealDelete) return;
+    var pending = pendingMealDelete;
+    pendingMealDelete = null;
+    if (pending.timer) clearTimeout(pending.timer);
+    /* Only tombstone in the account the meal was deleted from. */
+    if (!currentAccount || currentAccount.id !== pending.accountId) return;
+    recordDeletedMeal(pending.id);
+    save();
+  }
+  function refreshMealPages(){
+    renderStreak();
+    if (document.querySelector("#page-today.active")) renderToday();
+    else if (document.querySelector("#page-history.active")) renderHistory();
+    else if (document.querySelector("#page-progress.active") && hasPro()) renderProgress();
+  }
+  function deleteMealWithUndo(mealId, afterDelete){
+    var index = -1, meal = null;
+    state.meals.forEach(function(m, i){ if (m.id === mealId){ index = i; meal = m; } });
+    if (!meal) return;
+    finalizePendingMealDelete(); /* an older Undo bar is replaced by this one */
+    var copy = JSON.parse(JSON.stringify(meal));
+    var accountId = currentAccount ? currentAccount.id : null;
+    state.meals.splice(index, 1);
+    save(); /* removal syncs now; only the tombstone waits */
+    if (afterDelete) afterDelete();
+    pendingMealDelete = {
+      id: mealId,
+      accountId: accountId,
+      timer: setTimeout(finalizePendingMealDelete, 5200)
+    };
+    toast("Meal deleted", "Undo", function(){
+      if (pendingMealDelete && pendingMealDelete.id === mealId){
+        if (pendingMealDelete.timer) clearTimeout(pendingMealDelete.timer);
+        pendingMealDelete = null;
+      }
+      if (!currentAccount || currentAccount.id !== accountId) return;
+      if (state.meals.some(function(m){ return m.id === mealId; })) return;
+      /* Newer edit stamp so a merge can never let a tombstone from
+         another copy swallow the restored meal. */
+      copy.updatedAt = Date.now();
+      state.deletedMeals = (state.deletedMeals || []).filter(function(t){ return t.id !== mealId; });
+      state.meals.splice(Math.min(index, state.meals.length), 0, copy);
+      save();
+      refreshMealPages();
+      toast("Meal is back");
+    });
+  }
+
+  /* ---------------- add to home screen ----------------
+     After the first meal is saved, Today shows a small card:
+     "Put EatMyDay on your home screen". Android/Chrome: Add taps
+     the real install prompt caught in the head script (needs
+     manifest.json + sw.js + icons next to index.html on the
+     site). iPhone has no such prompt, so the card shows the two
+     Share steps instead. Closing the card once, or adding the
+     app, means it never shows again: remembered in the account
+     data and on this device. Already installed (standalone)
+     never sees it. */
+  var INSTALL_DISMISSED_KEY = "eatMyDayInstallDismissed.v1";
+  var deferredInstallPrompt = window.EATMYDAY_INSTALL_PROMPT || null;
+  function isStandaloneApp(){
+    try {
+      if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true;
+    } catch(e){}
+    return window.navigator.standalone === true;
+  }
+  function isIOSDevice(){
+    var ua = String(window.navigator.userAgent || "");
+    if (/iphone|ipad|ipod/i.test(ua)) return true;
+    /* iPad pretending to be a Mac */
+    return window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1;
+  }
+  function installDeviceDismissed(){
+    try { return window.localStorage.getItem(INSTALL_DISMISSED_KEY) === "1"; }
+    catch(e){ return false; }
+  }
+  function markInstallCardDone(){
+    try { window.localStorage.setItem(INSTALL_DISMISSED_KEY, "1"); } catch(e){}
+    if (currentAccount){
+      state.installCardDismissed = true;
+      state.installCardPending = false;
+      save();
+    }
+    renderInstallCard(false);
+  }
+  function renderInstallCard(isPast){
+    var card = $("installCard");
+    if (!card) return;
+    var show = !!currentAccount && !!state.installCardPending &&
+      !state.installCardDismissed && !installDeviceDismissed() &&
+      !isStandaloneApp() && !isPast &&
+      (!!deferredInstallPrompt || isIOSDevice());
+    card.classList.toggle("hidden", !show);
+    if (!show) return;
+    var ios = !deferredInstallPrompt && isIOSDevice();
+    $("installSteps").classList.toggle("hidden", !ios);
+    $("installCardSub").textContent = ios
+      ? "One tap opens it, like an app. Two taps to put it there:"
+      : "One tap opens it, like an app. No hunting for the tab.";
+    $("installAddBtn").textContent = ios ? "Got it" : "Add";
+  }
+  function noteFirstMealSaved(wasFirstMeal){
+    state.firstMealSaved = true;
+    if (wasFirstMeal && !state.installCardDismissed &&
+        !installDeviceDismissed() && !isStandaloneApp())
+      state.installCardPending = true;
+  }
+  function wireInstallCard(){
+    window.addEventListener("beforeinstallprompt", function(ev){
+      ev.preventDefault();
+      deferredInstallPrompt = ev;
+      window.EATMYDAY_INSTALL_PROMPT = ev;
+      if (document.querySelector("#page-today.active")) renderInstallCard(false);
+    });
+    window.addEventListener("appinstalled", function(){
+      deferredInstallPrompt = null;
+      window.EATMYDAY_INSTALL_PROMPT = null;
+      markInstallCardDone();
+    });
+    $("installDismissBtn").addEventListener("click", markInstallCardDone);
+    $("installAddBtn").addEventListener("click", function(){
+      if (!deferredInstallPrompt){
+        /* iPhone: the steps are on the card; Got it closes it. */
+        markInstallCardDone();
+        return;
+      }
+      var promptEvent = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      window.EATMYDAY_INSTALL_PROMPT = null;
+      try {
+        promptEvent.prompt();
+        if (promptEvent.userChoice && promptEvent.userChoice.then){
+          promptEvent.userChoice.then(function(choice){
+            /* Added, or said no to the install box: either way the
+               card has done its job and does not nag again. */
+            markInstallCardDone();
+            if (choice && choice.outcome === "accepted")
+              toast("EatMyDay is on your home screen");
+          }).catch(function(){ markInstallCardDone(); });
+        } else {
+          markInstallCardDone();
+        }
+      } catch(e){
+        markInstallCardDone();
+      }
+    });
+  }
+
+  /* ---------------- first meal screen ----------------
+     Once only, for a brand-new account that just finished setup
+     with no meals ever logged. The seen flag is saved the moment
+     the screen shows, so Later, closing the app, or logging back
+     in never brings it back. Existing users (any meals logged)
+     never see it. */
+  function firstMealScreenWanted(){
+    return !!currentAccount && !state.firstMealPromptSeen &&
+      !(state.meals && state.meals.length);
+  }
+  function showFirstMealScreen(){
+    hideBootLoading();
+    $("welcomeScreen").classList.add("hidden");
+    $("authScreen").classList.add("hidden");
+    $("legalScreen").classList.add("hidden"); legalOpen = false;
+    $("recoveryScreen").classList.add("hidden");
+    $("setupScreen").classList.add("hidden");
+    $("app").classList.add("hidden");
+    state.firstMealPromptSeen = true;
+    save();
+    $("firstMealTarget").textContent = fmt(state.target);
+    $("firstMealNote").textContent = hasPro()
+      ? "Photo meals have no daily limit with Pro."
+      : "You get 1 free photo meal today.";
+    $("firstMealScreen").classList.remove("hidden");
+    window.scrollTo(0, 0);
+    $("firstMealTitle").focus({ preventScroll: true });
+  }
+  function wireFirstMeal(){
+    /* Same label + file input pattern as Add a meal: the tap lands
+       on the input, so the camera opens straight away. The photo
+       then goes through the normal add-meal path, free photo
+       rules and all, and saving lands on Today. */
+    $("firstMealPhotoChoice").addEventListener("click", function(ev){
+      if (canUsePhotoMeal()) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      showApp("today");
+      showProUpgrade("photo");
+    });
+    $("firstMealPhotoInput").addEventListener("change", function(){
+      if (!this.files || !this.files[0]){ this.value = ""; return; }
+      resetAddForm();
+      showApp("add");
+      if (handlePhotoFileRef) handlePhotoFileRef(this);
+      else this.value = "";
+    });
+    $("firstMealOtherBtn").addEventListener("click", function(){
+      resetAddForm();
+      showApp("add");
+    });
+    $("firstMealLaterBtn").addEventListener("click", function(){
+      showApp("today");
+    });
   }
 
   /* ---------------- plan maths (BMR / TDEE / macros) ---------------- */
@@ -7761,6 +8129,10 @@
         : "");
     state.setupDraft = null;
     save();
+    /* Brand-new account, no meals yet: the button leads to the
+       one-time first-meal screen, not straight to Today. */
+    $("startBtn").textContent =
+      (!setupEditing && firstMealScreenWanted()) ? "Continue" : "Go to Today";
     $("setupIntro").classList.add("hidden");
     $("setupQuestions").classList.add("hidden");
     $("setupResult").classList.remove("hidden");
@@ -7885,10 +8257,15 @@
     });
 
     $("startBtn").addEventListener("click", function(){
+      var wasEditing = setupEditing;
       state.target = pendingTarget;
       state.setupDraft = null;
       setupEditing = false;
       save();
+      if (!wasEditing && firstMealScreenWanted()){
+        showFirstMealScreen();
+        return;
+      }
       showApp("today");
       toast("Aim for " + fmt(state.target) + " calories a day");
     });
@@ -7935,6 +8312,7 @@
     $("authScreen").classList.add("hidden");
     $("legalScreen").classList.add("hidden"); legalOpen = false;
     $("recoveryScreen").classList.add("hidden");
+    $("firstMealScreen").classList.add("hidden");
     $("app").classList.add("hidden");
     $("setupScreen").classList.remove("hidden");
     $("setupResult").classList.add("hidden");
@@ -7962,6 +8340,7 @@
     $("legalScreen").classList.add("hidden"); legalOpen = false;
     $("recoveryScreen").classList.add("hidden");
     $("setupScreen").classList.add("hidden");
+    $("firstMealScreen").classList.add("hidden");
     $("app").classList.remove("hidden");
     updateHeaderAvatar();
     goTo(page || "today");
@@ -8039,6 +8418,7 @@
     /* Read-only on a past day: no photo/barcode/manual choices, just a way back. */
     $("todayActions").classList.toggle("hidden", isPast);
     renderStreak();
+    renderInstallCard(isPast);
     renderWeeklyReport(isPast);
     renderUsuals(isPast);
     $("pastDayBar").classList.toggle("hidden", !isPast);
@@ -8154,11 +8534,7 @@
         del.textContent = "\u00D7";
         del.setAttribute("aria-label", "Delete " + m.name);
         del.addEventListener("click", function(){
-          recordDeletedMeal(m.id);
-          state.meals = state.meals.filter(function(x){ return x.id !== m.id; });
-          save();
-          toast("Meal deleted");
-          renderToday();
+          deleteMealWithUndo(m.id, renderToday);
         });
         row.appendChild(del);
       }
@@ -9940,6 +10316,7 @@
     ["photoInput","galleryInput","photoChangeInput","galleryChangeInput"].forEach(function(id){
       $(id).addEventListener("change", function(){ handlePhotoFile(this); });
     });
+    handlePhotoFileRef = handlePhotoFile;
 
     /* Recognition count controls, alternative guesses, and retry. */
     $("recognitionItems").addEventListener("click", function(ev){
@@ -10135,6 +10512,7 @@
         if (!save()) toast("Saved. Storage is full, so the photo might not stay");
         else toast("Meal updated");
       } else {
+        var wasFirstMeal = !state.firstMealSaved && state.meals.length === 0;
         var now = new Date();
         var meal = {
           id: "m" + now.getTime(),
@@ -10145,6 +10523,7 @@
         };
         for (var k in data) meal[k] = data[k];
         state.meals.push(meal);
+        noteFirstMealSaved(wasFirstMeal); /* home screen card waits on Today */
         if (!save()){
           meal.photo = null;               /* storage full: keep the numbers, drop the photo */
           if (!save()) { toast("Could not save. Storage is full"); }
@@ -10160,13 +10539,11 @@
 
     $("deleteMealBtn").addEventListener("click", function(){
       if (!editingId) return;
-      recordDeletedMeal(editingId);
-      state.meals = state.meals.filter(function(m){ return m.id !== editingId; });
-      save();
-      toast("Meal deleted");
+      var deleteId = editingId;
       var backTo2 = editingReturn;
       resetAddForm();
       goTo(backTo2);
+      deleteMealWithUndo(deleteId, refreshMealPages);
     });
     $("cancelEditBtn").addEventListener("click", function(){ var b = editingReturn; resetAddForm(); goTo(b); });
   }
@@ -12052,10 +12429,14 @@
          (and the add-a-password popup having been seen) survives. */
       var hadPassword = state.hasPassword;
       var promptSeen = state.passwordPromptSeen;
+      var firstMealSeen = state.firstMealPromptSeen;
+      var installDismissed = state.installCardDismissed;
       var wipedIds = (state.meals || []).map(function(m){ return m.id; });
       state = blankData();
       state.hasPassword = hadPassword;
       state.passwordPromptSeen = promptSeen;
+      state.firstMealPromptSeen = firstMealSeen;
+      state.installCardDismissed = installDismissed;
       state.resetAt = Date.now();
       state.deletedMeals = wipedIds.map(function(id){ return { id: id, at: state.resetAt }; });
       save();
@@ -12615,6 +12996,8 @@
   wireAccount();
   wirePasswordPrompt();
   wireSetup();
+  wireFirstMeal();
+  wireInstallCard();
   wireToday();
   wireAdd();
   wireNewFeatures();
@@ -12768,9 +13151,9 @@
     /* Retry the sync as soon as the connection comes back. */
     window.addEventListener("online", function(){ if (isCloudAccount()) syncCloudNow(); });
     /* Flush any pending sync when the app is closed/hidden. */
-    window.addEventListener("pagehide", function(){ if (cloudSyncTimer){ clearTimeout(cloudSyncTimer); cloudSyncTimer = null; syncCloudNow(); } });
+    window.addEventListener("pagehide", function(){ finalizePendingMealDelete(); if (cloudSyncTimer){ clearTimeout(cloudSyncTimer); cloudSyncTimer = null; syncCloudNow(); } });
     document.addEventListener("visibilitychange", function(){
-      if (document.visibilityState === "hidden" && cloudSyncTimer){ clearTimeout(cloudSyncTimer); cloudSyncTimer = null; syncCloudNow(); }
+      if (document.visibilityState === "hidden"){ finalizePendingMealDelete(); if (cloudSyncTimer){ clearTimeout(cloudSyncTimer); cloudSyncTimer = null; syncCloudNow(); } }
     });
   } else if (cloudConfigured){
     /* Cloud client could not load (e.g. fully offline): a cached cloud
