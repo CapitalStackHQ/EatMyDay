@@ -391,7 +391,7 @@
   .photo-preview img{ width:100%; max-height:320px; object-fit:cover; }
   .photo-actions{ display:flex; gap:10px; margin-top:10px; flex-wrap:wrap; }
   .photo-actions button, .photo-actions .mini-btn{ flex:1 1 30%; }
-  /* three clear ways to add: camera, gallery, QR scan */
+  /* four clear ways to add: camera, gallery, barcode, manual */
   .add-choices{ display:flex; flex-direction:column; gap:12px; }
   .add-choice{
     position:relative; cursor:pointer;
@@ -418,13 +418,8 @@
   label.big-btn:focus-within, label.ghost-btn:focus-within{
     outline:3px solid var(--ink); outline-offset:2px;
   }
-  .qr-panel{ margin-top:16px; }
-  .qr-panel h2{ font-size:22px; font-weight:800; margin-bottom:6px; }
-  .scanned-box{
-    background:var(--surface-2); border-radius:12px; padding:12px 14px; margin-top:12px;
-    font-size:15px; overflow-wrap:anywhere; word-break:break-word;
-  }
-  .scanned-box .sb-label{ font-weight:800; display:block; margin-bottom:4px; font-size:16px; }
+  .scan-panel{ margin-top:16px; }
+  .scan-panel h2{ font-size:22px; font-weight:800; margin-bottom:6px; }
   .grams-input{ font-size:26px; font-weight:800; text-align:center; min-height:64px; }
   .mini-btn{
     position:relative; cursor:pointer;
@@ -1010,6 +1005,20 @@
   .welcome-legal{font-size:13px;color:#A3A3A3;line-height:1.55;margin-top:20px}
   .welcome-legal a{color:#8A8A8A;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:6px 2px;white-space:nowrap}
   .welcome-legal a:focus-visible{outline:3px solid rgba(17,17,17,.45);outline-offset:1px;border-radius:6px}
+  .welcome-note{background:#FFF7E6;border:1.5px solid #F5A300;border-radius:14px;padding:13px 16px;margin-top:22px;font-size:16px;font-weight:600;line-height:1.45;color:#111111;text-align:center}
+  /* ===== opening loading screen: shown on first paint while the saved
+     login is checked, so a remembered user never sees Welcome flash
+     before Today. Legal and reset links skip it (see the small script
+     before the library tags). No minimum time: it goes the moment the
+     right page is ready. ===== */
+  #bootLoading{position:fixed;inset:0;z-index:80;background:#FAFAF9;color:#111111;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+  #bootLoading.hidden{display:none !important}
+  .boot-inner{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .boot-logo{width:104px;height:104px;border-radius:26px;background-color:#F7F1E7;background-image:var(--logo);background-size:cover;background-position:center;box-shadow:0 8px 24px rgba(17,17,17,.10)}
+  .boot-brand{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:22px}
+  .boot-brand span{color:#B45309}
+  .boot-spinner{width:30px;height:30px;margin-top:24px;border-radius:50%;border:4px solid #E7E7E7;border-top-color:#111111;animation:recognition-spin .8s linear infinite}
+  @media (prefers-reduced-motion: reduce){ .boot-spinner{animation:none} }
   /* ===== Terms of Service / Privacy Policy: full pages, plain words,
      same black/amber look. Open from Welcome, from Account, or
      straight from a link (?page=terms / ?page=privacy) with no login. */
@@ -1355,8 +1364,7 @@
     .add-choice{min-height:92px;padding:18px}
     .photo-preview img{max-height:440px}
     .nutri-edit-grid{grid-template-columns:repeat(3,1fr);gap:14px}
-    #qrStartWrap .btn-stack,#barcodeStartWrap .btn-stack{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-    .add-choice-manual{grid-column:1/-1}
+    #barcodeStartWrap .btn-stack{display:grid;grid-template-columns:1fr 1fr;gap:12px}
     .wr-stats{grid-template-columns:repeat(4,1fr)}
 
     /* Progress: log weight and weekly average side by side */
@@ -1547,6 +1555,16 @@
 </head>
 <body>
 
+<!-- Opening loading screen. Visible on first paint; the app hides it as
+     soon as it knows where to land (Today, setup, Welcome, Terms,
+     Privacy, or Set a new password). -->
+<div id="bootLoading" role="status" aria-label="Loading EatMyDay">
+  <div class="boot-inner">
+    <div class="boot-logo" aria-hidden="true"></div>
+    <p class="boot-brand">EatMy<span>Day</span></p>
+    <span class="boot-spinner" aria-hidden="true"></span>
+  </div>
+</div>
 
 <!-- ================= WELCOME: the first page (Sign up / Log in) ================= -->
 <div id="welcomeScreen" class="hidden">
@@ -1554,6 +1572,7 @@
     <div class="welcome-visual" aria-hidden="true"></div>
     <h1>Welcome to EatMyDay</h1>
     <p class="welcome-sub">Snap your meal. Know your calories.</p>
+    <p class="welcome-note hidden" id="welcomeNote" role="status"></p>
     <div class="welcome-actions">
       <button type="button" class="welcome-btn primary" id="welcomeSignupBtn">Sign up</button>
       <button type="button" class="welcome-btn secondary" id="welcomeLoginBtn">Log in</button>
@@ -1634,10 +1653,10 @@
       <p class="legal-lead">These are the rules for using EatMyDay. They are written in plain words on purpose. If you use the app, you agree to them.</p>
 
       <h2>What EatMyDay does</h2>
-      <p>EatMyDay helps you keep track of what you eat. You can snap a photo of a meal, scan a barcode or QR code, save your usual meals for one-tap adding, or type a meal in yourself. The app then shows calories and protein, carbs and fat for your day, and a daily calorie target worked out from your answers when you set up.</p>
+      <p>EatMyDay helps you keep track of what you eat. You can snap a photo of a meal, scan a barcode, save your usual meals for one-tap adding, or type a meal in yourself. The app then shows calories and protein, carbs and fat for your day, and a daily calorie target worked out from your answers when you set up.</p>
 
       <h2>The numbers are estimates</h2>
-      <p>Calorie and macro numbers in EatMyDay are <strong>estimates, and they can be wrong</strong>. A photo cannot see everything on the plate. Barcode numbers come from a product database and can be out of date or wrong for your packet. QR codes and typed-in meals depend on the information behind them. Portions vary, recipes vary, and labels are not always exact.</p>
+      <p>Calorie and macro numbers in EatMyDay are <strong>estimates, and they can be wrong</strong>. A photo cannot see everything on the plate. Barcode numbers come from a product database and can be out of date or wrong for your packet. Typed-in meals depend on the numbers you type. Portions vary, recipes vary, and labels are not always exact.</p>
       <p>When the exact number matters, check the label on the food. EatMyDay is not medical advice and does not replace a doctor or a dietitian. Talk to a doctor before making big changes to how you eat, and never use the app to eat dangerously little.</p>
 
       <h2>Your account</h2>
@@ -1649,7 +1668,7 @@
       </ul>
 
       <h2>The free plan</h2>
-      <p>The free account is yours to keep. On Free you get the Today and Profile pages, <strong>1 saved photo meal a day</strong>, and as many typed-in meals, barcode scans and QR scans as you want. Your usual meals, your streak and a short weekly report preview are free too. Progress, History, looking back at past days and the full weekly report are Pro features.</p>
+      <p>The free account is yours to keep. On Free you get the Today and Profile pages, <strong>1 saved photo meal a day</strong>, and as many typed-in meals and barcode scans as you want. Your usual meals, your streak and a short weekly report preview are free too. Progress, History, looking back at past days and the full weekly report are Pro features.</p>
 
       <h2>Pro and the free trial</h2>
       <p>Pro adds photo meals with no daily limit, the Progress and History pages, and the full weekly report. Pro costs <strong>$4.99 a month</strong> or <strong>$24.99 a year</strong>. There is a <strong>7 day free trial</strong>, once per account and once per device.</p>
@@ -2007,10 +2026,10 @@
       <p class="page-sub" id="addSub">Take a photo of your food and we guess the calories. Or scan a barcode for the label numbers. Check everything before you save it.</p>
 
       <div style="margin-top:22px;">
-        <p class="photo-allowance" id="photoAllowanceNote">You get 1 free photo meal today. Typing a meal in yourself is free. Barcode and QR scans are free too.</p>
+        <p class="photo-allowance" id="photoAllowanceNote">You get 1 free photo meal today. Typing a meal in yourself is free. Barcode scans are free too.</p>
         <div id="photoLockedCard" class="card locked-inline hidden">
           <h2>Free photo meal used today</h2>
-          <p>That was your free photo meal for today. You can still type meals in. Barcode and QR scans still work. Pro removes the photo limit and opens Progress, History and the full weekly report.</p>
+          <p>That was your free photo meal for today. You can still type meals in. Barcode scans still work. Pro removes the photo limit and opens Progress, History and the full weekly report.</p>
           <div class="btn-stack">
             <button type="button" class="big-btn buy-pro-btn" id="photoBuyProBtn">Buy Pro</button>
             <button type="button" class="ghost-btn trial-btn" id="photoTrialBtn">Start 7 day free trial</button>
@@ -2031,10 +2050,6 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M18 6v12M21 6v12" stroke-width="2.4"></path></svg>
             <span><span class="ac-title">Scan barcode</span><span class="ac-sub">For packets, tins and bottles</span></span>
           </button>
-          <button type="button" class="add-choice" id="qrBtn">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"></path></svg>
-            <span><span class="ac-title">Scan QR code</span><span class="ac-sub">For packets with a QR code</span></span>
-          </button>
           <button type="button" class="add-choice add-choice-manual" id="addManualBtn" aria-expanded="false" aria-controls="manualMealForm">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
             <span><span class="ac-title">Add meal manually</span><span class="ac-sub">Type the name and numbers yourself</span></span>
@@ -2046,9 +2061,6 @@
             <label class="mini-btn" id="photoChangeChoice" for="photoChangeInput">Take another<input type="file" id="photoChangeInput" class="picker-input" accept="image/*" capture="environment" aria-label="Take another photo of your meal" /></label>
             <label class="mini-btn" id="galleryChangeChoice" for="galleryChangeInput">From gallery<input type="file" id="galleryChangeInput" class="picker-input" accept="image/*" aria-label="Choose a different photo from your gallery" /></label>
             <button type="button" class="mini-btn" id="photoRemoveBtn">Remove photo</button>
-          </div>
-          <div class="photo-actions">
-            <button type="button" class="mini-btn" id="qrBtn2">Scan QR code instead</button>
           </div>
         </div>
 
@@ -2119,10 +2131,10 @@
              tap itself opens the native picker (see .picker-input). -->
 
 
-        <!-- Barcode scan panel. Free and unlimited, like QR: it never
-             uses the free photo meal. The code is looked up in the
-             Open Food Facts product database; numbers stay editable. -->
-        <div id="barcodePanel" class="card qr-panel hidden">
+        <!-- Barcode scan panel. Free and unlimited: it never uses the
+             free photo meal. The code is looked up in the Open Food
+             Facts product database; numbers stay editable. -->
+        <div id="barcodePanel" class="card scan-panel hidden">
           <h2>Scan the barcode</h2>
           <p class="small-note">Take a close photo of the barcode on the packet. We look the product up and fill in the numbers. Then tell us how much you ate.</p>
 
@@ -2187,54 +2199,10 @@
           </div>
         </div>
 
-        <!-- QR scan panel -->
-        <div id="qrPanel" class="card qr-panel hidden">
-          <h2>Scan the QR code</h2>
-          <p class="small-note" id="qrIntro">Take a close photo of the QR code on the packet. If the code has nutrition numbers, we fill them in. Then tell us how many grams you ate.</p>
-
-          <div id="qrStartWrap">
-            <div class="btn-stack" style="margin-top:14px;">
-              <label class="big-btn" for="qrCameraInput">Scan with camera<input type="file" id="qrCameraInput" class="picker-input" accept="image/*" capture="environment" aria-label="Take a photo of the QR code on the food packet" /></label>
-              <label class="ghost-btn" for="qrGalleryInput">Choose a QR photo<input type="file" id="qrGalleryInput" class="picker-input" accept="image/*" aria-label="Choose a picture of a QR code from your gallery" /></label>
-              <button type="button" class="ghost-btn" id="qrManualBtn">Type the numbers from the label</button>
-              <button type="button" class="ghost-btn" id="qrCloseBtn">Close</button>
-            </div>
-          </div>
-
-          <p class="error-text hidden" id="qrError" role="alert"></p>
-
-          <div id="qrResult" class="hidden">
-            <div class="scanned-box hidden" id="qrScannedBox">
-              <span class="sb-label">The code said:</span>
-              <span id="qrScannedText"></span>
-            </div>
-            <p class="small-note" id="qrResultNote" style="margin-top:14px;"></p>
-
-            <div class="form-block" style="margin-top:18px;">
-              <label class="field-label" for="qrGrams">How many grams did you eat?</label>
-              <input class="text-input grams-input" id="qrGrams" type="number" inputmode="decimal" min="1" max="5000" placeholder="For example: 150" autocomplete="off" />
-              <p class="field-help">Check the packet if you can. Guessing is fine too. A slice of bread is about 40g. An apple is about 180g.</p>
-            </div>
-
-            <span class="field-label">Nutrition per 100g <span style="font-weight:500; color:var(--ink-soft);">(from the code or the label)</span></span>
-            <div class="nutri-edit-grid" style="margin-top:8px;">
-              <div><label for="qKcal">Calories per 100g *</label><input class="text-input" id="qKcal" type="number" inputmode="decimal" min="0" placeholder="e.g. 250" max="1000" /></div>
-              <div><label for="qProtein">Protein per 100g (g)</label><input class="text-input" id="qProtein" type="number" inputmode="decimal" min="0" max="100" /></div>
-              <div><label for="qCarbs">Carbs per 100g (g)</label><input class="text-input" id="qCarbs" type="number" inputmode="decimal" min="0" max="100" /></div>
-              <div><label for="qFat">Fat per 100g (g)</label><input class="text-input" id="qFat" type="number" inputmode="decimal" min="0" max="100" /></div>
-              <div><label for="qFiber">Fibre per 100g (g)</label><input class="text-input" id="qFiber" type="number" inputmode="decimal" min="0" max="100" /></div>
-              <div><label for="qSugar">Sugar per 100g (g)</label><input class="text-input" id="qSugar" type="number" inputmode="decimal" min="0" max="100" /></div>
-              <div><label for="qSodium">Sodium per 100g (mg)</label><input class="text-input" id="qSodium" type="number" inputmode="decimal" min="0" max="40000" /></div>
-            </div>
-            <div class="btn-stack">
-              <button type="button" class="big-btn" id="qrCalcBtn">Work out the calories</button>
-            </div>
-          </div>
-        </div>
       </div>
 
       <!-- Manual meal form: hidden until "Add meal manually" is tapped
-           (or a photo guess / QR result / meal edit needs it). -->
+           (or a photo guess / barcode result / meal edit needs it). -->
       <div id="manualMealForm" class="hidden">
       <button type="button" class="back-to-today" id="manualBackBtn">&larr; Back</button>
       <div class="form-block" style="margin-top:4px;">
@@ -2287,7 +2255,7 @@
         <button type="button" class="ghost-btn hidden" id="deleteMealBtn">Delete this meal</button>
         <button type="button" class="ghost-btn hidden" id="cancelEditBtn">Cancel</button>
       </div>
-      <p class="field-help" id="saveHint" style="text-align:center;">Add a photo first. Or scan a barcode or QR code. Or type the name and numbers yourself. Then Save will work.</p>
+      <p class="field-help" id="saveHint" style="text-align:center;">Add a photo first. Or scan a barcode. Or type the name and numbers yourself. Then Save will work.</p>
       </div>
     </section>
 
@@ -2504,7 +2472,7 @@
         <li><span class="tick">✓</span><span>Today and Profile pages</span></li>
         <li><span class="tick">✓</span><span>1 photo meal a day</span></li>
         <li><span class="tick">✓</span><span>Type in as many meals as you want</span></li>
-        <li><span class="tick">✓</span><span>Scan barcodes and QR codes, no limit</span></li>
+        <li><span class="tick">✓</span><span>Scan barcodes, no limit</span></li>
         <li><span class="tick">✓</span><span>Your usual meals, one tap to add</span></li>
         <li><span class="tick">✓</span><span>Weekly report preview and your streak</span></li>
         <li><span class="tick">✓</span><span>Calorie target</span></li>
@@ -2698,9 +2666,82 @@
 
 <div id="toast" class="toast hidden" role="status"><span id="toastText"></span><button type="button" class="toast-action hidden" id="toastAction"></button></div>
 
-<!-- QR decoding for browsers without a built-in barcode scanner. If this
-     cannot load, the app still offers typing the label numbers by hand. -->
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" integrity="sha384-b5Ya4Bq3qCyz39m2ISh+4DxjAIljdeFwK/BsXLuj9gugaNwAcj/ia15fxNZL9Nlx" crossorigin="anonymous"></script>
+<!-- Opening screen, decided before the libraries below load (they can
+     take a second on a slow connection). A Terms/Privacy link and a
+     password-reset link show their own page straight away, with no
+     loading or Welcome flash. Every other visit keeps the loading
+     screen while the saved login is checked. If nothing has landed
+     after 12 seconds (slow or failed connection, library that never
+     loads), fall back to Welcome with a plain note instead of leaving
+     the loading screen up forever. The main code clears this timer
+     the moment it shows the right page. -->
+<script>
+(function(){
+  var loading = document.getElementById("bootLoading");
+  window.EATMYDAY_BOOT_TIMED_OUT = false;
+  function hideScreens(ids){
+    ids.forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.classList.add("hidden");
+    });
+  }
+  var recovery = window.EATMYDAY_RECOVERY_INTENT || null;
+  var page = null;
+  try {
+    page = new URLSearchParams(window.location.search).get("page");
+    if (page !== "terms" && page !== "privacy"){
+      var hash = String(window.location.hash || "").replace(/^#\/?/, "").toLowerCase();
+      page = (hash === "terms" || hash === "privacy") ? hash : null;
+    }
+  } catch(e){ page = null; }
+  /* A reset or Google link wins over a legal link, as in the main code. */
+  if (recovery || window.EATMYDAY_OAUTH_ERROR || window.EATMYDAY_OAUTH_CODE ||
+      window.EATMYDAY_AUTH_LINK_ERROR) page = null;
+  if (recovery){
+    hideScreens(["bootLoading","welcomeScreen","authScreen","legalScreen","setupScreen","app"]);
+    var title = document.getElementById("recoveryTitle");
+    var sub = document.getElementById("recoverySub");
+    var form = document.getElementById("recoveryForm");
+    var expired = document.getElementById("recoveryExpiredForm");
+    var btn = document.getElementById("recoverySubmitBtn");
+    if (recovery.kind === "error"){
+      if (title) title.textContent = "That link did not work";
+      if (sub) sub.textContent = "That link has expired or was already used. Type your email and we will send a new link.";
+      if (form) form.classList.add("hidden");
+      if (expired) expired.classList.remove("hidden");
+    } else {
+      if (title) title.textContent = "Set a new password";
+      if (sub) sub.textContent = "One moment. We are checking your link.";
+      if (form) form.classList.remove("hidden");
+      if (expired) expired.classList.add("hidden");
+      if (btn){ btn.disabled = true; btn.textContent = "Checking your link"; }
+    }
+    var screen = document.getElementById("recoveryScreen");
+    if (screen) screen.classList.remove("hidden");
+  } else if (page){
+    hideScreens(["bootLoading","welcomeScreen","authScreen","recoveryScreen","setupScreen","app"]);
+    var terms = document.getElementById("legalTerms");
+    var privacy = document.getElementById("legalPrivacy");
+    if (terms) terms.classList.toggle("hidden", page !== "terms");
+    if (privacy) privacy.classList.toggle("hidden", page !== "privacy");
+    document.title = (page === "terms" ? "Terms of Service" : "Privacy Policy") + " \u2014 EatMyDay";
+    var legal = document.getElementById("legalScreen");
+    if (legal) legal.classList.remove("hidden");
+  }
+  window.EATMYDAY_BOOT_TIMER = setTimeout(function(){
+    if (!loading || loading.classList.contains("hidden")) return;
+    window.EATMYDAY_BOOT_TIMED_OUT = true;
+    loading.classList.add("hidden");
+    var welcome = document.getElementById("welcomeScreen");
+    if (welcome) welcome.classList.remove("hidden");
+    var note = document.getElementById("welcomeNote");
+    if (note){
+      note.textContent = "This is taking longer than usual. Check your internet, then tap Log in.";
+      note.classList.remove("hidden");
+    }
+  }, 12000);
+})();
+</script>
 <!-- Supabase client for cloud accounts, connected to Richard's EatMyDay
      project (config at the top of this file). v2.120.0 supports the new
      sb_publishable_ keys for both Auth and the database API. -->
@@ -4118,10 +4159,9 @@
   var setupSel = { gender: null, units: null, activity: null, goal: null };
   var pendingTarget = 0;
   var pendingPhoto = null;   /* data URL, in memory until saved */
-  var qrScannedName = null;  /* food name found inside a scanned code, if any */
   var portion = 1;
   var recognition = null;    /* {items, confidence, alternatives, countKnown} */
-  var estimateSource = null; /* photo, manual, qr, barcode, usual, or saved */
+  var estimateSource = null; /* photo, manual, barcode, usual, or saved */
   var recognitionToken = 0;  /* ignores results for a photo already replaced */
   var recognitionModelsPromise = null;
   var clipSessionPromise = null;
@@ -4445,6 +4485,7 @@
     });
   }
   function hideAllScreensForRecovery(){
+    hideBootLoading();
     $("app").classList.add("hidden");
     $("setupScreen").classList.add("hidden");
     $("welcomeScreen").classList.add("hidden");
@@ -4879,7 +4920,7 @@
       addedIngredients: cleanTextList(m.addedIngredients, 40, 60),
       portion: (m.portion != null && isFinite(Number(m.portion)))
         ? Math.round(Math.min(1.4, Math.max(0.08, Number(m.portion))) * 1000) / 1000 : null,
-      source: ["photo","manual","qr","barcode","usual","saved"].indexOf(m.source) >= 0 ? m.source : "manual",
+      source: ["photo","manual","barcode","usual","saved"].indexOf(m.source) >= 0 ? m.source : "manual", /* meals from the old scanner read as manual */
       photo: safePhotoUrl(m.photo)
     };
   }
@@ -5042,7 +5083,7 @@
   }
   /* ---------------- Free vs Pro limits ----------------
      Free: 1 saved photo meal per calendar day, Today + Profile,
-     unlimited manual and QR meals. Progress and History are Pro.
+     unlimited manual and barcode meals. Progress and History are Pro.
      Photo usage lives inside the account data, so it syncs to the
      cloud row with everything else and switching devices does not
      reset it. Only a successfully saved photo meal counts. Opening
@@ -5238,8 +5279,8 @@
     note.textContent = hasPro()
       ? (state.pro ? "Pro is on. Photo meals have no daily limit." : "Free trial is on. Photo meals have no daily limit.")
       : (used
-        ? "Free photo meal used today. Typing meals in is still free. Barcode and QR scans are free too."
-        : "You get 1 free photo meal today. Typing a meal in yourself is free. Barcode and QR scans are free too.");
+        ? "Free photo meal used today. Typing meals in is still free. Barcode scans are free too."
+        : "You get 1 free photo meal today. Typing a meal in yourself is free. Barcode scans are free too.");
     note.classList.toggle("used", blocked);
     $("photoLockedCard").classList.toggle("hidden", !(blocked && !pendingPhoto) || manualFormIsOpen());
     ["photoCameraChoice", "galleryChoice"].forEach(function(id){
@@ -5425,6 +5466,17 @@
     loginBtn.disabled = false; loginBtn.textContent = "Log in";
     resetForgotButton($("forgotPasswordLoginBtn"));
   }
+  /* The opening loading screen goes the moment any real page shows,
+     and the 12-second fallback timer (set before the libraries load)
+     is cancelled with it. No page waits for a minimum loading time. */
+  function hideBootLoading(){
+    var el = $("bootLoading");
+    if (el) el.classList.add("hidden");
+    if (window.EATMYDAY_BOOT_TIMER){
+      clearTimeout(window.EATMYDAY_BOOT_TIMER);
+      window.EATMYDAY_BOOT_TIMER = null;
+    }
+  }
   function showAuth(mode){
     /* A reset link landing outranks Sign up / Log in, always. The
        only ways out clear the intent first: saving the new password,
@@ -5435,6 +5487,7 @@
       else showRecoveryChecking();
       return;
     }
+    hideBootLoading();
     $("app").classList.add("hidden");
     $("setupScreen").classList.add("hidden");
     $("recoveryScreen").classList.add("hidden");
@@ -5449,19 +5502,25 @@
      account all land here; Sign up and Log in are one tap away, and
      both forms start empty. A reset link still outranks it, exactly
      as it outranks Sign up / Log in. */
-  function showWelcome(){
+  function showWelcome(message){
     if (recoveryActive()){
       if (recoveryLinkKind === "error") showRecoveryExpired();
       else if (recoverySessionUser && recoverySessionIsReset) showRecoverySetPassword(recoverySessionUser);
       else showRecoveryChecking();
       return;
     }
+    hideBootLoading();
     $("app").classList.add("hidden");
     $("setupScreen").classList.add("hidden");
     $("recoveryScreen").classList.add("hidden");
     $("authScreen").classList.add("hidden");
     $("legalScreen").classList.add("hidden"); legalOpen = false;
     $("welcomeScreen").classList.remove("hidden");
+    var note = $("welcomeNote");
+    if (note){
+      note.textContent = message || "";
+      note.classList.toggle("hidden", !message);
+    }
     resetAuthForms();
     window.scrollTo(0, 0);
   }
@@ -5490,6 +5549,7 @@
   function openLegal(which, returnTo, skipUrl){
     if (returnTo) legalReturn = returnTo;
     legalOpen = true;
+    hideBootLoading();
     $("app").classList.add("hidden");
     $("setupScreen").classList.add("hidden");
     $("recoveryScreen").classList.add("hidden");
@@ -6772,6 +6832,7 @@
   }
 
   function showSetupScreen(){
+    hideBootLoading();
     $("welcomeScreen").classList.add("hidden");
     $("authScreen").classList.add("hidden");
     $("legalScreen").classList.add("hidden"); legalOpen = false;
@@ -6797,6 +6858,7 @@
     showStep(0);
   }
   function showApp(page){
+    hideBootLoading();
     $("welcomeScreen").classList.add("hidden");
     $("authScreen").classList.add("hidden");
     $("legalScreen").classList.add("hidden"); legalOpen = false;
@@ -7020,13 +7082,13 @@
   /* ---------------- add / edit meal ---------------- */
   /* The manual form (name, meal type, portion, numbers, Save) stays
      hidden so the Add page is just the choices. It opens when the person
-     taps "Add meal manually", and on its own when a photo guess, a QR
-     result or a meal edit needs those fields. While it is open the
-     choices step aside — the Pro/free banner and the Take a photo /
-     Choose from gallery / Scan QR code / Add meal manually cards — so
+     taps "Add meal manually", and on its own when a photo guess, a
+     barcode result or a meal edit needs those fields. While it is open
+     the choices step aside — the Pro/free banner and the Take a photo /
+     Choose from gallery / Scan barcode / Add meal manually cards — so
      only the form shows, with its own Back link at the top. A photo
-     preview, the guess panel and the QR panel stay, since they belong
-     to the meal being added. */
+     preview, the guess panel and the barcode panel stay, since they
+     belong to the meal being added. */
   function setManualFormOpen(open){
     var form = $("manualMealForm"), btn = $("addManualBtn");
     if (form) form.classList.toggle("hidden", !open);
@@ -7075,11 +7137,6 @@
     barcodeServingGrams = null;
     ["barcodeCodeInput","barcodeName","barcodeGrams","barcodeServings","bKcal","bProtein","bCarbs","bFat","bFiber","bSugar","bSodium"].forEach(function(id){ $(id).value = ""; });
     $("usualToggleBtn").classList.add("hidden");
-    $("qrPanel").classList.add("hidden");
-    $("qrResult").classList.add("hidden");
-    $("qrError").classList.add("hidden");
-    qrScannedName = null;
-    ["qrGrams","qKcal","qProtein","qCarbs","qFat","qFiber","qSugar","qSodium"].forEach(function(id){ $(id).value = ""; });
     $("mealName").value = "";
     var hr = new Date().getHours();
     $("mealType").value = hr < 11 ? "Breakfast" : (hr < 15 ? "Lunch" : (hr < 21 ? "Dinner" : "Snack"));
@@ -8641,202 +8698,13 @@
     });
   }
 
-  /* ---------------- QR code scanning ----------------
-     Some food QR codes contain nutrition numbers; many are just a link or a
-     product number. We read the numbers when they are really there, and when
-     they are not we say so and let the person type the label values instead
-     of inventing them. Either way they enter grams and we scale per-100g
-     values to what they ate. */
-  function qrNum(s){ return parseFloat(String(s).replace(",", ".")); }
-  function qrFind(text, patterns){
-    for (var i = 0; i < patterns.length; i++){
-      var m = text.match(patterns[i]);
-      if (m) return qrNum(m[1]);
-    }
-    return null;
-  }
-  function parseQrNutrition(text){
-    var t = String(text || "");
-    var out = { name: null, per100: { kcal:null, protein:null, carbs:null, fat:null, fiber:null, sugar:null, sodium:null }, fromServing: false };
-
-    /* name: JSON, "name:" / "product:", or a plain first line */
-    try {
-      var j = JSON.parse(t);
-      if (j && typeof j === "object"){
-        out.name = j.name || j.product || j.title || null;
-        var jk = j.kcal != null ? j.kcal : (j.calories != null ? j.calories : j.energy_kcal);
-        if (jk != null) out.per100.kcal = parseFloat(jk);
-        if (j.protein != null) out.per100.protein = parseFloat(j.protein);
-        var jc = j.carbs != null ? j.carbs : j.carbohydrates;
-        if (jc != null) out.per100.carbs = parseFloat(jc);
-        if (j.fat != null) out.per100.fat = parseFloat(j.fat);
-        var jf = j.fiber != null ? j.fiber : j.fibre;
-        if (jf != null) out.per100.fiber = parseFloat(jf);
-        if (j.sugar != null) out.per100.sugar = parseFloat(j.sugar);
-        if (j.sodium != null) out.per100.sodium = parseFloat(j.sodium);
-      }
-    } catch(e){ /* not JSON: fall through to text patterns */ }
-    if (!out.name){
-      var nm = t.match(/(?:name|product)\s*[:=]\s*([^;\n,|]+)/i);
-      if (nm) out.name = nm[1].trim();
-    }
-    if (!out.name){
-      var first = t.split(/[\n;|]/)[0].trim();
-      if (first && first.length <= 60 && /[a-zA-Z]{3,}/.test(first) &&
-          first.indexOf("://") === -1 && !/kcal|calorie|protein|carbs|fat/i.test(first) &&
-          !/^\d+$/.test(first)){
-        out.name = first;
-      }
-    }
-
-    if (out.per100.kcal == null){
-      out.per100.kcal = qrFind(t, [
-        /(\d+(?:[.,]\d+)?)\s*kcal/i,                       /* "250 kcal" */
-        /kcal\D{0,8}(\d+(?:[.,]\d+)?)/i,                   /* "kcal: 250" */
-        /calories?\D{0,15}(\d+(?:[.,]\d+)?)/i              /* "calories 250" */
-      ]);
-      if (out.per100.kcal == null){
-        var kj = qrFind(t, [/(\d+(?:[.,]\d+)?)\s*kj/i]);    /* kilojoules only */
-        if (kj != null) out.per100.kcal = Math.round(kj / 4.184);
-      }
-    }
-    if (out.per100.protein == null) out.per100.protein = qrFind(t, [/protein\D{0,15}(\d+(?:[.,]\d+)?)/i]);
-    if (out.per100.carbs == null)   out.per100.carbs   = qrFind(t, [/(?:carbohydrates?|carbs?)\D{0,15}(\d+(?:[.,]\d+)?)/i]);
-    if (out.per100.fat == null){
-      /* total fat, not "saturated fat" */
-      var fatRe = /fat\D{0,15}(\d+(?:[.,]\d+)?)/gi, fm;
-      while ((fm = fatRe.exec(t)) !== null){
-        var before = t.slice(Math.max(0, fm.index - 14), fm.index).toLowerCase();
-        if (before.indexOf("satur") === -1){ out.per100.fat = qrNum(fm[1]); break; }
-      }
-    }
-    if (out.per100.fiber == null) out.per100.fiber = qrFind(t, [/(?:fibre|fiber)\D{0,15}(\d+(?:[.,]\d+)?)/i]);
-    if (out.per100.sugar == null) out.per100.sugar = qrFind(t, [/sugars?\D{0,15}(\d+(?:[.,]\d+)?)/i]);
-    if (out.per100.sodium == null){
-      var sod = t.match(/sodium\D{0,15}(\d+(?:[.,]\d+)?)\s*(mg|g)?/i);
-      if (sod){
-        out.per100.sodium = qrNum(sod[1]);
-        if (sod[2] && sod[2].toLowerCase() === "g" && out.per100.sodium < 20) out.per100.sodium *= 1000;
-      } else {
-        var salt = qrFind(t, [/salt\D{0,15}(\d+(?:[.,]\d+)?)\s*g/i]);
-        if (salt != null) out.per100.sodium = Math.round(salt * 400); /* salt g -> sodium mg */
-      }
-    }
-
-    /* Values given per serving (not per 100g): convert using the serving size. */
-    if (!/per\s*100|100\s*g/i.test(t)){
-      var serving = qrFind(t, [/serving(?:\s*size)?\D{0,15}(\d+(?:[.,]\d+)?)\s*g/i]);
-      if (serving && serving > 0 && serving !== 100){
-        var f = 100 / serving;
-        for (var k in out.per100){
-          if (out.per100[k] != null && !isNaN(out.per100[k])) out.per100[k] = Math.round(out.per100[k] * f * 10) / 10;
-        }
-        out.fromServing = true;
-      }
-    }
-    for (var key in out.per100){
-      if (out.per100[key] != null && isNaN(out.per100[key])) out.per100[key] = null;
-    }
-    /* A QR code is untrusted input: cap the name and keep numbers in
-       the range real food can have (per 100g), whatever the code says.
-       The scanned text itself is only ever shown as plain text, never
-       as a link, so javascript:/HTML payloads cannot run. */
-    if (out.name) out.name = String(out.name).slice(0, 80);
-    var caps = { kcal:1000, protein:100, carbs:100, fat:100, fiber:100, sugar:100, sodium:40000 };
-    for (var capKey in caps){
-      if (out.per100[capKey] != null)
-        out.per100[capKey] = Math.min(caps[capKey], Math.max(0, out.per100[capKey]));
-    }
-    return out;
-  }
-
-  function qrShowError(msg){
-    var err = $("qrError");
-    err.textContent = msg;
-    err.classList.remove("hidden");
-  }
-  function openQrPanel(){
-    $("barcodePanel").classList.add("hidden");
-    $("qrPanel").classList.remove("hidden");
-    $("qrError").classList.add("hidden");
-    $("qrPanel").scrollIntoView({ block:"start" });
-  }
-  function showQrResult(scannedText, manualOnly){
-    openQrPanel();
-    var parsed = manualOnly ? { name:null, per100:{}, fromServing:false } : parseQrNutrition(scannedText);
-    qrScannedName = parsed.name || null;
-    if (qrScannedName && !$("mealName").value.trim()) $("mealName").value = qrScannedName;
-
-    if (scannedText){
-      $("qrScannedText").textContent = scannedText.length > 300 ? scannedText.slice(0, 300) + "…" : scannedText;
-      $("qrScannedBox").classList.remove("hidden");
-    } else {
-      $("qrScannedBox").classList.add("hidden");
-    }
-
-    var p = parsed.per100 || {};
-    function setField(id, v){ $(id).value = (v == null ? "" : Math.round(v * 10) / 10); }
-    setField("qKcal", p.kcal); setField("qProtein", p.protein); setField("qCarbs", p.carbs);
-    setField("qFat", p.fat); setField("qFiber", p.fiber); setField("qSugar", p.sugar); setField("qSodium", p.sodium);
-
-    if (manualOnly){
-      $("qrResultNote").textContent = "Copy the numbers from the label. They are usually under \u201Cper 100g\u201D. Then type how many grams you ate.";
-    } else if (p.kcal != null){
-      $("qrResultNote").textContent = "The code had the numbers. We filled them in below" +
-        (parsed.fromServing ? " (worked out per 100g)" : "") +
-        ". Check them against the packet. Type how many grams you ate. Then tap \u201CWork out the calories\u201D.";
-    } else {
-      $("qrResultNote").textContent = "This code has no nutrition numbers. A lot of food codes are just a link. Copy the calories per 100g from the label. Then type how many grams you ate.";
-    }
-    $("qrResult").classList.remove("hidden");
-    $("qrResult").scrollIntoView({ block:"start" });
-    var focusEl = p.kcal != null ? $("qrGrams") : $("qKcal");
-    setTimeout(function(){ focusEl.focus({ preventScroll:true }); }, 350);
-  }
-
+  /* Built-in code reader, where the browser has one. Barcode scanning
+     below uses it first, with a pinned decoder library as fallback. */
   function makeBarcodeDetector(){
     if (!("BarcodeDetector" in window)) return null;
     try {
-      return new window.BarcodeDetector({ formats: ["qr_code","ean_13","ean_8","upc_a","upc_e","code_128"] });
+      return new window.BarcodeDetector({ formats: ["ean_13","ean_8","upc_a","upc_e","code_128"] });
     } catch(e){ return null; }
-  }
-  function decodeWithJsQr(canvas){
-    if (!window.jsQR) return null;
-    try {
-      var ctx = canvas.getContext("2d");
-      var img = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      var found = window.jsQR(img.data, img.width, img.height, { inversionAttempts: "attemptBoth" });
-      return found && found.data ? found.data : null;
-    } catch(e){ return null; }
-  }
-  function decodeQrImageFile(file){
-    var url = URL.createObjectURL(file);
-    var img = new Image();
-    img.onload = function(){
-      var max = 1600, scale = Math.min(1, max / Math.max(img.width, img.height));
-      var canvas = document.createElement("canvas");
-      canvas.width = Math.max(1, Math.round(img.width * scale));
-      canvas.height = Math.max(1, Math.round(img.height * scale));
-      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-      var finish = function(text){
-        URL.revokeObjectURL(url);
-        if (text) showQrResult(text, false);
-        else qrShowError("No QR code found in that picture. Take a closer photo of the code. Or tap \u201CType the numbers from the label\u201D below.");
-      };
-      var detector = makeBarcodeDetector();
-      if (detector){
-        detector.detect(canvas).then(function(codes){
-          finish(codes && codes.length ? codes[0].rawValue : decodeWithJsQr(canvas));
-        }).catch(function(){ finish(decodeWithJsQr(canvas)); });
-      } else {
-        finish(decodeWithJsQr(canvas));
-      }
-    };
-    img.onerror = function(){
-      URL.revokeObjectURL(url);
-      qrShowError("That picture would not open. Try another one. Or type the numbers from the label.");
-    };
-    img.src = url;
   }
 
   function wireAdd(){
@@ -9040,8 +8908,8 @@
 
     /* Add meal manually: the choices hide and only the form shows.
        The Back link at the top of the form brings the choices back.
-       Typing by hand keeps what was typed; a photo guess, a QR result
-       or an edit starts clean, and editing goes back to the page the
+       Typing by hand keeps what was typed; a photo guess, a barcode
+       result or an edit starts clean, and editing goes back to the page the
        meal was opened from. */
     $("addManualBtn").addEventListener("click", function(){
       setManualFormOpen(true);
@@ -9055,73 +8923,13 @@
         goTo(backTo);
         return;
       }
-      if (pendingPhoto || recognition || estimateSource === "qr" || estimateSource === "barcode" ||
-          !$("qrPanel").classList.contains("hidden") ||
+      if (pendingPhoto || recognition || estimateSource === "barcode" ||
           !$("barcodePanel").classList.contains("hidden")){
         resetAddForm();
       } else {
         setManualFormOpen(false);
       }
       $("addTitle").scrollIntoView({ block:"start" });
-    });
-
-    /* QR code */
-    $("qrBtn").addEventListener("click", openQrPanel);
-    $("qrBtn2").addEventListener("click", openQrPanel);
-    $("qrCloseBtn").addEventListener("click", function(){
-      $("qrPanel").classList.add("hidden");
-    });
-    /* Same label+input pattern as the meal photo: "Scan with camera" is a
-       capture="environment" input, so the native camera opens on the tap
-       and the photo of the code is decoded; the gallery one has no
-       capture attribute. (A live in-page camera view does not open in
-       some Android webviews.) */
-    ["qrCameraInput","qrGalleryInput"].forEach(function(id){
-      $(id).addEventListener("change", function(){
-        var picked = this.files && this.files[0];
-        var file = picked;
-        try { if (picked) file = picked.slice(0, picked.size, picked.type); } catch(e){}
-        this.value = "";
-        if (file){
-          $("qrError").classList.add("hidden");
-          decodeQrImageFile(file);
-        }
-      });
-    });
-    $("qrManualBtn").addEventListener("click", function(){ showQrResult(null, true); });
-    $("qrCalcBtn").addEventListener("click", function(){
-      var grams = parseFloat($("qrGrams").value);
-      var kcal100 = parseFloat($("qKcal").value);
-      if (isNaN(grams) || grams <= 0 || grams > 5000){
-        qrShowError("Type how many grams you ate. For example, 150.");
-        $("qrGrams").focus();
-        return;
-      }
-      if (isNaN(kcal100) || kcal100 <= 0){
-        qrShowError("Type the calories per 100g from the label. For example, 250.");
-        $("qKcal").focus();
-        return;
-      }
-      $("qrError").classList.add("hidden");
-      var f = grams / 100;
-      function scaled(id){ var v = parseFloat($(id).value); return isNaN(v) ? 0 : Math.round(v * f); }
-      var name = $("mealName").value.trim() || qrScannedName || "Scanned food";
-      if (!$("mealName").value.trim()) $("mealName").value = name;
-      recognitionToken++;
-      recognition = null;
-      estimateSource = "qr";
-      $("recognitionPanel").classList.add("hidden");
-      syncPortionBlock();
-      fillEstimate(name, {
-        kcal: Math.round(kcal100 * f),
-        protein: scaled("qProtein"), carbs: scaled("qCarbs"), fat: scaled("qFat"),
-        fiber: scaled("qFiber"), sugar: scaled("qSugar"), sodium: scaled("qSodium")
-      });
-      $("estimateNote").textContent = "From " + fmt(grams) + "g at " + fmt(kcal100) +
-        " calories per 100g. Tap any number to fix it before you save.";
-      $("addError").classList.add("hidden");
-      $("estimateWrap").scrollIntoView({ block:"start" });
-      toast(fmt(grams) + "g = " + fmt(kcal100 * f) + " calories");
     });
 
     var portionBtns = Array.prototype.slice.call(document.querySelectorAll("[data-portion]"));
@@ -9165,7 +8973,7 @@
       if (numVal("nKcal") <= 0){ toast("Type the calories first, then tap Save"); $("nKcal").focus(); return; }
       /* A photo meal is one saved from photo recognition. Editing a
          saved meal only counts again if a fresh photo was taken;
-         manual, QR, barcode and usual meals never count against it. */
+         manual, barcode and usual meals never count against it. */
       var isPhotoMeal = estimateSource === "photo" && (!editingId || newPhotoTaken);
       if (isPhotoMeal && !canUsePhotoMeal()){
         var limitErr = $("addError");
@@ -9650,9 +9458,9 @@
   }
 
   /* ---------------- barcode scanning (free, unlimited) ----------------
-     Same camera pattern as QR: a photo of the code, decoded on the
-     phone (built-in detector first, a pinned decoder library as
-     fallback), then the number is looked up in Open Food Facts.
+     A photo of the code, decoded on the phone (built-in detector
+     first, a pinned decoder library as fallback), then the number is
+     looked up in Open Food Facts.
      Only the barcode number leaves the phone. Everything the
      database says is treated as untrusted: text is capped and shown
      as plain text, numbers are clamped to what food can contain,
@@ -9662,7 +9470,6 @@
   var barcodeServingGrams = null;
   var barcodeFromDatabase = false;
   function openBarcodePanel(){
-    $("qrPanel").classList.add("hidden");
     $("barcodePanel").classList.remove("hidden");
     $("barcodeError").classList.add("hidden");
     $("barcodePanel").scrollIntoView({ block: "start" });
@@ -9711,32 +9518,28 @@
       URL.revokeObjectURL(url);
       $("barcodeLoading").textContent = "Reading the barcode\u2026";
       $("barcodeLoading").classList.remove("hidden");
-      function finish(code, sawQr){
+      function finish(code){
         if (code){
           var clean = cleanBarcodeCode(code);
           if (clean){ lookupBarcode(clean); return; }
         }
         $("barcodeLoading").classList.add("hidden");
-        if (sawQr)
-          barcodeShowError("That looks like a QR code, not a barcode. Tap \u201CScan QR code\u201D below the choices instead. Or type the barcode numbers here.");
-        else
-          barcodeShowError("No barcode found in that picture. Take a closer, straight-on photo of the lines. Or type the numbers under the barcode.");
+        barcodeShowError("No barcode found in that picture. Take a closer, straight-on photo of the barcode lines. Or type the numbers under the barcode.");
         $("barcodeCodeWrap").classList.remove("hidden");
       }
       var detector = makeBarcodeDetector();
       var nativeTry = detector
         ? detector.detect(canvas).then(function(codes){
-            var sawQr = false, found = null;
+            var found = null;
             (codes || []).forEach(function(c){
-              if (c.format === "qr_code") sawQr = true;
-              else if (!found && c.rawValue) found = c.rawValue;
+              if (!found && c.rawValue) found = c.rawValue;
             });
-            return { code: found, sawQr: sawQr };
-          }).catch(function(){ return { code: null, sawQr: false }; })
-        : Promise.resolve({ code: null, sawQr: false });
-      nativeTry.then(function(r){
-        if (r.code){ finish(r.code, false); return; }
-        decodeWithQuagga(canvas).then(function(code){ finish(code, r.sawQr); });
+            return found;
+          }).catch(function(){ return null; })
+        : Promise.resolve(null);
+      nativeTry.then(function(code){
+        if (code){ finish(code); return; }
+        decodeWithQuagga(canvas).then(finish);
       });
     };
     img.onerror = function(){
@@ -11008,15 +10811,19 @@
     } else if (recoveryLinkKind === "error"){
       showRecoveryExpired();
       cleanRecoveryUrl();
-    } else {
-      /* The Welcome page first, even while the saved session is being
-         checked: a remembered session goes straight into the app
-         below, and everyone else stays on Welcome, with Sign up and
-         Log in one tap away. A Terms/Privacy link (?page=terms) shows
-         that page first instead, login or not. */
-      if (legalDeepLink) openLegal(legalDeepLink, "deeplink", true);
-      else showWelcome();
+    } else if (legalDeepLink) {
+      /* A Terms/Privacy link (?page=terms) shows that page first,
+         login or not; the saved session loads behind it below. */
+      openLegal(legalDeepLink, "deeplink", true);
     }
+    /* Otherwise the opening loading screen stays up while the saved
+       session is checked below: a remembered session goes straight
+       into the app, everyone else lands on Welcome. Showing Welcome
+       here first is what made it flash for a second before Today.
+       If the check takes over 12 seconds, the fallback timer has
+       already put Welcome up with a plain note; a late answer still
+       lands in the app, unless the person has already tapped through
+       to Sign up / Log in, in which case they are left where they are. */
     /* Recovery first, whatever shape the link arrived in (hash
        tokens, ?code=, token_hash — see resolveRecoverySession).
        Only a plain visit restores the saved session as before. */
@@ -11025,6 +10832,10 @@
       : (window.EATMYDAY_OAUTH_CODE
           ? getSupabase().auth.exchangeCodeForSession(window.EATMYDAY_OAUTH_CODE)
           : getSupabase().auth.getSession());
+    function bootMovedOn(){
+      return !!window.EATMYDAY_BOOT_TIMED_OUT &&
+        !$("authScreen").classList.contains("hidden");
+    }
     startupSession.then(function(res){
       var session = res && res.data ? res.data.session : null;
       if (recoveryLinkKind === "recovery" || recoverySessionIsReset){
@@ -11054,16 +10865,24 @@
         return;
       }
       if (session && session.user){
+        if (bootMovedOn()) return; /* already typing on Log in: leave them there */
         return loadCloudAccount(session.user, null).then(function(){
+          if (legalOpen){
+            /* Reading Terms/Privacy: Back now leads into the app. */
+            $("legalBackLabel").textContent = "Back to the app";
+            $("legalDoneBtn").textContent = "Back to the app";
+            return;
+          }
+          if (bootMovedOn()) return;
           routeAfterAuth(false, true);
         }).catch(function(){
-          if (!offlineCloudFallback(session.user.id) && !legalOpen){
-            showAuth("login");
-            authError("loginError", "No connection. Check your internet and log in again. Your account is safe.");
-          }
+          if (legalOpen || bootMovedOn()) return;
+          if (!offlineCloudFallback(session.user.id))
+            showWelcome("No connection. Check your internet, then tap Log in. Your account is safe.");
         });
       }
-      if (window.EATMYDAY_OAUTH_ERROR && !legalOpen){
+      if (bootMovedOn() || legalOpen) return;
+      if (window.EATMYDAY_OAUTH_ERROR){
         /* Back from Google with an error (for example the provider is
            not switched on yet): say so on Sign up, email still works. */
         cleanRecoveryUrl();
@@ -11072,7 +10891,7 @@
         return;
       }
       if (res && res.error && offlineCloudFallback()) return;
-      if (window.EATMYDAY_AUTH_LINK_ERROR && !legalOpen){
+      if (window.EATMYDAY_AUTH_LINK_ERROR){
         /* An old sign-up confirmation link: say so on Log in instead
            of silently opening Sign up as if nothing happened. */
         cleanRecoveryUrl();
@@ -11080,10 +10899,10 @@
         authError("loginError", window.EATMYDAY_AUTH_LINK_ERROR);
         return;
       }
-      /* No saved session: stay on Welcome. If they already tapped
-         Sign up or Log in while the check was running, leave them
-         where they are instead of pulling them back. */
-      if (!$("welcomeScreen").classList.contains("hidden")) showWelcome();
+      /* No saved session: Welcome, with Sign up and Log in one tap
+         away. After a timeout Welcome is already up with its note,
+         so leave that as it is. */
+      if (!window.EATMYDAY_BOOT_TIMED_OUT) showWelcome();
     }).catch(function(err){
       if (recoveryLinkKind === "recovery" || recoverySessionIsReset){
         if (recoverySessionIsReset && recoverySessionUser){
@@ -11102,6 +10921,7 @@
       }
       if (recoveryLinkKind === "error") return;
       if (legalOpen) return; /* reading Terms/Privacy: leave them there */
+      if (bootMovedOn()) return; /* already on Sign up / Log in: leave them there */
       if (window.EATMYDAY_OAUTH_CODE || window.EATMYDAY_OAUTH_ERROR){
         cleanRecoveryUrl();
         showAuth("create");
@@ -11109,10 +10929,8 @@
           "Google sign-in did not work. Try again, or use email for now.");
         return;
       }
-      if (!offlineCloudFallback()){
-        showAuth("create");
-        authError("createError", "We could not check your saved login. Check your internet, or log in below.");
-      }
+      if (!offlineCloudFallback())
+        showWelcome("We could not check your saved login. Check your internet, then tap Log in.");
     });
     /* Retry the sync as soon as the connection comes back. */
     window.addEventListener("online", function(){ if (isCloudAccount()) syncCloudNow(); });
