@@ -1313,8 +1313,19 @@
   .barcode-product .bp-name{font-size:20px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
   .barcode-product .bp-brand{font-size:15px;font-weight:600;color:#6B6B6B;margin-top:2px;overflow-wrap:anywhere}
   .barcode-product .bp-source{font-size:14px;color:#8A8A8A;margin-top:8px;line-height:1.4}
-  .amount-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .amount-grid.one{grid-template-columns:1fr}
+  /* Grams and servings side by side: the labels share one row and
+     the boxes share the next, so both boxes sit level and the same
+     size even when one label wraps to more lines than the other. */
+  .amount-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;row-gap:8px}
+  .amount-grid.one{grid-template-columns:minmax(0,1fr)}
+  .amount-grid>div{display:contents}
+  .amount-grid .field-label{margin:0;line-height:1.25;align-self:end}
+  .amount-grid label[for="barcodeGrams"]{grid-column:1;grid-row:1}
+  .amount-grid #barcodeGrams{grid-column:1;grid-row:2}
+  .amount-grid #barcodeServingsLabel{grid-column:2;grid-row:1}
+  .amount-grid #barcodeServings{grid-column:2;grid-row:2}
+  .amount-grid .grams-input{height:64px}
+  .text-input.field-invalid{border-color:#D92D20;box-shadow:0 0 0 3px rgba(217,45,32,.18)}
   .code-row{display:flex;gap:10px}
   .code-row .text-input{flex:1;min-width:0}
   .code-row .mini-btn{flex:0 0 auto;min-height:56px;padding:10px 20px;border-radius:14px}
@@ -2177,7 +2188,7 @@
                 <input class="text-input grams-input" id="barcodeGrams" type="number" inputmode="decimal" min="1" max="5000" placeholder="For example: 150" autocomplete="off" />
               </div>
               <div id="barcodeServingsWrap">
-                <label class="field-label" for="barcodeServings" id="barcodeServingsLabel">Or how many servings?</label>
+                <label class="field-label" for="barcodeServings" id="barcodeServingsLabel">Or servings?</label>
                 <input class="text-input grams-input" id="barcodeServings" type="number" inputmode="decimal" min="0" max="100" step="0.5" placeholder="1" autocomplete="off" />
               </div>
             </div>
@@ -2194,7 +2205,7 @@
               <div><label for="bSodium">Sodium per 100g (mg)</label><input class="text-input" id="bSodium" type="number" inputmode="decimal" min="0" max="40000" /></div>
             </div>
             <div class="btn-stack">
-              <button type="button" class="big-btn" id="barcodeCalcBtn">Work out the calories</button>
+              <button type="button" class="big-btn" id="barcodeSaveBtn">Save this meal</button>
             </div>
           </div>
         </div>
@@ -7135,7 +7146,12 @@
     $("barcodeCodeWrap").classList.add("hidden");
     barcodeLookupToken++;
     barcodeServingGrams = null;
-    ["barcodeCodeInput","barcodeName","barcodeGrams","barcodeServings","bKcal","bProtein","bCarbs","bFat","bFiber","bSugar","bSodium"].forEach(function(id){ $(id).value = ""; });
+    ["barcodeCodeInput","barcodeName","barcodeGrams","barcodeServings","bKcal","bProtein","bCarbs","bFat","bFiber","bSugar","bSodium"].forEach(function(id){
+      $(id).value = "";
+      $(id).classList.remove("field-invalid");
+      $(id).removeAttribute("aria-invalid");
+    });
+    $("barcodeSaveBtn").disabled = false;
     $("usualToggleBtn").classList.add("hidden");
     $("mealName").value = "";
     var hr = new Date().getHours();
@@ -9468,7 +9484,6 @@
      never use the free photo meal. */
   var barcodeLookupToken = 0;
   var barcodeServingGrams = null;
-  var barcodeFromDatabase = false;
   function openBarcodePanel(){
     $("barcodePanel").classList.remove("hidden");
     $("barcodeError").classList.add("hidden");
@@ -9628,7 +9643,6 @@
   }
   function showBarcodeResult(product, code, reason){
     $("barcodeLoading").classList.add("hidden");
-    barcodeFromDatabase = !!product;
     var nameEl = $("barcodeProductName");
     var brandEl = $("barcodeProductBrand");
     var note = $("barcodeResultNote");
@@ -9669,14 +9683,25 @@
     $("barcodeServingsWrap").classList.toggle("hidden", !hasServing);
     $("barcodeAmountGrid").classList.toggle("one", !hasServing);
     if (hasServing){
-      $("barcodeServingsLabel").textContent = "Or how many servings?" +
-        (product.servingLabel ? " (" + product.servingLabel + ")" : "");
+      /* Short label, so it stays level with "How many grams?":
+         "1 portion (250 ml)" becomes "Or servings? (1 = 250 ml)". */
+      var servingAmount = product.servingLabel
+        ? product.servingLabel.match(/(\d+(?:[.,]\d+)?)\s*(g|ml)\b/i) : null;
+      $("barcodeServingsLabel").textContent = "Or servings? (1 = " +
+        (servingAmount
+          ? servingAmount[1].replace(",", ".") + " " + servingAmount[2].toLowerCase()
+          : barcodeServingGrams + "g") + ")";
       $("barcodeGrams").value = barcodeServingGrams;
       $("barcodeServings").value = 1;
     } else {
       $("barcodeGrams").value = 100;
       $("barcodeServings").value = "";
     }
+    ["barcodeName","barcodeGrams","barcodeServings","bKcal"].forEach(function(id){
+      $(id).classList.remove("field-invalid");
+      $(id).removeAttribute("aria-invalid");
+    });
+    $("barcodeSaveBtn").disabled = false;
     $("barcodeResult").classList.remove("hidden");
     $("barcodeResult").scrollIntoView({ block: "start" });
     var focusEl = !product ? $("barcodeName")
@@ -9759,36 +9784,76 @@
         }
       });
     });
+    /* A red box means "fix this one". Typing in it clears the red. */
+    function clearBarcodeFieldError(id){
+      $(id).classList.remove("field-invalid");
+      $(id).removeAttribute("aria-invalid");
+    }
+    function barcodeFieldError(id, msg){
+      ["barcodeName","barcodeGrams","barcodeServings","bKcal"].forEach(clearBarcodeFieldError);
+      var el = $(id);
+      el.classList.add("field-invalid");
+      el.setAttribute("aria-invalid", "true");
+      barcodeShowError(msg);
+      el.focus({ preventScroll: true });
+      el.scrollIntoView({ block: "center" });
+    }
+    ["barcodeName", "bKcal"].forEach(function(id){
+      $(id).addEventListener("input", function(){ clearBarcodeFieldError(id); });
+    });
     $("barcodeGrams").addEventListener("input", function(){
+      clearBarcodeFieldError("barcodeGrams");
+      clearBarcodeFieldError("barcodeServings");
       if (!barcodeServingGrams) return;
       var grams = parseFloat(this.value);
       $("barcodeServings").value = (!isNaN(grams) && grams > 0)
         ? Math.round(grams / barcodeServingGrams * 100) / 100 : "";
     });
     $("barcodeServings").addEventListener("input", function(){
+      clearBarcodeFieldError("barcodeServings");
+      clearBarcodeFieldError("barcodeGrams");
       if (!barcodeServingGrams) return;
       var servings = parseFloat(this.value);
       $("barcodeGrams").value = (!isNaN(servings) && servings > 0)
         ? Math.round(servings * barcodeServingGrams * 10) / 10 : "";
     });
-    $("barcodeCalcBtn").addEventListener("click", function(){
+    /* One tap saves: the per-100g numbers are scaled by how much was
+       eaten, then the normal Save runs, so the meal lands on Today
+       with the usual meal type for the time of day (or the type
+       already picked), the "Meal saved" toast shows, and there is
+       no second save step. Nothing saves until name, amount and
+       calories are all there. */
+    $("barcodeSaveBtn").addEventListener("click", function(){
+      var name = $("barcodeName").value.trim();
+      if (!name){
+        barcodeFieldError("barcodeName", "Type the food name first. Then tap Save this meal.");
+        return;
+      }
       var grams = parseFloat($("barcodeGrams").value);
-      var kcal100 = parseFloat($("bKcal").value);
+      if ((isNaN(grams) || grams <= 0) && barcodeServingGrams){
+        var servings = parseFloat($("barcodeServings").value);
+        if (!isNaN(servings) && servings > 0) grams = servings * barcodeServingGrams;
+      }
       if (isNaN(grams) || grams <= 0 || grams > 5000){
-        barcodeShowError("Type how many grams you ate. For example, 150.");
-        $("barcodeGrams").focus();
+        barcodeFieldError("barcodeGrams", "Type how many grams you ate. For example, 150.");
         return;
       }
+      var kcal100 = parseFloat($("bKcal").value);
       if (isNaN(kcal100) || kcal100 <= 0){
-        barcodeShowError("Type the calories per 100g from the label. For example, 250.");
-        $("bKcal").focus();
+        barcodeFieldError("bKcal", "Type the calories per 100g from the label. For example, 250.");
         return;
       }
-      $("barcodeError").classList.add("hidden");
       var f = grams / 100;
+      if (Math.round(kcal100 * f) <= 0){
+        barcodeFieldError("barcodeGrams", "That amount works out to 0 calories. Type how many grams you ate.");
+        return;
+      }
+      ["barcodeName","barcodeGrams","barcodeServings","bKcal"].forEach(clearBarcodeFieldError);
+      $("barcodeError").classList.add("hidden");
+      $("addError").classList.add("hidden");
       function scaled(id){ var v = parseFloat($(id).value); return isNaN(v) ? 0 : Math.round(v * f); }
-      var name = $("barcodeName").value.trim() || "Scanned food";
-      $("mealName").value = name.slice(0, 120);
+      name = name.slice(0, 120);
+      $("mealName").value = name;
       recognitionToken++;
       recognition = null;
       estimateSource = "barcode";
@@ -9799,13 +9864,8 @@
         protein: scaled("bProtein"), carbs: scaled("bCarbs"), fat: scaled("bFat"),
         fiber: scaled("bFiber"), sugar: scaled("bSugar"), sodium: scaled("bSodium")
       });
-      $("estimateNote").textContent = barcodeFromDatabase
-        ? "From " + fmt(grams) + "g. Numbers from the product label database. Check the packet. Tap any number to fix it before you save."
-        : "From " + fmt(grams) + "g at " + fmt(kcal100) + " calories per 100g. Tap any number to fix it before you save.";
-      $("addError").classList.add("hidden");
-      $("barcodePanel").classList.add("hidden");
-      $("estimateWrap").scrollIntoView({ block: "start" });
-      toast(fmt(grams) + "g = " + fmt(kcal100 * f) + " calories");
+      this.disabled = true; /* one tap, one meal */
+      $("saveMealBtn").click();
     });
   }
 
