@@ -2089,10 +2089,10 @@
       <p class="page-sub" id="addSub">Take a photo of your food and we guess the calories. Or scan a barcode for the label numbers. Check everything before you save it.</p>
 
       <div style="margin-top:22px;">
-        <p class="photo-allowance" id="photoAllowanceNote">You get 1 free photo meal today. Typing a meal in yourself is free. Barcode scans are free too.</p>
+        <p class="photo-allowance" id="photoAllowanceNote">You get 1 free photo meal today. Barcode scans are free too.</p>
         <div id="photoLockedCard" class="card locked-inline hidden">
           <h2>Free photo meal used today</h2>
-          <p>That was your free photo meal for today. You can still type meals in. Barcode scans still work. Pro removes the photo limit and opens Progress, History and the full weekly report.</p>
+          <p>Pro removes the photo limit and opens Progress, History and the full weekly report.</p>
           <div class="btn-stack">
             <button type="button" class="big-btn buy-pro-btn" id="photoBuyProBtn">Buy Pro</button>
             <button type="button" class="ghost-btn trial-btn" id="photoTrialBtn">Start 7 day free trial</button>
@@ -5360,8 +5360,8 @@
     note.textContent = hasPro()
       ? (state.pro ? "Pro is on. Photo meals have no daily limit." : "Free trial is on. Photo meals have no daily limit.")
       : (used
-        ? "Free photo meal used today. Typing meals in is still free. Barcode scans are free too."
-        : "You get 1 free photo meal today. Typing a meal in yourself is free. Barcode scans are free too.");
+        ? "Free photo meal used today. Barcode scans are free too."
+        : "You get 1 free photo meal today. Barcode scans are free too.");
     note.classList.toggle("used", blocked);
     $("photoLockedCard").classList.toggle("hidden", !(blocked && !pendingPhoto) || manualFormIsOpen());
     ["photoCameraChoice", "galleryChoice"].forEach(function(id){
@@ -5375,7 +5375,7 @@
   }
   function showProUpgrade(reason){
     proUpgradeNotice = reason === "photo"
-      ? "You used your free photo meal today. Pro has no photo limit. It also opens Progress, History and the full weekly report. Typing meals in stays free."
+      ? "You used your free photo meal today. Pro has no photo limit. It also opens Progress, History and the full weekly report."
       : "";
     goTo("pro");
   }
@@ -9020,10 +9020,10 @@
     });
 
     /* Add meal manually: the choices hide and only the form shows.
-       The Back link at the top of the form brings the choices back.
-       Typing by hand keeps what was typed; a photo guess, a barcode
-       result or an edit starts clean, and editing goes back to the page the
-       meal was opened from. */
+       The Back link at the top of the form goes straight to Today for
+       a plain manual meal and for a meal edit. A photo guess or a
+       barcode result goes back to the add-meal choices instead, so
+       another photo or scan can be tried. */
     $("addManualBtn").addEventListener("click", function(){
       setManualFormOpen(true);
       $("addTitle").scrollIntoView({ block:"start" });
@@ -9031,18 +9031,18 @@
     });
     $("manualBackBtn").addEventListener("click", function(){
       if (editingId){
-        var backTo = editingReturn;
         resetAddForm();
-        goTo(backTo);
+        goTo("today");
         return;
       }
       if (pendingPhoto || recognition || estimateSource === "barcode" ||
           !$("barcodePanel").classList.contains("hidden")){
         resetAddForm();
-      } else {
-        setManualFormOpen(false);
+        $("addTitle").scrollIntoView({ block:"start" });
+        return;
       }
-      $("addTitle").scrollIntoView({ block:"start" });
+      resetAddForm();
+      goTo("today");
     });
 
     var portionBtns = Array.prototype.slice.call(document.querySelectorAll("[data-portion]"));
