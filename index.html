@@ -6902,6 +6902,10 @@
     var googleBtn = $("googleAuthBtn");
     googleBtn.disabled = false;
     googleBtn.querySelector("span").textContent = "Continue with Google";
+    /* The flag too, not just the words: coming back from Google
+       with the Back button restores this page as it was left, and
+       a stuck flag would make the button dead until a refresh. */
+    oauthInFlight = false;
     Array.prototype.forEach.call(document.querySelectorAll("#authScreen [data-pw-toggle]"), function(btn){
       setPasswordVisible(btn, false);
     });
@@ -13639,25 +13643,68 @@
   wireGoal();
   wireProgress();
   wirePro();
-  /* Coming back from Stripe (checkout or portal) can restore this
-     page from the browser's back-forward cache exactly as it was
-     left: popup open, password typed, buttons stuck on loading.
-     Clean all of that up, and re-check the billing row so a cancel
-     or plan change made over there shows here straight away. */
+  /* Coming back with the Back button (from Google, from Stripe
+     checkout or the portal, anywhere) can restore this page from
+     the browser's back-forward cache exactly as it was left:
+     popup open, password typed, buttons stuck on their loading
+     words with their in-flight flags still set, dead until a
+     refresh. So every pageshow puts all loading buttons back to
+     rest. On a first load nothing is in flight yet, so this is
+     a no-op there; during real work on a live page pageshow does
+     not fire, so normal disabling is untouched. Only button UI
+     and flags reset here — a Google sign-in return still runs
+     through the normal start-up auth handling. */
   window.addEventListener("pageshow", function(ev){
     var modalOpen = !$("unsubscribeModal").classList.contains("hidden");
-    if (!ev.persisted && !modalOpen) return;
-    if (forceCloseUnsubscribePopup) forceCloseUnsubscribePopup();
-    else $("unsubscribeModal").classList.add("hidden");
-    ["deletePassword", "deleteTypeConfirm"].forEach(function(id){
-      var el = $(id);
-      if (el){ el.value = ""; el.disabled = false; }
+    /* Auth: Google, Log in, Create account, forgot-password. */
+    oauthInFlight = false;
+    var googleBtn = $("googleAuthBtn");
+    if (googleBtn){
+      googleBtn.disabled = false;
+      var googleLabel = googleBtn.querySelector("span");
+      if (googleLabel) googleLabel.textContent = "Continue with Google";
+    }
+    var loginBtn = $("loginSubmitBtn");
+    if (loginBtn){ loginBtn.disabled = false; loginBtn.textContent = "Log in"; }
+    var createBtn = $("createSubmitBtn");
+    if (createBtn){ createBtn.disabled = false; createBtn.textContent = "Create account"; }
+    ["forgotPasswordLoginBtn", "forgotPasswordEditBtn",
+     "forgotPasswordDeleteBtn", "forgotPasswordUnsubscribeBtn",
+     "recoveryResendBtn"].forEach(function(id){
+      resetForgotButton($(id));
     });
+    /* Set-a-new-password: only the saving state resets, never the
+       "Checking your link" state, which start-up still owns. */
+    var recoveryBtn = $("recoverySubmitBtn");
+    if (recoveryBtn && recoveryBtn.textContent === "Saving your password"){
+      recoveryInFlight = false;
+      recoveryBtn.disabled = false;
+      recoveryBtn.textContent = "Save new password";
+    }
+    /* Account: Log out, Delete account, Change/Set password. */
+    logoutInFlight = false;
+    deleteInFlight = false;
+    var logoutBtn = $("logoutBtn");
+    if (logoutBtn){ logoutBtn.disabled = false; logoutBtn.textContent = "Log out"; }
+    if ($("editProfileBtn")) $("editProfileBtn").disabled = false;
+    if ($("deleteAccountBtn")) $("deleteAccountBtn").disabled = false;
+    if (currentAccount) resetDeleteConfirm();
+    passwordInFlight = false;
+    if ($("curPassword")) $("curPassword").disabled = false;
+    if (currentAccount){ syncPasswordCardMode(); updatePasswordGate(); }
+    /* Pro: Buy Pro / Manage Pro, Change plan, Unsubscribe. */
     checkoutInFlight = false;
     portalInFlight = false;
+    if (forceCloseUnsubscribePopup) forceCloseUnsubscribePopup();
+    else $("unsubscribeModal").classList.add("hidden");
+    if ($("cancelTrialBtn")) $("cancelTrialBtn").disabled = false;
+    if ($("changePlanBtn")) $("changePlanBtn").disabled = false;
     if (currentAccount){
       renderPro();
-      fetchBilling();
+      /* Re-check the billing row only on a real return, so a
+         cancel or plan change made in Stripe shows straight
+         away without a duplicate fetch on first load. */
+      if (ev.persisted || modalOpen) fetchBilling();
     }
   });
   /* Cloud unreachable: enter with the cached copy of the cloud account.
