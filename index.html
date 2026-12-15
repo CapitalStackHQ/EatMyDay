@@ -1098,48 +1098,57 @@
   /* ===== sign up / log in: SmartNest layout, our colours and fonts =====
      Light grey page, one big white rounded card (no duplicate brand
      name or back arrow above it), bold centred heading, small left
-     labels, light grey boxes, big button, then an "Or" divider
-     and a full-width Continue with Google button. No Apple, no Facebook. */
+     labels, light grey boxes. Google first (fastest path), then an
+     "Or" divider, then email and password. No Apple, no Facebook.
+     Card hugs its content: no dead space, everything on one screen. */
   #authScreen{background:#F5F5F5;color:#111111}
-  #authScreen .auth-inner{max-width:480px;padding:26px 18px calc(26px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+  #authScreen .auth-inner{max-width:480px;padding:18px 16px calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
   .google-auth-btn:focus-visible{outline:3px solid rgba(17,17,17,.45);outline-offset:2px}
-  .auth-card{flex:1;display:flex;flex-direction:column;background:#FFFFFF;border-radius:32px;padding:30px 24px 28px;margin-top:0;box-shadow:0 4px 24px rgba(0,0,0,.05)}
-  #authScreen .auth-form-title{font-size:26px;font-weight:800;line-height:1.25;text-align:center;margin:0 0 26px}
-  #authScreen .auth-form{flex:1;display:flex;flex-direction:column}
+  .auth-card{display:flex;flex-direction:column;background:#FFFFFF;border-radius:32px;padding:24px 22px 20px;margin-top:0;box-shadow:0 4px 24px rgba(0,0,0,.05)}
+  #authScreen .auth-form-title{font-size:26px;font-weight:800;line-height:1.25;text-align:center;margin:0 0 6px}
+  .auth-value-line{text-align:center;font-size:15.5px;line-height:1.45;color:#6B6B6B;margin:0 0 16px}
+  .auth-card.is-login .auth-form-title{margin-bottom:16px}
+  #authScreen .auth-form{display:flex;flex-direction:column}
   #authScreen .auth-form.hidden{display:none !important}
-  #authScreen .field-label{display:block;font-size:14.5px;font-weight:700;color:#111111;margin:0 0 8px 4px}
-  #authScreen .auth-form .form-block{margin-bottom:18px}
+  #authScreen .field-label{display:block;font-size:14.5px;font-weight:700;color:#111111;margin:0 0 6px 4px}
+  #authScreen .auth-form .form-block{margin-bottom:13px}
   .auth-field{position:relative}
-  #authScreen .auth-field .text-input{width:100%;min-height:56px;padding:14px 18px;border-radius:16px;border:1.5px solid transparent;background:#F5F5F5;color:#111111;font-size:17px;box-shadow:none}
+  #authScreen .auth-field .text-input{width:100%;min-height:54px;padding:12px 16px;border-radius:16px;border:1.5px solid transparent;background:#F5F5F5;color:#111111;font-size:17px;box-shadow:none}
   #authScreen .auth-field .text-input::placeholder{color:#9AA3B2}
   #authScreen .auth-field .text-input:focus{outline:none;border-color:#111111;background:#FFFFFF;box-shadow:0 0 0 3px rgba(17,17,17,.18)}
-  #authScreen .pw-row .text-input{padding-right:58px}
-  #authScreen .pw-toggle{right:8px;color:#A3A3A3}
-  #authScreen .claim-box{margin-bottom:18px}
+  #authScreen .pw-row .text-input{padding-right:62px}
+  /* Eye must be easy to spot and tap: darker, bigger target. */
+  #authScreen .pw-toggle{right:4px;width:52px;height:52px;min-height:52px;color:#4D4D4D}
+  #authScreen .pw-toggle svg{width:28px;height:28px;stroke-width:2.2}
+  /* One plain line under a box: hint, check, or what to fix. */
+  #authScreen .field-msg{font-size:14px;line-height:1.4;color:#6B6B6B;margin:6px 0 0 4px}
+  #authScreen .field-msg.is-ok{color:#B45309;font-weight:700}
+  #authScreen .field-msg.is-error{color:#B42318;font-weight:700}
+  #authScreen .claim-box{margin-bottom:13px}
   /* Remember me left, Forgot your password? right, always one line:
      no wrap, a bit smaller, with clear padding inside the card on
      both sides so neither side looks like it is sticking out.
      Still 44px tall so both stay easy to tap. */
-  .remember-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px;margin:-4px 0 20px;padding:0 6px;box-sizing:border-box;font-size:clamp(10.5px,3vw,12.5px);letter-spacing:-.01em;line-height:1.2;color:#6B6B6B;max-width:100%}
+  .remember-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px;margin:-2px 0 13px;padding:0 6px;box-sizing:border-box;font-size:clamp(10.5px,3vw,12.5px);letter-spacing:-.01em;line-height:1.2;color:#6B6B6B;max-width:100%}
   .remember-label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:8px 4px 8px 0;min-height:44px;white-space:nowrap;flex:0 0 auto}
   .remember-label input[type="checkbox"]{width:18px;height:18px;flex:0 0 18px;margin:0;accent-color:#111111;cursor:pointer}
-  #authScreen .forgot-link{font-size:inherit;font-weight:700;color:#111111;text-decoration:none;padding:10px 0 10px 4px;min-height:44px;white-space:nowrap;flex:0 0 auto;text-align:right}
-  #authScreen .continue-btn{border-radius:16px;min-height:60px;font-size:18px;font-weight:700;box-shadow:none}
-  .auth-social{margin-top:auto;padding-top:28px;text-align:center}
-  .auth-divider{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  #authScreen .forgot-link{font-size:inherit;font-weight:700;color:#111111;text-decoration:none;padding:13px 2px 13px 12px;min-height:48px;white-space:nowrap;flex:0 0 auto;text-align:right}
+  #authScreen .continue-btn{border-radius:16px;min-height:58px;font-size:18px;font-weight:700;box-shadow:none}
+  .auth-social{text-align:center}
+  .auth-divider{display:flex;align-items:center;gap:14px;margin:14px 0 13px}
   .auth-divider::before,.auth-divider::after{content:"";flex:1;height:1.5px;background:#E7E7E7;border-radius:2px}
   .auth-divider span{font-size:15px;color:#A3A3A3}
   /* Google's own guidance: white button, dark text, the real
      multicolour G, never recoloured. Same width, height and
      moderately rounded shape as the Log in / Sign up button. */
-  .google-auth-btn{width:100%;min-height:60px;border:1.5px solid #DADCE0;border-radius:16px;background:#FFFFFF;color:#1F1F1F;display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 18px;font-size:18px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .google-auth-btn{width:100%;min-height:58px;border:1.5px solid #DADCE0;border-radius:16px;background:#FFFFFF;color:#1F1F1F;display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 18px;font-size:18px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .google-auth-btn svg{width:24px;height:24px;flex:0 0 24px}
   .google-auth-btn:active{transform:scale(.98)}
   .google-auth-btn:disabled{opacity:.55}
-  #authScreen .auth-switch{margin-top:20px;font-size:15.5px}
-  #authScreen .auth-switch button{font-size:15.5px;text-decoration:none;padding:8px 2px}
-  #authScreen .error-text{margin:0 0 16px;font-size:16px}
-  #oauthError{margin:16px 0 0;text-align:center}
+  #authScreen .auth-switch{margin-top:14px;font-size:15.5px}
+  #authScreen .auth-switch button{font-size:15.5px;text-decoration:none;padding:10px 4px;min-height:44px}
+  #authScreen .error-text{margin:0 0 12px;font-size:16px}
+  #oauthError{margin:12px 0 0;text-align:center}
   #authScreen .auth-info{margin:0 0 16px}
   #authScreen .auth-note{margin-top:18px;font-size:14px}
 
@@ -1226,7 +1235,7 @@
   }
   @media (max-width:380px){
     #authScreen .auth-inner{padding-left:14px;padding-right:14px}
-    .auth-card{padding:26px 18px 24px;border-radius:28px}
+    .auth-card{padding:22px 18px 18px;border-radius:28px}
     #authScreen .auth-form-title{font-size:24px}
   }
   @media (prefers-reduced-motion: reduce){ .google-auth-btn:active,.welcome-btn:active{transform:none} }
@@ -2177,8 +2186,12 @@
   html[data-theme="dark"] .welcome-legal,
   html[data-theme="dark"] .account-legal,
   html[data-theme="dark"] .pace-name,
-  html[data-theme="dark"] .pw-toggle,
-  html[data-theme="dark"] #authScreen .pw-toggle{color:var(--ink-faint)}
+  html[data-theme="dark"] .pw-toggle{color:var(--ink-faint)}
+  html[data-theme="dark"] #authScreen .pw-toggle{color:var(--ink-soft)}
+  html[data-theme="dark"] .auth-value-line,
+  html[data-theme="dark"] #authScreen .field-msg{color:var(--ink-soft)}
+  html[data-theme="dark"] #authScreen .field-msg.is-ok{color:var(--accent)}
+  html[data-theme="dark"] #authScreen .field-msg.is-error{color:#FF8A80}
 
   /* links and quiet buttons */
   html[data-theme="dark"] .forgot-link,
@@ -2350,6 +2363,12 @@
   <div class="auth-inner">
     <div class="auth-card">
       <h2 class="auth-form-title" id="authFormTitle">Create an account</h2>
+      <p class="auth-value-line" id="authValueLine">Snap your meal. Know your calories. Free plan, no card.</p>
+      <div class="auth-social">
+        <button type="button" class="google-auth-btn" id="googleAuthBtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"></path><path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"></path><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"></path><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571.001-.001.002-.001.003-.002l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"></path></svg><span>Continue with Google</span></button>
+        <p class="error-text hidden" id="oauthError" role="alert"></p>
+        <div class="auth-divider" aria-hidden="true"><span>Or</span></div>
+      </div>
 
       <form id="authCreateForm" class="auth-form" novalidate>
         <div class="claim-box hidden" id="claimWrap">
@@ -2357,15 +2376,18 @@
         </div>
         <div class="form-block">
           <label class="field-label" for="cEmail">Email</label>
-          <div class="auth-field"><input class="text-input" id="cEmail" type="email" placeholder="you@example.com" autocomplete="email" maxlength="254" /></div>
+          <div class="auth-field"><input class="text-input" id="cEmail" type="email" placeholder="Enter your email" aria-describedby="cEmailMsg" autocomplete="email" maxlength="254" /></div>
+          <p class="field-msg hidden" id="cEmailMsg" role="status"></p>
         </div>
         <div class="form-block">
           <label class="field-label" for="cPassword">Password</label>
-          <div class="auth-field pw-row"><input class="text-input" id="cPassword" type="password" placeholder="Use at least 8 characters" autocomplete="new-password" maxlength="128" /><button type="button" class="pw-toggle" data-pw-toggle="cPassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button></div>
+          <div class="auth-field pw-row"><input class="text-input" id="cPassword" type="password" placeholder="Enter your password" aria-describedby="cPasswordMsg" autocomplete="new-password" maxlength="128" /><button type="button" class="pw-toggle" data-pw-toggle="cPassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button></div>
+          <p class="field-msg" id="cPasswordMsg" role="status">Use at least 8 characters.</p>
         </div>
         <div class="form-block">
           <label class="field-label" for="cConfirm">Confirm your password</label>
-          <div class="auth-field pw-row"><input class="text-input" id="cConfirm" type="password" placeholder="Same password again" autocomplete="new-password" maxlength="128" /><button type="button" class="pw-toggle" data-pw-toggle="cConfirm" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button></div>
+          <div class="auth-field pw-row"><input class="text-input" id="cConfirm" type="password" placeholder="Same password again" aria-describedby="cConfirmMsg" autocomplete="new-password" maxlength="128" /><button type="button" class="pw-toggle" data-pw-toggle="cConfirm" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button></div>
+          <p class="field-msg hidden" id="cConfirmMsg" role="status"></p>
         </div>
         <p class="error-text hidden" id="createError" role="alert"></p>
         <button type="submit" class="continue-btn" id="createSubmitBtn">Create account</button>
@@ -2374,11 +2396,13 @@
       <form id="authLoginForm" class="auth-form hidden" novalidate>
         <div class="form-block">
           <label class="field-label" for="lIdentifier" id="loginIdentifierLabel">Email</label>
-          <div class="auth-field"><input class="text-input" id="lIdentifier" type="text" placeholder="you@example.com" autocomplete="email" maxlength="254" /></div>
+          <div class="auth-field"><input class="text-input" id="lIdentifier" type="text" placeholder="Enter your email" aria-describedby="lIdentifierMsg" autocomplete="email" maxlength="254" /></div>
+          <p class="field-msg hidden" id="lIdentifierMsg" role="status"></p>
         </div>
         <div class="form-block">
           <label class="field-label" for="lPassword">Password</label>
-          <div class="auth-field pw-row"><input class="text-input" id="lPassword" type="password" placeholder="Your password" autocomplete="current-password" maxlength="128" /><button type="button" class="pw-toggle" data-pw-toggle="lPassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button></div>
+          <div class="auth-field pw-row"><input class="text-input" id="lPassword" type="password" placeholder="Enter your password" aria-describedby="lPasswordMsg" autocomplete="current-password" maxlength="128" /><button type="button" class="pw-toggle" data-pw-toggle="lPassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button></div>
+          <p class="field-msg hidden" id="lPasswordMsg" role="status"></p>
         </div>
         <div class="remember-row">
           <label class="remember-label" for="rememberMe"><input type="checkbox" id="rememberMe" checked />Remember me</label>
@@ -2389,10 +2413,6 @@
         <button type="submit" class="continue-btn" id="loginSubmitBtn">Log in</button>
       </form>
 
-      <div class="auth-social">
-        <div class="auth-divider" aria-hidden="true"><span>Or</span></div>
-        <button type="button" class="google-auth-btn" id="googleAuthBtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"></path><path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"></path><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"></path><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571.001-.001.002-.001.003-.002l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"></path></svg><span>Continue with Google</span></button>
-        <p class="error-text hidden" id="oauthError" role="alert"></p>
         <p class="auth-switch"><span id="authSwitchText">Already have an account?</span> <button type="button" id="authSwitchBtn">Log in</button></p>
       </div>
     </div>
@@ -2595,7 +2615,7 @@
     <form id="recoveryExpiredForm" class="recovery-form hidden" novalidate>
       <div class="form-block">
         <label class="field-label" for="recoveryEmail">Email</label>
-        <input class="text-input" id="recoveryEmail" type="email" placeholder="you@example.com" autocomplete="email" maxlength="254" />
+        <input class="text-input" id="recoveryEmail" type="email" placeholder="Enter your email" autocomplete="email" maxlength="254" />
       </div>
       <p class="auth-info hidden" id="recoveryInfo" role="status"></p>
       <p class="error-text hidden" id="recoveryExpiredError" role="alert"></p>
@@ -6780,6 +6800,41 @@
     el.textContent = msg || "";
     el.classList.toggle("hidden", !msg);
   }
+  /* One plain line under a box: hint, check, or what to fix.
+     Typing is never wiped when something is wrong. */
+  function fieldMsg(id, msg, kind){
+    var el = $(id);
+    if (!el) return;
+    el.textContent = msg || "";
+    el.classList.toggle("hidden", !msg);
+    el.classList.toggle("is-ok", kind === "ok");
+    el.classList.toggle("is-error", kind === "error");
+  }
+  function checkEmailField(inputId, msgId, showError){
+    var v = $(inputId).value.trim();
+    if (!v){ fieldMsg(msgId, ""); return false; }
+    if (validEmail(v)){ fieldMsg(msgId, "\u2713 That email looks right.", "ok"); return true; }
+    fieldMsg(msgId, showError ? "Type a real email. Check it and try again." : "");
+    return false;
+  }
+  function checkCreatePassword(showError){
+    var v = $("cPassword").value;
+    if (v.length >= 8){ fieldMsg("cPasswordMsg", "\u2713 8 characters or more.", "ok"); return true; }
+    fieldMsg("cPasswordMsg", "Use at least 8 characters.", showError && v ? "error" : "");
+    return false;
+  }
+  function checkConfirmPassword(showError){
+    var v = $("cConfirm").value;
+    if (!v){ fieldMsg("cConfirmMsg", ""); return false; }
+    if (v === $("cPassword").value){ fieldMsg("cConfirmMsg", "\u2713 Passwords match.", "ok"); return true; }
+    fieldMsg("cConfirmMsg", showError ? "The passwords do not match. Type them again." : "");
+    return false;
+  }
+  function clearAuthFieldMsgs(){
+    fieldMsg("cEmailMsg", ""); fieldMsg("cConfirmMsg", "");
+    fieldMsg("lIdentifierMsg", ""); fieldMsg("lPasswordMsg", "");
+    checkCreatePassword(false);
+  }
   var authMode = "create";
   function setAuthMode(mode){
     var create = mode !== "login";
@@ -6787,10 +6842,13 @@
     $("authCreateForm").classList.toggle("hidden", !create);
     $("authLoginForm").classList.toggle("hidden", create);
     $("authFormTitle").textContent = create ? "Create an account" : "Welcome back";
+    /* Value line on Sign up only. Log in already knows why. */
+    $("authValueLine").classList.toggle("hidden", !create);
+    document.querySelector(".auth-card").classList.toggle("is-login", !create);
     $("authSwitchText").textContent = create ? "Already have an account?" : "New here?";
     $("authSwitchBtn").textContent = create ? "Log in" : "Create account";
     $("loginIdentifierLabel").textContent = "Email";
-    $("lIdentifier").placeholder = "you@example.com";
+    $("lIdentifier").placeholder = "Enter your email";
     /* No note under the card. The only thing that ever shows here is the
        warning that accounts could not load, so sign-up is not a dead end
        with no explanation; otherwise it stays hidden and takes no space. */
@@ -6801,6 +6859,7 @@
     $("authNote").classList.toggle("hidden", !accountsDown);
     authError("createError", ""); authError("loginError", ""); authError("loginInfo", "");
     authError("oauthError", "");
+    clearAuthFieldMsgs();
     /* Reset by email needs the cloud account. On-device-only accounts
        have no email to send to, so no link is shown for them. */
     $("forgotPasswordLoginBtn").classList.toggle("hidden", !cloudConfigured);
@@ -6834,6 +6893,7 @@
     $("claimLegacy").checked = false; /* never bring old on-device data in unless the user ticks this themselves */
     $("rememberMe").checked = true;
     authError("oauthError", "");
+    clearAuthFieldMsgs();
     var googleBtn = $("googleAuthBtn");
     googleBtn.disabled = false;
     googleBtn.querySelector("span").textContent = "Continue with Google";
@@ -7108,15 +7168,27 @@
     $("authSwitchBtn").addEventListener("click", function(){
       setAuthMode(authMode === "create" ? "login" : "create");
     });
+    /* Live checks while typing: a check when it looks right,
+       the plain fix under the box when it does not. */
+    $("cEmail").addEventListener("input", function(){ checkEmailField("cEmail", "cEmailMsg", false); });
+    $("cEmail").addEventListener("blur", function(){ checkEmailField("cEmail", "cEmailMsg", true); });
+    $("lIdentifier").addEventListener("input", function(){ checkEmailField("lIdentifier", "lIdentifierMsg", false); });
+    $("lIdentifier").addEventListener("blur", function(){ checkEmailField("lIdentifier", "lIdentifierMsg", true); });
+    $("cPassword").addEventListener("input", function(){ checkCreatePassword(false); checkConfirmPassword(false); });
+    $("cPassword").addEventListener("blur", function(){ checkCreatePassword(true); });
+    $("cConfirm").addEventListener("input", function(){ checkConfirmPassword(false); });
+    $("cConfirm").addEventListener("blur", function(){ checkConfirmPassword(true); });
+    $("lPassword").addEventListener("input", function(){ fieldMsg("lPasswordMsg", ""); });
     $("forgotPasswordLoginBtn").addEventListener("click", function(){
       if ($("loginSubmitBtn").disabled) return;
       var email = $("lIdentifier").value.trim();
       if (!validEmail(email)){
-        authError("loginInfo", "");
-        authError("loginError", "Type your email first. Then tap Forgot your password?");
+        authError("loginInfo", ""); authError("loginError", "");
+        fieldMsg("lIdentifierMsg", "Type your email first. Then tap Forgot your password?", "error");
         $("lIdentifier").focus();
         return;
       }
+      fieldMsg("lIdentifierMsg", "");
       requestPasswordReset($("forgotPasswordLoginBtn"), email,
         function(msg){ authError("loginError", ""); authError("loginInfo", msg); },
         function(msg){ authError("loginInfo", ""); authError("loginError", msg); },
@@ -7133,10 +7205,10 @@
       var email = $("cEmail").value.trim();
       var password = $("cPassword").value;
       if (cloudConfigured && !isCloudMode()) return authError("createError", "Accounts did not load. Check your internet and reload the page.");
-      if (!validEmail(email)) return authError("createError", "Type a real email. Like you@example.com.");
-      if (!cloudConfigured && emailTaken(email)) return authError("createError", "That email already has an account here. Tap Log in.");
-      if (password.length < 8) return authError("createError", "Use at least 8 characters.");
-      if (password !== $("cConfirm").value) return authError("createError", "The passwords do not match. Type them again.");
+      if (!checkEmailField("cEmail", "cEmailMsg", true)){ $("cEmail").focus(); return; }
+      if (!cloudConfigured && emailTaken(email)){ fieldMsg("cEmailMsg", "That email already has an account here. Tap Log in below.", "error"); return; }
+      if (!checkCreatePassword(true)){ $("cPassword").focus(); return; }
+      if (!checkConfirmPassword(true)){ $("cConfirm").focus(); return; }
       authError("createError", "");
       setRememberChoice(true); /* a brand-new account stays logged in */
       var btn = $("createSubmitBtn");
@@ -7222,8 +7294,10 @@
       var identifier = $("lIdentifier").value.trim();
       var password = $("lPassword").value;
       if (cloudConfigured && !isCloudMode()) return authError("loginError", "Accounts did not load. Check your internet and reload the page.");
-      if (!identifier) return authError("loginError", "Type your email.");
-      if (!password) return authError("loginError", "Type your password.");
+      if (!identifier){ fieldMsg("lIdentifierMsg", "Type your email.", "error"); $("lIdentifier").focus(); return; }
+      if (isCloudMode() && !checkEmailField("lIdentifier", "lIdentifierMsg", true)){ $("lIdentifier").focus(); return; }
+      if (!password){ fieldMsg("lPasswordMsg", "Type your password.", "error"); $("lPassword").focus(); return; }
+      fieldMsg("lPasswordMsg", "");
       authError("loginError", ""); authError("loginInfo", "");
       setRememberChoice($("rememberMe").checked);
       var btn = $("loginSubmitBtn");
@@ -7231,10 +7305,6 @@
       function doneBtn(){ btn.disabled = false; btn.textContent = "Log in"; }
 
       if (isCloudMode()){
-        if (!validEmail(identifier)){
-          doneBtn();
-          return authError("loginError", "Use the email you signed up with. Like you@example.com.");
-        }
         getSupabase().auth.signInWithPassword({ email: identifier, password: password }).then(function(res){
           if (res && res.error) throw res.error;
           var user = res && res.data ? res.data.user : null;
