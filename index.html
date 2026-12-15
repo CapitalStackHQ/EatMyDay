@@ -614,11 +614,15 @@
   .status-card{ margin-top:18px; padding:20px 18px; border-radius:var(--radius); border:1.5px solid var(--line); }
   .status-card.good{ background:var(--good-bg); border-color:var(--good); }
   .status-card.bad{ background:var(--bad-bg); border-color:var(--bad); }
-  .status-card.warn,.status-card.toolittle{ background:var(--warn-bg); border-color:var(--warn); }
+  .status-card.close{ background:var(--accent-bg); border-color:var(--accent); }
+  .status-card.warn{ background:var(--warn-bg); border-color:var(--warn); }
+  .status-card.toolittle{ background:var(--bad-bg); border-color:var(--bad); }
   .status-head{ font-size:24px; font-weight:800; line-height:1.2; }
   .status-card.good .status-head{ color:var(--good); }
   .status-card.bad .status-head{ color:var(--bad); }
-  .status-card.warn .status-head,.status-card.toolittle .status-head{ color:var(--warn); }
+  .status-card.close .status-head{ color:var(--warn); }
+  .status-card.warn .status-head{ color:var(--warn); }
+  .status-card.toolittle .status-head{ color:var(--bad); }
   .status-diff{ font-size:clamp(36px,11vw,48px); font-weight:800; line-height:1.1; margin-top:6px; letter-spacing:-.02em; }
   .status-detail{ font-size:17px; color:var(--ink-soft); margin-top:6px; }
   .chart-card{ margin-top:16px; padding:16px 14px 14px; }
@@ -635,6 +639,7 @@
   .chart-bar.down{ top:50%; border-radius:2px 2px 8px 8px; }
   .chart-bar.good{ background:var(--good); }
   .chart-bar.bad{ background:var(--bad); }
+  .chart-bar.close{ background:var(--accent); }
   .chart-bar.warn{ background:var(--warn); }
   .chart-bar.toolittle{ background:repeating-linear-gradient(45deg,var(--warn) 0 8px,var(--bad) 8px 16px); }
   .chart-bar.neutral{ background:var(--neutral-bar); }
@@ -642,7 +647,7 @@
   .chart-dot{ position:absolute; left:50%; top:50%; z-index:2; width:11px; height:11px; border-radius:50%; background:var(--surface); border:2.5px solid var(--neutral-bar); transform:translate(-50%,-50%); }
   .chart-val{ position:absolute; left:50%; z-index:2; transform:translateX(-50%); font-size:13px; font-weight:800; white-space:nowrap; line-height:1; font-variant-numeric:tabular-nums; }
   .chart-val.good{ color:var(--good); } .chart-val.bad{ color:var(--bad); }
-  .chart-val.warn,.chart-val.toolittle{ color:var(--warn); } .chart-val.neutral,.chart-val.none{ color:var(--ink-faint); }
+  .chart-val.close,.chart-val.warn{ color:var(--warn); } .chart-val.toolittle{ color:var(--bad); } .chart-val.neutral,.chart-val.none{ color:var(--ink-faint); }
   .chart-days{ display:flex; gap:6px; margin-top:9px; }
   .chart-day{ flex:1 1 0; min-width:0; text-align:center; font-size:13px; font-weight:700; color:var(--ink-soft); line-height:1.25; }
   .chart-day .d-num{ display:block; font-size:15px; color:var(--ink); }
@@ -652,6 +657,7 @@
   .legend li{ display:flex; gap:10px; align-items:flex-start; }
   .swatch{ flex:0 0 20px; width:20px; height:20px; border-radius:5px; margin-top:2px; }
   .swatch.good{ background:var(--good); } .swatch.bad{ background:var(--bad); }
+  .swatch.close{ background:var(--accent); } .swatch.warn{ background:var(--warn); }
   .swatch.toolittle{ background:repeating-linear-gradient(45deg,var(--warn) 0 6px,var(--bad) 6px 12px); }
   .swatch.neutral{ background:var(--neutral-bar); }
   .prog-row{ display:flex; justify-content:space-between; align-items:center; gap:12px; padding:13px 2px; border-bottom:1px solid var(--line); }
@@ -661,7 +667,9 @@
   .prog-pill{ flex:0 0 auto; font-weight:800; font-size:16px; padding:6px 12px; border-radius:999px; white-space:nowrap; }
   .prog-pill.good{ background:var(--good-bg); color:var(--good); }
   .prog-pill.bad{ background:var(--bad-bg); color:var(--bad); }
-  .prog-pill.warn,.prog-pill.toolittle{ background:var(--warn-bg); color:var(--warn); }
+  .prog-pill.close{ background:var(--accent-bg); color:var(--warn); }
+  .prog-pill.warn{ background:var(--warn-bg); color:var(--warn); }
+  .prog-pill.toolittle{ background:var(--bad-bg); color:var(--bad); }
   .prog-pill.neutral,.prog-pill.none{ background:var(--surface-2); color:var(--ink-soft); }
   .week-summary{ text-align:center; font-size:19px; font-weight:800; margin-top:16px; }
   .week-summary span{ display:block; font-size:16px; font-weight:600; color:var(--ink-soft); margin-top:3px; }
@@ -966,7 +974,9 @@
   .status-card{background:#FFFFFF}
   .status-card.good{background:var(--good-bg)}
   .status-card.bad{background:var(--bad-bg)}
-  .status-card.warn,.status-card.toolittle{background:var(--warn-bg)}
+  .status-card.close{background:var(--accent-bg)}
+  .status-card.warn{background:var(--warn-bg)}
+  .status-card.toolittle{background:var(--bad-bg)}
   /* wide, big buttons: moderately rounded, not pill-shaped and not sharp */
   .big-btn,.ghost-btn,.continue-btn,.danger-btn,.today-action,.add-choice,.price-card,.photo-drop{border-radius:16px}
 
@@ -1088,8 +1098,8 @@
   /* ===== sign up / log in: SmartNest layout, our colours and fonts =====
      Light grey page, one big white rounded card (no duplicate brand
      name or back arrow above it), bold centred heading, small left
-     labels, light grey boxes, big button, then
-     "Or sign in with" and one Google icon square. No Apple, no Facebook. */
+     labels, light grey boxes, big button, then an "Or" divider
+     and a full-width Continue with Google button. No Apple, no Facebook. */
   #authScreen{background:#F5F5F5;color:#111111}
   #authScreen .auth-inner{max-width:480px;padding:26px 18px calc(26px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
   .google-auth-btn:focus-visible{outline:3px solid rgba(17,17,17,.45);outline-offset:2px}
@@ -1116,9 +1126,14 @@
   #authScreen .forgot-link{font-size:inherit;font-weight:700;color:#111111;text-decoration:none;padding:10px 0 10px 4px;min-height:44px;white-space:nowrap;flex:0 0 auto;text-align:right}
   #authScreen .continue-btn{border-radius:16px;min-height:60px;font-size:18px;font-weight:700;box-shadow:none}
   .auth-social{margin-top:auto;padding-top:28px;text-align:center}
-  .auth-social p{font-size:15px;color:#A3A3A3;margin-bottom:16px}
-  .google-auth-btn{width:68px;height:68px;min-height:68px;border:none;border-radius:18px;background:#F5F5F5;display:inline-flex;align-items:center;justify-content:center;padding:0}
-  .google-auth-btn svg{width:32px;height:32px}
+  .auth-divider{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .auth-divider::before,.auth-divider::after{content:"";flex:1;height:1.5px;background:#E7E7E7;border-radius:2px}
+  .auth-divider span{font-size:15px;color:#A3A3A3}
+  /* Google's own guidance: white button, dark text, the real
+     multicolour G, never recoloured. Same width, height and
+     moderately rounded shape as the Log in / Sign up button. */
+  .google-auth-btn{width:100%;min-height:60px;border:1.5px solid #DADCE0;border-radius:16px;background:#FFFFFF;color:#1F1F1F;display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 18px;font-size:18px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .google-auth-btn svg{width:24px;height:24px;flex:0 0 24px}
   .google-auth-btn:active{transform:scale(.98)}
   .google-auth-btn:disabled{opacity:.55}
   #authScreen .auth-switch{margin-top:20px;font-size:15.5px}
@@ -1277,7 +1292,6 @@
   #authScreen .auth-field .text-input:focus{border-color:#111111;background:#FFFFFF;box-shadow:0 0 0 3px rgba(245,163,0,.25)}
   .remember-label input[type="checkbox"]{accent-color:#111111}
   #authScreen .forgot-link{color:#111111}
-  .google-auth-btn{background:#F5F5F5}
   .google-auth-btn:focus-visible{outline:3px solid rgba(245,163,0,.45)}
   #setupScreen,#recoveryScreen{background:#FAFAF9;color:#111111}
   .setup-progress{background:#E7E7E7}
@@ -1371,7 +1385,9 @@
   .status-card{background:#FFFFFF}
   .status-card.good{background:var(--good-bg);border-color:var(--good)}
   .status-card.bad{background:var(--bad-bg);border-color:var(--bad)}
-  .status-card.warn,.status-card.toolittle{background:var(--warn-bg);border-color:var(--warn)}
+  .status-card.close{background:var(--accent-bg);border-color:var(--accent)}
+  .status-card.warn{background:var(--warn-bg);border-color:var(--warn)}
+  .status-card.toolittle{background:var(--bad-bg);border-color:var(--bad)}
   .activity-choice{background:#FFFFFF;border-color:#E7E7E7}
   .activity-choice[aria-pressed="true"]{border-color:#111111;background:#FFF7E6}
   .activity-choice .check{color:#B45309}
@@ -1990,6 +2006,7 @@
   html[data-theme="dark"] .text-input:disabled{background:var(--surface-2);color:var(--ink-faint);border-color:var(--line)}
   html[data-theme="dark"] #authScreen .auth-field .text-input{background:var(--surface-2);color:var(--ink)}
   html[data-theme="dark"] #authScreen .auth-field .text-input:focus{background:var(--surface);border-color:var(--ink);box-shadow:0 0 0 3px rgba(245,163,0,.3)}
+  html[data-theme="dark"] .auth-divider::before,html[data-theme="dark"] .auth-divider::after{background:var(--line)}
 
   /* inset / tinted surfaces */
   html[data-theme="dark"] .units-toggle,
@@ -1997,7 +2014,6 @@
   html[data-theme="dark"] .meal-card img,
   html[data-theme="dark"] .meal-thumb-empty,
   html[data-theme="dark"] .locked-icon,
-  html[data-theme="dark"] .google-auth-btn,
   html[data-theme="dark"] .week-day .wd-num,
   html[data-theme="dark"] .barcode-product,
   html[data-theme="dark"] .pc-item,
@@ -2156,7 +2172,7 @@
   html[data-theme="dark"] .meal-time,
   html[data-theme="dark"] .nav-btn,
   html[data-theme="dark"] .auth-note,
-  html[data-theme="dark"] .auth-social p,
+  html[data-theme="dark"] .auth-divider span,
   html[data-theme="dark"] .legal-updated,
   html[data-theme="dark"] .welcome-legal,
   html[data-theme="dark"] .account-legal,
@@ -2277,14 +2293,16 @@
   html[data-theme="dark"] .status-card{background:var(--surface);color:var(--ink);border-color:var(--line)}
   html[data-theme="dark"] .status-card.good{background:var(--good-bg);border-color:var(--good)}
   html[data-theme="dark"] .status-card.bad{background:var(--bad-bg);border-color:var(--bad)}
-  html[data-theme="dark"] .status-card.warn,
-  html[data-theme="dark"] .status-card.toolittle{background:var(--warn-bg);border-color:var(--warn)}
+  html[data-theme="dark"] .status-card.close{background:var(--accent-bg);border-color:var(--accent)}
+  html[data-theme="dark"] .status-card.warn{background:var(--warn-bg);border-color:var(--warn)}
+  html[data-theme="dark"] .status-card.toolittle{background:var(--bad-bg);border-color:var(--bad)}
   html[data-theme="dark"] .status-head,
   html[data-theme="dark"] .status-diff{color:var(--ink)}
   html[data-theme="dark"] .status-card.good .status-head{color:var(--good)}
   html[data-theme="dark"] .status-card.bad .status-head{color:var(--bad)}
-  html[data-theme="dark"] .status-card.warn .status-head,
-  html[data-theme="dark"] .status-card.toolittle .status-head{color:var(--warn)}
+  html[data-theme="dark"] .status-card.close .status-head{color:var(--warn)}
+  html[data-theme="dark"] .status-card.warn .status-head{color:var(--warn)}
+  html[data-theme="dark"] .status-card.toolittle .status-head{color:var(--bad)}
   html[data-theme="dark"] .status-detail{color:var(--ink-soft)}
   html[data-theme="dark"] .past-day-bar p{color:var(--ink)}
   html[data-theme="dark"] .protein-teaser .pt-text span{color:var(--ink-soft)}
@@ -2372,8 +2390,8 @@
       </form>
 
       <div class="auth-social">
-        <p>Or sign in with</p>
-        <button type="button" class="google-auth-btn" id="googleAuthBtn" aria-label="Continue with Google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"></path><path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"></path><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"></path><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571.001-.001.002-.001.003-.002l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"></path></svg></button>
+        <div class="auth-divider" aria-hidden="true"><span>Or</span></div>
+        <button type="button" class="google-auth-btn" id="googleAuthBtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"></path><path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"></path><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"></path><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571.001-.001.002-.001.003-.002l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"></path></svg><span>Continue with Google</span></button>
         <p class="error-text hidden" id="oauthError" role="alert"></p>
         <p class="auth-switch"><span id="authSwitchText">Already have an account?</span> <button type="button" id="authSwitchBtn">Log in</button></p>
       </div>
@@ -3313,7 +3331,6 @@
           <button type="button" class="ghost-btn hidden" id="cancelTrialBtn">Unsubscribe</button>
         </div>
         <p class="small-note" id="proStatus" style="margin-top:14px;">You are on Free. 1 photo meal a day.</p>
-        <p class="field-help">Your account stays free. If the trial ends, nothing gets deleted. Your meals stay put.</p>
         <p class="field-help" id="proPaymentsNote">Card payment is through Stripe. Payments are in test mode for now, so no real money is taken.</p>
       </div>
 
@@ -6819,7 +6836,7 @@
     authError("oauthError", "");
     var googleBtn = $("googleAuthBtn");
     googleBtn.disabled = false;
-    googleBtn.setAttribute("aria-label", "Continue with Google");
+    googleBtn.querySelector("span").textContent = "Continue with Google";
     Array.prototype.forEach.call(document.querySelectorAll("#authScreen [data-pw-toggle]"), function(btn){
       setPasswordVisible(btn, false);
     });
@@ -7048,12 +7065,12 @@
     authError("oauthError", "");
     var btn = $("googleAuthBtn");
     btn.disabled = true;
-    btn.setAttribute("aria-label", "Opening Google");
+    btn.querySelector("span").textContent = "Opening Google...";
     function stop(message){
       oauthInFlight = false;
       pendingRememberChoice = null;
       btn.disabled = false;
-      btn.setAttribute("aria-label", "Continue with Google");
+      btn.querySelector("span").textContent = "Continue with Google";
       if (message) authError("oauthError", message);
     }
     function go(){
@@ -11905,6 +11922,16 @@
     var floor = Math.max(min, Math.round(state.target * 0.75));
     return Math.min(floor, state.target || floor);
   }
+  /* How far a miss is from the goal decides its colour, the same
+     in History and Progress: a small miss is calm amber, a
+     bigger miss is stronger amber, a far miss is red. Close to
+     the goal never looks as bad as far from it. */
+  function missKind(diff, target){
+    var miss = Math.abs(diff);
+    if (miss <= Math.max(200, target * 0.08)) return "close";
+    if (miss <= Math.max(500, target * 0.20)) return "warn";
+    return "bad";
+  }
   function dayStatus(eaten, hasMeals, isToday){
     var target = state.target;
     var goal = (state.profile && state.profile.goal) || "keep";
@@ -11927,7 +11954,7 @@
         s.detail = "You have eaten " + fmt(eaten) + " of your " + fmt(target) + " calories" +
           (diff > 0 ? ". That is " + fmt(diff) + " over. That helps if you want to gain weight." : ". Exactly your goal.");
       } else if (goal === "lose" && diff > 0){
-        s.kind = "bad"; s.word = "Over your goal";
+        s.kind = missKind(diff, target); s.word = "Over your goal";
         s.head = "Over your goal today";
         s.detail = "You have eaten " + fmt(eaten) + " calories. That is " + fmt(diff) + " over your " + fmt(target) + " goal.";
       } else if (goal === "lose" && eaten >= floor){
@@ -11940,7 +11967,7 @@
         s.head = "Right on your goal";
         s.detail = "You have eaten " + fmt(eaten) + " of your " + fmt(target) + " calories today.";
       } else if (goal === "keep" && diff > 150){
-        s.kind = "bad"; s.word = "Over your goal";
+        s.kind = missKind(diff, target); s.word = "Over your goal";
         s.head = "Over your goal today";
         s.detail = "You have eaten " + fmt(eaten) + " calories, which is " + fmt(diff) + " over your " + fmt(target) + " goal.";
       } else {
@@ -11965,17 +11992,17 @@
         s.head = diff === 0 ? "Exactly on your goal" : "Over your goal. Good for gaining";
         s.detail = "You ate " + fmt(eaten) + " calories" + (diff > 0 ? ", " + fmt(diff) + " more than your " + fmt(target) + " goal." : ", exactly your goal.");
       } else {
-        s.kind = "bad"; s.word = "Under your goal";
+        s.kind = missKind(diff, target); s.word = "Under your goal";
         s.head = "Under your goal";
         s.detail = "You ate " + fmt(eaten) + " of your " + fmt(target) + " calories. That is " + fmt(-diff) + " short. You need more to gain weight.";
       }
     } else if (goal === "lose"){
       if (diff > 0){
-        s.kind = "bad"; s.word = "Over your goal";
+        s.kind = missKind(diff, target); s.word = "Over your goal";
         s.head = "Over your goal";
         s.detail = "You ate " + fmt(eaten) + " calories, " + fmt(diff) + " over your " + fmt(target) + " goal.";
       } else if (diff <= -400){
-        s.kind = "warn"; s.word = "Quite low";
+        s.kind = missKind(diff, target); s.word = "Quite low";
         s.head = "Quite low";
         s.detail = "You ate " + fmt(eaten) + " calories, " + fmt(-diff) + " under your " + fmt(target) +
           " goal. You cut more than you needed to. Near your goal is healthier.";
@@ -11991,11 +12018,11 @@
         s.head = "Right on your goal";
         s.detail = "You ate " + fmt(eaten) + " of your " + fmt(target) + " calories.";
       } else if (diff > 150){
-        s.kind = "bad"; s.word = "Over your goal";
+        s.kind = missKind(diff, target); s.word = "Over your goal";
         s.head = "Over your goal";
         s.detail = "You ate " + fmt(eaten) + " calories, " + fmt(diff) + " over your " + fmt(target) + " goal.";
       } else {
-        s.kind = "bad"; s.word = "Under your goal";
+        s.kind = missKind(diff, target); s.word = "Under your goal";
         s.head = "Under your goal";
         s.detail = "You ate " + fmt(eaten) + " of your " + fmt(target) + " calories. That is " + fmt(-diff) + " short.";
       }
@@ -12097,7 +12124,7 @@
 
     /* week summary: only count days with meals; today counts only once it is decided */
     var logged = days.filter(function(d){ return d.hasMeals; });
-    var finished = logged.filter(function(d){ return !d.isToday || d.status.kind === "good" || d.status.kind === "bad"; });
+    var finished = logged.filter(function(d){ return !d.isToday || (d.status.kind !== "neutral" && d.status.kind !== "none"); });
     var goodDays = finished.filter(function(d){ return d.status.kind === "good"; }).length;
     if (!logged.length){
       $("weeklyAvg").textContent = "\u2014";
@@ -12119,21 +12146,27 @@
       : goal === "lose"
         ? "Green means good for losing. You ate near your goal, not far under it."
         : "Green means you ate near your goal.";
-    var badText = goal === "gain"
-      ? "Red means under your goal. You needed more calories to gain weight."
+    var missText = goal === "gain"
+      ? "Amber means under your goal. The further under, the stronger the colour."
       : goal === "lose"
-        ? "Red means over your goal."
+        ? "Amber means over your goal, or quite low. The further from your goal, the stronger the colour."
+        : "Amber means a bit over or under your goal. The further from it, the stronger the colour.";
+    var badText = goal === "gain"
+      ? "Red means far under your goal. You needed a lot more calories to gain weight."
+      : goal === "lose"
+        ? "Red means far over your goal."
         : "Red means far from your goal. Over or under.";
     $("progressLegend").innerHTML =
       '<li><span class="swatch good"></span><span>' + esc(goodText) + "</span></li>" +
+      '<li><span class="swatch warn"></span><span>' + esc(missText) + "</span></li>" +
       '<li><span class="swatch bad"></span><span>' + esc(badText) + "</span></li>" +
-      '<li><span class="swatch toolittle"></span><span><strong>Orange means too little food.</strong> Under about ' + fmt(floor) +
+      '<li><span class="swatch toolittle"></span><span><strong>Striped means too little food.</strong> Under about ' + fmt(floor) +
         " calories is too little. Even if you want to lose weight. It can leave you tired and unwell. Aim near your goal.</span></li>" +
       '<li><span class="swatch neutral"></span><span>Grey means today is not finished. Or nothing was logged that day.</span></li>';
     $("progressHow").textContent = goal === "lose"
       ? "Your target of " + fmt(state.target) + " calories already has the cut in it. You do not need to eat far under it. Near it, most days, is what works."
       : goal === "gain"
-        ? "To gain weight, hit your " + fmt(state.target) + " calories most days. Green means you got there. Red shows how many you missed by."
+        ? "To gain weight, hit your " + fmt(state.target) + " calories most days. Green means you got there. Amber and red show how far under you were."
         : "To stay the same weight, finish near your " + fmt(state.target) + " calories. A little over or under is fine.";
     renderCalWeek(days);
     renderWeightSection();
@@ -12643,30 +12676,123 @@
   }
   function wireHistory(){
     $("exportBtn").addEventListener("click", function(){
-      /* Spreadsheet formula guard: a meal name starting with = + - @
-         must open as text, never as a formula. */
-      function csvSafe(v){
-        var t = String(v == null ? "" : v);
-        if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;
-        return t.replace(/"/g, '""');
+      /* A real Word file (.docx), built here with no library:
+         a .docx is a zip of XML parts, stored uncompressed.
+         Android then offers Word to open it, instead of the
+         odd apps a .csv gets. Meal names are XML-escaped, so
+         a name can never break the file or run as a formula. */
+      function xmlSafe(v){
+        return String(v == null ? "" : v)
+          .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, "")
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
       }
-      var rows = [["Date","Time","Meal type","Meal","Count","What we think is in it","Calories (kcal)","Protein (g)","Carbs (g)","Fat (g)","Fibre (g)","Sugar (g)","Sodium (mg)"]];
-      state.meals.forEach(function(m){
+      var head = ["Date","Time","Meal type","Meal","Count","What we think is in it",
+        "Calories (kcal)","Protein (g)","Carbs (g)","Fat (g)","Fibre (g)","Sugar (g)","Sodium (mg)"];
+      var rows = [head];
+      state.meals.slice().sort(function(a, b){
+        return String(a.date).localeCompare(String(b.date)) ||
+          String(a.time || "").localeCompare(String(b.time || ""));
+      }).forEach(function(m){
         rows.push([
-          m.date, m.time || "", m.type || "", '"' + csvSafe(m.name) + '"',
-          m.count || "", '"' + csvSafe(Array.isArray(m.ingredients) ? m.ingredients.join(", ") : "") + '"',
+          m.date, m.time || "", m.type || "", m.name || "",
+          m.count || "", Array.isArray(m.ingredients) ? m.ingredients.join(", ") : "",
           m.kcal, m.protein, m.carbs, m.fat, m.fiber, m.sugar, m.sodium
         ]);
       });
-      var csv = rows.map(function(r){ return r.join(","); }).join("\n");
-      var blob = new Blob([csv], { type:"text/csv" });
+      function cell(v, bold){
+        return '<w:tc><w:tcPr><w:tcBorders>' +
+          '<w:top w:val="single" w:sz="4" w:color="D4D4D4"/>' +
+          '<w:left w:val="single" w:sz="4" w:color="D4D4D4"/>' +
+          '<w:bottom w:val="single" w:sz="4" w:color="D4D4D4"/>' +
+          '<w:right w:val="single" w:sz="4" w:color="D4D4D4"/></w:tcBorders>' +
+          (bold ? '<w:shd w:val="clear" w:fill="FFF3D6"/>' : "") +
+          '</w:tcPr><w:p><w:r><w:rPr>' + (bold ? "<w:b/>" : "") +
+          '<w:sz w:val="17"/><w:szCs w:val="17"/></w:rPr>' +
+          '<w:t xml:space="preserve">' + xmlSafe(v) + "</w:t></w:r></w:p></w:tc>";
+      }
+      var tableRows = rows.map(function(r, i){
+        return "<w:tr>" + (i === 0 ? '<w:trPr><w:tblHeader w:val="true"/></w:trPr>' : "") +
+          r.map(function(v){ return cell(v, i === 0); }).join("") + "</w:tr>";
+      }).join("");
+      var documentXml =
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' +
+        '<w:p><w:r><w:rPr><w:b/><w:sz w:val="36"/><w:szCs w:val="36"/></w:rPr>' +
+        '<w:t>My meals</w:t></w:r></w:p>' +
+        '<w:p><w:r><w:rPr><w:sz w:val="20"/><w:szCs w:val="20"/><w:color w:val="6B6B6B"/></w:rPr>' +
+        '<w:t>From EatMyDay. Numbers are estimates.</w:t></w:r></w:p>' +
+        '<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:tblLayout w:type="autofit"/></w:tblPr>' +
+        tableRows + "</w:tbl>" +
+        '<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/>' +
+        '<w:pgMar w:top="567" w:right="567" w:bottom="567" w:left="567"/></w:sectPr>' +
+        "</w:body></w:document>";
+      var parts = [
+        ["[Content_Types].xml",
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+          '<Default Extension="xml" ContentType="application/xml"/>' +
+          '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+          "</Types>"],
+        ["_rels/.rels",
+          '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+          "</Relationships>"],
+        ["word/document.xml", documentXml]
+      ];
+      /* Minimal stored-zip writer (no compression): local headers,
+         central directory, CRC-32 per part. */
+      var crcTable = null;
+      function crc32(bytes){
+        if (!crcTable){
+          crcTable = [];
+          for (var n = 0; n < 256; n++){
+            var c = n;
+            for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+            crcTable[n] = c >>> 0;
+          }
+        }
+        var crc = 0xFFFFFFFF;
+        for (var i = 0; i < bytes.length; i++)
+          crc = crcTable[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+        return (crc ^ 0xFFFFFFFF) >>> 0;
+      }
+      function u16(v){ return [v & 0xFF, (v >>> 8) & 0xFF]; }
+      function u32(v){ return [v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF]; }
+      var enc = new TextEncoder();
+      var chunks = [], central = [], offset = 0;
+      parts.forEach(function(part){
+        var name = enc.encode(part[0]);
+        var data = enc.encode(part[1]);
+        var crc = crc32(data);
+        var local = [].concat(u32(0x04034b50), u16(20), u16(0x0800), u16(0),
+          u16(0), u16(0x21), u32(crc), u32(data.length), u32(data.length),
+          u16(name.length), u16(0));
+        chunks.push(new Uint8Array(local), name, data);
+        central.push([[].concat(u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0),
+          u16(0), u16(0x21), u32(crc), u32(data.length), u32(data.length),
+          u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset)), name]);
+        offset += local.length + name.length + data.length;
+      });
+      var centralSize = 0;
+      central.forEach(function(c){ centralSize += c[0].length + c[1].length; });
+      var endRec = [].concat(u32(0x06054b50), u16(0), u16(0),
+        u16(parts.length), u16(parts.length), u32(centralSize), u32(offset), u16(0));
+      central.forEach(function(c){ chunks.push(new Uint8Array(c[0]), c[1]); });
+      chunks.push(new Uint8Array(endRec));
+      var blob = new Blob(chunks, {
+        type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "my-meals.csv";
+      a.download = "my-meals.docx";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+      toast("Saved as a Word file. Open it with Word.");
     });
   }
 
@@ -13038,7 +13164,17 @@
     $("trialBadge").classList.toggle("hidden", !trialAvailable);
     var endText = proEndDateText();
     var planName = yearly ? "Yearly" : "Monthly";
-    if (paidSub && b && b.cancelAtPeriodEnd){
+    var owner = !!(b && b.isOwner);
+    if (owner){
+      /* Owner never picked a plan and has nothing to cancel:
+         no plan note, and neither card looks chosen. */
+      $("billingNote").textContent = "";
+      [["pillMonthly"], ["pillYearly"]].forEach(function(pair){
+        var el = $(pair[0]);
+        el.setAttribute("aria-pressed", "false");
+        el.classList.remove("is-locked-other");
+      });
+    } else if (paidSub && b && b.cancelAtPeriodEnd){
       $("billingNote").textContent = "You are on " + planName +
         ". Pro ends on " + endText + ". It will not renew.";
     } else if (paidSub){
@@ -13051,42 +13187,39 @@
       $("billingNote").textContent = "";
     }
     $("billingNote").classList.toggle("hidden", !$("billingNote").textContent);
-    /* When the trial was already used on this device and the user is
-       on Free (no paid Pro, no active trial), the disabled trial
-       button below already says so, so no banner up top. Paid Pro and
-       active-trial banners always show. */
-    $("proBanner").textContent = paid
-      ? "\u2713 Pro is on. Photo meals have no limit."
-      : (active
-        ? "\u2713 Free trial is on. Photo meals have no limit."
-        : (state.proTrialUsed
-          ? "Your free trial ended. You are back on Free. 1 photo meal a day."
-          : (deviceUsed
-            ? ""
-            : "Free plan. 1 photo meal a day. Pro opens Progress and History. It opens the weekly report and the protein coach too.")));
-    $("proBanner").classList.toggle("hidden", deviceUsed && !paid && !active);
+    /* The banner is only for Free. Paid, owner and trial users
+       already see the Pro is on button; saying it again up top
+       and again underneath is just noise. A used-up trial on
+       Free keeps its banner, unless the device marker is the
+       only reason, where the disabled button already says so. */
+    $("proBanner").textContent = (paid || active)
+      ? ""
+      : (state.proTrialUsed
+        ? "Your free trial ended. You are back on Free. 1 photo meal a day."
+        : (deviceUsed
+          ? ""
+          : "Free plan. 1 photo meal a day. Pro opens Progress and History. It opens the weekly report and the protein coach too."));
+    $("proBanner").classList.toggle("hidden", !$("proBanner").textContent);
+    /* One useful line under the buttons, different per state,
+       never just repeating that Pro is on. */
     if (paidSub && b && b.status === "past_due"){
       $("proStatus").textContent = "Your last payment did not go through. Pro stays on for a few days. Tap Manage Pro to fix your card.";
     } else if (paidSub && b && b.cancelAtPeriodEnd){
-      $("proStatus").textContent = "Pro is on until " + endText +
-        ". After that you go back to Free. Your account and meals stay.";
+      $("proStatus").textContent = "After " + endText + " you go back to Free. Your account and meals stay. Changed your mind? Tap Manage Pro before then.";
     } else if (paidSub){
-      $("proStatus").textContent = "Pro is on. " + planName + " plan" +
-        (endText ? ", renews on " + endText : "") +
-        ". Change plan or unsubscribe any time.";
-    } else if (b && b.isOwner){
-      $("proStatus").textContent = "Pro is on for this account.";
+      $("proStatus").textContent = "Switching from Monthly to Yearly happens right away, and you only pay the difference. Yearly to Monthly starts when your paid year ends.";
+    } else if (owner){
+      $("proStatus").textContent = "Owner account. No payment, no renewal, nothing to cancel.";
     } else if (paid){
       $("proStatus").textContent = PAYMENTS_TEST_MODE
-        ? "Pro is on. This is the old test Pro. No payment was taken."
-        : "Pro is on.";
+        ? "This is the old test Pro. No payment was taken."
+        : "";
     } else if (active){
-      $("proStatus").textContent = "Your free trial is on. Progress and History are open. So are the weekly report and the protein coach. Photo meals have no limit. When the timer runs out, you go back to Free.";
-    } else if (state.proTrialUsed){
-      $("proStatus").textContent = "Your free trial ended, so you are on Free. 1 photo meal a day.";
+      $("proStatus").textContent = "No card was taken. When the timer runs out you go back to Free and nothing is charged. Your meals stay.";
     } else {
-      $("proStatus").textContent = "You are on Free. 1 photo meal a day.";
+      $("proStatus").textContent = "Cancel any time in the app. If you cancel, Pro stays on until your paid time runs out.";
     }
+    $("proStatus").classList.toggle("hidden", !$("proStatus").textContent);
     var notice = $("proNotice");
     notice.textContent = (!hasPro() && proUpgradeNotice) ? proUpgradeNotice : "";
     notice.classList.toggle("hidden", !notice.textContent);
