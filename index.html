@@ -6395,11 +6395,20 @@
     return window.location.origin + window.location.pathname;
   }
   var portalInFlight = false;
-  function openBillingPortal(onError){
+  /* Set by wirePro: closes and clears the unsubscribe popup.
+     Called right before leaving for Stripe, so the browser's
+     back-forward cache cannot restore the popup (with the typed
+     password in it) when the person comes back. */
+  var forceCloseUnsubscribePopup = null;
+  function openBillingPortal(onError, beforeRedirect){
     if (portalInFlight) return;
     portalInFlight = true;
     callPaymentFunction("create-portal-session", { return_url: appReturnUrl() })
-      .then(function(url){ window.location.href = url; })
+      .then(function(url){
+        portalInFlight = false;
+        if (beforeRedirect) beforeRedirect();
+        window.location.href = url;
+      })
       .catch(function(err){
         portalInFlight = false;
         if (onError) onError(err.message);
@@ -13043,6 +13052,10 @@
       plan: state.billing === "yearly" ? "yearly" : "monthly",
       return_url: appReturnUrl()
     }).then(function(url){
+      /* Clear the loading state before leaving, so coming back
+         (cancel, or back button) never shows a stuck button. */
+      checkoutInFlight = false;
+      renderUpgradeButtons();
       window.location.href = url;
     }).catch(function(err){
       checkoutInFlight = false;
@@ -13154,8 +13167,7 @@
           "This opens Stripe to finish unsubscribing. The next payment stops. " +
           (endText
             ? "Pro stays on until " + endText + ", the end of the time you paid for. "
-            : "Pro stays on until the end of the time you paid for. ") +
-          "Your account and meals stay.";
+            : "Pro stays on until the end of the time you paid for.");
       } else {
         $("unsubscribeText").textContent =
           "If you unsubscribe, you lose the Pro features. Photo meals go back to 1 a day. Progress and History lock again.";
@@ -13173,6 +13185,11 @@
       resetUnsubscribePopup();
       $("cancelTrialBtn").focus({ preventScroll: true });
     }
+    forceCloseUnsubscribePopup = function(){
+      unsubscribeInFlight = false;
+      $("unsubscribeModal").classList.add("hidden");
+      resetUnsubscribePopup();
+    };
     function failUnsubscribe(message){
       unsubscribeInFlight = false;
       resetUnsubscribePopup();
@@ -13186,6 +13203,11 @@
            has changed and the popup says so. */
         openBillingPortal(function(message){
           failUnsubscribe(message + " Pro is still on.");
+        }, function(){
+          /* Password checked and Stripe is opening: close the
+             popup and wipe the password now. If this stayed open,
+             returning from Stripe would restore it as-is. */
+          if (forceCloseUnsubscribePopup) forceCloseUnsubscribePopup();
         });
         return;
       }
@@ -13350,6 +13372,27 @@
   wireGoal();
   wireProgress();
   wirePro();
+  /* Coming back from Stripe (checkout or portal) can restore this
+     page from the browser's back-forward cache exactly as it was
+     left: popup open, password typed, buttons stuck on loading.
+     Clean all of that up, and re-check the billing row so a cancel
+     or plan change made over there shows here straight away. */
+  window.addEventListener("pageshow", function(ev){
+    var modalOpen = !$("unsubscribeModal").classList.contains("hidden");
+    if (!ev.persisted && !modalOpen) return;
+    if (forceCloseUnsubscribePopup) forceCloseUnsubscribePopup();
+    else $("unsubscribeModal").classList.add("hidden");
+    ["deletePassword", "deleteTypeConfirm"].forEach(function(id){
+      var el = $(id);
+      if (el){ el.value = ""; el.disabled = false; }
+    });
+    checkoutInFlight = false;
+    portalInFlight = false;
+    if (currentAccount){
+      renderPro();
+      fetchBilling();
+    }
+  });
   /* Cloud unreachable: enter with the cached copy of the cloud account.
      Changes stay on this device and sync when the connection returns. */
   function offlineCloudFallback(id){
