@@ -7378,6 +7378,7 @@
 
   /* ---------------- account screen (not a bottom tab) ---------------- */
   var deleteInFlight = false;
+  var logoutInFlight = false;
   /* The delete button stays off until the password is typed — or,
      for a Google-only account with no password, until DELETE is. */
   function updateDeleteGate(){
@@ -7732,20 +7733,78 @@
       document.body.classList.remove("account-open");
       resetAddForm();
       updateHeaderAvatar();
+      /* Put the Account buttons back as they were, ready for the
+         next account that opens this page. */
+      logoutInFlight = false;
+      var logoutBtn = $("logoutBtn");
+      logoutBtn.disabled = false;
+      logoutBtn.textContent = "Log out";
+      $("editProfileBtn").disabled = false;
+      $("deleteAccountBtn").disabled = false;
       /* Land on the Welcome page, with every box empty (showWelcome
          resets both forms). The cloud account and its data are untouched. */
       showWelcome();
       toast(message);
     }
-    $("logoutBtn").addEventListener("click", function(){
-      if (isCloudAccount() && isCloudMode()){
-        var synced = false;
-        syncCloudNow().then(function(ok){ synced = !!ok; return getSupabase().auth.signOut(); })
-          .catch(function(){})
-          .then(function(){ finishLogout("Logged out", synced); });
-        return;
+    /* Give a slow network a short chance, then stop waiting on it.
+       Logging out must never hang: anything not synced stays in
+       this device's cached copy (finishLogout only forgets the
+       cache when the sync really finished), and the next login
+       merges that cache with the cloud row, so no meal is lost. */
+    function capWait(promise, ms, fallback){
+      return Promise.race([
+        Promise.resolve(promise).catch(function(){ return fallback; }),
+        new Promise(function(resolve){
+          setTimeout(function(){ resolve(fallback); }, ms);
+        })
+      ]);
+    }
+    function flushSyncBeforeLogout(){
+      /* Nothing waiting and the last sync finished: the cloud row
+         already has everything, so skip the upload entirely.
+         This was most of the old wait — a full re-upload of the
+         account on every log out, even when nothing had changed. */
+      if (cloudSyncState === "synced" && !cloudSyncTimer &&
+          !cloudSyncInFlight && cloudLoadedFor === currentAccount.id)
+        return Promise.resolve(true);
+      if (cloudSyncTimer){ clearTimeout(cloudSyncTimer); cloudSyncTimer = null; }
+      if (cloudSyncInFlight){
+        /* A sync is already on its way: wait for that one (capped)
+           instead of starting another. */
+        return capWait(new Promise(function(resolve){
+          (function check(){
+            if (!cloudSyncInFlight) return resolve(cloudSyncState === "synced");
+            setTimeout(check, 100);
+          })();
+        }), 1200, false);
       }
-      finishLogout("Logged out");
+      return capWait(syncCloudNow(), 1200, false);
+    }
+    $("logoutBtn").addEventListener("click", function(){
+      if (logoutInFlight || deleteInFlight) return;
+      logoutInFlight = true;
+      /* Say so straight away, before any waiting, so the tap
+         never looks ignored. The double frame lets the phone
+         paint "Logging out..." before the network work starts. */
+      var btn = $("logoutBtn");
+      btn.disabled = true;
+      btn.textContent = "Logging out...";
+      $("editProfileBtn").disabled = true;
+      $("deleteAccountBtn").disabled = true;
+      function start(){
+        if (isCloudAccount() && isCloudMode()){
+          var synced = false;
+          flushSyncBeforeLogout().then(function(ok){
+            synced = !!ok;
+            return capWait(getSupabase().auth.signOut(), 1500, null);
+          }).then(function(){ finishLogout("Logged out", synced); });
+          return;
+        }
+        finishLogout("Logged out");
+      }
+      if (window.requestAnimationFrame)
+        requestAnimationFrame(function(){ requestAnimationFrame(start); });
+      else setTimeout(start, 0);
     });
     $("deleteAccountBtn").addEventListener("click", function(){
       if (!currentAccount || deleteInFlight) return;
