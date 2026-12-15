@@ -1102,12 +1102,17 @@
      "Or" divider, then email and password. No Apple, no Facebook.
      Card hugs its content: no dead space, everything on one screen. */
   #authScreen{background:#F5F5F5;color:#111111}
-  #authScreen .auth-inner{max-width:480px;padding:18px 16px calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+  #authScreen .auth-inner{max-width:480px;justify-content:center;padding:18px 16px calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
   .google-auth-btn:focus-visible{outline:3px solid rgba(17,17,17,.45);outline-offset:2px}
-  .auth-card{display:flex;flex-direction:column;background:#FFFFFF;border-radius:32px;padding:24px 22px 20px;margin-top:0;box-shadow:0 4px 24px rgba(0,0,0,.05)}
+  .auth-card{display:flex;flex-direction:column;background:#FFFFFF;border-radius:32px;padding:24px 22px 20px;margin-top:auto;margin-bottom:auto;box-shadow:0 4px 24px rgba(0,0,0,.05)}
   #authScreen .auth-form-title{font-size:26px;font-weight:800;line-height:1.25;text-align:center;margin:0 0 6px}
-  .auth-value-line{text-align:center;font-size:15.5px;line-height:1.45;color:#6B6B6B;margin:0 0 16px}
+  .auth-value-line{text-align:center;font-size:15.5px;line-height:1.45;color:#6B6B6B;margin:0 0 14px}
   .auth-card.is-login .auth-form-title{margin-bottom:16px}
+  /* Sign up is the taller card (value line + confirm password):
+     slightly tighter gaps so it centres with balanced space and
+     only scrolls when it truly is taller than the screen. */
+  .auth-card:not(.is-login) .auth-divider{margin:12px 0 11px}
+  #authScreen .auth-card:not(.is-login) .auth-form .form-block{margin-bottom:11px}
   #authScreen .auth-form{display:flex;flex-direction:column}
   #authScreen .auth-form.hidden{display:none !important}
   #authScreen .field-label{display:block;font-size:14.5px;font-weight:700;color:#111111;margin:0 0 6px 4px}
@@ -2363,7 +2368,7 @@
   <div class="auth-inner">
     <div class="auth-card">
       <h2 class="auth-form-title" id="authFormTitle">Create an account</h2>
-      <p class="auth-value-line" id="authValueLine">Snap your meal. Know your calories. Free plan, no card.</p>
+      <p class="auth-value-line" id="authValueLine">Start tracking in under 30 seconds.</p>
       <div class="auth-social">
         <button type="button" class="google-auth-btn" id="googleAuthBtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"></path><path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"></path><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"></path><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571.001-.001.002-.001.003-.002l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"></path></svg><span>Continue with Google</span></button>
         <p class="error-text hidden" id="oauthError" role="alert"></p>
