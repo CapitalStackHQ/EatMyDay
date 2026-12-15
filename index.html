@@ -25,7 +25,7 @@
      forms cannot post anywhere else. Note: frame-ancestors cannot be
      set from a meta tag and GitHub Pages cannot send custom headers,
      so clickjacking headers would need a custom domain host. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://unpkg.com https://storage.googleapis.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org; worker-src 'self' blob:; child-src 'self' blob:; media-src 'self' blob: data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://unpkg.com https://storage.googleapis.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org; worker-src 'self' blob:; child-src 'self' blob:; media-src 'self' blob: data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com https://billing.stripe.com; frame-src 'none'; manifest-src 'self'" />
 <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAwFBMVEUeHh4hIR8oJyYxLys4Mic4NzVCPDJZSCxIQDRnUi50WzFmUS59YjRIRkRQTkxYVlRSUE5gXltjYF5pZ2NxbWp0cW18eXWHaTaXdTmPbzejfTyBfXilf0Crgz2yiD6FgXy3i0GuhkDHl0PSnkXYo0fssUr7u03iqkn/wlCLiIOQjYiWkoydmZOinpimopysp6GxrKW4s6y9t7DCvbXJw7vTzMTZ08ve2dHNyMDi29Lp4tnw6N7z7OL+9On+/PLv6eDEcpoAAAAESklEQVRYw7WXa3eiMBCGc2lqaxcRuwW0ttjWuqJQUQiKB8f//6+W+yXgpduz+dBgT+bJO5NJMkEAcPj3BoAu24dnCegH0yetAIQ/BfxYwXUuf1+BEOLwO4B4fcIwzL6+qwAgWJuKdMsYkxTDCU4y2gFwXMmU9p/t1XrtWKpMify1h2sBAPsFpeqGb+znwUAZGLbLXZVSs1VGEwAHi7KVv3okqGhUsfyVRJYhXAbAViZL36SxHc7s456avk17PlwCwIbI0UhUMcU47clyq5A1nAfAChm+jOotF4Lk7QLZcA4ANrJ2rLC8JTc35BbfFAziOmgJpwGwRrZbid2oo3W7w7u3ipC1I2hIAFmCgo8XHq6MfokBemeS/CSZBhu7cEJBKA18mpkngMmDpkWA92ocqK+yYzsATBr0a9F77+qaNq4DkBQwFVoBW+ws09kzAeijqw+10f00D2HaGS7m0AKAx55fBDBZejLtjmLAH1zThXcDuU3BFrkqSvMmn/GPNtKHr91PkrmQ8ZUdKiUUADAkXq4gzgCvI/1ViwCkllJcfmoCQmYvKrPEHZ5+Jq10IfswHHoUAeARXxJSGH3MkvaBE7fKSDCfbEAEmBIX7ZGWAobinkBeX20AZPWrslipI3gU209IFFic7MvcQWvREwAQspWKmu01si8nxrmKR4eGgoKAuvVdnM51P5vd58aVbOh5ZCsAfMLzGOJi1ZAy0oZjLXc/ZcR/GSd5JuQucOozUT/qjEejN314X2rH+TJQVwSQCEAEgK693N3quo5FMuUi4MApZ9Udk3S6/qvz0NXHBJcHQtIzTj1BQUB2vYYL+vCl03nT9EpcU0qU9b6gIGTrR2EFELp70V7H+rhTIjNnFJfuxb0gLRfNNOi86PpbRzRH6PmLNfbC78G6FEByFdp8prXkl/OkNFJ5xXzaHKnPZno+Ny7d85klAg4BcR9rtiQDjLMMIpUQ7JIYhvUDRX7a1EMYj49206QZgpUhNY80cMj2rm6P0s2UKqgkEwvoV/NEihbSdEr52fi3eaagyrAsemwBwBfZ9oUQoMl8/l49SZIsCuiy7ViPUuE3F3fD+3w2LS+79MtVWaVYq95MHlovC/kJCken4rQIf2pvuGjTuJnC7FwkwVPFg8jr6TwBFCIIGgRUPXW5Hg4yC/JzCecx+IjvuiKG8r7Xr1WbdcBRkoJaOj18ft5Xfyt7me3hNAACSdqaVQtaO6eMoMcCqFW8Yo107FPPbRxu6eIwx2O9fd2gWaUdVGRsF8ItmXxE/0ZP4YUqLUZsWFRnLoV7jpncYdS5otCMLxmTMot7Czl1BTPZXHNbIsb+qlI3LZYZkS2X853r7Th3LYUwo73aPlHuQ7hRJUKY1OtJjBJJ3RwblXa6FOjUCycaH3iOvVhYjheceXKcffLEj1JI/tRnbQH866Pvvzz7TrTwIiC8NPQE4Iq3+zniNa/3cw3gL7hCVnmoWLgeAAAAAElFTkSuQmCC" />
 <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
 <meta name="description" content="EatMyDay. Take a photo of your meal to get a calorie guess. Add it to your day." />
@@ -166,6 +166,26 @@
   window.EATMYDAY_SUPABASE_CONFIG = {
     SUPABASE_URL: "https://mgwrlbefxpqupumrnkio.supabase.co",
     SUPABASE_ANON_KEY: "sb_publishable_d3BPtcsSGP3XEE17pEEP8w_DM3b6NDb"
+  };
+</script>
+<script>
+  /* ============================================================
+     STRIPE PAYMENTS — TEST MODE.
+     The publishable key below is safe in a browser, like the
+     Supabase one above. The secret key is never in this file:
+     it lives in Supabase Edge Function secrets, and checkout is
+     created there. Prices are tax-inclusive; Stripe Managed
+     Payments handles tax, fraud and disputes.
+     Going live later is a small swap: PAYMENTS_TEST_MODE false,
+     the live publishable key, the live price ids here and in the
+     create-checkout-session / stripe-webhook functions, and the
+     live secret keys in Supabase secrets.
+     ============================================================ */
+  window.EATMYDAY_STRIPE_CONFIG = {
+    PAYMENTS_TEST_MODE: true,
+    STRIPE_PUBLISHABLE_KEY: "pk_test_51UkJAvQyNUFXFe0FFqkQnEQnq7G9DD3V2K3GlAEtji0F4DoQYX9Ctlgq97ixYiqTIhV3nuL84CVar6LJ9KjwMWvE00x6PXfbZ1",
+    PRICE_MONTHLY: "price_1UmyEaQyNUFXFe0Fka5wI6eK",
+    PRICE_YEARLY: "price_1UmyHSQyNUFXFe0FCd80FhHc"
   };
 </script>
 <script>
@@ -2375,7 +2395,7 @@
 
     <article id="legalTerms" aria-labelledby="legalTermsTitle">
       <h1 id="legalTermsTitle" tabindex="-1">Terms of Service</h1>
-      <p class="legal-updated">Last updated: 14 December 2026</p>
+      <p class="legal-updated">Last updated: 15 December 2026</p>
       <p class="legal-lead">These are the rules for EatMyDay. Use the app and you agree to them.</p>
 
       <h2>What EatMyDay does</h2>
@@ -2398,8 +2418,8 @@
 
       <h2>Pro and the free trial</h2>
       <p>Pro takes the daily limit off photo meals. It opens Progress and History too. The full weekly report, the protein coach on Today and the goal date in Progress are Pro as well. Pro costs <strong>$4.99/mo</strong> or <strong>$24.99/yr ($2.08/mo)</strong>. These are <strong>launch prices</strong>. They may go up later for new subscribers. If you are already subscribed, your price stays the same while you stay subscribed. There is a <strong>7 day free trial</strong>, once per account and once per device.</p>
-      <div class="legal-note"><p>Payments are not switched on yet. Buy Pro and the free trial are just a test for now. No money is taken. No card is asked for.</p></div>
-      <p>When paid Pro starts, the price will always be shown before you buy. A paid plan renews on its own until you cancel. Cancelling stops the next payment, and Pro stays on until the end of the time you already paid for. You can unsubscribe inside the app, on the Pro page.</p>
+      <div class="legal-note"><p>Payments are in test mode for now. Buy Pro opens a Stripe payment page, but no real money is taken yet. The free trial asks for no card and charges nothing.</p></div>
+      <p>Card payments are taken by Stripe. The price is shown before you buy, and tax is included in it. A paid plan renews on its own until you cancel. Cancelling stops the next payment, and Pro stays on until the end of the time you already paid for. You can unsubscribe inside the app, on the Pro page. Switching from Monthly to Yearly happens straight away, with credit for the unused part of the month. Switching from Yearly to Monthly happens at the end of the paid year.</p>
 
       <h2>Refunds</h2>
       <p>Once paid Pro is switched on: if you change your mind, email <a href="mailto:eatmyday.support@gmail.com">eatmyday.support@gmail.com</a> within <strong>7 days of your first Pro payment</strong> and we will refund that payment in full.</p>
@@ -2434,7 +2454,7 @@
 
     <article id="legalPrivacy" class="hidden" aria-labelledby="legalPrivacyTitle">
       <h1 id="legalPrivacyTitle" tabindex="-1">Privacy Policy</h1>
-      <p class="legal-updated">Last updated: 14 December 2026</p>
+      <p class="legal-updated">Last updated: 15 December 2026</p>
       <p class="legal-lead">This page says what EatMyDay collects, why, and what you can do about it.</p>
 
       <h2>The short version</h2>
@@ -2458,7 +2478,7 @@
 
       <h2>Where your data lives</h2>
       <p>Your account and saved data live with <strong>Supabase</strong>. Log in on another phone or computer and everything comes back. When you scan a barcode, only the barcode number is sent to <strong>Open Food Facts</strong>, a public product database, to look the product up. No account details go with it.</p>
-      <p>The app itself is hosted on <strong>GitHub Pages</strong>. <strong>Google</strong> only comes into it if you use Sign in with Google. These services only get your data to run EatMyDay.</p>
+      <p>The app itself is hosted on <strong>GitHub Pages</strong>. <strong>Google</strong> only comes into it if you use Sign in with Google. Card payments go through <strong>Stripe</strong>. Your card details go to Stripe, never to us. We only keep whether Pro is paid for and until when. These services only get your data to run EatMyDay.</p>
 
       <h2>On your device</h2>
       <p>The app saves a few things in your browser. Your login, so Remember me works. Your settings, including light or dark mode. That choice is saved to your account too, so it follows you to another device. A copy of your data, so the app still opens offline. And a marker that the free trial was used on this device. None of this is used for ads, or to follow you around the web. Clear your browser data and it all goes. You get logged out too.</p>
@@ -2515,7 +2535,7 @@
 
         <div class="faq-item">
           <button type="button" class="faq-q" id="faqQ5" aria-expanded="false" aria-controls="faqA5"><span>If I cancel Pro, do I lose my meals?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-          <div class="faq-a" id="faqA5" role="region" aria-labelledby="faqQ5"><div class="faq-a-inner"><p>No. Your account stays. So does everything you logged. You go back to the Free limits, so photo meals go back to 1 a day and History and Progress lock again.</p></div></div>
+          <div class="faq-a" id="faqA5" role="region" aria-labelledby="faqQ5"><div class="faq-a-inner"><p>No. Your account stays. So does everything you logged. If you paid for Pro, it stays on until the end of the time you paid for. After that you go back to the Free limits, so photo meals go back to 1 a day and History and Progress lock again.</p></div></div>
         </div>
 
         <div class="faq-item">
@@ -3289,11 +3309,12 @@
         <div class="btn-stack">
           <button type="button" class="big-btn buy-pro-btn" id="buyProBtn">Buy Pro</button>
           <button type="button" class="ghost-btn trial-btn" id="trialBtn" aria-live="off">Start 7 day free trial</button>
+          <button type="button" class="ghost-btn hidden" id="changePlanBtn">Change plan</button>
           <button type="button" class="ghost-btn hidden" id="cancelTrialBtn">Unsubscribe</button>
         </div>
-        <p class="small-note" id="proStatus" style="margin-top:14px;">You are on Free. 1 photo meal a day. Typing meals in has no limit.</p>
+        <p class="small-note" id="proStatus" style="margin-top:14px;">You are on Free. 1 photo meal a day.</p>
         <p class="field-help">Your account stays free. If the trial ends, nothing gets deleted. Your meals stay put.</p>
-        <p class="field-help">Payments are not set up yet. Buy Pro does not take money for now. It just turns Pro on. No card needed.</p>
+        <p class="field-help" id="proPaymentsNote">Card payment is through Stripe. Payments are in test mode for now, so no real money is taken.</p>
       </div>
 
       <h2 class="section-head pro-includes-head">Pro includes</h2>
@@ -3464,7 +3485,7 @@
 <div class="unsubscribe-modal hidden" id="unsubscribeModal">
   <div class="unsubscribe-card" role="dialog" aria-modal="true" aria-labelledby="unsubscribeTitle">
     <h2 id="unsubscribeTitle">Are you sure you want to unsubscribe?</h2>
-    <p>If you unsubscribe, you lose the Pro features. Photo meals go back to 1 a day. Progress and History lock again.</p>
+    <p id="unsubscribeText">If you unsubscribe, you lose the Pro features. Photo meals go back to 1 a day. Progress and History lock again.</p>
     <p id="unsubscribeTrialNote" class="hidden">Your free trial will end now. It will not start again.</p>
     <p>Your account and your meals stay. Nothing gets deleted.</p>
     <div class="form-block" id="unsubscribePasswordWrap">
@@ -5008,7 +5029,7 @@
      Each account owns its own data (profile, target, meals, weights, Pro
      flag). `state` always points at the logged-in account's data, so every
      screen below works per account without knowing about accounts. */
-  function blankData(){ return { profile: null, target: 0, meals: [], deletedMeals: [], weights: [], usuals: [], dismissedUsuals: [], weeklyReportSeen: null, pro: false, proTrialEndsAt: null, proTrialUsed: false, billing: "monthly", setupDraft: null, photoMealUsage: { date: null, count: 0 }, goalCelebratedKg: null, passwordPromptSeen: false, hasPassword: false, theme: null, firstMealPromptSeen: false, firstMealSaved: false, installCardPending: false, installCardDismissed: false, resetAt: 0, updatedAt: 0 }; }
+  function blankData(){ return { profile: null, target: 0, meals: [], deletedMeals: [], weights: [], usuals: [], dismissedUsuals: [], weeklyReportSeen: null, pro: false, proTrialEndsAt: null, proTrialUsed: false, billing: "monthly", paidBilling: null, setupDraft: null, photoMealUsage: { date: null, count: 0 }, goalCelebratedKg: null, passwordPromptSeen: false, hasPassword: false, theme: null, firstMealPromptSeen: false, firstMealSaved: false, installCardPending: false, installCardDismissed: false, resetAt: 0, updatedAt: 0 }; }
   var state = blankData();
 
   /* ---------------- dark mode ----------------
@@ -5920,6 +5941,23 @@
     if (p.weightLb != null) out.weightLb = cleanNum(p.weightLb, 55, 660);
     return out;
   }
+  /* Cached copy of the server billing row, so Pro still shows
+     offline. The server row wins whenever it can be fetched.
+     Only plain fields survive, same untrusted-data rules. */
+  function cleanPaidBilling(b){
+    if (!b || typeof b !== "object") return null;
+    var periodEnd = Number(b.currentPeriodEnd);
+    var fetchedAt = Number(b.fetchedAt);
+    return {
+      status: cleanText(b.status, 40) || null,
+      plan: b.plan === "yearly" ? "yearly" : (b.plan === "monthly" ? "monthly" : null),
+      currentPeriodEnd: (isFinite(periodEnd) && periodEnd > 0) ? periodEnd : null,
+      cancelAtPeriodEnd: !!b.cancelAtPeriodEnd,
+      isOwner: !!b.isOwner,
+      hasSubscription: !!b.hasSubscription,
+      fetchedAt: (isFinite(fetchedAt) && fetchedAt > 0) ? fetchedAt : 0
+    };
+  }
   function normalizeData(d){
     var out = blankData();
     if (d && typeof d === "object"){
@@ -5936,6 +5974,7 @@
       out.proTrialEndsAt = (typeof d.proTrialEndsAt === "number" && isFinite(d.proTrialEndsAt) && d.proTrialEndsAt > 0) ? d.proTrialEndsAt : null;
       out.proTrialUsed = !!d.proTrialUsed || !!out.proTrialEndsAt;
       out.billing = d.billing === "yearly" ? "yearly" : "monthly";
+      out.paidBilling = cleanPaidBilling(d.paidBilling);
       if (d.setupDraft && typeof d.setupDraft === "object"){
         var sd = d.setupDraft;
         out.setupDraft = {
@@ -6083,6 +6122,9 @@
     out.firstMealSaved = !!(cloud.firstMealSaved || local.firstMealSaved) || out.meals.length > 0;
     out.installCardDismissed = !!(cloud.installCardDismissed || local.installCardDismissed);
     out.installCardPending = !!(cloud.installCardPending || local.installCardPending) && !out.installCardDismissed;
+    var billingCaches = [cloud.paidBilling, local.paidBilling].filter(Boolean)
+      .sort(function(a, b){ return (a.fetchedAt || 0) - (b.fetchedAt || 0); });
+    out.paidBilling = billingCaches.length ? billingCaches[billingCaches.length - 1] : null;
     out.proTrialUsed = !!(cloud.proTrialUsed || local.proTrialUsed);
     var trialEnds = Math.max(cloud.proTrialEndsAt || 0, local.proTrialEndsAt || 0);
     out.proTrialEndsAt = trialEnds > 0 ? trialEnds : null;
@@ -6200,6 +6242,13 @@
        a new account here cannot start a second one. */
     noteAccountTrialOnDevice();
     updateHeaderAvatar();
+    /* Paid Pro comes from the server billing row, per account.
+       Forget the last account's row and fetch this one's. The
+       cached copy in the account data covers offline starts. */
+    billingRow = null;
+    billingFetched = false;
+    billingFetchFor = null;
+    if (acct.cloud) fetchBilling();
   }
   /* ---------------- Free vs Pro limits ----------------
      Free: 1 saved photo meal per calendar day, Today + Profile,
@@ -6212,7 +6261,189 @@
   var trialWasActive = null;
   function trialMsLeft(){ return state.proTrialEndsAt ? state.proTrialEndsAt - Date.now() : 0; }
   function trialActive(){ return trialMsLeft() > 0; }
-  function hasPro(){ return !!state.pro || trialActive(); }
+
+  /* ---------------- paid Pro (Stripe) ----------------
+     The server billing row is the truth for paid Pro: owner, or
+     a subscription Stripe says is active. A past_due subscription
+     keeps Pro for 3 days past the paid period while Stripe
+     retries the card, then locks. The last fetched row is cached
+     in the account data so Pro still shows offline, but a fresh
+     fetch always wins over the cache.
+     Test-mode fallback: accounts that had Pro turned on by the
+     old test Buy Pro button keep it while PAYMENTS_TEST_MODE is
+     true, as long as they have never had a real subscription.
+     Once a subscription exists, the server row decides. Remove
+     legacyProActive() when payments go live; the owner flag is
+     the permanent path for Richard's own account. */
+  var STRIPE_CFG = (window.EATMYDAY_STRIPE_CONFIG || {});
+  var PAYMENTS_TEST_MODE = STRIPE_CFG.PAYMENTS_TEST_MODE !== false;
+  var billingRow = null;       /* server row, or null if none fetched yet */
+  var billingFetched = false;  /* a fetch finished for this account */
+  var billingFetchFor = null;  /* account id the row belongs to */
+  var PAST_DUE_GRACE_MS = 3 * 24 * 60 * 60 * 1000;
+  function billingInfo(){
+    if (billingFetched && currentAccount && billingFetchFor === currentAccount.id)
+      return billingRow;
+    return state.paidBilling || null;
+  }
+  function paidProActive(){
+    var b = billingInfo();
+    if (!b) return false;
+    if (b.isOwner) return true;
+    var end = b.currentPeriodEnd || 0;
+    if (b.status === "active" || b.status === "trialing")
+      return !end || end > Date.now();
+    if (b.status === "past_due")
+      return !!end && Date.now() < end + PAST_DUE_GRACE_MS;
+    return false;
+  }
+  function paidSubscriptionActive(){
+    var b = billingInfo();
+    return !!(b && b.hasSubscription && paidProActive());
+  }
+  function legacyProActive(){
+    if (!PAYMENTS_TEST_MODE || !state.pro) return false;
+    var b = billingInfo();
+    /* Never had a subscription: old test Pro still counts. */
+    return !(b && b.hasSubscription);
+  }
+  function hasPro(){ return paidProActive() || legacyProActive() || trialActive(); }
+  function proEndDateText(){
+    var b = billingInfo();
+    if (!b || !b.currentPeriodEnd) return "";
+    try {
+      return new Date(b.currentPeriodEnd).toLocaleDateString(undefined,
+        { day: "numeric", month: "short", year: "numeric" });
+    } catch(e){ return ""; }
+  }
+  function refreshProUI(){
+    renderPro();
+    updatePhotoAllowanceUI();
+    if (currentAccount && !$("page-account").classList.contains("hidden")) renderAccount();
+    if (document.querySelector("#page-today.active")) renderToday();
+  }
+  function fetchBilling(){
+    if (!isCloudAccount() || !isCloudMode()) return Promise.resolve(false);
+    var acctId = currentAccount.id;
+    return getSupabase().from("billing")
+      .select("status,plan,current_period_end,cancel_at_period_end,is_owner,stripe_subscription_id")
+      .eq("user_id", acctId).maybeSingle()
+      .then(function(res){
+        if (!currentAccount || currentAccount.id !== acctId) return false;
+        if (res && res.error) throw res.error;
+        var row = res ? res.data : null;
+        billingFetched = true;
+        billingFetchFor = acctId;
+        billingRow = row ? {
+          status: row.status || null,
+          plan: row.plan === "yearly" ? "yearly" : (row.plan === "monthly" ? "monthly" : null),
+          currentPeriodEnd: row.current_period_end ? Date.parse(row.current_period_end) : null,
+          cancelAtPeriodEnd: !!row.cancel_at_period_end,
+          isOwner: !!row.is_owner,
+          hasSubscription: !!row.stripe_subscription_id,
+          fetchedAt: Date.now()
+        } : null;
+        /* Cache for offline. Only save when it changed, so a plain
+           login does not churn the cloud row. */
+        var before = JSON.stringify(state.paidBilling || null);
+        state.paidBilling = billingRow;
+        if (billingRow && billingRow.plan) state.billing = billingRow.plan;
+        if (JSON.stringify(state.paidBilling || null) !== before) save();
+        refreshProUI();
+        return true;
+      })
+      .catch(function(){
+        /* Offline, or the billing table is not there yet: keep the
+           cached copy and say nothing. Pro must not vanish because
+           a fetch failed. */
+        return false;
+      });
+  }
+  /* Call one of the payment Edge Functions with the login token.
+     Resolves with the Stripe page address, or throws a plain
+     message the caller can show. Never silence. */
+  function callPaymentFunction(name, body){
+    if (!isCloudAccount() || !isCloudMode())
+      return Promise.reject(new Error("Log in first, then try again."));
+    return getSupabase().auth.getSession().then(function(res){
+      var session = res && res.data ? res.data.session : null;
+      if (!session || !session.access_token)
+        throw new Error("Log in again first, then try again.");
+      return fetch(SUPABASE_URL + "/functions/v1/" + name, {
+        method: "POST",
+        headers: {
+          "Authorization": "Bearer " + session.access_token,
+          "apikey": SUPABASE_ANON_KEY,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(body || {})
+      });
+    }).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(data){
+        if (!r.ok || !data || !data.url)
+          throw new Error((data && data.error) ||
+            "That page did not open. Check your internet and try again.");
+        return data.url;
+      });
+    }).catch(function(err){
+      if (err && err.message && !/failed to fetch|network/i.test(err.message))
+        throw err;
+      throw new Error("No connection. Check your internet and try again.");
+    });
+  }
+  function appReturnUrl(){
+    return window.location.origin + window.location.pathname;
+  }
+  var portalInFlight = false;
+  function openBillingPortal(onError){
+    if (portalInFlight) return;
+    portalInFlight = true;
+    callPaymentFunction("create-portal-session", { return_url: appReturnUrl() })
+      .then(function(url){ window.location.href = url; })
+      .catch(function(err){
+        portalInFlight = false;
+        if (onError) onError(err.message);
+        else toast(err.message);
+      });
+  }
+  /* Coming back from Stripe checkout: ?checkout=success|cancel.
+     Read it once, take it out of the address straight away, and
+     deal with it once the account is loaded. The webhook can lag
+     a few seconds behind the redirect, so success polls the
+     billing row before saying anything final. */
+  var checkoutReturn = null;
+  try {
+    var checkoutParam = new URLSearchParams(window.location.search).get("checkout");
+    if (checkoutParam === "success" || checkoutParam === "cancel"){
+      checkoutReturn = checkoutParam;
+      var cleanUrl = new URL(window.location.href);
+      cleanUrl.searchParams.delete("checkout");
+      window.history.replaceState(null, "", cleanUrl.toString());
+    }
+  } catch(e){}
+  var checkoutReturnHandled = false;
+  function maybeHandleCheckoutReturn(){
+    if (!checkoutReturn || checkoutReturnHandled || !currentAccount) return;
+    checkoutReturnHandled = true;
+    if (checkoutReturn === "cancel"){
+      toast("No payment made. You are still on Free.");
+      return;
+    }
+    toast("Payment done. Turning Pro on...");
+    var tries = 0;
+    (function poll(){
+      fetchBilling().then(function(){
+        if (paidProActive()){
+          refreshProUI();
+          toast("Payment done. Pro is on.");
+          return;
+        }
+        tries++;
+        if (tries < 6){ setTimeout(poll, 2000); return; }
+        toast("Payment done. Pro can take a minute to turn on. Close and reopen the app if it does not.");
+      });
+    })();
+  }
 
   /* ---------------- one free trial per device ----------------
      The trial is once per account (proTrialUsed in the cloud data) and
@@ -6397,7 +6628,9 @@
     var blocked = !hasPro() && used;
     sub.textContent = hasPro() ? "No limit with Pro" : (used ? "Free photo used" : "1 free photo meal today");
     note.textContent = hasPro()
-      ? (state.pro ? "Pro is on. Photo meals have no daily limit." : "Free trial is on. Photo meals have no daily limit.")
+      ? ((trialActive() && !paidProActive() && !legacyProActive())
+        ? "Free trial is on. Photo meals have no daily limit."
+        : "Pro is on. Photo meals have no daily limit.")
       : (used
         ? "Free photo meal used today. Barcode scans are free forever."
         : "You get 1 free photo meal today. Barcode scans are free forever.");
@@ -6780,6 +7013,7 @@
       setupEditing = false;
       showSetup();
     }
+    maybeHandleCheckoutReturn();
   }
   /* The Google icon button, through Supabase. The Google provider still
      has to be switched on in Richard's Supabase project (Authentication
@@ -7179,7 +7413,8 @@
     setAvatar($("editAvatar"), currentAccount);
     /* Let a long email break before the @ (and after dots), never mid-word. */
     $("accountEmail").innerHTML = esc(currentAccount.email).replace("@", "<wbr />@").replace(/\./g, ".<wbr />");
-    $("accountPlan").textContent = state.pro ? "Pro" : (trialActive() ? "Pro trial" : "Free plan");
+    $("accountPlan").textContent = (paidProActive() || legacyProActive())
+      ? "Pro" : (trialActive() ? "Pro trial" : "Free plan");
     $("darkModeToggle").setAttribute("aria-checked", currentTheme() === "dark" ? "true" : "false");
     $("removeAccountPhotoBtn").classList.toggle("hidden", !currentAccount.photo);
     $("aEmail").value = currentAccount.email;
@@ -12657,21 +12892,31 @@
     return true;
   }
 
-  /* ---------------- Pro (no real payments yet) ----------------
-     Buy Pro turns Pro on right away and asks for no payment details.
-     The free trial runs once per account for a real 7 days: its end
-     time lives in the account data, so it syncs to the cloud row and
-     a reload or another device shows the same time left. It also runs
-     only once per device/browser (see the device marker above), so
-     making a new account here does not start a second trial. When it
-     ends, Free limits come back unless Pro was bought. */
+  /* ---------------- Pro ----------------
+     Buy Pro opens Stripe checkout (test mode for now). Paid Pro
+     is decided by the server billing row, never by this page.
+     The free trial is unchanged: no card, once per account for
+     a real 7 days, and once per device/browser. When it ends,
+     Free limits come back unless Pro was bought. */
+  var checkoutInFlight = false;
   function renderUpgradeButtons(){
-    var paid = !!state.pro;
+    var paid = paidProActive() || legacyProActive();
     var active = trialActive();
     var deviceUsed = !paid && !active && !state.proTrialUsed && deviceTrialBlocksTrial();
     Array.prototype.forEach.call(document.querySelectorAll(".buy-pro-btn"), function(btn){
-      btn.textContent = paid ? "Pro activated" : "Buy Pro";
-      btn.disabled = paid;
+      if (checkoutInFlight){
+        btn.textContent = "Opening payment...";
+        btn.disabled = true;
+      } else if (paidSubscriptionActive()){
+        btn.textContent = "Manage Pro";
+        btn.disabled = false;
+      } else if (paid){
+        btn.textContent = "Pro is on";
+        btn.disabled = true;
+      } else {
+        btn.textContent = "Buy Pro";
+        btn.disabled = false;
+      }
     });
     Array.prototype.forEach.call(document.querySelectorAll(".trial-btn"), function(btn){
       var ended = !paid && !active && (!!state.proTrialUsed || deviceUsed);
@@ -12681,7 +12926,7 @@
       btn.classList.toggle("hidden", paid || ((btn.id === "lockedTrialBtn" || btn.id === "weeklyTrialBtn") && ended));
       btn.classList.toggle("is-timer", !paid && active);
       btn.classList.toggle("is-ended", ended);
-      if (active){
+      if (active && !paid){
         btn.textContent = "Free trial: " + formatTrialLeft(trialMsLeft()) + " left";
         btn.disabled = true;
       } else if (state.proTrialUsed){
@@ -12697,14 +12942,19 @@
     });
   }
   function renderPro(){
-    var yearly = state.billing === "yearly";
-    var paid = !!state.pro;
+    var b = billingInfo();
+    var paidSub = paidSubscriptionActive();
+    var paid = paidProActive() || legacyProActive();
     var active = trialActive();
+    /* Paid plan wins over the picked card, so the highlight
+       always shows the plan they are really on. */
+    var yearly = (paidSub && b && b.plan) ? b.plan === "yearly" : state.billing === "yearly";
     var deviceUsed = !paid && !active && !state.proTrialUsed && deviceTrialBlocksTrial();
-    /* Once Pro or the trial is on, the plan they picked is locked:
-       both cards stop responding, the picked one stays highlighted
-       and the other fades. Unsubscribing (or the trial ending)
-       unlocks them again. */
+    /* Once Pro or the trial is on, the plan cards stop
+       responding: the current plan stays highlighted and the
+       other fades. Paid users switch in the Stripe portal with
+       Change plan. Trial users unlock by unsubscribing or by
+       the trial ending. */
     var planLocked = paid || active;
     [["pillMonthly", !yearly], ["pillYearly", yearly]].forEach(function(pair){
       var el = $(pair[0]);
@@ -12718,12 +12968,20 @@
        ends or was used on this device, and after buying Pro. */
     var trialAvailable = !paid && !active && !state.proTrialUsed && !deviceUsed;
     $("trialBadge").classList.toggle("hidden", !trialAvailable);
-    /* No price note under the cards: each card already shows its
-       price. Hidden, so it leaves no empty gap. While the plan is
-       locked, the note says why the cards do not move. */
-    $("billingNote").textContent = planLocked
-      ? "You picked " + (yearly ? "Yearly" : "Monthly") + ". To pick the other plan, unsubscribe first."
-      : "";
+    var endText = proEndDateText();
+    var planName = yearly ? "Yearly" : "Monthly";
+    if (paidSub && b && b.cancelAtPeriodEnd){
+      $("billingNote").textContent = "You are on " + planName +
+        ". Pro ends on " + endText + ". It will not renew.";
+    } else if (paidSub){
+      $("billingNote").textContent = "You are on " + planName +
+        (endText ? ". It renews on " + endText + "." : ".");
+    } else if (planLocked){
+      $("billingNote").textContent = "You picked " + planName +
+        ". To pick the other plan, unsubscribe first.";
+    } else {
+      $("billingNote").textContent = "";
+    }
     $("billingNote").classList.toggle("hidden", !$("billingNote").textContent);
     /* When the trial was already used on this device and the user is
        on Free (no paid Pro, no active trial), the disabled trial
@@ -12739,34 +12997,61 @@
             ? ""
             : "Free plan. 1 photo meal a day. Pro opens Progress and History. It opens the weekly report and the protein coach too.")));
     $("proBanner").classList.toggle("hidden", deviceUsed && !paid && !active);
-    $("proStatus").textContent = paid
-      ? "Pro is on. No payment was taken. This is still a test."
-      : (active
-        ? "Your free trial is on. Progress and History are open. So are the weekly report and the protein coach. Photo meals have no limit. When the timer runs out, you go back to Free."
-        : (state.proTrialUsed
-          ? "Your free trial ended, so you are on Free. 1 photo meal a day. Typing meals in has no limit."
-          : (deviceUsed
-            ? "You are on Free. 1 photo meal a day. Typing meals in has no limit."
-            : "You are on Free. 1 photo meal a day. Typing meals in has no limit.")));
+    if (paidSub && b && b.status === "past_due"){
+      $("proStatus").textContent = "Your last payment did not go through. Pro stays on for a few days. Tap Manage Pro to fix your card.";
+    } else if (paidSub && b && b.cancelAtPeriodEnd){
+      $("proStatus").textContent = "Pro is on until " + endText +
+        ". After that you go back to Free. Your account and meals stay.";
+    } else if (paidSub){
+      $("proStatus").textContent = "Pro is on. " + planName + " plan" +
+        (endText ? ", renews on " + endText : "") +
+        ". Change plan or unsubscribe any time.";
+    } else if (b && b.isOwner){
+      $("proStatus").textContent = "Pro is on for this account.";
+    } else if (paid){
+      $("proStatus").textContent = PAYMENTS_TEST_MODE
+        ? "Pro is on. This is the old test Pro. No payment was taken."
+        : "Pro is on.";
+    } else if (active){
+      $("proStatus").textContent = "Your free trial is on. Progress and History are open. So are the weekly report and the protein coach. Photo meals have no limit. When the timer runs out, you go back to Free.";
+    } else if (state.proTrialUsed){
+      $("proStatus").textContent = "Your free trial ended, so you are on Free. 1 photo meal a day.";
+    } else {
+      $("proStatus").textContent = "You are on Free. 1 photo meal a day.";
+    }
     var notice = $("proNotice");
     notice.textContent = (!hasPro() && proUpgradeNotice) ? proUpgradeNotice : "";
     notice.classList.toggle("hidden", !notice.textContent);
     updatePhotoAllowanceUI();
     renderUpgradeButtons();
-    $("cancelTrialBtn").classList.toggle("hidden", !hasPro());
+    $("changePlanBtn").classList.toggle("hidden", !paidSub);
+    $("cancelTrialBtn").classList.toggle("hidden", !hasPro() || (b && b.isOwner && !paidSub));
   }
   function buyPro(source){
-    if (state.pro) return;
-    state.pro = true;
+    /* Already paying: Buy Pro is the way to manage it. */
+    if (paidSubscriptionActive()){ openBillingPortal(); return; }
+    if (paidProActive() || legacyProActive()) return;
+    if (checkoutInFlight) return;
+    if (!currentAccount || !isCloudAccount()){
+      toast("Log in first, then tap Buy Pro.");
+      return;
+    }
+    checkoutInFlight = true;
     proUpgradeNotice = "";
-    save();
-    renderPro();
-    toast("Pro activated");
-    if (source === "locked") goTo(lockedReturnPage || "progress");
-    if (source === "weekly") renderToday();
+    renderUpgradeButtons();
+    callPaymentFunction("create-checkout-session", {
+      plan: state.billing === "yearly" ? "yearly" : "monthly",
+      return_url: appReturnUrl()
+    }).then(function(url){
+      window.location.href = url;
+    }).catch(function(err){
+      checkoutInFlight = false;
+      renderUpgradeButtons();
+      toast(err.message);
+    });
   }
   function startTrial(source){
-    if (state.pro || trialActive() || state.proTrialUsed) return;
+    if (paidProActive() || legacyProActive() || trialActive() || state.proTrialUsed) return;
     if (deviceTrialBlocksTrial()){
       toast("Free trial ended");
       renderPro();
@@ -12793,7 +13078,7 @@
     });
   }
   function beginTrial(source){
-    if (state.pro || trialActive() || state.proTrialUsed) return;
+    if (paidProActive() || legacyProActive() || trialActive() || state.proTrialUsed) return;
     if (deviceTrialBlocksTrial()){
       toast("Free trial ended");
       renderPro();
@@ -12819,6 +13104,7 @@
     $("pillMonthly").addEventListener("click", function(){ if (hasPro()) return; state.billing = "monthly"; save(); renderPro(); });
     $("pillYearly").addEventListener("click", function(){ if (hasPro()) return; state.billing = "yearly"; save(); renderPro(); });
     $("buyProBtn").addEventListener("click", function(){ buyPro("pro"); });
+    $("changePlanBtn").addEventListener("click", function(){ openBillingPortal(); });
     $("trialBtn").addEventListener("click", function(){ startTrial("pro"); });
     $("lockedBuyProBtn").addEventListener("click", function(){ buyPro("locked"); });
     $("lockedTrialBtn").addEventListener("click", function(){ startTrial("locked"); });
@@ -12862,8 +13148,21 @@
     function openUnsubscribePopup(){
       if (!hasPro() || unsubscribeInFlight) return;
       resetUnsubscribePopup();
+      if (paidSubscriptionActive()){
+        var endText = proEndDateText();
+        $("unsubscribeText").textContent =
+          "This opens Stripe to finish unsubscribing. The next payment stops. " +
+          (endText
+            ? "Pro stays on until " + endText + ", the end of the time you paid for. "
+            : "Pro stays on until the end of the time you paid for. ") +
+          "Your account and meals stay.";
+      } else {
+        $("unsubscribeText").textContent =
+          "If you unsubscribe, you lose the Pro features. Photo meals go back to 1 a day. Progress and History lock again.";
+      }
       /* Ending a trial early uses it up, so say so before they tap. */
-      $("unsubscribeTrialNote").classList.toggle("hidden", !(trialActive() && !state.pro));
+      $("unsubscribeTrialNote").classList.toggle("hidden",
+        !(trialActive() && !paidProActive() && !legacyProActive()));
       $("unsubscribeModal").classList.remove("hidden");
       /* No keyboard until they tap the box themselves. */
       $("keepProBtn").focus({ preventScroll: true });
@@ -12878,6 +13177,19 @@
       unsubscribeInFlight = false;
       resetUnsubscribePopup();
       authError("unsubscribeError", message);
+    }
+    function afterUnsubscribeConfirm(){
+      if (paidSubscriptionActive()){
+        /* Password checked. Stripe finishes the job: cancelling
+           there stops the next charge and Pro runs to the end of
+           the paid time. If the portal does not open, nothing
+           has changed and the popup says so. */
+        openBillingPortal(function(message){
+          failUnsubscribe(message + " Pro is still on.");
+        });
+        return;
+      }
+      finishUnsubscribe();
     }
     function finishUnsubscribe(){
       unsubscribeInFlight = false;
@@ -12960,8 +13272,9 @@
 
       if (noPassword){
         /* No password exists to check. Typing UNSUBSCRIBE was the
-           deliberate confirm; Pro ends and the account stays. */
-        finishUnsubscribe();
+           deliberate confirm. Paid Pro finishes in Stripe;
+           trial/test Pro ends here. The account stays either way. */
+        afterUnsubscribeConfirm();
         return;
       }
       if (isCloudAccount()){
@@ -12977,7 +13290,7 @@
             var user = res && res.data && res.data.user;
             if (!user || user.id !== accountId)
               throw new Error("unsubscribe-wrong-password");
-            finishUnsubscribe();
+            afterUnsubscribeConfirm();
           })
           .catch(function(err){
             if (err && err.message === "unsubscribe-wrong-password"){
@@ -13005,7 +13318,7 @@
     /* Live countdown, and locking again the moment the trial ends. */
     setInterval(function(){
       var active = trialActive();
-      if (trialWasActive === true && !active && !state.pro){
+      if (trialWasActive === true && !active && !paidProActive() && !legacyProActive()){
         trialWasActive = false;
         renderPro();
         updatePhotoAllowanceUI();
