@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EatMyDay Pro</title>
+<meta name="description" content="EatMyDay Pro: photo meals with no daily limit, Progress, History, the full weekly report and the protein coach. $4.99/mo or $24.99/yr.">
+<link rel="icon" href="icon-192.png">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#FAF8F5;color:#111;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+  main{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+  .brand{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:800}
+  .brand img{width:46px;height:46px;border-radius:12px}
+  .brand .day{color:#B45309}
+  h1{font-size:38px;line-height:1.15;margin:30px 0 10px}
+  .lead{font-size:18px;color:#444;margin:0 0 24px}
+  .card{background:#fff;border:1px solid #E7E7E7;border-radius:20px;padding:22px 20px;margin:16px 0}
+  h2{font-size:22px;margin:0 0 12px}
+  ul{margin:0;padding:0;list-style:none}
+  li{padding:7px 0 7px 30px;position:relative;font-size:16.5px}
+  li::before{content:"✓";position:absolute;left:0;font-weight:800;color:#B45309}
+  .prices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .price{border:1px solid #E7E7E7;border-radius:18px;padding:18px;text-align:center}
+  .price .name{font-weight:700;color:#555}
+  .price .amount{font-size:34px;font-weight:800;white-space:nowrap}
+  .price .amount small{font-size:16px;color:#555}
+  .price .note{color:#555;font-size:14.5px}
+  .save{display:inline-block;background:#FFF7E6;color:#B45309;font-weight:800;border-radius:999px;padding:3px 12px;font-size:14px;margin-top:6px}
+  .badges{margin-bottom:14px}
+  .badge{display:inline-block;background:#111;color:#fff;font-weight:800;border-radius:999px;padding:4px 13px;font-size:13.5px;margin-right:8px}
+  .badge.light{background:#FFF7E6;color:#B45309}
+  p{font-size:16.5px;margin:10px 0}
+  .open{display:block;text-align:center;background:#111;color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:17px;border-radius:16px;margin:22px 0 6px}
+  .small{font-size:14.5px;color:#555;text-align:center}
+  a{color:#111;font-weight:700}
+  footer{margin-top:30px;text-align:center;color:#555;font-size:15px}
+  footer a{margin:0 10px}
+  @media (max-width:480px){h1{font-size:32px}.price .amount{font-size:28px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="icon-192.png" alt="">EatMy<span class="day">Day</span></div>
+
+  <h1>EatMyDay Pro</h1>
+  <p class="lead">Snap a photo of your meal. Know your calories. Pro takes the daily limit off photo meals and opens the rest of the app.</p>
+
+  <section class="card">
+    <div class="badges"><span class="badge">7 DAYS FREE</span><span class="badge light">Launch price</span></div>
+    <div class="prices">
+      <div class="price">
+        <div class="name">Monthly</div>
+        <div class="amount">$4.99<small>/mo</small></div>
+      </div>
+      <div class="price">
+        <div class="name">Yearly</div>
+        <div class="amount">$24.99<small>/yr</small></div>
+        <div class="note">$2.08/mo</div>
+        <span class="save">Save 58%</span>
+      </div>
+    </div>
+    <p>Tax is included in the price. Pro is bought inside the app, on the Pro page. Card payment is through Stripe.</p>
+    <p>These are launch prices. They may go up later for new subscribers. If you are already subscribed, your price stays the same while you stay subscribed.</p>
+    <a class="open" href="./">Open EatMyDay</a>
+    <p class="small">The free trial lasts 7 days, once per account and once per device. It asks for no card and charges nothing.</p>
+  </section>
+
+  <section class="card">
+    <h2>Pro includes</h2>
+    <ul>
+      <li>Photo meals, as many as you want</li>
+      <li>Progress page, with your weight</li>
+      <li>History page, with past meals</li>
+      <li>Full weekly report every Monday</li>
+      <li>Protein coach: what to eat to hit your protein</li>
+      <li>Your goal date: when you might hit your goal weight</li>
+      <li>Everything in Free</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Free plan</h2>
+    <ul>
+      <li>1 photo meal a day</li>
+      <li>Type in as many meals as you want</li>
+      <li>Scan barcodes, no limit</li>
+      <li>Your usual meals, one tap to add</li>
+      <li>Short weekly report and your streak</li>
+      <li>Calorie target</li>
+    </ul>
+    <p>Your free account is yours to keep. Not paying never costs you your account or your meals.</p>
+  </section>
+
+  <section class="card">
+    <h2>Cancelling</h2>
+    <p>A paid plan renews on its own until you cancel. You can unsubscribe inside the app, on the Pro page. Cancelling stops the next payment, and Pro stays on until the end of the time you already paid for. After that you go back to the Free limits. Your account and your meals stay.</p>
+    <p>Switching from Monthly to Yearly happens straight away, with credit for the unused part of the month. Switching from Yearly to Monthly happens at the end of the paid year.</p>
+  </section>
+
+  <section class="card">
+    <h2>Refunds</h2>
+    <p>If you change your mind, email us within 7 days of your first Pro payment and we will refund that payment in full.</p>
+    <p>After those 7 days, we refund only if something went wrong on our side. Say you were charged twice. Or you paid and Pro never turned on. Or you were charged after cancelling. Email us and we will sort it out.</p>
+    <p>Refunds go back to the payment method you paid with. When a payment is refunded, Pro ends.</p>
+  </section>
+
+  <section class="card">
+    <h2>Talk to us</h2>
+    <p>Questions, bugs, anything else? Email <a href="mailto:eatmyday.support@gmail.com">eatmyday.support@gmail.com</a>.</p>
+    <p>Calorie and macro numbers in EatMyDay are estimates and can be wrong. EatMyDay is not medical advice.</p>
+  </section>
+
+  <footer>
+    <a href="index.html?page=terms">Terms of Service</a>
+    <a href="index.html?page=privacy">Privacy Policy</a>
+    <a href="index.html?page=faq">FAQ</a>
+  </footer>
+</main>
+</body>
+</html>
