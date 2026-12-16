@@ -2477,6 +2477,14 @@
   #page-profile .goal-direction{min-height:118px;border-radius:18px}
   #page-profile .profile-save-btn{margin-top:18px;min-height:64px;border-radius:16px;font-size:20px}
   #page-profile .profile-danger-head{margin-top:36px}
+  #page-profile .profile-danger-row{display:flex;align-items:center;gap:4px}
+  #page-profile .profile-danger-row .profile-danger-head{margin-bottom:14px}
+  #page-profile .danger-info-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;min-height:44px;margin:22px 0 0 -6px;padding:0;background:none;border:none;border-radius:50%;cursor:pointer}
+  #page-profile .danger-info-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  #page-profile .danger-info-pop{position:static;width:auto;max-width:none;margin:0 0 14px;align-items:flex-start}
+  #page-profile .danger-info-pop .danger-info-copy{display:block}
+  #page-profile .danger-info-pop .danger-info-title{display:block;margin-bottom:6px;font-size:17px;font-weight:800}
+  #page-profile .danger-info-pop .danger-info-text{display:block;font-weight:500;color:var(--ink-soft)}
   #page-profile .profile-delete-btn{
     display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;
     padding:14px 20px;border:1.5px solid #F3C6C2;border-radius:16px;
@@ -3501,7 +3509,8 @@
 
       <button type="button" class="big-btn profile-save-btn" id="saveProfileBtn">Save profile</button>
 
-      <h2 class="section-head profile-danger-head">Danger Zone</h2>
+      <div class="profile-danger-row"><h2 class="section-head profile-danger-head">Danger Zone</h2><button type="button" class="danger-info-btn" id="dangerInfoBtn" aria-label="About Delete everything" aria-expanded="false"><span class="info-dot" aria-hidden="true">i</span></button></div>
+      <div class="info-pop danger-info-pop hidden" id="dangerInfo" role="status"><span class="danger-info-copy"><span class="danger-info-title">Delete everything</span><span class="danger-info-text">This deletes your meals, your usual meals, your logged weights and your profile answers, so your calorie target goes too. You then set up again from the start.<br><br>Your account stays, and so does Pro or your free trial. This is not Delete account.</span></span><button type="button" class="info-pop-close" id="dangerInfoClose" aria-label="Close">&times;</button></div>
       <button type="button" class="danger-btn profile-delete-btn" id="wipeBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="M6 7l1 13h10l1-13"></path><path d="M10 11v5M14 11v5"></path></svg><span id="wipeBtnLabel">Delete everything</span></button>
 
       <h2 class="section-head profile-more-head">More options</h2>
@@ -25130,6 +25139,26 @@
     });
     document.addEventListener("keydown", function(ev){
       if (ev.key === "Escape") setGoalInfo(false);
+    });
+    /* The "i" beside Danger Zone: what Delete everything removes,
+       and what it does not touch (the account, Pro, the trial). */
+    function setDangerInfo(open){
+      $("dangerInfo").classList.toggle("hidden", !open);
+      $("dangerInfoBtn").setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    $("dangerInfoBtn").addEventListener("click", function(ev){
+      ev.preventDefault();
+      ev.stopPropagation();
+      setDangerInfo($("dangerInfo").classList.contains("hidden"));
+    });
+    $("dangerInfoClose").addEventListener("click", function(){ setDangerInfo(false); });
+    document.addEventListener("click", function(ev){
+      if ($("dangerInfo").classList.contains("hidden")) return;
+      if (ev.target.closest && (ev.target.closest("#dangerInfo") || ev.target.closest("#dangerInfoBtn"))) return;
+      setDangerInfo(false);
+    });
+    document.addEventListener("keydown", function(ev){
+      if (ev.key === "Escape") setDangerInfo(false);
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-profile-units]"), function(b){
       b.addEventListener("click", function(){
