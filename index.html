@@ -1643,6 +1643,9 @@
   .pc-item-sub{display:block;font-size:14.5px;font-weight:600;color:#6B6B6B;margin-top:2px}
   .pc-add{flex:0 0 auto;background:#111111;color:#FFFFFF;border-radius:12px;padding:9px 14px;font-size:15px;font-weight:800}
   .pc-note{font-size:13.5px;color:#8A8A8A;margin-top:12px;line-height:1.45}
+  .pc-other-row{display:flex;justify-content:flex-end;margin-top:4px}
+  .pc-other{background:none;border:none;color:var(--ink-soft);font:inherit;font-size:15px;font-weight:800;min-height:44px;padding:8px 4px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+  .pc-other:active{color:var(--ink)}
   .protein-teaser{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:16px 18px;background:#FFFFFF;border:1px solid #E7E7E7;border-radius:18px;box-shadow:0 1px 6px rgba(0,0,0,.04);color:#111111;text-align:left;cursor:pointer;font:inherit}
   .protein-teaser .pt-text{flex:1;min-width:0}
   .protein-teaser .pt-text strong{display:block;font-size:17px;font-weight:800;line-height:1.25}
@@ -22990,7 +22993,11 @@
      deletable like any other, with Undo. Free sees one teaser line
      only, and only when the gap is there. Past days never show it.
      Picks rotate by day (seeded, so they do not shuffle on every
-     render) and avoid foods already eaten today where possible. */
+     render) and avoid foods already eaten today where possible.
+     "Other ideas" swaps in the next 3 without adding anything:
+     no food repeats until the whole pool has been shown, then it
+     starts again avoiding the 3 just shown. That cycle lives in
+     memory only and resets when the day, gap or meals change. */
   var PROTEIN_FOODS = [
     { key:"yogurt", name:"Greek yogurt", short:"Greek yogurt", cat:"dairy", grams:200, protein:20, kcal:120, carbs:7, fat:0, fiber:0, sugar:6, sodium:70, maxMult:2, match:"yogurt" },
     { key:"skyr", name:"Skyr", short:"Skyr", cat:"dairy", grams:170, protein:19, kcal:110, carbs:7, fat:0, fiber:0, sugar:5, sodium:60, maxMult:2, match:"skyr" },
@@ -23002,12 +23009,24 @@
     { key:"tofu", name:"Tofu", short:"Tofu", cat:"plant", grams:150, protein:18, kcal:180, carbs:3, fat:10, fiber:2, sugar:1, sodium:20, maxMult:1.5, match:"tofu" },
     { key:"lentils", name:"Lentils, cooked", short:"Lentils", cat:"plant", grams:250, protein:18, kcal:290, carbs:50, fat:1, fiber:16, sugar:4, sodium:10, maxMult:1.5, match:"lentil" },
     { key:"edamame", name:"Edamame", short:"Edamame", cat:"plant", grams:150, protein:17, kcal:180, carbs:13, fat:8, fiber:8, sugar:3, sodium:10, maxMult:1.5, match:"edamame" },
+    { key:"salmon", name:"Salmon", short:"Salmon", cat:"meat", grams:120, protein:30, kcal:250, carbs:0, fat:14, fiber:0, sugar:0, sodium:80, maxMult:1.5, match:"salmon" },
+    { key:"turkey", name:"Turkey breast", short:"Turkey breast", cat:"meat", grams:120, protein:29, kcal:160, carbs:0, fat:3, fiber:0, sugar:0, sodium:90, maxMult:1.5, match:"turkey" },
+    { key:"beef", name:"Lean beef steak", short:"Lean beef", cat:"meat", grams:120, protein:32, kcal:220, carbs:0, fat:9, fiber:0, sugar:0, sodium:80, maxMult:1.5, match:"beef" },
+    { key:"shrimp", name:"Shrimp", short:"Shrimp", cat:"meat", grams:150, protein:36, kcal:150, carbs:1, fat:1, fiber:0, sugar:0, sodium:450, maxMult:1.5, match:"shrimp" },
+    { key:"sardines", name:"Sardines", short:"Sardines", cat:"meat", grams:100, protein:25, kcal:210, carbs:0, fat:12, fiber:0, sugar:0, sodium:400, maxMult:1.5, match:"sardine" },
+    { key:"izvara", name:"Izvara", short:"Izvara", cat:"dairy", grams:200, protein:34, kcal:200, carbs:6, fat:4, fiber:0, sugar:6, sodium:100, maxMult:1.5, match:"izvara" },
+    { key:"quark", name:"Quark", short:"Quark", cat:"dairy", grams:200, protein:24, kcal:140, carbs:8, fat:1, fiber:0, sugar:8, sodium:90, maxMult:2, niche:12, match:"quark" },
+    { key:"tempeh", name:"Tempeh", short:"Tempeh", cat:"plant", grams:120, protein:23, kcal:230, carbs:11, fat:13, fiber:6, sugar:0, sodium:15, maxMult:1.5, niche:12, match:"tempeh" },
+    { key:"seitan", name:"Seitan", short:"Seitan", cat:"plant", grams:120, protein:30, kcal:170, carbs:5, fat:2, fiber:1, sugar:0, sodium:350, maxMult:1.5, niche:12, match:"seitan" },
+    { key:"proteinBar", name:"Protein bar", short:"A protein bar", cat:"shake", grams:null, unit:"bar", protein:20, kcal:210, carbs:22, fat:7, fiber:3, sugar:2, sodium:200, maxMult:2, match:"protein bar" },
     { key:"milk", name:"Milk, big glass", short:"A big glass of milk", cat:"dairy", grams:400, protein:14, kcal:190, carbs:19, fat:7, fiber:0, sugar:19, sodium:170, maxMult:1.25, match:"milk" }
   ];
   function proteinFoodLabel(food, mult){
     if (food.unit === "egg") return mult + (mult === 1 ? " egg" : " eggs");
     if (food.unit === "scoop")
       return food.name + " (" + mult + (mult === 1 ? " scoop" : " scoops") + ")";
+    if (food.unit === "bar")
+      return mult === 1 ? food.name : food.name + "s (" + mult + ")";
     return food.name + " (" + Math.round(food.grams * mult / 10) * 10 + "g)";
   }
   function proteinDayJitter(seedText){
@@ -23022,6 +23041,7 @@
     var lean = calLeft < 250;
     var mults = food.unit === "egg" ? [2, 3, 4, 5, 6]
       : food.unit === "scoop" ? [0.5, 1, 1.5, 2]
+      : food.unit === "bar" ? [1, 2]
       : [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
     var best = null;
     mults.forEach(function(mult){
@@ -23048,12 +23068,15 @@
       sodium: scaled(food.sodium)
     };
   }
-  function proteinSuggestions(gap, calLeft, dayKey, eatenNames){
+  function proteinSuggestions(gap, calLeft, dayKey, eatenNames, excludedKeys){
     var eaten = (eatenNames || []).join(" ").toLowerCase();
-    var scored = PROTEIN_FOODS.map(function(food){
+    var scored = PROTEIN_FOODS.filter(function(food){
+      return !(excludedKeys && excludedKeys[food.key]);
+    }).map(function(food){
       var pick = proteinPortion(food, gap, calLeft,
         proteinDayJitter(dayKey + ":" + food.key));
       if (food.match && eaten.indexOf(food.match) >= 0) pick.score += 18;
+      if (food.niche) pick.score += food.niche; /* familiar foods first */
       return pick;
     });
     var chosen = [], usedCats = {};
@@ -23068,6 +23091,34 @@
       usedCats[next.food.cat] = true;
     }
     return chosen;
+  }
+  /* "Other ideas" cycle: shownKeys are on screen now, seenKeys
+     were shown earlier in this cycle, avoidKeys is the last set
+     of a finished cycle (kept out of the first set of the next
+     one). lastArgs lets the button re-render just this card, so
+     tapping it never adds a meal or rebuilds the whole page. */
+  var proteinCoachCycle = { context:"", seenKeys:{}, avoidKeys:{},
+    shownKeys:[], lastArgs:null };
+  function proteinCoachContext(gap, calLeft, eatenNames){
+    return todayKey() + "|" + gap + "|" + Math.round(calLeft) + "|" +
+      (eatenNames || []).slice().sort().join("|").toLowerCase();
+  }
+  function advanceProteinCoach(){
+    var cycle = proteinCoachCycle;
+    if (!cycle.lastArgs || !cycle.shownKeys.length) return;
+    cycle.shownKeys.forEach(function(key){ cycle.seenKeys[key] = true; });
+    if (Object.keys(cycle.seenKeys).length >= PROTEIN_FOODS.length){
+      /* Whole pool shown: start again, but not with the same 3. */
+      cycle.avoidKeys = {};
+      cycle.shownKeys.forEach(function(key){ cycle.avoidKeys[key] = true; });
+      cycle.seenKeys = {};
+    } else {
+      cycle.avoidKeys = {};
+    }
+    var a = cycle.lastArgs;
+    renderProteinCoach(a.isPast, a.list, a.t, a.calLeft);
+    var otherBtn = document.querySelector("#proteinCoach .pc-other");
+    if (otherBtn) try { otherBtn.focus({ preventScroll:true }); } catch(e){}
   }
   function addProteinSuggestion(pick){
     if (!hasPro()){ goTo("pro"); return; }
@@ -23107,6 +23158,16 @@
     var show = !isPast && state.target > 0 && mt.protein > 0 && list.length > 0;
     var proCard = show && hasPro();
     var teaserCard = show && !hasPro() && gap >= 15;
+    var eatenNames = list.map(function(m){ return m.name; });
+    var cycleContext = proteinCoachContext(gap, calLeft, eatenNames);
+    if (proteinCoachCycle.context !== cycleContext){
+      proteinCoachCycle.context = cycleContext;
+      proteinCoachCycle.seenKeys = {};
+      proteinCoachCycle.avoidKeys = {};
+      proteinCoachCycle.shownKeys = [];
+    }
+    proteinCoachCycle.lastArgs =
+      { isPast: isPast, list: list, t: t, calLeft: calLeft };
     card.classList.toggle("hidden", !proCard);
     teaser.classList.toggle("hidden", !teaserCard);
     $("page-today").classList.toggle("no-coach", !proCard && !teaserCard);
@@ -23130,8 +23191,30 @@
             '<p class="pc-sub">You are at ' + fmt(t.protein) + 'g of ' + fmt(mt.protein) + 'g today.</p>');
       return;
     }
+    var excludedKeys = {};
+    Object.keys(proteinCoachCycle.seenKeys).forEach(function(key){
+      excludedKeys[key] = true;
+    });
+    Object.keys(proteinCoachCycle.avoidKeys).forEach(function(key){
+      excludedKeys[key] = true;
+    });
     var picks = proteinSuggestions(gap, calLeft, todayKey(),
-      list.map(function(m){ return m.name; }));
+      eatenNames, excludedKeys);
+    if (picks.length < 3){
+      /* Should not happen with a pool divisible by 3, but never
+         show a short list: restart the cycle, keeping the set
+         just shown out of the new first set. */
+      proteinCoachCycle.seenKeys = {};
+      proteinCoachCycle.avoidKeys = {};
+      proteinCoachCycle.shownKeys.forEach(function(key){
+        proteinCoachCycle.avoidKeys[key] = true;
+      });
+      picks = proteinSuggestions(gap, calLeft, todayKey(),
+        eatenNames, proteinCoachCycle.avoidKeys);
+    }
+    proteinCoachCycle.shownKeys = picks.map(function(pick){
+      return pick.food.key;
+    });
     var sub;
     if (calLeft <= 0)
       sub = "You are out of calories today. Still want more protein? These add the most for the fewest calories.";
@@ -23147,6 +23230,8 @@
       '<h2>' + gap + 'g protein short today</h2>' +
       '<p class="pc-sub">' + esc(sub) + '</p>' +
       '<div class="pc-list"></div>' +
+      '<div class="pc-other-row"><button type="button" class="pc-other" ' +
+      'aria-label="Show other protein ideas">Other ideas</button></div>' +
       '<p class="pc-note">Rough numbers for typical foods. Check the packet if you have one.</p>';
     var listBox = card.querySelector(".pc-list");
     picks.forEach(function(pick){
@@ -23162,6 +23247,8 @@
       btn.addEventListener("click", function(){ addProteinSuggestion(pick); });
       listBox.appendChild(btn);
     });
+    var otherBtn = card.querySelector(".pc-other");
+    if (otherBtn) otherBtn.addEventListener("click", advanceProteinCoach);
   }
 
   /* ---------------- gentle streak (free) ----------------
