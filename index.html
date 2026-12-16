@@ -1696,14 +1696,10 @@
   .weekly-fill{height:100%;background:var(--accent);border-radius:999px;max-width:100%}
   .weekly-goal-marker{position:absolute;top:-5px;width:2.5px;height:20px;background:var(--ink);transform:translateX(-50%);border-radius:2px}
   .weekly-scale{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink-soft);margin-top:7px}
-  .prog-log-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"current current" "input log";gap:12px 10px;align-items:center}
-  .prog-log-current{grid-area:current;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .prog-log-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title title" "input log";gap:10px;align-items:center}
+  .prog-log-title{grid-area:title;font-size:17px;font-weight:800;line-height:1.25;margin:0}
   .weight-input-wrap{grid-area:input}
   .prog-log-btn{grid-area:log}
-  .prog-log-current .plc-label{font-size:12.5px;font-weight:800;letter-spacing:.13em;color:var(--ink-soft)}
-  .prog-log-current .plc-val{font-size:28px;font-weight:800;line-height:1.15;white-space:nowrap}
-  .prog-log-current .plc-sub{font-size:14.5px;color:var(--ink-soft)}
-  .prog-log-divider{display:none}
   .weight-input-wrap{position:relative;min-width:0}
   .weight-input-wrap .text-input{width:100%;min-height:56px;padding:12px 48px 12px 16px;border-radius:16px;font-size:18px}
   .weight-unit-suffix{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--ink-soft);font-weight:700;pointer-events:none}
@@ -1752,7 +1748,6 @@
   .legend-dot.toolittle{border-radius:3px;background:repeating-linear-gradient(45deg,var(--accent) 0 3px,var(--bad) 3px 6px)}
   @media (max-width:380px){
     .prog-card,.pace-card{padding:17px 15px}
-    .prog-log-current .plc-val{font-size:24px}
     .prog-log-btn{padding:10px 18px}
     .chart-plot-area{height:190px}
     .chart-val{font-size:12px}
@@ -3465,12 +3460,7 @@
 
       <div class="card prog-card prog-log">
         <div class="prog-log-row">
-          <div class="prog-log-current">
-            <p class="plc-label">LOG WEIGHT</p>
-            <p class="plc-val" id="currentWeight">—</p>
-            <p class="plc-sub">Current</p>
-          </div>
-          <div class="prog-log-divider" aria-hidden="true"></div>
+          <h2 class="prog-log-title">Log weight</h2>
           <div class="weight-input-wrap">
             <input class="text-input" id="weightLogInput" type="number" inputmode="decimal" min="0" placeholder="Enter your weight" aria-label="Weight today" max="660" />
             <span class="weight-unit-suffix" id="weightUnitSuffix">kg</span>
@@ -16848,7 +16838,6 @@
     $("weeklyDiffPill").classList.add("hidden");
     $("weeklyBarFill").style.width = "0%";
     $("weeklyGoalText").textContent = "";
-    $("currentWeight").textContent = "\u2014";
     $("chartGoalLegend").textContent = "";
     $("weightNowPill").textContent = "";
     $("weightNowPill").classList.add("hidden");
@@ -24625,13 +24614,12 @@
         btn.addEventListener("focus", function(){ pick(false); });
       });
 
-    /* Current weight for the log row and the Now pill: newest
-       weigh-in there is, else the profile weight. */
+    /* Current weight for the Now pill: newest weigh-in there
+       is, else the profile weight. */
     var newest = (state.weights || []).slice()
       .sort(function(a,b){ return a.date < b.date ? 1 : -1; })[0];
     var currentKg = newest ? newest.kg
       : (state.profile && state.profile.weight ? state.profile.weight : null);
-    $("currentWeight").textContent = currentKg != null ? formatWeightKg(currentKg) : "\u2014";
     var nowPill = $("weightNowPill");
     if (currentKg != null){
       nowPill.innerHTML = esc(formatWeightKg(currentKg)) + ' <span class="wnp-now">Now</span>';
