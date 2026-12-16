@@ -10158,7 +10158,7 @@
       }
     });
     if (foodArea > 0){
-      var frac = Math.min(1, foodArea / (width * height));
+      var frac = Math.min(0.9, foodArea / (width * height)); /* overlapping boxes double-count */
       votes.push(clampSizeScore((Math.sqrt(frac) - 0.45) / 0.30));
       if (bowlArea > 0){
         votes.push(clampSizeScore((Math.min(1.4, foodArea / bowlArea) - 0.62) / 0.38));
@@ -10191,8 +10191,27 @@
       var coverageAxis = clampSizeScore((coverage - 0.30) / 0.18);
       var emptyPlateAgrees = clip.portion && (clip.portion.tinyPortion >= 0.19 ||
         clip.portion.plateEmpty >= clip.portion.plateFull - 0.01);
-      if (coverageAxis >= 0 || emptyPlateAgrees)
-        score = 0.55 * score + 0.45 * Math.max(-0.9, coverageAxis);
+      var tinyStrongCov = !!(clip.portion && clip.portion.tinyPortion >= 0.23);
+      /* Pixel coverage lies both ways: pale fries on a grey-rimmed
+         plate read low, a dark air-fryer basket reads as food and
+         scores high. Same fries measured 0.33 coverage on a plate
+         and 0.74 in the basket. So coverage may pull the score UP
+         (capped, dark containers inflate it), but it only pulls
+         DOWN hard when coverage is truly tiny or the tiny-portion
+         descriptions match strongly. Otherwise its downward vote
+         is small, so container colour cannot swing a meal 40%. */
+      var paleFood = (items || []).length > 0 && items.every(function(item){
+        return ["riceDish","pasta","mashedPotato","cauliflower","cerealBowl",
+          "yogurt","soup","fries","plainBreadSlice","butteredToast"].indexOf(item.key) !== -1;
+      });
+      if (coverageAxis >= score && coverageAxis >= 0.25){
+        score = 0.55 * score + 0.45 * Math.min(0.9, coverageAxis);
+      } else if (coverage < 0.18 || tinyStrongCov){
+        if (emptyPlateAgrees && !(paleFood && !tinyStrongCov))
+          score = 0.55 * score + 0.45 * Math.max(-0.9, coverageAxis);
+      } else if (emptyPlateAgrees){
+        score = 0.85 * score + 0.15 * coverageAxis;
+      }
     }
     var totalCount = (items || []).reduce(function(sum, item){ return sum + item.count; }, 0);
     /* Many separate items: the count already carries the total size, so
@@ -10204,10 +10223,29 @@
        signal before they count as Large. */
     var discrete = items && items.length === 1 &&
       CLIP_DISCRETE_KEYS.indexOf(items[0].key) !== -1;
-    var largeAt = discrete ? 1.40 : 0.65;
-    if (totalCount === 2) largeAt = Math.max(largeAt, 0.95);
-    if (score > largeAt) return 1.4;
-    if (score >= -0.32) return 1;
+    /* Drinks and bowl foods: a full glass/bowl close up fills the
+       frame like a discrete item, so they ramp later than a pile. */
+    var containerFood = items && items.length === 1 &&
+      ["soda","soup","cerealBowl","yogurt","iceCream","redWine","espresso","eggnog"]
+        .indexOf(items[0].key) !== -1;
+    /* Continuous ramp, no cliff: the old code jumped Regular->Large
+       (+40%) at one score line, so the same fries read 420 on a
+       plate (score just under the line) and 588 in the basket.
+       Now the portion grows smoothly from Regular to Large as the
+       score rises; a near miss reads near-Large, not Regular.
+       Piles (fries, pasta, rice) ramp early; discrete items and
+       containers ramp late because close-ups inflate their score;
+       two items ramp in between so count x portion cannot double
+       count a merely-full frame. */
+    var rampFrom = discrete ? 0.65 : (containerFood ? 0.45 : 0.05);
+    var largeAt = discrete ? 1.40 : (containerFood ? 1.10 : 0.65);
+    if (totalCount === 2){ rampFrom = Math.max(rampFrom, 0.35); largeAt = Math.max(largeAt, 0.95); }
+    if (score > rampFrom){
+      var t = Math.min(1, (score - rampFrom) / (largeAt - rampFrom));
+      var smooth = t * t * (3 - 2 * t);
+      return Math.round((1 + 0.4 * smooth) * 1000) / 1000;
+    }
+    if (score >= -0.05) return 1;
     /* Small is not one size. A small-but-real serving stays around
        0.6-0.7 of regular, but a tiny amount on a mostly empty plate
        (a lettuce leaf and two cherry tomatoes) is nearer a tenth of
@@ -10219,7 +10257,8 @@
        food (salad, vegetables, fruit), or when the tiny-portion
        descriptions match strongly, so pale food that fills its plate
        (rice, cauliflower) is not scaled down just for being pale. */
-    var scale = 0.7 - Math.min(0.25, (-score - 0.32) * 0.3);
+    /* Continuous at the small end too: no 1.0 -> 0.7 cliff. */
+    var scale = Math.max(0.40, 1 + (score + 0.05) * 0.75);
     var lowDensity = (items || []).length > 0 && items.every(function(item){
       return LOW_DENSITY_FOODS[item.key] != null;
     });
@@ -10382,6 +10421,15 @@
     }
     if (top.score < 0.185 && mobileTopConf < 0.15 && !hasCocoFood){
       return { failure: "low", alternatives: alternatives, context: context };
+    }
+    /* Empty plate / nearly nothing there: tiny descriptions strong,
+       almost no food-coloured pixels, and no food scoring well.
+       Say so plainly instead of inventing a small meal. A real tiny
+       salad scores higher and covers more, so it still reads. */
+    if (clip.portion && clip.portion.tinyPortion >= 0.25 &&
+        photoContext && photoContext.coverage != null && photoContext.coverage < 0.10 &&
+        top.score < 0.22 && !hasCocoFood){
+      return { failure: "none", alternatives: alternatives, context: context };
     }
 
     /* A table full of lots of different foods: add EVERYTHING that
