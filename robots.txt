@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://capitalstackhq.github.io/EatMyDay/sitemap.xml
