@@ -507,7 +507,7 @@
   .meal-thumb-empty{ display:flex; align-items:center; justify-content:center; }
   .meal-thumb-empty svg{ width:30px; height:30px; stroke:var(--ink-faint); }
   .meal-info{ flex:1; min-width:0; }
-  .meal-name{ display:block; font-size:19px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .meal-name{ display:block; font-size:19px; font-weight:700; white-space:normal; overflow-wrap:break-word; line-height:1.25; }
   .meal-sub{ font-size:15px; color:var(--ink-soft); margin-top:2px; overflow-wrap:anywhere; }
   .meal-kcal{ font-size:20px; font-weight:800; white-space:nowrap; }
   .meal-kcal small{ display:block; font-size:13px; color:var(--ink-faint); font-weight:600; text-align:right; }
@@ -621,7 +621,7 @@
   .day-meals{ margin-top:12px; border-top:1.5px solid var(--line); }
   .day-meals li{ display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); font-size:17px; }
   .day-meals li:last-child{ border-bottom:none; }
-  .day-meals .dm-name{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .day-meals .dm-name{ min-width:0; white-space:normal; overflow-wrap:break-word; line-height:1.3; }
   .day-meals .dm-kcal{ font-weight:700; white-space:nowrap; }
 
   /* goal page */
@@ -740,7 +740,7 @@
   .feature-list li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:17px;align-items:flex-start}
   .feature-list li:last-child{border-bottom:none}
   .feature-list .tick{font-weight:900;flex:0 0 auto}
-  .day-meals button.dm-btn{display:flex;justify-content:space-between;gap:12px;width:100%;background:none;border:none;padding:10px 0;font-size:17px;text-align:left;color:var(--ink)}
+  .day-meals button.dm-btn{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;background:none;border:none;padding:10px 0;font-size:17px;text-align:left;color:var(--ink);cursor:pointer}
   .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .calc-grid .full{grid-column:1/-1}
   .calc-grid label{display:block;font-size:15px;font-weight:700;color:var(--ink-soft);margin-bottom:5px}
@@ -871,6 +871,66 @@
   .history-day-cal{text-align:right;flex:0 0 auto}
   .history-day-cal .hd-num{font-size:34px;font-weight:800;line-height:1}
   .history-day-cal .hd-unit{font-size:14px;color:var(--ink-soft);font-weight:600}
+  /* History optimized: last 7 days rows with bar, pill and total */
+  .history-week-card{padding:6px 14px}
+  .hist-day-block{border-bottom:1px solid var(--line)}
+  .hist-day-block:last-child{border-bottom:none}
+  .hist-row{display:grid;grid-template-columns:minmax(92px,auto) minmax(28px,1fr) auto auto 14px;align-items:center;gap:9px;width:100%;padding:14px 0;background:none;border:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+  .hist-row-chev{color:var(--ink-faint);font-size:20px;font-weight:700;line-height:1;text-align:center;transition:transform .2s ease}
+  .hist-row[aria-expanded="true"] .hist-row-chev{transform:rotate(90deg)}
+  .hist-detail{padding:0 0 8px}
+  .hist-detail .day-meals{margin-top:0;border-top:1px solid var(--line)}
+  .hist-day{min-width:0}
+  .hist-day-name{font-size:17px;font-weight:800;line-height:1.2;white-space:nowrap}
+  .hist-day-sub{font-size:13px;color:var(--ink-soft);margin-top:2px;white-space:nowrap}
+  .hist-bar{height:5px;border-radius:999px;background:var(--track);overflow:hidden;min-width:28px}
+  .hist-bar-fill{height:100%;border-radius:999px;background:var(--ink)}
+  .hist-bar-fill.good{background:var(--good)}
+  .hist-bar-fill.close{background:var(--accent)}
+  .hist-bar-fill.warn{background:var(--warn)}
+  .hist-bar-fill.bad{background:var(--bad)}
+  .hist-bar-fill.toolittle{background:repeating-linear-gradient(45deg,var(--accent) 0 6px,var(--bad) 6px 12px)}
+  .hist-bar-fill.neutral{background:var(--ink)}
+  .hist-pill{font-size:13.5px;font-weight:800;padding:5px 9px;border-radius:999px;white-space:nowrap}
+  .hist-pill.good{background:var(--good-bg);color:var(--good)}
+  .hist-pill.close{background:var(--accent-bg);color:var(--warn)}
+  .hist-pill.warn{background:var(--warn-bg);color:var(--warn)}
+  .hist-pill.bad,.hist-pill.toolittle{background:var(--bad-bg);color:var(--bad)}
+  .hist-pill.neutral{background:var(--surface-2);color:var(--ink-soft)}
+  .hist-total{text-align:right;min-width:52px}
+  .hist-total-num{font-size:24px;font-weight:800;line-height:1.05;white-space:nowrap}
+  .hist-total-unit{font-size:13px;color:var(--ink-soft);font-weight:600;line-height:1.1}
+  .hist-empty-toggle{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:52px;padding:12px 4px;background:none;border:none;color:var(--ink-soft);font-size:15.5px;font-weight:600;cursor:pointer;text-align:center}
+  .hist-empty-toggle svg{width:19px;height:19px;flex:0 0 19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .hist-empty-toggle .hist-chev{margin-left:auto;transition:transform .2s ease}
+  .hist-empty-toggle[aria-expanded="true"] .hist-chev{transform:rotate(180deg)}
+  .hist-empty-list{border-top:1px solid var(--line)}
+  .hist-empty-row{display:flex;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:15.5px}
+  .hist-empty-row:last-child{border-bottom:none}
+  .hist-empty-row .he-date{font-weight:700}
+  .hist-empty-row .he-none{color:var(--ink-soft)}
+  .hist-none{padding:22px 6px;text-align:center;color:var(--ink-soft);font-size:16.5px}
+  #historyList .day-card{padding:18px 16px}
+  .macro-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 2px;vertical-align:1px}
+  .macro-dot.protein{background:var(--protein)}
+  .macro-dot.carbs{background:var(--carbs)}
+  .macro-dot.fat{background:var(--fat)}
+  .day-meals .dm-type{color:var(--ink-soft)}
+  .day-meals .dm-chev{color:var(--ink-faint);font-weight:700;margin-left:2px}
+  #exportBtn svg{width:21px;height:21px;flex:0 0 21px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  @media (max-width:380px){
+    .history-week-card{padding:4px 12px}
+    .hist-row{grid-template-columns:minmax(76px,auto) minmax(20px,1fr) auto auto 12px;gap:5px;padding:12px 0}
+    .hist-row-chev{font-size:17px}
+    .hist-day-name{font-size:15.5px}
+    .hist-day-sub{font-size:11.5px}
+    .hist-pill{font-size:12.5px;padding:4px 6px}
+    .hist-total{min-width:42px}
+    .hist-total-num{font-size:20px}
+    .history-day-date{font-size:19px}
+    .history-day-meta{font-size:12.5px}
+    .history-day-cal .hd-num{font-size:30px}
+  }
   .back-to-today{display:inline-flex;align-items:center;gap:8px;background:none;border:none;padding:8px 0;min-height:48px;font-size:18px;font-weight:800;line-height:1;color:var(--ink)}
   @media (max-width:380px){
     .remaining-card{gap:12px;padding:18px 14px}
@@ -1352,6 +1412,7 @@
   .macro-bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
   .macro-row{margin:0;background:#FFFFFF;border:1px solid #E7E7E7;border-radius:18px;padding:14px 12px;min-width:0}
   .macro-row .macro-head{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6B6B6B}
+  #historyList .day-card{padding:18px 16px}
   .macro-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
   .macro-row.protein .macro-dot{background:#E5484D}
   .macro-row.carbs .macro-dot{background:#F59E0B}
@@ -1811,6 +1872,7 @@
 
     /* History: last 7 days two across, past days two across */
     #historyWeekList{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+    #historyWeekList .hist-empty-wrap,#historyWeekList .hist-none{grid-column:1/-1}
     #historyList{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
     #historyList .day-card{margin-bottom:0}
     #historyList .empty-box{grid-column:1/-1}
@@ -3502,13 +3564,13 @@
 <!-- ===== HISTORY (real logged days only) ===== -->
     <section class="page" id="page-history" aria-label="History">
       <h1 class="page-title">History</h1>
-      <p class="page-sub">Tap a meal to fix it or delete it.</p>
-      <h2 class="section-head">Your last 7 days</h2>
-      <div class="card" style="padding-top:6px; padding-bottom:6px;"><div id="historyWeekList"></div></div>
-      <h2 class="section-head">Previous days</h2>
+      <p class="page-sub">Tap a day to see its meals. Tap a meal to edit or delete it.</p>
+      <h2 class="section-head">Last 7 days</h2>
+      <div class="card history-week-card"><div id="historyWeekList"></div></div>
+      <h2 class="section-head hidden" id="previousDaysHead">Previous days</h2>
       <div id="historyList"></div>
       <div class="btn-stack hidden" id="exportWrap">
-        <button type="button" class="ghost-btn" id="exportBtn">Download my meals</button>
+        <button type="button" class="ghost-btn" id="exportBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M4 21h16"></path></svg><span>Download my meals</span></button>
       </div>
     </section>
 
@@ -19243,6 +19305,50 @@
     });
     return t;
   }
+  /* Short clean name for lists. The saved name never changes:
+     the full name and ingredients stay in the edit screen.
+     Only barcode/company clutter is tidied: ingredient brackets,
+     company words, pack sizes and SHOUTING all-caps names. */
+  function cleanMealName(name){
+    var n = String(name == null ? "" : name).replace(/\s+/g, " ").trim();
+    if (!n) return n;
+    n = n.replace(/\s*[\(\[][^\(\)\[\]]*[\)\]]/g, " "); /* (pizza dough, tomato...) */
+    n = n.replace(/\s*(\.\.\.|\u2026)+\s*$/, "");
+    n = n.replace(/\s+\d+(?:[.,]\d+)?\s*(?:g|kg|ml|l|oz|lb|cl)\.?$/i, ""); /* pack size */
+    var company = /^(?:services?|company|co|inc|llc|ltd|gmbh|s\.a\.|srl|bv|nv|plc|group|holdings|international|industries|foods?|beverages?)$/i;
+    var words = n.split(" ").filter(Boolean);
+    /* All-caps barcode names often end with the company, like
+       "COCA-COLA SERVICES EUROPE": cut from the company word. */
+    var capsLetters = n.replace(/[^A-Za-z\u00C0-\u024F]/g, "");
+    var capsUpper = n.replace(/[^A-Z\u00C0-\u00DE]/g, "");
+    if (capsLetters.length >= 4 && capsUpper.length / capsLetters.length >= 0.7){
+      for (var wi = 1; wi < words.length; wi++){
+        if (company.test(words[wi].replace(/[.,]+$/, ""))){ words = words.slice(0, wi); break; }
+      }
+    }
+    while (words.length > 1 && company.test(words[words.length - 1].replace(/[.,]+$/, "")))
+      words.pop();
+    n = words.join(" ").replace(/[\s,;:\-\u2013\u2014]+$/, "").trim();
+    var letters = n.replace(/[^A-Za-z\u00C0-\u024F]/g, "");
+    var upper = n.replace(/[^A-Z\u00C0-\u00DE]/g, "");
+    if (letters.length >= 4 && upper.length / letters.length >= 0.7){
+      var keepCaps = { BBQ:1, KFC:1, USA:1, UK:1 };
+      n = n.split(" ").map(function(w){
+        return w.split("-").map(function(part){
+          var bare = part.replace(/[^A-Za-z\u00C0-\u024F]/g, "");
+          if (keepCaps[bare.toUpperCase()] && bare.length === part.length) return part.toUpperCase();
+          if (!bare) return part;
+          return part.charAt(0).toUpperCase() + part.slice(1).toLowerCase();
+        }).join("-");
+      }).join(" ");
+    }
+    if (n.length > 44){
+      var cut = n.slice(0, 44);
+      var at = cut.lastIndexOf(" ");
+      if (at >= 18) n = cut.slice(0, at).replace(/[\s,;:\-\u2013\u2014]+$/, "");
+    }
+    return n || String(name).trim();
+  }
   /* Tapping a past day in the strip shows that day, read-only.
      Past days are Pro, like History: on Free the tap opens the Pro
      lock screen instead. Tapping today's date comes back to today. */
@@ -19355,7 +19461,7 @@
         ? '<img src="' + esc(mealPhoto) + '" alt="" />'
         : '<span class="meal-thumb-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg></span>';
       btn.innerHTML = thumb +
-        '<span class="meal-info"><span class="meal-name" title="' + esc(m.name) + '">' + esc(m.name) + '</span>' +
+        '<span class="meal-info"><span class="meal-name" title="' + esc(m.name) + '">' + esc(cleanMealName(m.name)) + '</span>' +
         ((m.type || m.time)
           ? '<span class="meal-meta">' + esc((m.type ? m.type + " \u00B7 " : "") + (m.time || "")) + "</span>"
           : "") +
@@ -24346,18 +24452,96 @@
     }
     return days;
   }
+  var historyEmptyOpen = false;
+  var historyOpenDay = null; /* last-7 day whose meals are open */
   function renderLast7List(){
-    var days = last7Days();
-    $("historyWeekList").innerHTML = days.slice().reverse().map(function(day){
-      var name = day.isToday ? "Today" : day.date.toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long" });
-      var sub = day.hasMeals
-        ? fmt(day.eaten) + " of " + fmt(state.target) + " calories \u00B7 " + day.status.word
-        : day.status.word;
-      var pill = day.hasMeals ? day.status.diffText + " cal" : "\u2014";
-      return '<div class="prog-row"><div style="min-width:0;"><div class="pr-date">' + esc(name) + "</div>" +
-        '<div class="pr-sub">' + esc(sub) + '</div></div>' +
-        '<span class="prog-pill ' + day.status.kind + '">' + esc(pill) + "</span></div>";
+    var days = last7Days().slice().reverse();
+    var logged = days.filter(function(d){ return d.hasMeals; });
+    var empty = days.filter(function(d){ return !d.hasMeals; });
+    var box = $("historyWeekList");
+    if (!logged.length){
+      box.innerHTML = '<div class="hist-none">No meals logged in the last 7 days.</div>';
+      return;
+    }
+    var goal = (state.profile && state.profile.goal) || "keep";
+    var rows = logged.map(function(day){
+      var name = day.isToday ? "Today"
+        : day.date.toLocaleDateString("en-GB", { weekday:"short", day:"numeric", month:"short" });
+      var diff = day.eaten - state.target;
+      var pillText, pillKind, barKind;
+      if (diff === 0){
+        pillText = "On goal"; pillKind = "good"; barKind = "good";
+      } else if (diff < 0){
+        pillText = fmt(-diff) + " left";
+        if (day.isToday){ pillKind = "good"; barKind = "neutral"; }
+        else { pillKind = day.status.kind; barKind = day.status.kind; }
+      } else {
+        pillText = "+" + fmt(diff) + " over";
+        pillKind = goal === "gain" ? "good" : missKind(diff, state.target);
+        barKind = pillKind;
+      }
+      var pct = state.target > 0 ? Math.min(100, Math.max(0, day.eaten / state.target * 100)) : 0;
+      var isOpen = !day.isToday && historyOpenDay === day.key;
+      var detail = "";
+      if (isOpen){
+        var items = mealsOn(day.key).map(function(m){
+          var typeHtml = m.type ? '<span class="dm-type">' + esc(m.type) + " \u00B7 </span>" : "";
+          return '<li style="display:block;padding:0;"><button type="button" class="dm-btn" data-edit-meal="' + esc(m.id) +
+            '" title="' + esc(m.name) + '"><span class="dm-name">' + typeHtml + esc(cleanMealName(m.name)) +
+            '</span><span class="dm-kcal">' + fmt(m.kcal) +
+            ' kcal <span class="dm-chev" aria-hidden="true">\u203A</span></span></button></li>';
+        }).join("");
+        detail = '<div class="hist-detail"><ul class="day-meals">' + items + "</ul></div>";
+      }
+      var aria = day.isToday
+        ? "Today, " + fmt(day.eaten) + " calories. Go to Today"
+        : name + ", " + fmt(day.eaten) + " calories. " + (isOpen ? "Hide meals" : "Show meals");
+      return '<div class="hist-day-block"><button type="button" class="hist-row" data-history-day="' + day.key + '"' +
+        (day.isToday ? "" : ' aria-expanded="' + (isOpen ? "true" : "false") + '"') +
+        ' aria-label="' + esc(aria) + '"><span class="hist-day"><span class="hist-day-name">' + esc(name) + "</span>" +
+        '<span class="hist-day-sub" style="display:block">' + fmt(day.eaten) + " of " + fmt(state.target) + " cal</span></span>" +
+        '<span class="hist-bar" aria-hidden="true"><span class="hist-bar-fill ' + barKind +
+          '" style="display:block;width:' + pct.toFixed(1) + '%"></span></span>' +
+        '<span class="hist-pill ' + pillKind + '">' + esc(pillText) + "</span>" +
+        '<span class="hist-total"><span class="hist-total-num" style="display:block">' + fmt(day.eaten) + "</span>" +
+        '<span class="hist-total-unit" style="display:block">cal</span></span>' +
+        '<span class="hist-row-chev" aria-hidden="true">\u203A</span></button>' + detail + "</div>";
     }).join("");
+    if (empty.length){
+      var emptyRows = empty.map(function(day){
+        var label = day.isToday ? "Today"
+          : day.date.toLocaleDateString("en-GB", { weekday:"short", day:"numeric", month:"short" });
+        return '<div class="hist-empty-row"><span class="he-date">' + esc(label) +
+          '</span><span class="he-none">No meals logged</span></div>';
+      }).join("");
+      rows += '<div class="hist-empty-wrap"><button type="button" class="hist-empty-toggle" id="historyEmptyToggle" aria-expanded="' +
+        (historyEmptyOpen ? "true" : "false") + '">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>' +
+        "<span>" + empty.length + (empty.length === 1 ? " day" : " days") + " with no meals logged</span>" +
+        '<svg class="hist-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>' +
+        '<div class="hist-empty-list' + (historyEmptyOpen ? "" : " hidden") + '" id="historyEmptyList">' +
+        emptyRows + "</div></div>";
+    }
+    box.innerHTML = rows;
+    Array.prototype.forEach.call(box.querySelectorAll("[data-history-day]"), function(btn){
+      btn.addEventListener("click", function(){
+        var key = btn.getAttribute("data-history-day");
+        if (key === todayKey()){ goTo("today"); return; }
+        historyOpenDay = historyOpenDay === key ? null : key;
+        renderLast7List();
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-edit-meal]"), function(btn){
+      btn.addEventListener("click", function(){ startEdit(btn.getAttribute("data-edit-meal"), "history"); });
+    });
+    var toggle = $("historyEmptyToggle");
+    if (toggle){
+      toggle.addEventListener("click", function(){
+        historyEmptyOpen = !historyEmptyOpen;
+        toggle.setAttribute("aria-expanded", historyEmptyOpen ? "true" : "false");
+        $("historyEmptyList").classList.toggle("hidden", !historyEmptyOpen);
+      });
+    }
   }
 
   function renderProgress(){
@@ -24934,14 +25118,19 @@
   /* ---------------- history: real logged days only, no demo data ---------------- */
   function renderHistory(){
     renderLast7List();
-    var key = todayKey();
+    /* Previous days is detail for days OLDER than the last 7.
+       Recent days live only in the summary above, where tapping
+       the row opens their meals, so no day appears twice. */
+    var now = new Date();
+    var cutoff = todayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6));
     var byDay = {};
-    state.meals.forEach(function(m){ if (m.date < key){ (byDay[m.date] = byDay[m.date] || []).push(m); } });
+    state.meals.forEach(function(m){ if (m.date < cutoff){ (byDay[m.date] = byDay[m.date] || []).push(m); } });
     var days = Object.keys(byDay).sort().reverse();
     var box = $("historyList");
     $("exportWrap").classList.toggle("hidden", state.meals.length === 0);
+    $("previousDaysHead").classList.toggle("hidden", !days.length);
     if (!days.length){
-      box.innerHTML = '<div class="empty-box">No past days yet.<br />Meals you save today show up here tomorrow.</div>';
+      box.innerHTML = "";
       return;
     }
     box.innerHTML = "";
@@ -24953,15 +25142,17 @@
       var card = document.createElement("div");
       card.className = "card day-card";
       var items = list.map(function(m){
-        var ingredientText = Array.isArray(m.ingredients) && m.ingredients.length
-          ? " (" + m.ingredients.join(", ") + ")" : "";
-        var typeText = m.type ? m.type + " · " : "";
-        return '<li style="display:block;padding:0;"><button type="button" class="dm-btn" data-edit-meal="' + esc(m.id) + '">' +
-          '<span class="dm-name">' + esc(typeText + m.name + ingredientText) + '</span><span class="dm-kcal">' + fmt(m.kcal) + " kcal</span></button></li>";
+        var typeHtml = m.type ? '<span class="dm-type">' + esc(m.type) + " \u00B7 </span>" : "";
+        return '<li style="display:block;padding:0;"><button type="button" class="dm-btn" data-edit-meal="' + esc(m.id) + '" title="' + esc(m.name) + '">' +
+          '<span class="dm-name">' + typeHtml + esc(cleanMealName(m.name)) + '</span><span class="dm-kcal">' + fmt(m.kcal) +
+          ' kcal <span class="dm-chev" aria-hidden="true">\u203A</span></span></button></li>';
       }).join("");
       card.innerHTML =
         '<div class="history-day-head"><div style="min-width:0;"><div class="history-day-date">' + esc(label) + '</div>' +
-        '<div class="history-day-meta">' + list.length + (list.length === 1 ? " meal" : " meals") + " · Protein " + fmt(t.protein) + "g · Carbs " + fmt(t.carbs) + "g · Fat " + fmt(t.fat) + "g</div></div>" +
+        '<div class="history-day-meta">' + list.length + (list.length === 1 ? " meal" : " meals") +
+        ' \u00B7 <span class="macro-dot protein" aria-hidden="true"></span>Protein ' + fmt(t.protein) + "g" +
+        ' \u00B7 <span class="macro-dot carbs" aria-hidden="true"></span>Carbs ' + fmt(t.carbs) + "g" +
+        ' \u00B7 <span class="macro-dot fat" aria-hidden="true"></span>Fat ' + fmt(t.fat) + "g</div></div>" +
         '<div class="history-day-cal"><div class="hd-num">' + fmt(t.kcal) + '</div><div class="hd-unit">cal</div></div></div>' +
         '<ul class="day-meals">' + items + "</ul>";
       box.appendChild(card);
