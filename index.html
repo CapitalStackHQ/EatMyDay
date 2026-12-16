@@ -14745,7 +14745,7 @@
      Each account owns its own data (profile, target, meals, weights, Pro
      flag). `state` always points at the logged-in account's data, so every
      screen below works per account without knowing about accounts. */
-  function blankData(){ return { profile: null, target: 0, meals: [], deletedMeals: [], deletedUsuals: [], weights: [], usuals: [], dismissedUsuals: [], weeklyReportSeen: null, pro: false, proTrialEndsAt: null, proTrialUsed: false, billing: "monthly", paidBilling: null, setupDraft: null, photoMealUsage: { date: null, count: 0 }, goalCelebratedKg: null, passwordPromptSeen: false, hasPassword: false, theme: null, firstMealPromptSeen: false, firstMealSaved: false, installCardPending: false, installCardDismissed: false, resetAt: 0, updatedAt: 0 }; }
+  function blankData(){ return { profile: null, target: 0, meals: [], deletedMeals: [], deletedUsuals: [], weights: [], usuals: [], dismissedUsuals: [], weeklyReportSeen: null, pro: false, proTrialEndsAt: null, proTrialUsed: false, billing: "monthly", paidBilling: null, setupDraft: null, photoMealUsage: { date: null, count: 0 }, goalCelebratedKg: null, passwordPromptSeen: false, hasPassword: false, theme: null, themeChangedAt: 0, firstMealPromptSeen: false, firstMealSaved: false, installCardPending: false, installCardDismissed: false, resetAt: 0, updatedAt: 0 }; }
   var state = blankData();
 
   /* ---------------- dark mode ----------------
@@ -14753,7 +14753,12 @@
      device (eatMyDayTheme.v1, read before first paint at the top of
      this file, so no flash and it survives log out) and in the
      account data (state.theme, synced to the cloud row, so logging
-     in on another device brings the choice with it). */
+     in on another device brings the choice with it).
+     themeChangedAt stamps the last explicit tap: the save below
+     deliberately does not bump updatedAt (a theme tap must not make
+     a stale copy look newer for profile/target), so without its own
+     stamp the merge-before-sync saw a tie, let the cloud copy win,
+     and a light choice was overwritten by the old dark one. */
   var THEME_KEY = "eatMyDayTheme.v1";
   function currentTheme(){
     return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
@@ -14774,6 +14779,7 @@
     try { window.localStorage.setItem(THEME_KEY, theme); } catch(e){}
     if (currentAccount){
       state.theme = theme;
+      state.themeChangedAt = Date.now();
       save({ touch: false }); /* device cache + cloud account, like everything else */
     }
   }
@@ -15317,6 +15323,9 @@
         state = merged;
         acct.data = state;
         persistAccounts();
+        /* A theme tap on another device arrives through this merge:
+           show it now instead of at the next restart. */
+        syncThemeFromAccount();
         if (changed && document.querySelector("#page-today.active")) renderToday();
       }
       var row = {
@@ -15776,6 +15785,7 @@
       out.installCardDismissed = !!d.installCardDismissed;
       out.installCardPending = !!d.installCardPending && !out.installCardDismissed;
       out.theme = (d.theme === "dark" || d.theme === "light") ? d.theme : null;
+      out.themeChangedAt = out.theme ? clampTime(d.themeChangedAt) : 0;
       out.hasPassword = !!d.hasPassword;
       function cleanTombstones(list){
         return (Array.isArray(list) ? list : []).map(function(t){
@@ -15805,7 +15815,8 @@
       !(d.usuals && d.usuals.length) && !(d.deletedMeals && d.deletedMeals.length) &&
       !(d.deletedUsuals && d.deletedUsuals.length) && !d.proTrialUsed && !d.pro &&
       !d.paidBilling && !d.setupDraft && !d.hasPassword &&
-      !(d.photoMealUsage && d.photoMealUsage.count > 0));
+      !(d.photoMealUsage && d.photoMealUsage.count > 0) &&
+      !d.theme && !d.installCardDismissed && !d.firstMealPromptSeen);
   }
   /* Merge two copies of one account's data (cloud row + this device's
      cache) so nothing logged on either side is ever lost:
@@ -15906,10 +15917,22 @@
        popup never repeats for the same goal value */
     if (!out.goalCelebratedKg && older.goalCelebratedKg && !(older === cloud ? cloudPre : localPre))
       out.goalCelebratedKg = older.goalCelebratedKg;
-    /* dark/light choice: newest copy wins; if it never chose, keep
-       the other copy's choice so logging in elsewhere keeps it */
-    if (!out.theme && older.theme && !(older === cloud ? cloudPre : localPre))
-      out.theme = older.theme;
+    /* Dark/light choice: the last explicit tap wins, by its own
+       themeChangedAt stamp — not by updatedAt, which a theme tap
+       does not bump. Copies from before the stamp existed have 0,
+       so between two of those the newest copy still wins, and a
+       copy that never chose keeps the other copy's choice. */
+    var themePick = null;
+    [[cloud, cloudPre], [local, localPre]].forEach(function(pair){
+      var d = pair[0];
+      if (!d.theme || pair[1]) return;
+      if (!themePick || (d.themeChangedAt || 0) > (themePick.themeChangedAt || 0))
+        themePick = d;
+    });
+    if (themePick && ((themePick.themeChangedAt || 0) > 0 || !out.theme)){
+      out.theme = themePick.theme;
+      out.themeChangedAt = themePick.themeChangedAt || 0;
+    }
     out.pro = !!(cloud.pro || local.pro);
     out.hasPassword = !!(cloud.hasPassword || local.hasPassword);
     out.passwordPromptSeen = !!(cloud.passwordPromptSeen || local.passwordPromptSeen);
@@ -24696,7 +24719,8 @@
         paidBilling: state.paidBilling,
         billing: state.billing,
         pro: state.pro,
-        theme: state.theme
+        theme: state.theme,
+        themeChangedAt: state.themeChangedAt
       };
       var wipedIds = (state.meals || []).map(function(m){ return m.id; });
       var wipedUsualIds = (state.usuals || []).map(function(u){ return u.id; });
