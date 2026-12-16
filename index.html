@@ -1696,22 +1696,24 @@
   .weekly-fill{height:100%;background:var(--accent);border-radius:999px;max-width:100%}
   .weekly-goal-marker{position:absolute;top:-5px;width:2.5px;height:20px;background:var(--ink);transform:translateX(-50%);border-radius:2px}
   .weekly-scale{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink-soft);margin-top:7px}
-  .prog-log-row{display:grid;grid-template-columns:92px 1px minmax(0,1fr) auto;gap:14px;align-items:center}
+  .prog-log-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"current current" "input log";gap:12px 10px;align-items:center}
+  .prog-log-current{grid-area:current;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .weight-input-wrap{grid-area:input}
+  .prog-log-btn{grid-area:log}
   .prog-log-current .plc-label{font-size:12.5px;font-weight:800;letter-spacing:.13em;color:var(--ink-soft)}
   .prog-log-current .plc-val{font-size:28px;font-weight:800;line-height:1.15;white-space:nowrap}
   .prog-log-current .plc-sub{font-size:14.5px;color:var(--ink-soft)}
-  .prog-log-divider{width:1px;align-self:stretch;background:var(--line)}
+  .prog-log-divider{display:none}
   .weight-input-wrap{position:relative;min-width:0}
-  .weight-input-wrap .text-input{width:100%;min-height:56px;padding-right:48px;border-radius:16px}
+  .weight-input-wrap .text-input{width:100%;min-height:56px;padding:12px 48px 12px 16px;border-radius:16px;font-size:18px}
   .weight-unit-suffix{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--ink-soft);font-weight:700;pointer-events:none}
-  .prog-log-btn{min-height:56px;padding:10px 24px;border-radius:16px}
+  .prog-log-btn{min-height:56px;padding:10px 22px;border-radius:16px}
   .chart-goal-legend{font-size:14.5px;color:var(--ink-soft);font-weight:600;white-space:nowrap}
   .chart-goal-legend::after{content:"";display:inline-block;width:24px;border-top:2px dashed var(--warn);vertical-align:middle;margin-left:8px}
   .prog-chart .chart{margin-top:14px}
   .chart-plot-area{height:212px}
   .chart-plot-area::before{top:auto;bottom:0;border-top:1.5px solid var(--line);transform:none}
   .chart-goal-line-dash{position:absolute;left:0;right:0;z-index:1;border-top:2px dashed var(--warn);pointer-events:none}
-  .chart-goal-tag{position:absolute;right:0;z-index:3;transform:translateY(-130%);font-size:13px;font-weight:800;color:var(--warn);white-space:nowrap}
   .chart-bar{bottom:0;width:min(42px,78%);border-radius:9px 9px 0 0;background:var(--accent)}
   .chart-bar.good{background:var(--good)} .chart-bar.bad{background:var(--bad)}
   .chart-bar.close,.chart-bar.warn{background:var(--accent)}
@@ -1727,20 +1729,20 @@
   .weight-now-pill .wnp-now{color:var(--ink-soft);font-weight:600}
   .weight-selected-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
   .weight-selected-date{font-size:16px;color:var(--ink-soft);font-weight:600}
-  .pace-card{padding:20px}
+  .pace-card{padding:18px 20px}
   .goal-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-  .goal-card-head h2{font-size:20px;font-weight:800}
+  .goal-card-head h2{font-size:20px;font-weight:800;margin:0;line-height:1.2}
   .goal-direction{font-size:15px;color:var(--ink-soft);font-weight:600;white-space:nowrap}
-  .goal-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
+  .goal-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
   .goal-stat{text-align:center;padding:0 6px;min-width:0}
   .goal-stat + .goal-stat{border-left:1px solid var(--line)}
   .goal-stat-val{font-size:clamp(24px,7vw,34px);font-weight:800;line-height:1.1;white-space:nowrap}
   .goal-stat-val.to-go{color:var(--warn)}
   .goal-stat-name{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--ink-soft);text-transform:uppercase;margin-top:4px}
-  .goal-track{height:10px;background:var(--track);border-radius:999px;overflow:hidden;margin-top:20px}
+  .goal-track{height:10px;background:var(--track);border-radius:999px;overflow:hidden;margin-top:16px}
   .goal-fill{height:100%;background:var(--accent);border-radius:999px;max-width:100%}
   .goal-scale{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink-soft);margin-top:7px}
-  .goal-pace-line{font-size:15.5px;color:var(--ink-soft);line-height:1.45;margin-top:14px}
+  .goal-pace-line{font-size:15.5px;color:var(--ink-soft);line-height:1.45;margin-top:12px}
   .pace-card .btn-stack{margin-top:16px}
   .prog-legendbar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:14px;padding:15px 16px}
   .legend-item{display:inline-flex;align-items:center;gap:7px;font-size:14.5px;font-weight:600;white-space:nowrap}
@@ -1750,9 +1752,8 @@
   .legend-dot.toolittle{border-radius:3px;background:repeating-linear-gradient(45deg,var(--accent) 0 3px,var(--bad) 3px 6px)}
   @media (max-width:380px){
     .prog-card,.pace-card{padding:17px 15px}
-    .prog-log-row{grid-template-columns:76px 1px minmax(0,1fr) auto;gap:10px}
-    .prog-log-current .plc-val{font-size:23px}
-    .prog-log-btn{padding:10px 16px}
+    .prog-log-current .plc-val{font-size:24px}
+    .prog-log-btn{padding:10px 18px}
     .chart-plot-area{height:190px}
     .chart-val{font-size:12px}
     .weekly-diff-pill{font-size:13.5px;padding:6px 10px}
@@ -3471,7 +3472,7 @@
           </div>
           <div class="prog-log-divider" aria-hidden="true"></div>
           <div class="weight-input-wrap">
-            <input class="text-input" id="weightLogInput" type="number" inputmode="decimal" min="0" placeholder="Enter weight" aria-label="Weight today" max="660" />
+            <input class="text-input" id="weightLogInput" type="number" inputmode="decimal" min="0" placeholder="Enter your weight" aria-label="Weight today" max="660" />
             <span class="weight-unit-suffix" id="weightUnitSuffix">kg</span>
           </div>
           <button type="button" class="mini-btn solid prog-log-btn" id="logWeightBtn">Log</button>
@@ -24445,7 +24446,6 @@
     $("progressChart").innerHTML =
       '<div class="chart-plot-area">' +
       '<span class="chart-goal-line-dash" style="bottom:' + goalPct + '%" aria-hidden="true"></span>' +
-      '<span class="chart-goal-tag" style="bottom:' + goalPct + '%" aria-hidden="true">Goal ' + fmt(state.target) + "</span>" +
       plotCols.join("") + "</div>" +
       '<div class="chart-days">' + dayCols.join("") + "</div>";
     $("progressChart").setAttribute("aria-label",
@@ -24522,7 +24522,7 @@
   function renderWeightSection(){
     var imp = isImperialProfile();
     $("weightUnitSuffix").textContent = imp ? "lb" : "kg";
-    $("weightLogInput").placeholder = "Enter weight";
+    $("weightLogInput").placeholder = "Enter your weight";
     $("weightLogInput").setAttribute("aria-label", "Weight today (" + (imp ? "lb" : "kg") + ")");
     var byDate = {};
     (state.weights || []).forEach(function(w){ byDate[w.date] = w.kg; });
