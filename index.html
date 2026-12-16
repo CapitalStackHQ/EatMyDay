@@ -1922,7 +1922,7 @@
   }
 
   /* ===== Account: Dark mode row + Help / Contact Support ===== */
-  .theme-row{display:flex;align-items:center;gap:14px;margin-top:16px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 6px rgba(0,0,0,.04)}
+  .theme-row{display:flex;align-items:center;gap:14px;margin-top:12px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 6px rgba(0,0,0,.04)}
   .theme-row-text{flex:1;min-width:0}
   .theme-row-title{font-size:19px;font-weight:800;line-height:1.25;color:var(--ink)}
   .theme-row-sub{font-size:15px;font-weight:600;color:var(--ink-soft);margin-top:2px;line-height:1.4}
@@ -1934,7 +1934,6 @@
   .support-btn{margin-top:12px;text-decoration:none}
   /* ===== Report a bug (Account + Add a meal) ===== */
   .bug-btn{margin-top:12px;border-radius:16px}
-  .bug-btn-small{width:auto;min-height:48px;margin-top:14px;padding:10px 18px;font-size:16px;border-radius:16px}
   .bug-textarea{min-height:140px;resize:vertical;line-height:1.45;font-family:inherit}
   .bug-context{margin-top:16px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
   .bug-context p{margin:0;font-size:16px;font-weight:600;line-height:1.5;color:var(--ink);overflow-wrap:anywhere}
@@ -1947,6 +1946,9 @@
   .bug-status{margin-top:16px;font-size:16px;font-weight:700;line-height:1.5;color:var(--ink);overflow-wrap:anywhere}
   /* ===== Optional grams (camera stays the default) ===== */
   .grams-btn{width:100%;min-height:56px;padding:10px 12px;font-size:18px;border-radius:14px}
+  /* Gap above grams matches the 10px choice-row gap between the
+     Tiny/Small/Regular row and Large (form-block margin is 26px). */
+  #gramsBlock{margin-top:-16px}
   .grams-panel{margin-top:12px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
   .grams-row{display:flex;gap:10px;align-items:stretch}
   .grams-row .text-input{flex:1;min-width:0}
@@ -2944,7 +2946,7 @@
       <button type="button" class="back-to-today" id="backToTodayBtn" aria-label="Back"><span class="back-arrow" aria-hidden="true">&larr;</span><span>Back</span></button>
       <h1 class="page-title" id="addTitle">Add a meal</h1>
       <p class="page-sub" id="addSub">Take a photo of your food and we guess the calories. Or scan a barcode for the label numbers. Check everything before you save it.</p>
-      <button type="button" class="ghost-btn bug-btn-small" data-bug-report="add">Report a bug</button>
+      <button type="button" class="back-to-today hidden" id="manualBackBtn" aria-label="Back"><span class="back-arrow" aria-hidden="true">&larr;</span><span>Back</span></button>
 
       <div style="margin-top:22px;">
         <p class="photo-allowance" id="photoAllowanceNote">You get 1 free photo meal today. Barcode scans are free forever.</p>
@@ -3047,7 +3049,7 @@
           <div class="btn-stack" style="margin-top:16px;">
             <button type="button" class="ghost-btn bug-btn" data-bug-report="add">Wrong guess? Report a bug</button>
           </div>
-          <p class="recognition-privacy">Your photo stays on your phone. First time only, the app downloads about 90 MB of files. Use Wi-Fi if you can. After that it should be quicker.</p>
+          <p class="recognition-privacy">Your photo stays on your phone. First photo check downloads about 90 MB. Use Wi-Fi if you can.</p>
         </div>
         <!-- Camera inputs carry capture="environment" so the camera opens;
              gallery inputs have no capture attribute, so the photo picker
@@ -3128,7 +3130,6 @@
       <!-- Manual meal form: hidden until "Add meal manually" is tapped
            (or a photo guess / barcode result / meal edit needs it). -->
       <div id="manualMealForm" class="hidden">
-      <button type="button" class="back-to-today" id="manualBackBtn"><span class="back-arrow" aria-hidden="true">&larr;</span><span>Back</span></button>
       <div class="form-block" style="margin-top:4px;">
         <label class="field-label" for="mealName">Meal name</label>
         <input class="text-input" id="mealName" type="text" placeholder="Enter the meal name" autocomplete="off" maxlength="120" />
@@ -3475,6 +3476,8 @@
           </div>
         </div>
       </div>
+      <a class="ghost-btn support-btn" href="mailto:eatmyday.support@gmail.com?subject=EatMyDay%20support&amp;body=What%20happened%3F%0A%0A">Help / Contact Support</a>
+      <button type="button" class="ghost-btn bug-btn" data-bug-report="account">Report a bug</button>
       <div class="theme-row">
         <div class="theme-row-text">
           <p class="theme-row-title" id="darkModeLabel">Dark mode</p>
@@ -3482,8 +3485,6 @@
         </div>
         <button type="button" class="theme-switch" id="darkModeToggle" role="switch" aria-checked="false" aria-labelledby="darkModeLabel"><span class="theme-knob" aria-hidden="true"></span></button>
       </div>
-      <a class="ghost-btn support-btn" href="mailto:eatmyday.support@gmail.com?subject=EatMyDay%20support&amp;body=What%20happened%3F%0A%0A">Help / Contact Support</a>
-      <button type="button" class="ghost-btn bug-btn" data-bug-report="account">Report a bug</button>
       <p class="account-legal"><a href="?page=faq" id="accountFaqBtn">FAQ</a> &middot; <a href="?page=terms" id="accountTermsBtn">Terms of Service</a> &middot; <a href="?page=privacy" id="accountPrivacyBtn">Privacy Policy</a></p>
     </section>
 
@@ -19075,12 +19076,23 @@
      barcode result or a meal edit needs those fields. While it is open
      the choices step aside — the Pro/free banner and the Take a photo /
      Choose from gallery / Scan barcode / Add meal manually cards — so
-     only the form shows, with its own Back link at the top. A photo
+     only the form shows, with its own Back link under the heading. A photo
      preview, the guess panel and the barcode panel stay, since they
      belong to the meal being added. */
   function setManualFormOpen(open){
     var form = $("manualMealForm"), btn = $("addManualBtn");
     if (form) form.classList.toggle("hidden", !open);
+    /* The one Back for the form sits under the heading, where the
+       small Report a bug button used to be. It shows only while the
+       form is open; the choices keep their own Back at the very top,
+       so there is never more than one Back on screen. */
+    var manualBack = $("manualBackBtn");
+    if (manualBack) manualBack.classList.toggle("hidden", !open);
+    /* With a photo/guess/barcode above the form, keep a clear gap
+       before Meal name now the old mid-page Back is gone. A plain
+       manual form already gets that gap from the choices wrapper. */
+    if (form) form.style.marginTop = (open && (pendingPhoto || recognition ||
+      !$("barcodePanel").classList.contains("hidden"))) ? "22px" : "";
     if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
     ["photoAllowanceNote", "addSub", "backToTodayBtn"].forEach(function(id){
       var el = $(id);
@@ -19674,7 +19686,7 @@
     $("recognitionAlternativesWrap").classList.add("hidden");
     $("recognitionLoadingText").textContent = (recognitionModelsReady && clipReady)
       ? "Working out what the food is. This can take a bit."
-      : "First time on this phone, the app downloads about 90 MB of files. Use Wi-Fi if you can. A first guess shows up before the download finishes.";
+      : "First photo check downloads about 90 MB. Use Wi-Fi if you can. A first guess shows up before the download finishes.";
     recognitionStartedAt = Date.now();
     setRecognitionProgress("Starting…");
     stopRecognitionTicker();
@@ -22404,7 +22416,7 @@
     });
 
     /* Add meal manually: the choices hide and only the form shows.
-       The Back link at the top of the form goes straight to Today for
+       The Back link under the heading goes straight to Today for
        a plain manual meal and for a meal edit. A photo guess or a
        barcode result goes back to the add-meal choices instead, so
        another photo or scan can be tried. Same in the first-meal
