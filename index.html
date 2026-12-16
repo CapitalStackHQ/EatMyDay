@@ -1725,11 +1725,11 @@
   .weight-now-pill .wnp-now{color:var(--ink-soft);font-weight:600}
   .weight-selected-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
   .weight-selected-date{font-size:16px;color:var(--ink-soft);font-weight:600}
-  .pace-card{padding:18px 20px}
+  .pace-card{padding:18px 20px;height:auto;min-height:0;align-self:start}
   .goal-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
   .goal-card-head h2{font-size:20px;font-weight:800;margin:0;line-height:1.2}
-  .goal-direction{font-size:15px;color:var(--ink-soft);font-weight:600;white-space:nowrap}
-  .goal-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+  .goal-direction-note{font-size:15px;color:var(--ink-soft);font-weight:600;white-space:nowrap;min-height:0;padding:0}
+  .goal-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
   .goal-stat{text-align:center;padding:0 6px;min-width:0}
   .goal-stat + .goal-stat{border-left:1px solid var(--line)}
   .goal-stat-val{font-size:clamp(24px,7vw,34px);font-weight:800;line-height:1.1;white-space:nowrap}
@@ -24841,7 +24841,7 @@
 
     card.innerHTML =
       '<div class="goal-card-head"><h2>Your goal</h2>' +
-      '<span class="goal-direction">' + esc(goalLabel) + "</span></div>" +
+      '<span class="goal-direction-note">' + esc(goalLabel) + "</span></div>" +
       '<div class="goal-stats">' +
       '<div class="goal-stat"><div class="goal-stat-val">' +
         (current != null ? esc(formatWeightKg(current)) : "&mdash;") +
