@@ -213,8 +213,11 @@
      on Today. Registering sw.js is guarded: if the file is not
      uploaded yet (or the browser has no service workers), nothing
      breaks and the app runs as a normal web page. The worker
-     itself never caches this page, so updates still show up
-     straight away. */
+     stores nothing itself, and for the page itself it asks the
+     network to re-check instead of trusting the browser's HTTP
+     cache: GitHub Pages sends this file with a 10-minute cache
+     header, which otherwise keeps phones on the old copy of the
+     app for up to 10 minutes after an update is pasted. */
   window.EATMYDAY_INSTALL_PROMPT = null;
   window.addEventListener("beforeinstallprompt", function(ev){
     ev.preventDefault();
@@ -226,7 +229,12 @@
   if ("serviceWorker" in navigator){
     window.addEventListener("load", function(){
       try {
-        navigator.serviceWorker.register("sw.js").catch(function(){});
+        /* updateViaCache "none": never take sw.js itself from the
+           HTTP cache either, so a new worker is seen on the next
+           open, not up to a day later. */
+        navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
+          .then(function(reg){ if (reg && reg.update) reg.update().catch(function(){}); })
+          .catch(function(){});
       } catch(e){}
     });
   }
@@ -16056,6 +16064,9 @@
     billingRow = null;
     billingFetched = false;
     billingFetchFor = null;
+    billingLastSuccessAt = 0;
+    billingRetryCount = 0;
+    if (billingRetryTimer){ clearTimeout(billingRetryTimer); billingRetryTimer = null; }
     if (acct.cloud) fetchBilling();
   }
   /* ---------------- Free vs Pro limits ----------------
@@ -16140,22 +16151,53 @@
   }
   var billingFetchPromise = null;
   var billingFetchPromiseFor = null;
-  var billingLastFetchAt = 0;
+  var billingLastFetchAt = 0;    /* last attempt, success or not */
+  var billingLastSuccessAt = 0;  /* last fetch that really landed */
+  var billingRetryTimer = null;
+  var billingRetryCount = 0;
+  /* A failed fetch must not strand the app on the cached copy
+     (for example a subscription view from before the account was
+     marked owner in Supabase). Retry a few times on its own, then
+     leave it to the next Pro-tab open / app focus / back-online,
+     which always retry while no fetch has landed yet. */
+  function scheduleBillingRetry(acctId){
+    if (billingRetryTimer || billingRetryCount >= 5) return;
+    var delays = [4000, 8000, 15000, 30000, 60000];
+    var delay = delays[Math.min(billingRetryCount, delays.length - 1)];
+    billingRetryCount++;
+    billingRetryTimer = setTimeout(function(){
+      billingRetryTimer = null;
+      if (currentAccount && currentAccount.id === acctId && !billingFetched)
+        fetchBilling();
+    }, delay);
+  }
   function fetchBilling(){
     if (!isCloudAccount() || !isCloudMode()) return Promise.resolve(false);
     var acctId = currentAccount.id;
     if (billingFetchPromise && billingFetchPromiseFor === acctId)
       return billingFetchPromise;
     billingLastFetchAt = Date.now();
-    var promise = getSupabase().from("billing")
-      .select("status,plan,current_period_end,cancel_at_period_end,is_owner,stripe_subscription_id")
-      .eq("user_id", acctId).maybeSingle()
+    var query;
+    try {
+      query = getSupabase().from("billing")
+        .select("status,plan,current_period_end,cancel_at_period_end,is_owner,stripe_subscription_id")
+        .eq("user_id", acctId).maybeSingle();
+    } catch(e){
+      scheduleBillingRetry(acctId);
+      return Promise.resolve(false);
+    }
+    /* A hung request must not block every later check: time out,
+       clear the in-flight slot, and let the retry run. */
+    var promise = withTimeout(Promise.resolve(query), 12000)
       .then(function(res){
         if (!currentAccount || currentAccount.id !== acctId) return false;
         if (res && res.error) throw res.error;
         var row = res ? res.data : null;
         billingFetched = true;
         billingFetchFor = acctId;
+        billingLastSuccessAt = Date.now();
+        billingRetryCount = 0;
+        if (billingRetryTimer){ clearTimeout(billingRetryTimer); billingRetryTimer = null; }
         billingRow = row ? {
           status: row.status || null,
           plan: row.plan === "yearly" ? "yearly" : (row.plan === "monthly" ? "monthly" : null),
@@ -16175,9 +16217,14 @@
         return true;
       })
       .catch(function(){
-        /* Offline, or the billing table is not there yet: keep the
-           cached copy and say nothing. Pro must not vanish because
-           a fetch failed. */
+        /* Offline, timed out, or the billing table is not there
+           yet: keep the cached copy and say nothing. Pro must not
+           vanish because a fetch failed. But do retry: the cache
+           can be out of date (owner switched on since), and one
+           swallowed failure used to leave the old view up until
+           the app was reopened. */
+        if (currentAccount && currentAccount.id === acctId)
+          scheduleBillingRetry(acctId);
         return false;
       });
     billingFetchPromise = promise;
@@ -16193,9 +16240,14 @@
   /* Re-check the server row when the app comes back or the Pro
        tab opens, so a change made in Supabase/Stripe (owner
        switched on, subscription cancelled) shows without a full
-       reload. Throttled so tab taps do not hammer it. */
+       reload. While no fetch has landed yet this session, always
+       try: throttling on the last attempt meant opening Pro a
+       few seconds after a failed fetch did nothing and the stale
+       cached view stayed. After a success, at most every 30s so
+       tab taps do not hammer it. */
   function refreshBillingIfStale(){
-    if (Date.now() - billingLastFetchAt > 30000) fetchBilling();
+    if (!billingFetched || Date.now() - billingLastSuccessAt > 30000)
+      fetchBilling();
   }
   /* Call one of the payment Edge Functions with the login token.
      Resolves with the Stripe page address, or throws a plain
@@ -25544,7 +25596,7 @@
         showWelcome("We could not check your saved login. Check your internet, then tap Log in.");
     });
     /* Retry the sync as soon as the connection comes back. */
-    window.addEventListener("online", function(){ if (isCloudAccount()) syncCloudNow(); });
+    window.addEventListener("online", function(){ if (isCloudAccount()){ syncCloudNow(); fetchBilling(); } });
     /* Flush any pending sync when the app is closed/hidden. */
     window.addEventListener("pagehide", function(){ finalizePendingMealDelete(); if (cloudSyncTimer){ clearTimeout(cloudSyncTimer); cloudSyncTimer = null; syncCloudNow(); } });
     document.addEventListener("visibilitychange", function(){
