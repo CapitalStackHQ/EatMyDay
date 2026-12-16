@@ -2655,7 +2655,7 @@
         <div class="setup-step current" data-step="0">
           <label class="setup-question" for="fAge">How old are you?</label>
           <p class="setup-help">In years.</p>
-          <input class="text-input" id="fAge" type="number" inputmode="numeric" min="10" max="110" placeholder="Enter your age" autocomplete="off" />
+          <input class="text-input" id="fAge" type="number" inputmode="numeric" min="13" max="110" placeholder="Enter your age" autocomplete="off" />
         </div>
 
         <!-- 3: sex -->
@@ -3252,7 +3252,7 @@
       </div>
 
       <div class="calc-grid" style="margin-top:18px;">
-        <div><label for="editAge">Age</label><input class="text-input" id="editAge" type="number" inputmode="numeric" min="10" max="110" placeholder="Enter your age" /></div>
+        <div><label for="editAge">Age</label><input class="text-input" id="editAge" type="number" inputmode="numeric" min="13" max="110" placeholder="Enter your age" /></div>
         <div><label for="editSex">Sex</label><select class="text-input" id="editSex"><option value="male">Male</option><option value="female">Female</option></select></div>
         <div id="editHeightMetric"><label for="editHeightCm">Height (cm)</label><input class="text-input" id="editHeightCm" type="number" inputmode="decimal" max="230" placeholder="Enter your height" /></div>
         <div id="editWeightMetric"><label for="editWeightKg">Weight (kg)</label><input class="text-input" id="editWeightKg" type="number" inputmode="decimal" max="300" placeholder="Enter your weight" /></div>
@@ -8409,7 +8409,8 @@
     var age = parseFloat($("fAge").value);
     var height = heightCmFromInputs();
     var weight = weightKgFromInputs();
-    if (n === 0 && (isNaN(age) || age < 10 || age > 110)) return "Type your age. It has to be between 10 and 110.";
+    if (n === 0 && !isNaN(age) && age < 13) return "Sorry, EatMyDay is for ages 13 and up.";
+    if (n === 0 && (isNaN(age) || age > 110)) return "Type your age. It has to be between 13 and 110.";
     if (n === 2 && !setupSel.gender) return "Tap your sex. Then tap Continue.";
     if (n === 1 && !setupSel.units) return "Pick metric or imperial. Then tap Continue.";
     if (n === 3 && (isNaN(height) || height < 100 || height > 230))
@@ -13113,7 +13114,8 @@
       heightCm = parseFloat($("editHeightCm").value);
       weightKg = parseFloat($("editWeightKg").value);
     }
-    if (isNaN(age) || age < 10 || age > 110) return { error: "Type your age, 10 to 110" };
+    if (!isNaN(age) && age < 13) return { error: "Sorry, EatMyDay is for ages 13 and up." };
+    if (isNaN(age) || age > 110) return { error: "Type your age, 13 to 110" };
     if (isNaN(heightCm) || heightCm < 100 || heightCm > 230) return { error: "Check your height" };
     if (isNaN(weightKg) || weightKg < 25 || weightKg > 350) return { error: "Check your weight" };
     /* Goal weight is optional: empty means none. Typed, it has to
