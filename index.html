@@ -24814,29 +24814,29 @@
 
     var line = "", button = "";
     if (pred.state === "no-goal"){
-      line = "Set a goal weight in Profile. Then you see your pace and roughly when you might get there.";
+      line = "Your goal date: set a goal weight in Profile to see roughly when you might get there.";
       button = "Set goal weight";
     } else if (pred.state === "at-goal"){
-      line = "You are at your goal weight. Nice work. Keep logging now and then.";
+      line = "Your goal date: you are already at your goal weight. Nice work. Keep logging now and then.";
     } else if (pred.state === "passed"){
-      line = "You have passed your goal weight. Time for a new goal?";
+      line = "Your goal date: you have passed your goal weight. Time for a new goal?";
       button = "Change goal weight";
     } else if (pred.state === "flat"){
-      line = "Your weight is holding steady, so there is no honest date yet. Keep logging your weight.";
+      line = "Your goal date: your weight is holding steady, so there is no honest date yet. Keep logging your weight.";
     } else if (pred.state === "wrong-way"){
-      line = "Moving away from your goal right now, so no date yet. Keep logging. Your pace updates as you go.";
+      line = "Your goal date: you are moving away from your goal right now, so no date yet. Keep logging. Your pace updates as you go.";
     } else if (pred.state === "too-fast"){
-      line = "Your weight is moving very fast. Check the numbers are right. A steadier pace gives a date worth trusting.";
+      line = "Your goal date: your weight is moving very fast. Check the numbers are right. A steadier pace gives a date worth trusting.";
     } else if (pred.state === "long-way"){
-      line = "At " + paceAmountText(pred.paceWeek) + " a week, " + goalWeightText(goalKg) +
+      line = "Your goal date: at " + paceAmountText(pred.paceWeek) + " a week, " + goalWeightText(goalKg) +
         " is years away. Small changes move it.";
     } else if (pred.state === "date"){
       var monthYear = pred.date.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
-      line = "At this pace you hit " + goalWeightText(goalKg) + " around " + monthYear +
-        " (" + (pred.paceWeek < 0 ? "losing" : "gaining") + " about " +
-        paceAmountText(pred.paceWeek) + " a week). A rough guess, not a promise.";
+      line = "Your goal date: around " + monthYear + ". At this pace you hit " +
+        goalWeightText(goalKg) + " then (" + (pred.paceWeek < 0 ? "losing" : "gaining") +
+        " about " + paceAmountText(pred.paceWeek) + " a week). A rough guess, not a promise.";
     } else {
-      line = "Log 3 times over 10 days to see your pace.";
+      line = "Your goal date: log your weight 3 times over 10 days to see it.";
     }
 
     card.innerHTML =
