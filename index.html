@@ -1642,6 +1642,9 @@
   .pc-item-name{display:block;font-size:17px;font-weight:800;line-height:1.25}
   .pc-item-sub{display:block;font-size:14.5px;font-weight:600;color:#6B6B6B;margin-top:2px}
   .pc-add{flex:0 0 auto;background:#111111;color:#FFFFFF;border-radius:12px;padding:9px 14px;font-size:15px;font-weight:800}
+  .pc-item.is-mine{background:var(--accent-bg);border-color:var(--accent)}
+  html[data-theme="dark"] .pc-item.is-mine{background:var(--accent-bg);border-color:var(--accent)}
+  .pc-mine-pill{display:inline-block;background:var(--accent);color:#111111;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;margin-bottom:4px}
   .pc-note{font-size:13.5px;color:#8A8A8A;margin-top:12px;line-height:1.45}
   .pc-other-row{display:flex;justify-content:flex-end;margin-top:4px}
   .pc-other{background:none;border:none;color:var(--ink-soft);font:inherit;font-size:15px;font-weight:800;min-height:44px;padding:8px 4px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
@@ -22997,7 +23000,15 @@
      "Other ideas" swaps in the next 3 without adding anything:
      no food repeats until the whole pool has been shown, then it
      starts again avoiding the 3 just shown. That cycle lives in
-     memory only and resets when the day, gap or meals change. */
+     memory only and resets when the day, gap or meals change.
+     The user's own protein-rich meals join the pool too: saved
+     usuals first, then meals eaten before, shown with a small
+     "You may like" pill and their own saved numbers. Only meals
+     with at least 27g protein and at least a quarter of their
+     calories from protein qualify, so no 5-6g nonsense. A personal
+     pick joins every second set, so the first "Other ideas" tap
+     always surfaces one when the user has any. Only the user's
+     own account data already in the app is used. */
   var PROTEIN_FOODS = [
     { key:"yogurt", name:"Greek yogurt", short:"Greek yogurt", cat:"dairy", grams:200, protein:20, kcal:120, carbs:7, fat:0, fiber:0, sugar:6, sodium:70, maxMult:2, match:"yogurt" },
     { key:"skyr", name:"Skyr", short:"Skyr", cat:"dairy", grams:170, protein:19, kcal:110, carbs:7, fat:0, fiber:0, sugar:5, sodium:60, maxMult:2, match:"skyr" },
@@ -23068,10 +23079,109 @@
       sodium: scaled(food.sodium)
     };
   }
-  function proteinSuggestions(gap, calLeft, dayKey, eatenNames, excludedKeys){
+  function coachNameKey(name){
+    return String(name || "").toLowerCase()
+      .replace(/\([^)]*\)/g, " ")
+      .replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+  }
+  /* The user's own protein-rich meals: saved usuals first, then
+     meals eaten in the last 90 days (most-eaten, then newest).
+     Firm bar: at least 27g protein AND at least 25% of the
+     calories from protein. Deduped by name, usuals win. Meals
+     the coach itself added do not count as the user's own find,
+     and a frequent meal the user took off their usuals stays out. */
+  function personalProteinFoods(eatenNames){
+    var eatenToday = {};
+    (eatenNames || []).forEach(function(n){ eatenToday[coachNameKey(n)] = true; });
+    var dismissed = {};
+    (state.dismissedUsuals || []).forEach(function(k){ dismissed[k] = true; });
+    function qualifies(m){
+      var name = String(m.name || "").trim();
+      return name.length >= 2 && name.length <= 80
+        && (m.protein || 0) >= 27
+        && (m.kcal || 0) > 0 && (m.kcal || 0) <= 900
+        && (m.protein || 0) * 4 >= (m.kcal || 0) * 0.25
+        && !eatenToday[coachNameKey(name)];
+    }
+    function toFood(m, fromUsual, count){
+      return {
+        key: "mine:" + coachNameKey(m.name),
+        name: String(m.name).trim(), short: String(m.name).trim(),
+        cat: "mine", personal: true, fromUsual: !!fromUsual,
+        count: count || 0, usualRef: fromUsual ? m : null,
+        kcal: Math.round(m.kcal || 0), protein: Math.round(m.protein || 0),
+        carbs: Math.round(m.carbs || 0), fat: Math.round(m.fat || 0),
+        fiber: Math.round(m.fiber || 0), sugar: Math.round(m.sugar || 0),
+        sodium: Math.round(m.sodium || 0),
+        ingredients: Array.isArray(m.ingredients) ? m.ingredients.slice(0, 40) : []
+      };
+    }
+    var seen = {}, out = [];
+    (state.usuals || []).slice().sort(function(a, b){
+      if ((b.uses || 0) !== (a.uses || 0)) return (b.uses || 0) - (a.uses || 0);
+      return String(b.lastUsed || "") < String(a.lastUsed || "") ? -1 : 1;
+    }).forEach(function(u){
+      var k = coachNameKey(u.name);
+      if (seen[k] || !qualifies(u)) return;
+      seen[k] = true;
+      out.push(toFood(u, true, u.uses || 0));
+    });
+    var cutoff = addDaysKey(todayKey(), -90);
+    var groups = {};
+    (state.meals || []).forEach(function(m){
+      if (!m.date || m.date < cutoff || m.date >= todayKey()) return;
+      if (m.source === "coach") return;
+      if (dismissed[usualKey(m.name, m.kcal)]) return;
+      var k = coachNameKey(m.name);
+      if (!k) return;
+      if (!groups[k]) groups[k] = { meal: m, count: 0 };
+      groups[k].count++;
+      if (m.date >= groups[k].meal.date) groups[k].meal = m;
+    });
+    Object.keys(groups).map(function(k){ return groups[k]; })
+      .sort(function(a, b){
+        if (b.count !== a.count) return b.count - a.count;
+        return a.meal.date < b.meal.date ? 1 : -1;
+      })
+      .forEach(function(g){
+        var k = coachNameKey(g.meal.name);
+        if (seen[k] || !qualifies(g.meal)) return;
+        seen[k] = true;
+        out.push(toFood(g.meal, false, g.count));
+      });
+    return out.slice(0, 12);
+  }
+  /* A personal meal keeps its exact saved numbers, no scaling. */
+  function personalProteinPick(food, gap, calLeft, jitter){
+    var target = Math.min(gap, 50);
+    var lean = calLeft < 250;
+    var score = Math.abs(food.protein - target) * 2.2
+      + Math.max(0, food.protein - target) * 1.2
+      + (food.kcal > calLeft ? (food.kcal - calLeft) * (lean ? 0.8 : 0.2) : 0)
+      + (lean ? food.kcal * 0.12 : 0)
+      + (calLeft <= 0 ? food.kcal * 0.25 : 0)
+      - (food.fromUsual ? 6 : 0)
+      - Math.min(food.count || 0, 5)
+      + jitter;
+    return {
+      food: food, mult: 1, score: score, personal: true,
+      label: food.name, protein: food.protein, kcal: food.kcal,
+      carbs: food.carbs, fat: food.fat, fiber: food.fiber,
+      sugar: food.sugar, sodium: food.sodium,
+      ingredients: food.ingredients
+    };
+  }
+  function proteinSuggestions(gap, calLeft, dayKey, eatenNames, excludedKeys,
+      personalFoods, wantPersonal){
     var eaten = (eatenNames || []).join(" ").toLowerCase();
-    var scored = PROTEIN_FOODS.filter(function(food){
-      return !(excludedKeys && excludedKeys[food.key]);
+    var generic = PROTEIN_FOODS.filter(function(food){
+      if (excludedKeys && excludedKeys[food.key]) return false;
+      /* A personal meal replaces its generic twin in the pool,
+         so the same food never shows twice in one cycle. */
+      return !(personalFoods || []).some(function(mine){
+        return (food.match && mine.name.toLowerCase().indexOf(food.match) >= 0)
+          || coachNameKey(food.name) === coachNameKey(mine.name);
+      });
     }).map(function(food){
       var pick = proteinPortion(food, gap, calLeft,
         proteinDayJitter(dayKey + ":" + food.key));
@@ -23079,16 +23189,42 @@
       if (food.niche) pick.score += food.niche; /* familiar foods first */
       return pick;
     });
+    var personal = (personalFoods || []).filter(function(food){
+      return !(excludedKeys && excludedKeys[food.key]);
+    }).map(function(food){
+      return personalProteinPick(food, gap, calLeft,
+        proteinDayJitter(dayKey + ":" + food.key));
+    }).sort(function(a, b){ return a.score - b.score; });
     var chosen = [], usedCats = {};
-    while (chosen.length < 3 && scored.length){
+    function takePersonal(){
+      if (!personal.length) return false;
+      var pick = personal.shift();
+      chosen.push(pick);
+      /* Never show the generic twin of a personal meal beside it. */
+      var mineName = pick.food.name.toLowerCase();
+      generic = generic.filter(function(g){
+        return !(g.food.match && mineName.indexOf(g.food.match) >= 0)
+          && coachNameKey(g.food.name) !== coachNameKey(pick.food.name);
+      });
+      return true;
+    }
+    function takeGeneric(){
+      if (!generic.length) return false;
       var bestIdx = -1, bestScore = Infinity;
-      scored.forEach(function(pick, i){
+      generic.forEach(function(pick, i){
         var score = pick.score + (usedCats[pick.food.cat] ? 9 : 0);
         if (score < bestScore){ bestScore = score; bestIdx = i; }
       });
-      var next = scored.splice(bestIdx, 1)[0];
+      var next = generic.splice(bestIdx, 1)[0];
       chosen.push(next);
       usedCats[next.food.cat] = true;
+      return true;
+    }
+    if (wantPersonal) takePersonal();
+    while (chosen.length < 3){
+      if (takeGeneric()) continue;
+      if (takePersonal()) continue;
+      break;
     }
     return chosen;
   }
@@ -23098,22 +23234,25 @@
      one). lastArgs lets the button re-render just this card, so
      tapping it never adds a meal or rebuilds the whole page. */
   var proteinCoachCycle = { context:"", seenKeys:{}, avoidKeys:{},
-    shownKeys:[], lastArgs:null };
-  function proteinCoachContext(gap, calLeft, eatenNames){
+    shownKeys:[], lastArgs:null, setCount:0, poolSize:PROTEIN_FOODS.length };
+  function proteinCoachContext(gap, calLeft, eatenNames, personalFoods){
     return todayKey() + "|" + gap + "|" + Math.round(calLeft) + "|" +
-      (eatenNames || []).slice().sort().join("|").toLowerCase();
+      (eatenNames || []).slice().sort().join("|").toLowerCase() + "|" +
+      (personalFoods || []).map(function(f){ return f.key; }).join("|");
   }
   function advanceProteinCoach(){
     var cycle = proteinCoachCycle;
     if (!cycle.lastArgs || !cycle.shownKeys.length) return;
     cycle.shownKeys.forEach(function(key){ cycle.seenKeys[key] = true; });
-    if (Object.keys(cycle.seenKeys).length >= PROTEIN_FOODS.length){
+    if (Object.keys(cycle.seenKeys).length >= cycle.poolSize){
       /* Whole pool shown: start again, but not with the same 3. */
       cycle.avoidKeys = {};
       cycle.shownKeys.forEach(function(key){ cycle.avoidKeys[key] = true; });
       cycle.seenKeys = {};
+      cycle.setCount = 0;
     } else {
       cycle.avoidKeys = {};
+      cycle.setCount++;
     }
     var a = cycle.lastArgs;
     renderProteinCoach(a.isPast, a.list, a.t, a.calLeft);
@@ -23133,17 +23272,26 @@
       kcal: pick.kcal, protein: pick.protein, carbs: pick.carbs,
       fat: pick.fat, fiber: pick.fiber, sugar: pick.sugar,
       sodium: pick.sodium,
-      count: null, ingredients: [],
+      count: null,
+      ingredients: Array.isArray(pick.ingredients) ? pick.ingredients.slice() : [],
       recognitionItems: [], recognitionConfidence: null,
       removedIngredients: [], addedIngredients: [],
       portion: null, source: "coach", photo: null, updatedAt: now.getTime()
     };
     state.meals.push(meal);
+    var usualRef = pick.food && pick.food.usualRef;
+    if (usualRef){
+      usualRef.uses = (usualRef.uses || 0) + 1;
+      usualRef.lastUsed = meal.date;
+    }
+    var acctId = currentAccount ? currentAccount.id : null;
     save();
     renderToday();
     toast("Added " + meal.name, "Undo", function(){
+      if (!currentAccount || currentAccount.id !== acctId) return;
       recordDeletedMeal(meal.id);
       state.meals = state.meals.filter(function(x){ return x.id !== meal.id; });
+      if (usualRef && usualRef.uses > 0) usualRef.uses--;
       save();
       renderToday();
     });
@@ -23159,13 +23307,21 @@
     var proCard = show && hasPro();
     var teaserCard = show && !hasPro() && gap >= 15;
     var eatenNames = list.map(function(m){ return m.name; });
-    var cycleContext = proteinCoachContext(gap, calLeft, eatenNames);
+    var personalFoods = personalProteinFoods(eatenNames);
+    var cycleContext = proteinCoachContext(gap, calLeft, eatenNames, personalFoods);
     if (proteinCoachCycle.context !== cycleContext){
       proteinCoachCycle.context = cycleContext;
       proteinCoachCycle.seenKeys = {};
       proteinCoachCycle.avoidKeys = {};
       proteinCoachCycle.shownKeys = [];
+      proteinCoachCycle.setCount = 0;
     }
+    proteinCoachCycle.poolSize = PROTEIN_FOODS.filter(function(food){
+      return !personalFoods.some(function(mine){
+        return (food.match && mine.name.toLowerCase().indexOf(food.match) >= 0)
+          || coachNameKey(food.name) === coachNameKey(mine.name);
+      });
+    }).length + personalFoods.length;
     proteinCoachCycle.lastArgs =
       { isPast: isPast, list: list, t: t, calLeft: calLeft };
     card.classList.toggle("hidden", !proCard);
@@ -23198,19 +23354,25 @@
     Object.keys(proteinCoachCycle.avoidKeys).forEach(function(key){
       excludedKeys[key] = true;
     });
+    /* A personal pick joins every second set: the first set is
+       familiar generic foods, the first "Other ideas" tap brings
+       one of the user's own, and so on until theirs run out. */
+    var wantPersonal = personalFoods.length > 0
+      && proteinCoachCycle.setCount % 2 === 1;
     var picks = proteinSuggestions(gap, calLeft, todayKey(),
-      eatenNames, excludedKeys);
+      eatenNames, excludedKeys, personalFoods, wantPersonal);
     if (picks.length < 3){
-      /* Should not happen with a pool divisible by 3, but never
-         show a short list: restart the cycle, keeping the set
-         just shown out of the new first set. */
-      proteinCoachCycle.seenKeys = {};
-      proteinCoachCycle.avoidKeys = {};
+      /* End of the pool: the last 1-2 unseen foods still show,
+         filled from earlier in the cycle, never from the set
+         just shown. By then everything has been shown once. */
+      var fillExcluded = {};
       proteinCoachCycle.shownKeys.forEach(function(key){
-        proteinCoachCycle.avoidKeys[key] = true;
+        fillExcluded[key] = true;
       });
-      picks = proteinSuggestions(gap, calLeft, todayKey(),
-        eatenNames, proteinCoachCycle.avoidKeys);
+      picks.forEach(function(pick){ fillExcluded[pick.food.key] = true; });
+      var fillers = proteinSuggestions(gap, calLeft, todayKey(),
+        eatenNames, fillExcluded, personalFoods, false);
+      picks = picks.concat(fillers.slice(0, 3 - picks.length));
     }
     proteinCoachCycle.shownKeys = picks.map(function(pick){
       return pick.food.key;
@@ -23232,15 +23394,21 @@
       '<div class="pc-list"></div>' +
       '<div class="pc-other-row"><button type="button" class="pc-other" ' +
       'aria-label="Show other protein ideas">Other ideas</button></div>' +
-      '<p class="pc-note">Rough numbers for typical foods. Check the packet if you have one.</p>';
+      '<p class="pc-note">' + (picks.some(function(pick){ return pick.personal; })
+        ? '“You may like” is a meal you saved or ate before, with its own numbers. The rest are rough numbers for typical foods.'
+        : 'Rough numbers for typical foods. Check the packet if you have one.')
+      + '</p>';
     var listBox = card.querySelector(".pc-list");
     picks.forEach(function(pick){
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "pc-item";
+      btn.className = "pc-item" + (pick.personal ? " is-mine" : "");
       btn.setAttribute("aria-label", "Add " + pick.label + ", " + pick.protein +
-        "g protein, " + pick.kcal + " calories, to today");
-      btn.innerHTML = '<span class="pc-item-text"><span class="pc-item-name">' +
+        "g protein, " + pick.kcal + " calories, to today" +
+        (pick.personal ? ". You may like this one, you have had it before" : ""));
+      btn.innerHTML = '<span class="pc-item-text">' +
+        (pick.personal ? '<span class="pc-mine-pill">You may like</span>' : '') +
+        '<span class="pc-item-name">' +
         esc(pick.label) + '</span><span class="pc-item-sub">' + pick.protein +
         'g protein &middot; ' + fmt(pick.kcal) + ' cal</span></span>' +
         '<span class="pc-add">+ Add</span>';
