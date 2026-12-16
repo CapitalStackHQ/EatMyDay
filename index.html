@@ -620,20 +620,6 @@
   .danger-btn.armed{ background:var(--btn-bg); color:var(--btn-ink); }
 
   /* progress */
-  .status-card{ margin-top:18px; padding:20px 18px; border-radius:var(--radius); border:1.5px solid var(--line); }
-  .status-card.good{ background:var(--good-bg); border-color:var(--good); }
-  .status-card.bad{ background:var(--bad-bg); border-color:var(--bad); }
-  .status-card.close{ background:var(--accent-bg); border-color:var(--accent); }
-  .status-card.warn{ background:var(--warn-bg); border-color:var(--warn); }
-  .status-card.toolittle{ background:var(--bad-bg); border-color:var(--bad); }
-  .status-head{ font-size:24px; font-weight:800; line-height:1.2; }
-  .status-card.good .status-head{ color:var(--good); }
-  .status-card.bad .status-head{ color:var(--bad); }
-  .status-card.close .status-head{ color:var(--warn); }
-  .status-card.warn .status-head{ color:var(--warn); }
-  .status-card.toolittle .status-head{ color:var(--bad); }
-  .status-diff{ font-size:clamp(36px,11vw,48px); font-weight:800; line-height:1.1; margin-top:6px; letter-spacing:-.02em; }
-  .status-detail{ font-size:17px; color:var(--ink-soft); margin-top:6px; }
   .chart-card{ margin-top:16px; padding:16px 14px 14px; }
   .chart-goal-line{ font-size:14px; font-weight:700; color:var(--ink-soft); text-align:center; text-wrap:balance; }
   /* The goal line lives on the plot area only (day labels sit in their
@@ -950,7 +936,7 @@
   .macro-box.fat{background:#F3EFFF}.macro-box.fat .mb-name,.macro-box.fat .mb-val{color:#7C5CFC}
   .macro-box .mb-val{white-space:nowrap;overflow-wrap:normal;font-size:clamp(19px,6vw,24px)}
   /* large numbers never break mid-number */
-  .ring-center .left-num,.remaining-center .eaten-num,.history-day-cal .hd-num,.status-diff,.goal-big .g-num,.setup-result .big-number{white-space:nowrap;overflow-wrap:normal}
+  .ring-center .left-num,.remaining-center .eaten-num,.history-day-cal .hd-num,.goal-big .g-num,.setup-result .big-number{white-space:nowrap;overflow-wrap:normal}
   /* Pro pricing: prices stay on one line, cards equal height */
   .pricing-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch}
   .price-card{display:flex;flex-direction:column;min-width:0;height:100%;padding:16px 12px;border:2px solid #E7E7E7;background:#FFFFFF}
@@ -980,12 +966,6 @@
   .plan-details li{color:#111111;border-bottom-color:#E7E7E7}
   .plan-details li span:first-child{color:#6B6B6B}
   #setupScreen .error-text{color:#B91C1C}
-  .status-card{background:#FFFFFF}
-  .status-card.good{background:var(--good-bg)}
-  .status-card.bad{background:var(--bad-bg)}
-  .status-card.close{background:var(--accent-bg)}
-  .status-card.warn{background:var(--warn-bg)}
-  .status-card.toolittle{background:var(--bad-bg)}
   /* wide, big buttons: moderately rounded, not pill-shaped and not sharp */
   .big-btn,.ghost-btn,.continue-btn,.danger-btn,.today-action,.add-choice,.price-card,.photo-drop{border-radius:16px}
 
@@ -1405,12 +1385,6 @@
   .weekly-label{color:#FBBF24}
   .cal-week-row .cw-fill{background:#F5A300}
   .chart-bar.today-bar{outline-color:#111111}
-  .status-card{background:#FFFFFF}
-  .status-card.good{background:var(--good-bg);border-color:var(--good)}
-  .status-card.bad{background:var(--bad-bg);border-color:var(--bad)}
-  .status-card.close{background:var(--accent-bg);border-color:var(--accent)}
-  .status-card.warn{background:var(--warn-bg);border-color:var(--warn)}
-  .status-card.toolittle{background:var(--bad-bg);border-color:var(--bad)}
   .activity-choice{background:#FFFFFF;border-color:#E7E7E7}
   .activity-choice[aria-pressed="true"]{border-color:#111111;background:#FFF7E6}
   .activity-choice .check{color:#B45309}
@@ -1728,7 +1702,7 @@
     /* Progress: log weight and weekly average side by side */
     #page-progress.active{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:start}
     #page-progress .page-title,#page-progress .page-sub,
-    .prog-status,.prog-cal-head,.prog-chart,.prog-summary,
+    .prog-cal-head,.prog-chart,.prog-summary,
     .prog-weight-head,.prog-weight,.prog-predict,.prog-legend-head,.prog-legend{grid-column:1/-1}
     .prog-log{grid-column:1}
     .prog-weekly{grid-column:2;margin-top:18px}
@@ -1817,17 +1791,13 @@
     #usualsSection{grid-column:2;grid-row:8}
     #page-today .meals-head{grid-column:2;grid-row:9;margin:22px 0 12px}
     #todayMeals{grid-column:2;grid-row:10}
-    #todayMealsNote{grid-column:2;grid-row:11}
     #page-today.no-usuals .meals-head{grid-row:8}
     #page-today.no-usuals #todayMeals{grid-row:9}
-    #page-today.no-usuals #todayMealsNote{grid-row:10}
     #page-today.no-coach #usualsSection{grid-row:7}
     #page-today.no-coach .meals-head{grid-row:8}
     #page-today.no-coach #todayMeals{grid-row:9}
-    #page-today.no-coach #todayMealsNote{grid-row:10}
     #page-today.no-coach.no-usuals .meals-head{grid-row:7}
     #page-today.no-coach.no-usuals #todayMeals{grid-row:8}
-    #page-today.no-coach.no-usuals #todayMealsNote{grid-row:9}
     #pastDayBar{grid-column:1;grid-row:11}
     .remaining-ring{width:190px;height:190px;flex-basis:190px}
     .today-action{min-height:128px}
@@ -2335,24 +2305,8 @@
     html[data-theme="dark"] .header-account:hover{background:var(--surface-3)}
   }
 
-  /* stragglers the first dark pass missed. The Progress status card
-     ("So far today" / "Nothing logged yet") kept its hardcoded white
-     background, so the light dark-mode text vanished on it; the
-     past-day banner text stayed black on its dark tint. */
-  html[data-theme="dark"] .status-card{background:var(--surface);color:var(--ink);border-color:var(--line)}
-  html[data-theme="dark"] .status-card.good{background:var(--good-bg);border-color:var(--good)}
-  html[data-theme="dark"] .status-card.bad{background:var(--bad-bg);border-color:var(--bad)}
-  html[data-theme="dark"] .status-card.close{background:var(--accent-bg);border-color:var(--accent)}
-  html[data-theme="dark"] .status-card.warn{background:var(--warn-bg);border-color:var(--warn)}
-  html[data-theme="dark"] .status-card.toolittle{background:var(--bad-bg);border-color:var(--bad)}
-  html[data-theme="dark"] .status-head,
-  html[data-theme="dark"] .status-diff{color:var(--ink)}
-  html[data-theme="dark"] .status-card.good .status-head{color:var(--good)}
-  html[data-theme="dark"] .status-card.bad .status-head{color:var(--bad)}
-  html[data-theme="dark"] .status-card.close .status-head{color:var(--warn)}
-  html[data-theme="dark"] .status-card.warn .status-head{color:var(--warn)}
-  html[data-theme="dark"] .status-card.toolittle .status-head{color:var(--bad)}
-  html[data-theme="dark"] .status-detail{color:var(--ink-soft)}
+  /* stragglers the first dark pass missed: the past-day banner
+     text stayed black on its dark tint. */
   html[data-theme="dark"] .past-day-bar p{color:var(--ink)}
   html[data-theme="dark"] .protein-teaser .pt-text span{color:var(--ink-soft)}
   html[data-theme="dark"] .week-day .wd-name{color:var(--ink-faint)}
@@ -2364,6 +2318,58 @@
   html[data-theme="dark"] .macro-box.carbs{background:var(--accent-bg)}
   html[data-theme="dark"] .nutri-box.fat,
   html[data-theme="dark"] .macro-box.fat{background:var(--fat-bg)}
+
+  /* ===== Goal direction cards (setup + Profile): icon, label, sublabel.
+     Selected inverts like the other choices: black card in light mode,
+     white card in dark mode, with a check circle top-right. ===== */
+  .goal-direction{
+    position:relative; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:5px; min-width:0; min-height:128px;
+    padding:20px 4px 16px; border-radius:18px; text-align:center;
+    overflow-wrap:normal; word-break:normal; hyphens:none;
+  }
+  #setupScreen .goal-direction{min-height:140px;padding:22px 4px 18px}
+  .goal-direction .goal-icon{
+    width:30px; height:30px; fill:none; stroke:currentColor;
+    stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;
+  }
+  .goal-direction .goal-label{
+    display:block; max-width:100%; white-space:nowrap; line-height:1.2;
+    font-size:clamp(10px,3.3vw,16px); font-weight:800; letter-spacing:-.02em;
+  }
+  #setupScreen .goal-direction .goal-label{font-size:clamp(10px,3.3vw,17px)}
+  .goal-direction .goal-sub{
+    display:block; white-space:nowrap; line-height:1.25;
+    font-size:13px; font-weight:600; color:#8A8A8A;
+  }
+  .goal-direction .goal-check{
+    position:absolute; top:10px; right:10px; width:24px; height:24px;
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    background:#FFFFFF; color:#111111; opacity:0; transform:scale(.7);
+    transition:opacity .15s ease, transform .15s ease;
+  }
+  .goal-direction .goal-check svg{
+    width:14px; height:14px; fill:none; stroke:currentColor;
+    stroke-width:3; stroke-linecap:round; stroke-linejoin:round;
+  }
+  .goal-direction[aria-pressed="true"] .goal-check{opacity:1;transform:scale(1)}
+  .goal-direction[aria-pressed="true"] .goal-sub{color:#B8B8B8}
+  html[data-theme="dark"] .goal-direction .goal-sub{color:#9A9AA0}
+  html[data-theme="dark"] .goal-direction[aria-pressed="true"] .goal-sub{color:#666666}
+  html[data-theme="dark"] .goal-direction .goal-check{background:#111111;color:#FFFFFF}
+  @media (min-width:700px){
+    .goal-direction{min-height:148px}
+    .goal-direction .goal-icon{width:34px;height:34px}
+    .goal-direction .goal-label{font-size:18px}
+    #setupScreen .goal-direction .goal-label{font-size:19px}
+    .goal-direction .goal-sub{font-size:14px}
+  }
+  @media (prefers-reduced-motion: reduce){ .goal-direction .goal-check{transition:none} }
+
+  /* Delete account now sits above Dark mode, outside .account-actions:
+     same 12px rhythm and red outline it had inside the stack. */
+  .account-delete{margin-top:12px;color:#B42318;border-color:#F3C6C2}
+  html[data-theme="dark"] .account-delete{color:#FF8A80;border-color:#5C2B28;background:var(--surface)}
 </style>
 </head>
 <body>
@@ -2754,10 +2760,10 @@
         <div class="setup-step" data-step="6">
           <span class="setup-question" id="goalLabel">What is your weight goal?</span>
           <p class="setup-help">Nearly done. You can change it later.</p>
-          <div class="setup-choices" role="group" aria-labelledby="goalLabel">
-            <button type="button" class="choice" data-goal="lose" aria-pressed="false">Lose weight<span class="choice-desc">Eat less than you burn</span></button>
-            <button type="button" class="choice" data-goal="keep" aria-pressed="false">Stay the same weight<span class="choice-desc">Stay about the same weight</span></button>
-            <button type="button" class="choice" data-goal="gain" aria-pressed="false">Gain weight<span class="choice-desc">Eat more. Build muscle</span></button>
+          <div class="goal-row" role="group" aria-labelledby="goalLabel">
+            <button type="button" class="choice goal-direction" data-goal="lose" aria-pressed="false"><span class="goal-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><svg class="goal-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15"></path><path d="M5.5 13.5L12 20l6.5-6.5"></path></svg><span class="goal-label">Lose weight</span><span class="goal-sub">Cut</span></button>
+            <button type="button" class="choice goal-direction" data-goal="keep" aria-pressed="false"><span class="goal-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><svg class="goal-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg><span class="goal-label">Maintain weight</span><span class="goal-sub">Stay steady</span></button>
+            <button type="button" class="choice goal-direction" data-goal="gain" aria-pressed="false"><span class="goal-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><svg class="goal-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5"></path><path d="M5.5 10.5L12 4l6.5 6.5"></path></svg><span class="goal-label">Gain weight</span><span class="goal-sub">Build</span></button>
           </div>
         </div>
 
@@ -2938,7 +2944,6 @@
 
       <div class="meals-head"><h2 id="mealsTitle">Today's food</h2><span class="meals-count" id="mealsCount">0 today</span></div>
       <div id="todayMeals"></div>
-      <p class="small-note" id="todayMealsNote" style="margin-top:14px; text-align:center;">Tap a meal to fix its numbers. Tap the star to save it as a usual. Tap × to delete it.<br />Tomorrow starts at 0 again.</p>
     </section>
 
     <!-- ===== ADD MEAL ===== -->
@@ -3225,8 +3230,6 @@
         <p class="weekly-sub" id="weeklyAvgNote">Your average for the last 7 days</p>
       </div>
 
-      <div class="status-card neutral prog-status" id="progressToday"></div>
-
       <h2 class="section-head prog-cal-head">Calories · last 7 days</h2>
       <div class="card chart-card prog-chart">
         <p class="chart-goal-line" id="chartGoalLine"></p>
@@ -3252,7 +3255,6 @@
       <h2 class="section-head prog-legend-head">What the colours mean</h2>
       <div class="card prog-legend">
         <ul class="legend" id="progressLegend"></ul>
-        <p class="small-note" id="progressHow" style="margin-top:14px;"></p>
       </div>
     </section>
 
@@ -3328,13 +3330,13 @@
 
       <h2 class="section-head">Goal</h2>
       <div class="goal-row" role="group" aria-label="Goal">
-        <button type="button" class="goal-choice" data-profile-goal="lose" aria-pressed="false">Lose<br />weight</button>
-        <button type="button" class="goal-choice" data-profile-goal="keep" aria-pressed="false">Stay the same</button>
-        <button type="button" class="goal-choice" data-profile-goal="gain" aria-pressed="false">Gain<br />weight</button>
+        <button type="button" class="goal-choice goal-direction" data-profile-goal="lose" aria-pressed="false"><span class="goal-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><svg class="goal-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15"></path><path d="M5.5 13.5L12 20l6.5-6.5"></path></svg><span class="goal-label">Lose weight</span><span class="goal-sub">Cut</span></button>
+        <button type="button" class="goal-choice goal-direction" data-profile-goal="keep" aria-pressed="false"><span class="goal-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><svg class="goal-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg><span class="goal-label">Maintain weight</span><span class="goal-sub">Stay steady</span></button>
+        <button type="button" class="goal-choice goal-direction" data-profile-goal="gain" aria-pressed="false"><span class="goal-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><svg class="goal-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5"></path><path d="M5.5 10.5L12 4l6.5 6.5"></path></svg><span class="goal-label">Gain weight</span><span class="goal-sub">Build</span></button>
       </div>
       <p class="small-note" id="goalNote" style="margin-top:10px;"></p>
       <select id="editGoal" class="hidden" aria-hidden="true" tabindex="-1">
-        <option value="lose">Lose weight</option><option value="keep">Stay the same weight</option><option value="gain">Gain weight</option>
+        <option value="lose">Lose weight</option><option value="keep">Maintain weight</option><option value="gain">Gain weight</option>
       </select>
 
       <div class="card target-card">
@@ -3451,33 +3453,33 @@
       <div class="account-actions">
         <button type="button" class="big-btn" id="editProfileBtn">Edit profile</button>
         <button type="button" class="ghost-btn" id="logoutBtn">Log out</button>
-        <button type="button" class="danger-btn" id="deleteAccountBtn">Delete account</button>
-        <div class="delete-confirm hidden" id="deleteConfirmWrap">
-          <p style="font-weight:800;font-size:20px;">Delete your account?</p>
-          <p class="small-note" style="margin:8px 0 16px;">This deletes your account, your meals and your weight. You can't undo it.</p>
-          <div class="form-block" id="deletePasswordWrap">
-            <label class="field-label" for="deletePassword">Type your password to prove it is you</label>
-            <div class="pw-row">
-              <input class="text-input" id="deletePassword" type="password" autocomplete="current-password" maxlength="128" placeholder="Enter your password" />
-              <button type="button" class="pw-toggle" data-pw-toggle="deletePassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button>
-            </div>
-          </div>
-          <p class="small-note hidden" id="deleteGoogleNote" style="margin:0 0 16px;">You sign in with Google, so there is no password to type.</p>
-          <div class="form-block hidden" id="deleteTypeWrap">
-            <label class="field-label" for="deleteTypeConfirm">Type DELETE to confirm</label>
-            <input class="text-input" id="deleteTypeConfirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DELETE" maxlength="20" />
-          </div>
-          <p class="forgot-row" id="deleteForgotRow"><button type="button" class="forgot-link" id="forgotPasswordDeleteBtn">Forgot your password?</button></p>
-          <p class="auth-info hidden" id="deleteForgotInfo" role="status"></p>
-          <p class="error-text hidden" id="deleteError" role="alert"></p>
-          <div class="btn-stack" style="margin-top:0;">
-            <button type="button" class="danger-btn armed" id="confirmDeleteBtn" disabled>Delete account</button>
-            <button type="button" class="ghost-btn" id="cancelDeleteBtn">Cancel</button>
-          </div>
-        </div>
       </div>
       <a class="ghost-btn support-btn" href="mailto:eatmyday.support@gmail.com?subject=EatMyDay%20support&amp;body=What%20happened%3F%0A%0A">Help / Contact Support</a>
       <button type="button" class="ghost-btn bug-btn" data-bug-report="account">Report a bug</button>
+      <button type="button" class="danger-btn account-delete" id="deleteAccountBtn">Delete account</button>
+      <div class="delete-confirm hidden" id="deleteConfirmWrap">
+        <p style="font-weight:800;font-size:20px;">Delete your account?</p>
+        <p class="small-note" style="margin:8px 0 16px;">This deletes your account, your meals and your weight. You can't undo it.</p>
+        <div class="form-block" id="deletePasswordWrap">
+          <label class="field-label" for="deletePassword">Type your password to prove it is you</label>
+          <div class="pw-row">
+            <input class="text-input" id="deletePassword" type="password" autocomplete="current-password" maxlength="128" placeholder="Enter your password" />
+            <button type="button" class="pw-toggle" data-pw-toggle="deletePassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button>
+          </div>
+        </div>
+        <p class="small-note hidden" id="deleteGoogleNote" style="margin:0 0 16px;">You sign in with Google, so there is no password to type.</p>
+        <div class="form-block hidden" id="deleteTypeWrap">
+          <label class="field-label" for="deleteTypeConfirm">Type DELETE to confirm</label>
+          <input class="text-input" id="deleteTypeConfirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DELETE" maxlength="20" />
+        </div>
+        <p class="forgot-row" id="deleteForgotRow"><button type="button" class="forgot-link" id="forgotPasswordDeleteBtn">Forgot your password?</button></p>
+        <p class="auth-info hidden" id="deleteForgotInfo" role="status"></p>
+        <p class="error-text hidden" id="deleteError" role="alert"></p>
+        <div class="btn-stack" style="margin-top:0;">
+          <button type="button" class="danger-btn armed" id="confirmDeleteBtn" disabled>Delete account</button>
+          <button type="button" class="ghost-btn" id="cancelDeleteBtn">Cancel</button>
+        </div>
+      </div>
       <div class="theme-row">
         <div class="theme-row-text">
           <p class="theme-row-title" id="darkModeLabel">Dark mode</p>
@@ -16489,7 +16491,7 @@
       : "Look back at meals from past days. Download them as a file if you want. Pro also opens Progress, the full weekly report and the protein coach.";
     /* Do not leave the person's progress/history sitting in the page
        behind the paywall; Pro renders it all again when unlocked. */
-    ["progressToday", "progressChart", "calWeekList", "weekSummary", "weightChart",
+    ["progressChart", "calWeekList", "weekSummary", "weightChart",
      "weightList", "paceCard", "progressLegend", "historyWeekList", "historyList"].forEach(function(id){
       var el = $(id); if (el) el.innerHTML = "";
     });
@@ -16497,7 +16499,6 @@
     $("weeklyAvgNote").textContent = "";
     $("chartGoalLine").textContent = "";
     $("weightNote").textContent = "";
-    $("progressHow").textContent = "";
     $("exportWrap").classList.add("hidden");
     renderUpgradeButtons();
   }
@@ -18610,7 +18611,7 @@
       ? Math.floor(height / 30.48) + " ft " + Math.round((height / 2.54) % 12) + " in"
       : Math.round(height) + " cm";
     var weightText = isImperial() ? Math.round(weight * 2.20462) + " lbs" : Math.round(weight) + " kg";
-    var goalText = setupSel.goal === "lose" ? "Lose weight" : (setupSel.goal === "gain" ? "Gain weight" : "Stay the same weight");
+    var goalText = setupSel.goal === "lose" ? "Lose weight" : (setupSel.goal === "gain" ? "Gain weight" : "Maintain weight");
     $("resultSummary").textContent = "Age " + Math.round(age) + " · " + heightText + " · " + weightText + " · " + goalText;
     $("resultCalories").textContent = fmt(plan.target);
     $("resultDetails").innerHTML =
@@ -18927,7 +18928,6 @@
     renderWeeklyReport(isPast);
     renderUsuals(isPast);
     $("pastDayBar").classList.toggle("hidden", !isPast);
-    $("todayMealsNote").classList.toggle("hidden", isPast);
     var strip = $("weekStrip");
     if (strip){
       strip.innerHTML = "";
@@ -23661,7 +23661,7 @@
              orange/red stripes "too little" (never shown as a good thing)
        keep: close to the goal = green, far either way = red
      Eating under the healthy floor is a warning for every goal.
-     Today is not finished, so it stays grey/"so far" until the result is
+     Today is not finished, so it stays grey until the result is
      already decided (goal reached for gain, already over for lose). */
   function healthyFloor(){
     var min = (state.profile && state.profile.gender === "male") ? 1500 : 1200;
@@ -23684,93 +23684,53 @@
     var floor = healthyFloor();
     var diff = eaten - target;
     var diffText = diff > 0 ? "+" + fmt(diff) : (diff < 0 ? "\u2212" + fmt(-diff) : "0");
-    var s = { kind:"none", diff:diff, diffText:diffText, word:"", head:"", detail:"" };
+    var s = { kind:"none", diff:diff, diffText:diffText, word:"" };
     if (!hasMeals){
       s.word = isToday ? "Nothing logged yet" : "No meals logged";
-      s.head = isToday ? "Nothing logged yet today" : "No meals logged";
-      s.detail = isToday
-        ? "Add a meal on Today. Your bar shows up here after that."
-        : "That does not mean you ate nothing. It means nothing was saved that day.";
       return s;
     }
     if (isToday){
       if (goal === "gain" && diff >= 0){
         s.kind = "good"; s.word = "Goal reached";
-        s.head = "You reached your goal today";
-        s.detail = "You have eaten " + fmt(eaten) + " of your " + fmt(target) + " calories" +
-          (diff > 0 ? ". That is " + fmt(diff) + " over. That helps if you want to gain weight." : ". Exactly your goal.");
       } else if (goal === "lose" && diff > 0){
         s.kind = missKind(diff, target); s.word = "Over your goal";
-        s.head = "Over your goal today";
-        s.detail = "You have eaten " + fmt(eaten) + " calories. That is " + fmt(diff) + " over your " + fmt(target) + " goal.";
       } else if (goal === "lose" && eaten >= floor){
         s.kind = "good"; s.word = "Looking good";
-        s.head = "Looking good today";
-        s.detail = "You have eaten " + fmt(eaten) + " of your " + fmt(target) + " calories, with " + fmt(-diff) +
-          " left. Close to your goal is right. Eating way under it is not better.";
       } else if (goal === "keep" && Math.abs(diff) <= 150){
         s.kind = "good"; s.word = "Looking good";
-        s.head = "Right on your goal";
-        s.detail = "You have eaten " + fmt(eaten) + " of your " + fmt(target) + " calories today.";
       } else if (goal === "keep" && diff > 150){
         s.kind = missKind(diff, target); s.word = "Over your goal";
-        s.head = "Over your goal today";
-        s.detail = "You have eaten " + fmt(eaten) + " calories, which is " + fmt(diff) + " over your " + fmt(target) + " goal.";
       } else {
-        s.kind = "neutral"; s.word = "So far today";
-        s.head = "So far today";
-        s.detail = "You have eaten " + fmt(eaten) + " of your " + fmt(target) + " calories, with " + fmt(target - eaten) +
-          " to go. The day is not over yet, so this bar is grey for now" +
-          (goal === "lose" ? ". Try to finish near your goal. Eating far too little is not healthy." : ".");
+        s.kind = "neutral"; s.word = "Today so far";
       }
       return s;
     }
     /* finished days */
     if (eaten < floor){
       s.kind = "toolittle"; s.word = "Too little food";
-      s.head = "Too little food";
-      s.detail = "You ate " + fmt(eaten) + " of " + fmt(target) + " calories. That is too little, even if you want to lose weight. Your body still needs food.";
       return s;
     }
     if (goal === "gain"){
       if (diff >= 0){
         s.kind = "good"; s.word = diff === 0 ? "On your goal" : "Over. Good for gaining";
-        s.head = diff === 0 ? "Exactly on your goal" : "Over your goal. Good for gaining";
-        s.detail = "You ate " + fmt(eaten) + " calories" + (diff > 0 ? ", " + fmt(diff) + " more than your " + fmt(target) + " goal." : ", exactly your goal.");
       } else {
         s.kind = missKind(diff, target); s.word = "Under your goal";
-        s.head = "Under your goal";
-        s.detail = "You ate " + fmt(eaten) + " of your " + fmt(target) + " calories. That is " + fmt(-diff) + " short. You need more to gain weight.";
       }
     } else if (goal === "lose"){
       if (diff > 0){
         s.kind = missKind(diff, target); s.word = "Over your goal";
-        s.head = "Over your goal";
-        s.detail = "You ate " + fmt(eaten) + " calories, " + fmt(diff) + " over your " + fmt(target) + " goal.";
       } else if (diff <= -400){
         s.kind = missKind(diff, target); s.word = "Quite low";
-        s.head = "Quite low";
-        s.detail = "You ate " + fmt(eaten) + " calories, " + fmt(-diff) + " under your " + fmt(target) +
-          " goal. You cut more than you needed to. Near your goal is healthier.";
       } else {
         s.kind = "good"; s.word = diff === 0 ? "On your goal" : "Good day";
-        s.head = diff === 0 ? "Exactly on your goal" : "Good day";
-        s.detail = "You ate " + fmt(eaten) + " calories" +
-          (diff < 0 ? ", " + fmt(-diff) + " under your " + fmt(target) + " goal. Under, but not too little. Good." : ". Exactly your goal.");
       }
     } else { /* keep */
       if (Math.abs(diff) <= 150){
         s.kind = "good"; s.word = "On your goal";
-        s.head = "Right on your goal";
-        s.detail = "You ate " + fmt(eaten) + " of your " + fmt(target) + " calories.";
       } else if (diff > 150){
         s.kind = missKind(diff, target); s.word = "Over your goal";
-        s.head = "Over your goal";
-        s.detail = "You ate " + fmt(eaten) + " calories, " + fmt(diff) + " over your " + fmt(target) + " goal.";
       } else {
         s.kind = missKind(diff, target); s.word = "Under your goal";
-        s.head = "Under your goal";
-        s.detail = "You ate " + fmt(eaten) + " of your " + fmt(target) + " calories. That is " + fmt(-diff) + " short.";
       }
     }
     return s;
@@ -23808,21 +23768,12 @@
 
   function renderProgress(){
     var goal = (state.profile && state.profile.goal) || "keep";
-    var goalWord = goal === "gain" ? "gain weight" : (goal === "lose" ? "lose weight" : "keep the same weight");
+    var goalWord = goal === "gain" ? "gain weight" : (goal === "lose" ? "lose weight" : "maintain your weight");
     $("progressSub").textContent = "Your goal is to " + goalWord + ". Your daily target is " + fmt(state.target) + " calories.";
     $("chartGoalLine").textContent = "Middle line is your goal \u00B7 " + fmt(state.target) + " cal a day";
 
     /* last 7 days, oldest first, today last */
     var days = last7Days();
-
-    /* today card */
-    var today = days[6];
-    var card = $("progressToday");
-    card.className = "status-card " + today.status.kind;
-    card.innerHTML =
-      '<p class="status-head">' + esc(today.status.head) + "</p>" +
-      (today.hasMeals ? '<div class="status-diff">' + esc(today.status.diffText) + ' <span style="font-size:20px;">calories</span></div>' : "") +
-      '<p class="status-detail">' + esc(today.status.detail) + "</p>";
 
     /* graph. The scale is capped: past 1,200 calories over or under, the
        bar stops growing (the number still shows the real amount). One
@@ -23885,7 +23836,7 @@
         "<span>Average on days you logged meals: " + fmt(avg) + " calories (goal " + fmt(state.target) + ").</span>";
     }
 
-    /* legend + how it works, worded for this person's goal */
+    /* legend, worded for this person's goal */
     var floor = healthyFloor();
     var goodText = goal === "gain"
       ? "Green means good for gaining. You ate your goal or more."
@@ -23909,11 +23860,6 @@
       '<li><span class="swatch toolittle"></span><span><strong>Striped means too little food.</strong> Under about ' + fmt(floor) +
         " calories is too little. Even if you want to lose weight. It can leave you tired and unwell. Aim near your goal.</span></li>" +
       '<li><span class="swatch neutral"></span><span>Grey means today is not finished. Or nothing was logged that day.</span></li>';
-    $("progressHow").textContent = goal === "lose"
-      ? "Your target of " + fmt(state.target) + " calories already has the cut in it. You do not need to eat far under it. Near it, most days, is what works."
-      : goal === "gain"
-        ? "To gain weight, hit your " + fmt(state.target) + " calories most days. Green means you got there. Amber and red show how far under you were."
-        : "To stay the same weight, finish near your " + fmt(state.target) + " calories. A little over or under is fine.";
     renderCalWeek(days);
     renderWeightSection();
   }
@@ -24549,7 +24495,7 @@
 
   /* ---------------- profile ---------------- */
   var ACTIVITY_TEXT = { sedentary:"Not active", light:"Light", moderate:"Moderate", active:"Active", very:"Very active" };
-  var GOAL_TEXT = { lose:"Lose weight", keep:"Stay the same weight", gain:"Gain weight" };
+  var GOAL_TEXT = { lose:"Lose weight", keep:"Maintain weight", gain:"Gain weight" };
   function renderGoal(){
     $("goalNumber").textContent = fmt(state.target);
     $("manualTarget").value = state.target;
@@ -24586,7 +24532,7 @@
         ? (units === "imperial" ? Math.round(p.goalWeightKg * 2.20462) + " lb" : p.goalWeightKg + " kg")
         : "Not set"],
       ["Activity", ACTIVITY_TEXT[p.activity] || p.activity],
-      ["Weight goal", p.goal === "keep" ? "Stay the same" : (GOAL_TEXT[p.goal] || p.goal)]
+      ["Weight goal", GOAL_TEXT[p.goal] || p.goal]
     ];
     $("profileList").innerHTML = rows.map(function(r){
       return '<li><span class="p-key">' + esc(r[0]) + '</span><span class="p-val">' + esc(r[1]) + "</span></li>";
