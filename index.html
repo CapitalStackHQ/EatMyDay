@@ -2400,6 +2400,128 @@
      same 12px rhythm and red outline it had inside the stack. */
   .account-delete{margin-top:12px;color:#B42318;border-color:#F3C6C2}
   html[data-theme="dark"] .account-delete{color:#FF8A80;border-color:#5C2B28;background:var(--surface)}
+
+  /* ===== Profile tab: Richard's 2026-12-16 reference layout ===== */
+  #page-profile{max-width:760px;margin:0 auto}
+  #page-profile .page-title{font-size:40px;line-height:1.08}
+  #page-profile .page-sub{font-size:18px;margin-top:8px}
+  #page-profile .section-head{font-size:25px;line-height:1.2;margin:32px 0 14px;scroll-margin-top:96px}
+  #page-profile .card{border-radius:22px}
+  #page-profile .profile-target-card{
+    position:relative;margin-top:24px;padding:24px 22px 22px;overflow:hidden;
+    background:linear-gradient(135deg,var(--surface) 0%,var(--surface-2) 100%);
+  }
+  #page-profile .profile-target-edit{
+    position:absolute;top:18px;right:18px;width:48px;height:48px;min-width:48px;min-height:48px;
+    display:flex;align-items:center;justify-content:center;padding:0;border-radius:50%;
+    border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+  }
+  #page-profile .profile-target-edit svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  #page-profile .profile-target-edit:focus-visible{outline:3px solid rgba(245,163,0,.65);outline-offset:2px}
+  #page-profile .target-label{font-size:14px;letter-spacing:.13em;padding-right:56px}
+  #page-profile .target-num{font-size:clamp(54px,14vw,68px);line-height:1.04;margin-top:6px;white-space:nowrap;overflow-wrap:normal}
+  #page-profile .target-num small{font-size:24px}
+  #page-profile .target-meta{
+    display:inline-flex;align-items:center;min-height:36px;margin-top:10px;padding:6px 12px;
+    border-radius:999px;background:var(--surface-2);color:var(--ink-soft);
+    font-size:16px;font-weight:700;line-height:1.25;
+  }
+  #page-profile .target-meta:empty{display:none}
+  #page-profile .macro-boxes{gap:12px;margin-top:20px}
+  #page-profile .macro-box{border:1px solid transparent;border-radius:16px;padding:16px;text-align:left}
+  #page-profile .macro-box.protein{background:var(--protein-bg)}
+  #page-profile .macro-box.carbs{background:var(--carbs-bg)}
+  #page-profile .macro-box.fat{background:var(--fat-bg)}
+  #page-profile .macro-box .mb-name{font-size:15px;font-weight:800;line-height:1.25}
+  #page-profile .macro-box.protein .mb-name{color:var(--protein)}
+  #page-profile .macro-box.carbs .mb-name{color:var(--accent-dark)}
+  #page-profile .macro-box.fat .mb-name{color:var(--fat)}
+  #page-profile .macro-box .mb-val{margin-top:5px;color:var(--ink);font-size:27px;line-height:1.15;white-space:nowrap;overflow-wrap:normal}
+  #page-profile .macro-box .mb-val small{font-size:17px}
+  #page-profile .profile-units-card{margin-top:16px;padding:18px 20px}
+  #page-profile .units-row{gap:16px}
+  #page-profile .units-row .u-title{font-size:19px;line-height:1.25}
+  #page-profile .units-row .u-sub{display:block;margin-top:2px;font-size:15px}
+  #page-profile .units-toggle{flex:0 0 auto;background:var(--surface-2);border-radius:14px;padding:4px;gap:4px}
+  #page-profile .units-toggle button{min-height:48px;padding:10px 18px;border-radius:10px;font-size:16px}
+  #page-profile .units-toggle button[aria-pressed="true"]{background:var(--btn-bg);color:var(--btn-ink)}
+  #page-profile .calc-grid{grid-template-columns:1fr 1fr;gap:14px}
+  #page-profile .profile-field{
+    min-width:0;min-height:78px;padding:11px 16px 10px;border:1.5px solid var(--line);
+    border-radius:16px;background:var(--surface);color:var(--ink);
+  }
+  #page-profile .profile-field:focus-within{outline:3px solid rgba(245,163,0,.5);outline-offset:1px;border-color:var(--line-strong)}
+  #page-profile .calc-grid label{display:flex;align-items:center;gap:7px;min-height:22px;margin:0;color:var(--ink-soft);font-size:14.5px;font-weight:650;line-height:1.25;overflow-wrap:normal;word-break:normal}
+  #page-profile .calc-grid .text-input{
+    width:100%;min-width:0;min-height:38px;padding:3px 0 0;border:none;border-radius:0;
+    background:transparent;color:var(--ink);font-size:20px;font-weight:650;line-height:1.25;
+  }
+  #page-profile .calc-grid .text-input:focus{outline:none}
+  #page-profile .calc-grid select.text-input{padding-right:28px}
+  #page-profile .profile-unit-pair{display:flex;gap:12px}
+  #page-profile .profile-unit-pair .text-input{flex:1 1 0;font-size:18px}
+  #page-profile .profile-activity-card{padding:8px 18px}
+  #page-profile .activity-list{display:flex;flex-direction:column;gap:0}
+  #page-profile .activity-choice{
+    display:flex;align-items:center;gap:14px;width:100%;height:auto;min-height:66px;
+    padding:14px 8px;border:none;border-bottom:1px solid var(--line);border-radius:0;
+    background:transparent;color:var(--ink);text-align:left;overflow-wrap:normal;word-break:normal;
+  }
+  #page-profile .activity-choice:last-child{border-bottom:none}
+  #page-profile .activity-choice[aria-pressed="true"]{
+    border-color:transparent;border-radius:12px;background:var(--accent-bg);
+  }
+  #page-profile .activity-radio{
+    flex:0 0 27px;width:27px;height:27px;display:flex;align-items:center;justify-content:center;
+    border:2px solid var(--line-strong);border-radius:50%;color:#111111;
+    font-size:15px;font-weight:900;line-height:1;
+  }
+  #page-profile .activity-choice[aria-pressed="true"] .activity-radio{background:var(--accent);border-color:var(--accent)}
+  #page-profile .activity-copy{min-width:0;line-height:1.35;overflow-wrap:normal;word-break:normal}
+  #page-profile .activity-name{font-size:18px;font-weight:800}
+  #page-profile .activity-choice .choice-desc{display:inline;margin:0 0 0 7px;color:var(--ink-soft);font-size:16px;font-weight:500}
+  #page-profile .goal-row{gap:12px}
+  #page-profile .goal-direction{min-height:118px;border-radius:18px}
+  #page-profile .profile-save-btn{margin-top:18px;min-height:64px;border-radius:16px;font-size:20px}
+  #page-profile .profile-danger-head{margin-top:36px}
+  #page-profile .profile-delete-btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;
+    padding:14px 20px;border:1.5px solid #F3C6C2;border-radius:16px;
+    background:var(--surface);color:#D92D20;font-size:19px;font-weight:800;
+  }
+  #page-profile .profile-delete-btn svg{width:21px;height:21px;flex:0 0 21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  #page-profile .profile-delete-btn.armed{background:#D92D20;border-color:#D92D20;color:#FFFFFF}
+  #page-profile .profile-more-head{margin-top:40px}
+  html[data-theme="dark"] #page-profile .profile-target-card{background:linear-gradient(135deg,#242428 0%,var(--surface) 72%)}
+  html[data-theme="dark"] #page-profile .profile-field,
+  html[data-theme="dark"] #page-profile .profile-activity-card,
+  html[data-theme="dark"] #page-profile .profile-units-card{background:var(--surface);border-color:var(--line)}
+  html[data-theme="dark"] #page-profile .activity-choice{background:transparent;border-color:var(--line);color:var(--ink)}
+  html[data-theme="dark"] #page-profile .activity-choice[aria-pressed="true"]{background:var(--accent-bg);border-color:transparent}
+  html[data-theme="dark"] #page-profile .profile-delete-btn{background:var(--surface);border-color:#5C2B28;color:#FF6B61}
+  html[data-theme="dark"] #page-profile .profile-delete-btn.armed{background:#D92D20;border-color:#D92D20;color:#FFFFFF}
+  @media (max-width:420px){
+    #page-profile .page-title{font-size:36px}
+    #page-profile .profile-target-card{padding:22px 18px 20px}
+    #page-profile .target-num{font-size:clamp(50px,14vw,60px)}
+    #page-profile .macro-boxes{gap:9px}
+    #page-profile .macro-box{padding:14px 12px}
+    #page-profile .macro-box .mb-val{font-size:24px}
+    #page-profile .profile-units-card{padding:16px}
+    #page-profile .units-toggle button{padding:10px 13px;font-size:15px}
+    #page-profile .calc-grid{gap:11px}
+    #page-profile .profile-field{padding:10px 13px 9px}
+    #page-profile .profile-activity-card{padding:6px 12px}
+    #page-profile .activity-choice{gap:11px;padding:13px 6px}
+    #page-profile .activity-name{font-size:17px}
+    #page-profile .activity-choice .choice-desc{font-size:15px}
+  }
+  @media (min-width:700px){
+    #page-profile{max-width:760px}
+    #page-profile .calc-grid{grid-template-columns:1fr 1fr}
+    #page-profile .activity-list{display:flex;flex-direction:column}
+    #page-profile .profile-target-card{padding:28px 26px 24px}
+  }
 </style>
 </head>
 <body>
@@ -2779,10 +2901,10 @@
           <p class="setup-help">Pick the closest one. No need to be exact.</p>
           <div class="setup-choices" role="group" aria-labelledby="activityLabel">
             <button type="button" class="choice" data-activity="sedentary" aria-pressed="false">Not active<span class="choice-desc">Desk job. Hardly any exercise</span></button>
-            <button type="button" class="choice" data-activity="light" aria-pressed="false">Light<span class="choice-desc">Light exercise 1 to 3 days a week</span></button>
-            <button type="button" class="choice" data-activity="moderate" aria-pressed="false">Moderate<span class="choice-desc">Moderate exercise 3 to 5 days a week</span></button>
-            <button type="button" class="choice" data-activity="active" aria-pressed="false">Active<span class="choice-desc">Hard exercise 6 to 7 days a week</span></button>
-            <button type="button" class="choice" data-activity="very" aria-pressed="false">Very active<span class="choice-desc">Hard training, or a physical job</span></button>
+            <button type="button" class="choice" data-activity="light" aria-pressed="false">Light<span class="choice-desc">Light exercise 1–3 days a week</span></button>
+            <button type="button" class="choice" data-activity="moderate" aria-pressed="false">Moderate<span class="choice-desc">Moderate exercise 3–5 days a week</span></button>
+            <button type="button" class="choice" data-activity="active" aria-pressed="false">Active<span class="choice-desc">Hard exercise 6–7 days a week</span></button>
+            <button type="button" class="choice" data-activity="very" aria-pressed="false">Very active<span class="choice-desc">Physical job, training most days</span></button>
           </div>
         </div>
 
@@ -3321,9 +3443,23 @@
     <!-- ===== PROFILE ===== -->
     <section class="page" id="page-profile" aria-label="Profile">
       <h1 class="page-title">Profile</h1>
-      <p class="page-sub">Change your details here. The numbers update as you go. Tap Save at the bottom to keep them.</p>
+      <p class="page-sub">Your details update your daily target.</p>
 
-      <div class="card" style="margin-top:18px;">
+      <div class="card target-card profile-target-card">
+        <button type="button" class="profile-target-edit" id="profileTargetEditBtn" aria-label="Edit your details">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+        </button>
+        <p class="target-label">YOUR DAILY TARGET</p>
+        <div class="target-num"><span id="goalNumber">0</span> <small>cal</small></div>
+        <p class="target-meta" id="targetMeta"></p>
+        <div class="macro-boxes">
+          <div class="macro-box protein"><div class="mb-name">Protein</div><div class="mb-val" id="proteinBox">0<small>g</small></div></div>
+          <div class="macro-box carbs"><div class="mb-name">Carbs</div><div class="mb-val" id="carbsBox">0<small>g</small></div></div>
+          <div class="macro-box fat"><div class="mb-name">Fat</div><div class="mb-val" id="fatBox">0<small>g</small></div></div>
+        </div>
+      </div>
+
+      <div class="card profile-units-card">
         <div class="units-row">
           <span class="u-text"><span class="u-title" style="display:block;">Units</span><span class="u-sub" id="unitsSub">cm · kg</span></span>
           <span class="units-toggle" role="group" aria-label="Units">
@@ -3334,25 +3470,27 @@
         <select id="editUnits" class="hidden" aria-hidden="true" tabindex="-1"><option value="metric">Metric</option><option value="imperial">Imperial</option></select>
       </div>
 
-      <div class="calc-grid" style="margin-top:18px;">
-        <div><label for="editAge">Age</label><input class="text-input" id="editAge" type="number" inputmode="numeric" min="13" max="110" placeholder="Enter your age" /></div>
-        <div><label for="editSex">Sex</label><select class="text-input" id="editSex"><option value="male">Male</option><option value="female">Female</option></select></div>
-        <div id="editHeightMetric"><label for="editHeightCm">Height (cm)</label><input class="text-input" id="editHeightCm" type="number" inputmode="decimal" max="230" placeholder="Enter your height" /></div>
-        <div id="editWeightMetric"><label for="editWeightKg">Weight (kg)</label><input class="text-input" id="editWeightKg" type="number" inputmode="decimal" max="300" placeholder="Enter your weight" /></div>
-        <div id="editHeightImperial" class="hidden"><label>Height (ft / in)</label><div style="display:flex;gap:8px;"><input class="text-input" id="editFeet" type="number" inputmode="numeric" aria-label="Feet" placeholder="Enter feet" max="7" /><input class="text-input" id="editInches" type="number" inputmode="decimal" aria-label="Inches" placeholder="Enter inches" max="11" /></div></div>
-        <div id="editWeightImperial" class="hidden"><label for="editWeightLbs">Weight (lbs)</label><input class="text-input" id="editWeightLbs" type="number" inputmode="decimal" max="660" placeholder="Enter your weight" /></div>
-        <div id="editGoalWeightMetric" class="goal-field"><label class="goal-label" for="editGoalWeightKg">Goal weight (kg)<button type="button" class="info-dot" data-goal-info aria-label="About saving your goal weight" aria-expanded="false">i</button></label><input class="text-input" id="editGoalWeightKg" type="number" inputmode="decimal" min="25" max="300" placeholder="Enter your goal weight" /><div class="info-pop hidden" id="goalWeightInfo" role="status"><span>Tap &ldquo;Save profile &amp; update Today&rdquo; below, or your goal weight won&rsquo;t save.</span><button type="button" class="info-pop-close" id="goalWeightInfoClose" aria-label="Close">&times;</button></div></div>
-        <div id="editGoalWeightImperial" class="goal-field hidden"><label class="goal-label" for="editGoalWeightLbs">Goal weight (lbs)<button type="button" class="info-dot" data-goal-info aria-label="About saving your goal weight" aria-expanded="false">i</button></label><input class="text-input" id="editGoalWeightLbs" type="number" inputmode="decimal" min="55" max="660" placeholder="Enter your goal weight" /></div>
+      <h2 class="section-head" id="profileBodyHead">Your body</h2>
+      <div class="calc-grid">
+        <div class="profile-field"><label for="editAge">Age</label><input class="text-input" id="editAge" type="number" inputmode="numeric" min="13" max="110" placeholder="Enter your age" /></div>
+        <div class="profile-field"><label for="editSex">Sex</label><select class="text-input" id="editSex"><option value="male">Male</option><option value="female">Female</option></select></div>
+        <div id="editHeightMetric" class="profile-field"><label for="editHeightCm">Height (cm)</label><input class="text-input" id="editHeightCm" type="number" inputmode="decimal" max="230" placeholder="Enter your height" /></div>
+        <div id="editWeightMetric" class="profile-field"><label for="editWeightKg">Weight (kg)</label><input class="text-input" id="editWeightKg" type="number" inputmode="decimal" max="300" placeholder="Enter your weight" /></div>
+        <div id="editHeightImperial" class="profile-field hidden"><label>Height (ft / in)</label><div class="profile-unit-pair"><input class="text-input" id="editFeet" type="number" inputmode="numeric" aria-label="Feet" placeholder="Enter feet" max="7" /><input class="text-input" id="editInches" type="number" inputmode="decimal" aria-label="Inches" placeholder="Enter inches" max="11" /></div></div>
+        <div id="editWeightImperial" class="profile-field hidden"><label for="editWeightLbs">Weight (lb)</label><input class="text-input" id="editWeightLbs" type="number" inputmode="decimal" max="660" placeholder="Enter your weight" /></div>
+        <div id="editGoalWeightMetric" class="profile-field goal-field"><label class="goal-label" for="editGoalWeightKg">Goal weight (kg)<button type="button" class="info-dot" data-goal-info aria-label="About saving your goal weight" aria-expanded="false">i</button></label><input class="text-input" id="editGoalWeightKg" type="number" inputmode="decimal" min="25" max="300" placeholder="Enter your goal weight" /><div class="info-pop hidden" id="goalWeightInfo" role="status"><span>Tap &ldquo;Save profile&rdquo; below, or your goal weight won&rsquo;t save.</span><button type="button" class="info-pop-close" id="goalWeightInfoClose" aria-label="Close">&times;</button></div></div>
+        <div id="editGoalWeightImperial" class="profile-field goal-field hidden"><label class="goal-label" for="editGoalWeightLbs">Goal weight (lb)<button type="button" class="info-dot" data-goal-info aria-label="About saving your goal weight" aria-expanded="false">i</button></label><input class="text-input" id="editGoalWeightLbs" type="number" inputmode="decimal" min="55" max="660" placeholder="Enter your goal weight" /></div>
       </div>
-      <p class="field-help" style="margin-top:10px;">Optional. Pro uses it in Progress to show your pace and when you might get there. Leave it empty if you like.</p>
 
       <h2 class="section-head">Activity level</h2>
-      <div class="activity-list" role="group" aria-label="Activity level">
-        <button type="button" class="activity-choice" data-profile-activity="sedentary" aria-pressed="false">Not active<span class="choice-desc">Desk job. Hardly any exercise</span></button>
-        <button type="button" class="activity-choice" data-profile-activity="light" aria-pressed="false">Light<span class="choice-desc">Light exercise 1–3 days a week</span></button>
-        <button type="button" class="activity-choice" data-profile-activity="moderate" aria-pressed="false">Moderate<span class="choice-desc">Moderate exercise 3–5 days a week</span></button>
-        <button type="button" class="activity-choice" data-profile-activity="active" aria-pressed="false">Active<span class="choice-desc">Hard exercise 6–7 days a week</span></button>
-        <button type="button" class="activity-choice" data-profile-activity="very" aria-pressed="false">Very active<span class="choice-desc">Physical job, training most days</span></button>
+      <div class="card profile-activity-card">
+        <div class="activity-list" role="group" aria-label="Activity level">
+          <button type="button" class="activity-choice" data-profile-activity="sedentary" aria-pressed="false"><span class="activity-radio" aria-hidden="true"></span><span class="activity-copy"><span class="activity-name">Not active</span><span class="choice-desc">Desk job. Hardly any exercise</span></span></button>
+          <button type="button" class="activity-choice" data-profile-activity="light" aria-pressed="false"><span class="activity-radio" aria-hidden="true"></span><span class="activity-copy"><span class="activity-name">Light</span><span class="choice-desc">Light exercise 1–3 days a week</span></span></button>
+          <button type="button" class="activity-choice" data-profile-activity="moderate" aria-pressed="false"><span class="activity-radio" aria-hidden="true"></span><span class="activity-copy"><span class="activity-name">Moderate</span><span class="choice-desc">Moderate exercise 3–5 days a week</span></span></button>
+          <button type="button" class="activity-choice" data-profile-activity="active" aria-pressed="false"><span class="activity-radio" aria-hidden="true"></span><span class="activity-copy"><span class="activity-name">Active</span><span class="choice-desc">Hard exercise 6–7 days a week</span></span></button>
+          <button type="button" class="activity-choice" data-profile-activity="very" aria-pressed="false"><span class="activity-radio" aria-hidden="true"></span><span class="activity-copy"><span class="activity-name">Very active</span><span class="choice-desc">Physical job, training most days</span></span></button>
+        </div>
       </div>
       <select id="editActivity" class="hidden" aria-hidden="true" tabindex="-1">
         <option value="sedentary">Not active</option><option value="light">Light</option><option value="moderate">Moderate</option><option value="active">Active</option><option value="very">Very active</option>
@@ -3364,28 +3502,18 @@
         <button type="button" class="goal-choice goal-direction" data-profile-goal="keep" aria-pressed="false"><span class="goal-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><svg class="goal-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg><span class="goal-label">Maintain weight</span><span class="goal-sub">Stay steady</span></button>
         <button type="button" class="goal-choice goal-direction" data-profile-goal="gain" aria-pressed="false"><span class="goal-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><svg class="goal-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5"></path><path d="M5.5 10.5L12 4l6.5 6.5"></path></svg><span class="goal-label">Gain weight</span><span class="goal-sub">Build</span></button>
       </div>
-      <p class="small-note" id="goalNote" style="margin-top:10px;"></p>
       <select id="editGoal" class="hidden" aria-hidden="true" tabindex="-1">
         <option value="lose">Lose weight</option><option value="keep">Maintain weight</option><option value="gain">Gain weight</option>
       </select>
 
-      <div class="card target-card">
-        <p class="target-label">YOUR DAILY TARGET</p>
-        <div class="target-num"><span id="goalNumber">0</span> <small>cal</small></div>
-        <p class="target-meta" id="targetMeta"></p>
-        <div class="macro-boxes">
-          <div class="macro-box protein"><div class="mb-name">Protein</div><div class="mb-val" id="proteinBox">0<small>g</small></div></div>
-          <div class="macro-box carbs"><div class="mb-name">Carbs</div><div class="mb-val" id="carbsBox">0<small>g</small></div></div>
-          <div class="macro-box fat"><div class="mb-name">Fat</div><div class="mb-val" id="fatBox">0<small>g</small></div></div>
-        </div>
-        <div class="btn-stack">
-          <button type="button" class="big-btn" id="saveProfileBtn">Save profile &amp; update Today</button>
-        </div>
-      </div>
+      <button type="button" class="big-btn profile-save-btn" id="saveProfileBtn">Save profile</button>
 
-      <h2 class="section-head">Change the target yourself</h2>
+      <h2 class="section-head profile-danger-head">Danger Zone</h2>
+      <button type="button" class="danger-btn profile-delete-btn" id="wipeBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="M6 7l1 13h10l1-13"></path><path d="M10 11v5M14 11v5"></path></svg><span id="wipeBtnLabel">Delete everything</span></button>
+
+      <h2 class="section-head profile-more-head">More options</h2>
       <div class="card">
-        <label class="field-label" for="manualTarget">Daily calories</label>
+        <label class="field-label" for="manualTarget">Change the target yourself</label>
         <input class="text-input" id="manualTarget" type="number" inputmode="numeric" min="800" max="6000" placeholder="Enter your calorie target" />
         <div class="btn-stack" style="margin-top:14px;">
           <button type="button" class="big-btn" id="saveTargetBtn">Save new target</button>
@@ -3398,12 +3526,6 @@
         <div class="btn-stack">
           <button type="button" class="ghost-btn" id="changeAnswersBtn">Answer the questions again</button>
         </div>
-      </div>
-
-      <h2 class="section-head">Start over</h2>
-      <div class="card">
-        <p class="small-note" style="margin-bottom:14px;">This deletes your answers. It deletes every meal and weight too. Your account stays. You can set up again after.</p>
-        <button type="button" class="danger-btn" id="wipeBtn">Delete everything</button>
       </div>
     </section>
 
@@ -24887,12 +25009,14 @@
   /* ---------------- profile ---------------- */
   var ACTIVITY_TEXT = { sedentary:"Not active", light:"Light", moderate:"Moderate", active:"Active", very:"Very active" };
   var GOAL_TEXT = { lose:"Lose weight", keep:"Maintain weight", gain:"Gain weight" };
+  var GOAL_ARROWS = { lose:"\u2193", keep:"\u2014", gain:"\u2191" };
   function renderGoal(){
     $("goalNumber").textContent = fmt(state.target);
     $("manualTarget").value = state.target;
     var mt2 = macroTargets(state.target || 0);
     var goalName = state.profile ? (GOAL_TEXT[state.profile.goal] || "") : "";
-    $("targetMeta").textContent = goalName ? "Goal: " + goalName : "";
+    $("targetMeta").textContent = goalName
+      ? (GOAL_ARROWS[state.profile.goal] || "") + " Goal: " + goalName : "";
     $("proteinBox").innerHTML = mt2.protein + "<small>g</small>";
     $("carbsBox").innerHTML = mt2.carbs + "<small>g</small>";
     $("fatBox").innerHTML = mt2.fat + "<small>g</small>";
@@ -24939,19 +25063,22 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-profile-units]"), function(b){
       b.setAttribute("aria-pressed", b.getAttribute("data-profile-units") === $("editUnits").value ? "true" : "false");
     });
-    $("unitsSub").textContent = $("editUnits").value === "imperial" ? "ft · lbs" : "cm · kg";
+    $("unitsSub").textContent = $("editUnits").value === "imperial" ? "ft · lb" : "cm · kg";
     Array.prototype.forEach.call(document.querySelectorAll("[data-profile-activity]"), function(b){
       var on = b.getAttribute("data-profile-activity") === $("editActivity").value;
       b.setAttribute("aria-pressed", on ? "true" : "false");
-      var old = b.querySelector(".check"); if (old) old.remove();
-      if (on){ var c = document.createElement("span"); c.className = "check"; c.textContent = "\u2713"; b.insertBefore(c, b.firstChild); }
+      var radio = b.querySelector(".activity-radio");
+      if (radio) radio.textContent = on ? "\u2713" : "";
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-profile-goal]"), function(b){
       b.setAttribute("aria-pressed", b.getAttribute("data-profile-goal") === $("editGoal").value ? "true" : "false");
     });
-    $("goalNote").textContent = GOAL_NOTES[$("editGoal").value] || "";
   }
   function wireGoal(){
+    $("profileTargetEditBtn").addEventListener("click", function(){
+      $("profileBodyHead").scrollIntoView({ behavior:"smooth", block:"start" });
+      setTimeout(function(){ $("editAge").focus({ preventScroll:true }); }, 350);
+    });
     $("saveTargetBtn").addEventListener("click", function(){
       var v = parseFloat($("manualTarget").value);
       if (isNaN(v) || v < 800 || v > 6000){ toast("Pick a number between 800 and 6,000"); return; }
@@ -24968,9 +25095,9 @@
       var btn = $("wipeBtn");
       if (!wipeArmed){
         wipeArmed = true;
-        btn.textContent = "Tap again to delete everything";
+         $("wipeBtnLabel").textContent = "Tap again to delete everything";
         btn.classList.add("armed");
-        setTimeout(function(){ wipeArmed = false; btn.textContent = "Delete everything"; btn.classList.remove("armed"); }, 5000);
+        setTimeout(function(){ wipeArmed = false; $("wipeBtnLabel").textContent = "Delete everything"; btn.classList.remove("armed"); }, 5000);
         return;
       }
       /* The account itself stays — only its data is cleared. Whether
@@ -25001,7 +25128,7 @@
       state.deletedUsuals = wipedUsualIds.map(function(id){ return { id: id, at: state.resetAt }; });
       save();
       wipeArmed = false;
-      btn.textContent = "Delete everything";
+      $("wipeBtnLabel").textContent = "Delete everything";
       btn.classList.remove("armed");
       setupSel = { gender: null, units: null, activity: null, goal: null };
       setupGoalWeightKg = null;
@@ -25169,13 +25296,14 @@
     if (r.error) return;
     var plan = calcPlan(r.profile);
     $("goalNumber").textContent = fmt(plan.target);
-    $("targetMeta").textContent = "Goal: " + (GOAL_TEXT[r.profile.goal] || "");
+    $("targetMeta").textContent = (GOAL_ARROWS[r.profile.goal] || "") +
+      " Goal: " + (GOAL_TEXT[r.profile.goal] || "");
     $("proteinBox").innerHTML = plan.protein + "<small>g</small>";
     $("carbsBox").innerHTML = plan.carbs + "<small>g</small>";
     $("fatBox").innerHTML = plan.fat + "<small>g</small>";
   }
-  /* The one place Profile answers are saved: the "Save profile &
-     update Today" button at the bottom of the target card. */
+  /* The one place Profile answers are saved: the "Save profile"
+     button under the goal cards. */
   function saveCalculator(){
     var r = readProfileInputs();
     if (r.error){ toast(r.error); return false; }
