@@ -628,13 +628,6 @@
   .goal-big{ text-align:center; padding:28px 18px; }
   .goal-big .g-num{ font-size:clamp(44px,14vw,56px); overflow-wrap:anywhere; font-weight:800; line-height:1; letter-spacing:-.02em; }
   .goal-big .g-label{ font-size:18px; color:var(--ink-soft); margin-top:8px; }
-  .profile-list li{
-    display:flex; justify-content:space-between; align-items:baseline; gap:14px; flex-wrap:nowrap;
-    padding:11px 0; border-bottom:1px solid var(--line); font-size:18px;
-  }
-  .profile-list li:last-child{ border-bottom:none; }
-  .profile-list .p-key{ color:var(--ink-soft); white-space:nowrap; }
-  .profile-list .p-val{ font-weight:700; text-align:right; white-space:nowrap; margin-left:auto; }
   .danger-btn{
     width:100%; min-height:56px; padding:12px 20px; border-radius:999px;
     background:var(--surface); color:var(--ink); border:2px solid var(--line-strong);
@@ -3517,14 +3510,6 @@
         <input class="text-input" id="manualTarget" type="number" inputmode="numeric" min="800" max="6000" placeholder="Enter your calorie target" />
         <div class="btn-stack" style="margin-top:14px;">
           <button type="button" class="big-btn" id="saveTargetBtn">Save new target</button>
-        </div>
-      </div>
-
-      <h2 class="section-head">Your answers</h2>
-      <div class="card">
-        <ul class="profile-list" id="profileList"></ul>
-        <div class="btn-stack">
-          <button type="button" class="ghost-btn" id="changeAnswersBtn">Answer the questions again</button>
         </div>
       </div>
     </section>
@@ -25007,7 +24992,6 @@
   }
 
   /* ---------------- profile ---------------- */
-  var ACTIVITY_TEXT = { sedentary:"Not active", light:"Light", moderate:"Moderate", active:"Active", very:"Very active" };
   var GOAL_TEXT = { lose:"Lose weight", keep:"Maintain weight", gain:"Gain weight" };
   var GOAL_ARROWS = { lose:"\u2193", keep:"\u2014", gain:"\u2191" };
   function renderGoal(){
@@ -25021,37 +25005,7 @@
     $("carbsBox").innerHTML = mt2.carbs + "<small>g</small>";
     $("fatBox").innerHTML = mt2.fat + "<small>g</small>";
     fillCalculator();
-    var p = state.profile;
-    var units = (p && p.units) || "metric";
     syncProfileChoices();
-    if (!p){ $("profileList").innerHTML = ""; return; }
-    var heightText, weightText;
-    if (units === "imperial"){
-      var totalIn = p.height / 2.54;
-      var ft = Math.floor(totalIn / 12);
-      var inch = Math.round(totalIn - ft * 12);
-      if (inch === 12){ ft += 1; inch = 0; }
-      heightText = ft + " ft " + inch + " in";
-      weightText = Math.round(p.weight * 2.20462) + " lb";
-    } else {
-      heightText = p.height + " cm";
-      weightText = p.weight + " kg";
-    }
-    var rows = [
-      ["Age", p.age + " years"],
-      ["Sex", p.gender === "male" ? "Male" : "Female"],
-      ["Units", units === "imperial" ? "ft / lb" : "cm / kg"],
-      ["Height", heightText],
-      ["Weight", weightText],
-      ["Goal weight", p.goalWeightKg
-        ? (units === "imperial" ? Math.round(p.goalWeightKg * 2.20462) + " lb" : p.goalWeightKg + " kg")
-        : "Not set"],
-      ["Activity", ACTIVITY_TEXT[p.activity] || p.activity],
-      ["Weight goal", GOAL_TEXT[p.goal] || p.goal]
-    ];
-    $("profileList").innerHTML = rows.map(function(r){
-      return '<li><span class="p-key">' + esc(r[0]) + '</span><span class="p-val">' + esc(r[1]) + "</span></li>";
-    }).join("");
   }
 
   var GOAL_NOTES = {
@@ -25086,10 +25040,6 @@
       save();
       renderGoal();
       toast("Target saved: " + fmt(state.target) + " calories a day");
-    });
-    $("changeAnswersBtn").addEventListener("click", function(){
-      fillSetupFromProfile();
-      showSetup();
     });
     $("wipeBtn").addEventListener("click", function(){
       var btn = $("wipeBtn");
