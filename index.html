@@ -636,7 +636,8 @@
   .chart-plot-area{ position:relative; display:flex; gap:6px; height:188px; }
   .chart-plot-area::before{ content:""; position:absolute; left:0; right:0; top:50%; z-index:1; border-top:2px solid var(--neutral-bar); transform:translateY(-1px); }
   .chart-col{ position:relative; flex:1 1 0; min-width:0; }
-  .chart-col.is-today{ background:var(--surface-2); border-radius:12px; }
+  /* Today is marked only by its dashed bar and underlined date below:
+     no background column behind it. */
   .chart-bar{ position:absolute; left:50%; z-index:2; transform:translateX(-50%); width:min(34px,70%); }
   .chart-bar.up{ bottom:50%; border-radius:8px 8px 2px 2px; }
   .chart-bar.down{ top:50%; border-radius:2px 2px 8px 8px; }
@@ -23869,7 +23870,15 @@
        huge day, like today with one small meal logged, must not squash
        a normal day like -314 into a tiny pill. Bars also get a minimum
        height so a small difference still reads as a bar, and the number
-       always sits past the end of its bar, clear of the goal line. */
+       always sits past the end of its bar, clear of the goal line.
+       Height cap: a bar takes at most 34% of the plot, so even the
+       longest bar ends at 84% (down) or 16% (up) of the plot. The
+       remaining 16% is reserved for the 7px gap plus the number, at
+       every plot height (172px small phones to 256px large screens):
+       a downward bar and its number can never reach the date row
+       below the plot, and an upward one never clips the goal text
+       above it. Eating almost nothing (35 cal against a 2,760 goal,
+       diff -2,725) still shows the real number, just a capped bar. */
     var rawMax = 0;
     days.forEach(function(day){
       if (day.hasMeals) rawMax = Math.max(rawMax, Math.abs(day.status.diff));
@@ -23887,7 +23896,7 @@
         inner = '<span class="chart-dot" style="border-color:var(--good); background:var(--good);" aria-hidden="true"></span>' +
           '<span class="chart-val good" style="bottom:calc(50% + 11px);">0</span>';
       } else {
-        var h = Math.min(36, Math.max(7, Math.abs(st.diff) / scaleMax * 36)); /* % of plot height; 36 leaves room for the number */
+        var h = Math.min(34, Math.max(7, Math.abs(st.diff) / scaleMax * 34)); /* % of plot height; 34 reserves room for the number, clear of the dates */
         var up = st.diff > 0;
         inner = '<span class="chart-bar ' + st.kind + (up ? " up" : " down") + (day.isToday ? " today-bar" : "") +
             '" style="height:' + h + '%;" aria-hidden="true"></span>' +
@@ -23895,7 +23904,7 @@
             (up ? "bottom:calc(50% + " + h + "% + 7px);" : "top:calc(50% + " + h + "% + 7px);") + '">' +
             esc(st.diffText) + "</span>";
       }
-      plotCols.push('<div class="chart-col' + (day.isToday ? " is-today" : "") + '">' + inner + "</div>");
+      plotCols.push('<div class="chart-col">' + inner + "</div>");
       dayCols.push('<div class="chart-day' + (day.isToday ? " is-today" : "") + '">' + esc(dayLabel) +
         '<span class="d-num">' + day.date.getDate() + "</span></div>");
     });
