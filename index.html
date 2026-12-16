@@ -19408,7 +19408,8 @@
     var t = totals(list);
     var left = state.target - t.kcal;
     $("ringEaten").textContent = fmt(t.kcal);
-    $("remainingLabel").textContent = left >= 0 ? "LEFT" : "OVER";
+    $("remainingLabel").textContent = left < 0 ? "OVER"
+      : left === 0 ? "ON GOAL" : isPast ? "SHORT" : "LEFT";
     $("remainingNum").textContent = fmt(Math.abs(left));
     $("remainingMeta").innerHTML = "of <strong>" + fmt(state.target) + "</strong> eaten";
     $("mealsCount").textContent = isPast
@@ -19420,7 +19421,8 @@
     var frac = state.target > 0 ? Math.min(1, t.kcal / state.target) : 0;
     ring.style.strokeDashoffset = C * (1 - frac);
     $("ringBox").setAttribute("aria-label", fmt(t.kcal) + " calories eaten of " + fmt(state.target) +
-      (isPast ? " that day, " : " today, ") + fmt(Math.abs(left)) + (left >= 0 ? " remaining" : " over"));
+      (isPast ? " that day, " : " today, ") + fmt(Math.abs(left)) +
+      (left < 0 ? " over" : left === 0 ? " away, on goal" : isPast ? " short" : " remaining"));
 
     var nutri = [
       ["Fibre", t.fiber, "g", ""], ["Sugar", t.sugar, "g", ""], ["Sodium", t.sodium, "mg", ""]
@@ -19433,7 +19435,8 @@
       return '<div class="macro-row ' + r[3] + '"><div class="macro-head"><span><i class="macro-dot" aria-hidden="true"></i>' + r[0] + '</span></div>' +
         '<div class="macro-val">' + fmt(r[1]) + '<span>/' + fmt(r[2]) + 'g</span></div>' +
         '<div class="macro-track"><div class="macro-fill" style="width:' + pct + '%"></div></div>' +
-        '<div class="macro-left">' + (diff >= 0 ? fmt(diff) + "g left" : fmt(-diff) + "g over") + "</div></div>";
+        '<div class="macro-left">' + (diff < 0 ? fmt(-diff) + "g over"
+          : diff === 0 ? "on goal" : fmt(diff) + (isPast ? "g short" : "g left")) + "</div></div>";
     }).join("");
     $("todayNutri").innerHTML = nutri.map(function(n){
       return '<div class="nutri-box ' + n[3] + '"><div class="n-val">' + fmt(n[1]) + '<span style="font-size:14px;">' + n[2] + "</span></div>" +
@@ -24472,7 +24475,9 @@
       if (diff === 0){
         pillText = "On goal"; pillKind = "good"; barKind = "good";
       } else if (diff < 0){
-        pillText = fmt(-diff) + " left";
+        /* Today still has room to eat: "left". A finished day
+           cannot be topped up, so it was "short" of the goal. */
+        pillText = fmt(-diff) + (day.isToday ? " left" : " short");
         if (day.isToday){ pillKind = "good"; barKind = "neutral"; }
         else { pillKind = day.status.kind; barKind = day.status.kind; }
       } else {
