@@ -1676,6 +1676,88 @@
     .usual-chip:active,.pc-item:active{transform:none}
   }
 
+
+  /* Progress redesign: weekly average, log weight, bar chart,
+     weight curve, goal and a one-line legend. */
+  .prog-card{margin-top:14px;padding:20px}
+  .prog-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .prog-card-head h2{font-size:20px;font-weight:800;line-height:1.25}
+  .prog-head-note{font-size:14.5px;color:var(--ink-soft);font-weight:600;white-space:nowrap}
+  .prog-weekly{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .prog-weekly .weekly-label{color:var(--warn);opacity:1}
+  .weekly-main{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px}
+  .prog-weekly .weekly-num{font-size:clamp(42px,12vw,54px);line-height:1.05}
+  .weekly-diff-pill{display:inline-flex;align-items:center;padding:7px 12px;border-radius:999px;font-size:15px;font-weight:800;white-space:nowrap;background:var(--warn-bg);color:var(--warn)}
+  .weekly-diff-pill.good{background:var(--good-bg);color:var(--good)}
+  .weekly-diff-pill.bad{background:var(--bad-bg);color:var(--bad)}
+  .weekly-diff-pill.neutral{background:var(--surface-2);color:var(--ink-soft)}
+  .weekly-average-word{font-size:16px;color:var(--ink-soft);margin-top:2px}
+  .weekly-track{position:relative;height:10px;background:var(--track);border-radius:999px;margin-top:18px}
+  .weekly-fill{height:100%;background:var(--accent);border-radius:999px;max-width:100%}
+  .weekly-goal-marker{position:absolute;top:-5px;width:2.5px;height:20px;background:var(--ink);transform:translateX(-50%);border-radius:2px}
+  .weekly-scale{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink-soft);margin-top:7px}
+  .prog-log-row{display:grid;grid-template-columns:92px 1px minmax(0,1fr) auto;gap:14px;align-items:center}
+  .prog-log-current .plc-label{font-size:12.5px;font-weight:800;letter-spacing:.13em;color:var(--ink-soft)}
+  .prog-log-current .plc-val{font-size:28px;font-weight:800;line-height:1.15;white-space:nowrap}
+  .prog-log-current .plc-sub{font-size:14.5px;color:var(--ink-soft)}
+  .prog-log-divider{width:1px;align-self:stretch;background:var(--line)}
+  .weight-input-wrap{position:relative;min-width:0}
+  .weight-input-wrap .text-input{width:100%;min-height:56px;padding-right:48px;border-radius:16px}
+  .weight-unit-suffix{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--ink-soft);font-weight:700;pointer-events:none}
+  .prog-log-btn{min-height:56px;padding:10px 24px;border-radius:16px}
+  .chart-goal-legend{font-size:14.5px;color:var(--ink-soft);font-weight:600;white-space:nowrap}
+  .chart-goal-legend::after{content:"";display:inline-block;width:24px;border-top:2px dashed var(--warn);vertical-align:middle;margin-left:8px}
+  .prog-chart .chart{margin-top:14px}
+  .chart-plot-area{height:212px}
+  .chart-plot-area::before{top:auto;bottom:0;border-top:1.5px solid var(--line);transform:none}
+  .chart-goal-line-dash{position:absolute;left:0;right:0;z-index:1;border-top:2px dashed var(--warn);pointer-events:none}
+  .chart-goal-tag{position:absolute;right:0;z-index:3;transform:translateY(-130%);font-size:13px;font-weight:800;color:var(--warn);white-space:nowrap}
+  .chart-bar{bottom:0;width:min(42px,78%);border-radius:9px 9px 0 0;background:var(--accent)}
+  .chart-bar.good{background:var(--good)} .chart-bar.bad{background:var(--bad)}
+  .chart-bar.close,.chart-bar.warn{background:var(--accent)}
+  .chart-bar.toolittle{background:repeating-linear-gradient(45deg,var(--accent) 0 8px,var(--bad) 8px 16px)}
+  .chart-bar.neutral{background:var(--neutral-bar,#9CA3AF)}
+  .chart-bar.empty{height:8px;background:var(--track);border-radius:5px 5px 0 0}
+  .chart-val{color:var(--ink);font-size:13.5px}
+  .chart-val.good{color:var(--good)} .chart-val.bad,.chart-val.toolittle{color:var(--bad)}
+  .chart-val.close,.chart-val.warn{color:var(--warn)} .chart-val.neutral{color:var(--ink-soft)}
+  .chart-day .d-today{display:block;color:var(--ink);font-weight:800}
+  .weight-now-pill{display:inline-flex;align-items:center;gap:7px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14.5px;font-weight:700;white-space:nowrap}
+  .weight-now-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .weight-now-pill .wnp-now{color:var(--ink-soft);font-weight:600}
+  .weight-selected-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+  .weight-selected-date{font-size:16px;color:var(--ink-soft);font-weight:600}
+  .pace-card{padding:20px}
+  .goal-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .goal-card-head h2{font-size:20px;font-weight:800}
+  .goal-direction{font-size:15px;color:var(--ink-soft);font-weight:600;white-space:nowrap}
+  .goal-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
+  .goal-stat{text-align:center;padding:0 6px;min-width:0}
+  .goal-stat + .goal-stat{border-left:1px solid var(--line)}
+  .goal-stat-val{font-size:clamp(24px,7vw,34px);font-weight:800;line-height:1.1;white-space:nowrap}
+  .goal-stat-val.to-go{color:var(--warn)}
+  .goal-stat-name{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--ink-soft);text-transform:uppercase;margin-top:4px}
+  .goal-track{height:10px;background:var(--track);border-radius:999px;overflow:hidden;margin-top:20px}
+  .goal-fill{height:100%;background:var(--accent);border-radius:999px;max-width:100%}
+  .goal-scale{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink-soft);margin-top:7px}
+  .goal-pace-line{font-size:15.5px;color:var(--ink-soft);line-height:1.45;margin-top:14px}
+  .pace-card .btn-stack{margin-top:16px}
+  .prog-legendbar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:14px;padding:15px 16px}
+  .legend-item{display:inline-flex;align-items:center;gap:7px;font-size:14.5px;font-weight:600;white-space:nowrap}
+  .legend-dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+  .legend-dot.good{background:var(--good)} .legend-dot.warn{background:var(--accent)}
+  .legend-dot.neutral{background:var(--neutral-bar,#9CA3AF)}
+  .legend-dot.toolittle{border-radius:3px;background:repeating-linear-gradient(45deg,var(--accent) 0 3px,var(--bad) 3px 6px)}
+  @media (max-width:380px){
+    .prog-card,.pace-card{padding:17px 15px}
+    .prog-log-row{grid-template-columns:76px 1px minmax(0,1fr) auto;gap:10px}
+    .prog-log-current .plc-val{font-size:23px}
+    .prog-log-btn{padding:10px 16px}
+    .chart-plot-area{height:190px}
+    .chart-val{font-size:12px}
+    .weekly-diff-pill{font-size:13.5px;padding:6px 10px}
+  }
+
   /* ============================================================
      BIGGER SCREENS: tablet, laptop, desktop and TV.
      Everything below lives inside min-width queries, so the
@@ -1725,10 +1807,9 @@
     /* Progress: log weight and weekly average side by side */
     #page-progress.active{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:start}
     #page-progress .page-title,#page-progress .page-sub,
-    .prog-cal-head,.prog-chart,.prog-summary,
-    .prog-weight-head,.prog-weight,.prog-predict,.prog-legend-head,.prog-legend{grid-column:1/-1}
-    .prog-log{grid-column:1}
-    .prog-weekly{grid-column:2;margin-top:18px}
+    .prog-chart,.prog-weight,.prog-predict,.prog-legendbar{grid-column:1/-1}
+    .prog-weekly{grid-column:1;margin-top:18px}
+    .prog-log{grid-column:2;margin-top:18px}
     .chart-plot-area{height:216px}
     .legend{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
 
@@ -1835,13 +1916,10 @@
 
     /* Progress: the two charts side by side. */
     #page-progress.active{column-gap:24px}
-    .prog-cal-head{grid-column:1}
-    .prog-weight-head{grid-column:2}
     .prog-chart{grid-column:1}
-    .prog-weight{grid-column:2;margin-top:16px}
-    .prog-predict{grid-column:2;margin-top:16px}
-    .prog-summary{grid-column:1}
-    .prog-legend-head,.prog-legend{grid-column:1/-1}
+    .prog-weight{grid-column:2}
+    .prog-predict{grid-column:1/-1}
+    .prog-legendbar{grid-column:1/-1}
     .chart-plot-area{height:228px}
     .weight-line-wrap,.weight-days{max-width:620px}
 
@@ -3365,49 +3443,68 @@
     <!-- ===== PROGRESS ===== -->
     <section class="page" id="page-progress" aria-label="Progress">
       <h1 class="page-title">Progress</h1>
-      <p class="page-sub" id="progressSub">Your last 7 days, next to your goal.</p>
+      <p class="page-sub" id="progressSub">Goal: Maintain weight · Target 2,000 cal</p>
 
-      <div class="card prog-log" style="margin-top:18px;">
-        <h2 style="font-size:21px;font-weight:800;">Log weight</h2>
-        <label class="field-label" for="weightLogInput" id="weightLogLabel" style="margin-top:12px;">Weight today (kg)</label>
-        <div style="display:flex;gap:10px;">
-          <input class="text-input" id="weightLogInput" type="number" inputmode="decimal" min="0" placeholder="Enter your weight" style="flex:1;min-width:0;" max="660" />
-          <button type="button" class="mini-btn solid" id="logWeightBtn" style="flex:0 0 auto;min-height:56px;padding:10px 26px;border-radius:16px;">Log</button>
+      <div class="card prog-card prog-weekly">
+        <div class="prog-card-head">
+          <p class="weekly-label">WEEKLY AVERAGE</p>
+          <p class="prog-head-note" id="weeklyDaysLogged"></p>
         </div>
-        <p class="field-help">Logged it twice today? The new number replaces the old one. Your calorie target does not change. Change that in Profile.</p>
+        <div class="weekly-main">
+          <div class="weekly-num"><span id="weeklyAvg">—</span> <small>cal</small></div>
+          <span class="weekly-diff-pill neutral hidden" id="weeklyDiffPill"></span>
+        </div>
+        <p class="weekly-average-word">Daily average</p>
+        <div class="weekly-track" aria-hidden="true">
+          <div class="weekly-fill" id="weeklyBarFill" style="width:0%"></div>
+          <span class="weekly-goal-marker" id="weeklyGoalMarker" style="left:86%"></span>
+        </div>
+        <div class="weekly-scale"><span>0</span><span id="weeklyGoalText"></span></div>
       </div>
 
-      <div class="card weekly-card prog-weekly">
-        <p class="weekly-label">WEEKLY AVERAGE</p>
-        <div class="weekly-num"><span id="weeklyAvg">—</span> <small>cal</small></div>
-        <p class="weekly-sub" id="weeklyAvgNote">Your average for the last 7 days</p>
+      <div class="card prog-card prog-log">
+        <div class="prog-log-row">
+          <div class="prog-log-current">
+            <p class="plc-label">LOG WEIGHT</p>
+            <p class="plc-val" id="currentWeight">—</p>
+            <p class="plc-sub">Current</p>
+          </div>
+          <div class="prog-log-divider" aria-hidden="true"></div>
+          <div class="weight-input-wrap">
+            <input class="text-input" id="weightLogInput" type="number" inputmode="decimal" min="0" placeholder="Enter weight" aria-label="Weight today" max="660" />
+            <span class="weight-unit-suffix" id="weightUnitSuffix">kg</span>
+          </div>
+          <button type="button" class="mini-btn solid prog-log-btn" id="logWeightBtn">Log</button>
+        </div>
       </div>
 
-      <h2 class="section-head prog-cal-head">Calories · last 7 days</h2>
-      <div class="card chart-card prog-chart">
-        <p class="chart-goal-line" id="chartGoalLine"></p>
-        <div class="chart" id="progressChart" role="img" aria-label="Bar graph of the last 7 days compared with your daily calorie goal"></div>
-        <p class="small-note chart-note">Up is over your goal. Down is under.<br>Grey dot: nothing logged. Today is dashed.</p>
-        <div id="calWeekList" style="margin-top:14px;"></div>
+      <div class="card prog-card prog-chart">
+        <div class="prog-card-head">
+          <h2>Calories · last 7 days</h2>
+          <p class="chart-goal-legend" id="chartGoalLegend"></p>
+        </div>
+        <div class="chart" id="progressChart" role="img" aria-label="Bar graph of calories for the last 7 days"></div>
       </div>
 
-      <p class="week-summary prog-summary" id="weekSummary"></p>
-
-      <h2 class="section-head prog-weight-head">Weight · last 7 days</h2>
-      <div class="card prog-weight">
+      <div class="card prog-card prog-weight">
+        <div class="prog-card-head">
+          <h2>Weight · last 7 days</h2>
+          <span class="weight-now-pill hidden" id="weightNowPill"></span>
+        </div>
         <div class="weight-chart" id="weightChart"></div>
-        <p class="small-note" id="weightNote" style="margin-top:10px;"></p>
-        <div id="weightList" style="margin-top:12px;"></div>
+        <div class="weight-selected-row">
+          <span class="weight-selected-date" id="weightSelectedDate"></span>
+          <span class="prog-pill neutral hidden" id="weightSelectedPill"></span>
+        </div>
       </div>
 
-      <!-- Weight pace (Pro, like the rest of Progress): pace from
-           logged weights and roughly when the goal weight lands.
-           Filled in by renderPaceCard(). -->
       <div class="card pace-card prog-predict" id="paceCard" aria-live="polite"></div>
 
-      <h2 class="section-head prog-legend-head">What the colours mean</h2>
-      <div class="card prog-legend">
-        <ul class="legend" id="progressLegend"></ul>
+      <div class="card prog-legendbar" aria-label="Chart colours">
+        <span class="legend-item"><span class="legend-dot good"></span>On target</span>
+        <span class="legend-item"><span class="legend-dot warn"></span>Under goal</span>
+        <span class="legend-item"><span class="legend-dot toolittle"></span>Striped: too little</span>
+        <span class="legend-item"><span class="legend-dot neutral"></span>No log</span>
       </div>
     </section>
 
@@ -16741,14 +16838,22 @@
       : "Look back at meals from past days. Download them as a file if you want. Pro also opens Progress, the full weekly report and the protein coach.";
     /* Do not leave the person's progress/history sitting in the page
        behind the paywall; Pro renders it all again when unlocked. */
-    ["progressChart", "calWeekList", "weekSummary", "weightChart",
-     "weightList", "paceCard", "progressLegend", "historyWeekList", "historyList"].forEach(function(id){
+    ["progressChart", "weightChart", "paceCard", "historyWeekList", "historyList"].forEach(function(id){
       var el = $(id); if (el) el.innerHTML = "";
     });
     $("weeklyAvg").textContent = "\u2014";
-    $("weeklyAvgNote").textContent = "";
-    $("chartGoalLine").textContent = "";
-    $("weightNote").textContent = "";
+    $("weeklyDaysLogged").textContent = "";
+    $("weeklyDiffPill").textContent = "";
+    $("weeklyDiffPill").classList.add("hidden");
+    $("weeklyBarFill").style.width = "0%";
+    $("weeklyGoalText").textContent = "";
+    $("currentWeight").textContent = "\u2014";
+    $("chartGoalLegend").textContent = "";
+    $("weightNowPill").textContent = "";
+    $("weightNowPill").classList.add("hidden");
+    $("weightSelectedDate").textContent = "";
+    $("weightSelectedPill").textContent = "";
+    $("weightSelectedPill").classList.add("hidden");
     $("exportWrap").classList.add("hidden");
     renderUpgradeButtons();
   }
@@ -24267,121 +24372,89 @@
 
   function renderProgress(){
     var goal = (state.profile && state.profile.goal) || "keep";
-    var goalWord = goal === "gain" ? "gain weight" : (goal === "lose" ? "lose weight" : "maintain your weight");
-    $("progressSub").textContent = "Your goal is to " + goalWord + ". Your daily target is " + fmt(state.target) + " calories.";
-    $("chartGoalLine").textContent = "Middle line is your goal \u00B7 " + fmt(state.target) + " cal a day";
+    var goalLabel = goal === "gain" ? "Gain weight" : (goal === "lose" ? "Lose weight" : "Maintain weight");
+    $("progressSub").textContent = "Goal: " + goalLabel + " \u00B7 Target " + fmt(state.target) + " cal";
+    $("chartGoalLegend").textContent = "Goal " + fmt(state.target) + " cal";
+    $("weeklyGoalText").textContent = "Goal " + fmt(state.target) + " cal";
 
-    /* last 7 days, oldest first, today last */
     var days = last7Days();
+    var logged = days.filter(function(d){ return d.hasMeals; });
 
-    /* graph. The scale is capped: past 1,200 calories over or under, the
-       bar stops growing (the number still shows the real amount). One
-       huge day, like today with one small meal logged, must not squash
-       a normal day like -314 into a tiny pill. Bars also get a minimum
-       height so a small difference still reads as a bar, and the number
-       always sits past the end of its bar, clear of the goal line.
-       Height cap: a bar takes at most 34% of the plot, so even the
-       longest bar ends at 84% (down) or 16% (up) of the plot. The
-       remaining 16% is reserved for the 7px gap plus the number, at
-       every plot height (172px small phones to 256px large screens):
-       a downward bar and its number can never reach the date row
-       below the plot, and an upward one never clips the goal text
-       above it. Eating almost nothing (35 cal against a 2,760 goal,
-       diff -2,725) still shows the real number, just a capped bar. */
-    var rawMax = 0;
-    days.forEach(function(day){
-      if (day.hasMeals) rawMax = Math.max(rawMax, Math.abs(day.status.diff));
-    });
-    var scaleMax = Math.min(1200, Math.max(600, rawMax));
+    /* Weekly average over the days with meals logged. The pill says
+       how far that average sits from the goal; its colour follows
+       the person's goal (over is good for gaining, bad for losing). */
+    $("weeklyDaysLogged").textContent = "\u00B7 " + logged.length +
+      (logged.length === 1 ? " day logged" : " days logged");
+    var pill = $("weeklyDiffPill");
+    if (!logged.length){
+      $("weeklyAvg").textContent = "\u2014";
+      pill.textContent = "No meals logged yet";
+      pill.className = "weekly-diff-pill neutral";
+      $("weeklyBarFill").style.width = "0%";
+      $("weeklyGoalMarker").style.left = "86%";
+    } else {
+      var avg = Math.round(logged.reduce(function(sum, d){ return sum + d.eaten; }, 0) / logged.length);
+      var diff = avg - state.target;
+      $("weeklyAvg").textContent = fmt(avg);
+      pill.classList.remove("hidden");
+      if (Math.abs(diff) <= 25){
+        pill.textContent = "On goal";
+        pill.className = "weekly-diff-pill good";
+      } else if (diff < 0){
+        pill.textContent = "\u2193 " + fmt(-diff) + " cal under goal";
+        pill.className = "weekly-diff-pill " +
+          (goal === "lose" ? "good" : goal === "gain" ? "warn" : "neutral");
+        if (goal === "gain") pill.className = "weekly-diff-pill";
+      } else {
+        pill.textContent = "\u2191 " + fmt(diff) + " cal over goal";
+        pill.className = "weekly-diff-pill " +
+          (goal === "gain" ? "good" : goal === "lose" ? "bad" : "neutral");
+      }
+      var barScale = Math.max(state.target * 1.16, avg * 1.04, 1);
+      $("weeklyBarFill").style.width = Math.min(100, avg / barScale * 100) + "%";
+      $("weeklyGoalMarker").style.left = (state.target / barScale * 100) + "%";
+    }
+
+    /* Bars grow up from the baseline; height is the day's calories.
+       The scale always leaves headroom above the dashed goal line,
+       and a huge day stretches the scale instead of clipping, so
+       the number on top of a bar never covers the dates below. */
+    var maxEaten = 0;
+    days.forEach(function(day){ if (day.hasMeals) maxEaten = Math.max(maxEaten, day.eaten); });
+    var scaleMax = Math.max(state.target * 1.18, maxEaten * 1.1, 1);
+    var goalPct = state.target / scaleMax * 100;
     var plotCols = [], dayCols = [];
     days.forEach(function(day){
       var st = day.status;
-      var dayLabel = day.date.toLocaleDateString("en-GB", { weekday:"short" }); /* today too: "Today" wraps in a 1/7 column; underline + dashed bar mark it */
+      var dayLabel = day.date.toLocaleDateString("en-GB", { weekday:"short" });
       var inner;
       if (!day.hasMeals){
-        inner = '<span class="chart-dot" aria-hidden="true"></span>' +
-          '<span class="chart-val none" style="bottom:calc(50% + 11px);">\u2014</span>';
-      } else if (st.diff === 0){
-        inner = '<span class="chart-dot" style="border-color:var(--good); background:var(--good);" aria-hidden="true"></span>' +
-          '<span class="chart-val good" style="bottom:calc(50% + 11px);">0</span>';
+        inner = '<span class="chart-bar empty" aria-hidden="true"></span>';
       } else {
-        var h = Math.min(34, Math.max(7, Math.abs(st.diff) / scaleMax * 34)); /* % of plot height; 34 reserves room for the number, clear of the dates */
-        var up = st.diff > 0;
-        inner = '<span class="chart-bar ' + st.kind + (up ? " up" : " down") + (day.isToday ? " today-bar" : "") +
+        var h = Math.max(2, Math.min(92, day.eaten / scaleMax * 100));
+        inner = '<span class="chart-bar ' + st.kind + (day.isToday ? " today-bar" : "") +
             '" style="height:' + h + '%;" aria-hidden="true"></span>' +
-          '<span class="chart-val ' + st.kind + '" style="' +
-            (up ? "bottom:calc(50% + " + h + "% + 7px);" : "top:calc(50% + " + h + "% + 7px);") + '">' +
-            esc(st.diffText) + "</span>";
+          '<span class="chart-val ' + st.kind + '" style="bottom:calc(' + h + '% + 6px);">' +
+            fmt(day.eaten) + "</span>";
       }
       plotCols.push('<div class="chart-col">' + inner + "</div>");
-      dayCols.push('<div class="chart-day' + (day.isToday ? " is-today" : "") + '">' + esc(dayLabel) +
+      dayCols.push('<div class="chart-day' + (day.isToday ? " is-today" : "") + '">' +
+        (day.isToday ? '<span class="d-today">Today</span>' : esc(dayLabel)) +
         '<span class="d-num">' + day.date.getDate() + "</span></div>");
     });
     $("progressChart").innerHTML =
-      '<div class="chart-plot-area">' + plotCols.join("") + "</div>" +
+      '<div class="chart-plot-area">' +
+      '<span class="chart-goal-line-dash" style="bottom:' + goalPct + '%" aria-hidden="true"></span>' +
+      '<span class="chart-goal-tag" style="bottom:' + goalPct + '%" aria-hidden="true">Goal ' + fmt(state.target) + "</span>" +
+      plotCols.join("") + "</div>" +
       '<div class="chart-days">' + dayCols.join("") + "</div>";
     $("progressChart").setAttribute("aria-label",
-      "Bar graph of the last 7 days. " + days.map(function(day){
+      "Bar graph of calories for the last 7 days, goal " + fmt(state.target) + " calories. " +
+      days.map(function(day){
         var name = day.isToday ? "Today" : day.date.toLocaleDateString("en-GB", { weekday:"long" });
-        return name + ": " + (day.hasMeals ? day.status.diffText + " calories, " + day.status.word : "no meals logged");
+        return name + ": " + (day.hasMeals ? fmt(day.eaten) + " calories, " + day.status.word : "no meals logged");
       }).join(". "));
-
-    /* week summary: only count days with meals; today counts only once it is decided */
-    var logged = days.filter(function(d){ return d.hasMeals; });
-    var finished = logged.filter(function(d){ return !d.isToday || (d.status.kind !== "neutral" && d.status.kind !== "none"); });
-    var goodDays = finished.filter(function(d){ return d.status.kind === "good"; }).length;
-    if (!logged.length){
-      $("weeklyAvg").textContent = "\u2014";
-      $("weeklyAvgNote").textContent = "No meals yet this week. Log one and your average shows up here.";
-      $("weekSummary").innerHTML = "Nothing logged this week yet<span>Add a meal on Today. Your graph starts there.</span>";
-    } else {
-      var avg = Math.round(logged.reduce(function(sum, d){ return sum + d.eaten; }, 0) / logged.length);
-      $("weeklyAvg").textContent = fmt(avg);
-      $("weeklyAvgNote").textContent = "Average for the " + logged.length + (logged.length === 1 ? " day" : " days") + " you logged meals";
-      $("weekSummary").innerHTML = goodDays + (goodDays === 1 ? " good day" : " good days") +
-        " out of " + finished.length + (finished.length === 1 ? " day" : " days") + " this week" +
-        "<span>Average on days you logged meals: " + fmt(avg) + " calories (goal " + fmt(state.target) + ").</span>";
-    }
-
-    /* legend, worded for this person's goal */
-    var floor = healthyFloor();
-    var goodText = goal === "gain"
-      ? "Green means good for gaining. You ate your goal or more."
-      : goal === "lose"
-        ? "Green means good for losing. You ate near your goal, not far under it."
-        : "Green means you ate near your goal.";
-    var missText = goal === "gain"
-      ? "Amber means under your goal. The further under, the stronger the colour."
-      : goal === "lose"
-        ? "Amber means over your goal, or quite low. The further from your goal, the stronger the colour."
-        : "Amber means a bit over or under your goal. The further from it, the stronger the colour.";
-    var badText = goal === "gain"
-      ? "Red means far under your goal. You needed a lot more calories to gain weight."
-      : goal === "lose"
-        ? "Red means far over your goal."
-        : "Red means far from your goal. Over or under.";
-    $("progressLegend").innerHTML =
-      '<li><span class="swatch good"></span><span>' + esc(goodText) + "</span></li>" +
-      '<li><span class="swatch warn"></span><span>' + esc(missText) + "</span></li>" +
-      '<li><span class="swatch bad"></span><span>' + esc(badText) + "</span></li>" +
-      '<li><span class="swatch toolittle"></span><span><strong>Striped means too little food.</strong> Under about ' + fmt(floor) +
-        " calories is too little. Even if you want to lose weight. It can leave you tired and unwell. Aim near your goal.</span></li>" +
-      '<li><span class="swatch neutral"></span><span>Grey means today is not finished. Or nothing was logged that day.</span></li>';
-    renderCalWeek(days);
     renderWeightSection();
-  }
-
-  function renderCalWeek(days){
-    var maxCal = Math.max(state.target || 1, 1);
-    days.forEach(function(d){ maxCal = Math.max(maxCal, d.eaten); });
-    $("calWeekList").innerHTML = days.slice().reverse().map(function(day){
-      var name = day.isToday ? "Today" : day.date.toLocaleDateString("en-GB", { weekday:"short", day:"numeric", month:"short" });
-      var pct = Math.min(100, Math.round(day.eaten / maxCal * 100));
-      var val = day.hasMeals ? fmt(day.eaten) + " cal" : "No meals";
-      return '<div class="cal-week-row"><span class="cw-day">' + esc(name) + '</span>' +
-        '<span class="cw-track"><span class="cw-fill" style="display:block;width:' + pct + '%"></span></span>' +
-        '<span class="cw-val">' + esc(val) + "</span></div>";
-    }).join("") + '<p class="field-help" style="margin-top:10px;">Your daily goal is ' + fmt(state.target) + ' calories.</p>';
   }
 
   /* Which day's dot is picked on the weight line, and whether its
@@ -24448,8 +24521,9 @@
 
   function renderWeightSection(){
     var imp = isImperialProfile();
-    $("weightLogLabel").textContent = "Weight today (" + (imp ? "lb" : "kg") + ")";
-    $("weightLogInput").placeholder = "Enter your weight";
+    $("weightUnitSuffix").textContent = imp ? "lb" : "kg";
+    $("weightLogInput").placeholder = "Enter weight";
+    $("weightLogInput").setAttribute("aria-label", "Weight today (" + (imp ? "lb" : "kg") + ")");
     var byDate = {};
     (state.weights || []).forEach(function(w){ byDate[w.date] = w.kg; });
     var days = [];
@@ -24551,26 +24625,38 @@
         btn.addEventListener("focus", function(){ pick(false); });
       });
 
-    $("weightNote").textContent = loggedDays.length >= 2
-      ? "Tap a dot to see what you weighed that day."
-      : "Log your weight on a few days. Then you will see it move here.";
-
-    /* the date + weight row under the chart follows the picked dot;
-       with nothing logged this week it falls back to the newest
-       weight there is, so the row never shows a made-up number */
-    var rowDay = picked;
-    if (!rowDay){
-      var older = (state.weights || []).slice()
-        .sort(function(a,b){ return a.date < b.date ? 1 : -1; })[0];
-      if (older) rowDay = { key: older.date, kg: older.kg,
-        date: new Date(older.date + "T12:00:00") };
+    /* Current weight for the log row and the Now pill: newest
+       weigh-in there is, else the profile weight. */
+    var newest = (state.weights || []).slice()
+      .sort(function(a,b){ return a.date < b.date ? 1 : -1; })[0];
+    var currentKg = newest ? newest.kg
+      : (state.profile && state.profile.weight ? state.profile.weight : null);
+    $("currentWeight").textContent = currentKg != null ? formatWeightKg(currentKg) : "\u2014";
+    var nowPill = $("weightNowPill");
+    if (currentKg != null){
+      nowPill.innerHTML = esc(formatWeightKg(currentKg)) + ' <span class="wnp-now">Now</span>';
+      nowPill.classList.remove("hidden");
+    } else {
+      nowPill.textContent = "";
+      nowPill.classList.add("hidden");
     }
-    $("weightList").innerHTML = rowDay
-      ? '<div class="prog-row"><div class="pr-date">' +
-        esc(rowDay.date.toLocaleDateString("en-GB",
-          { weekday:"long", day:"numeric", month:"long" })) +
-        '</div><span class="prog-pill neutral">' + esc(formatWeightKg(rowDay.kg)) + "</span></div>"
-      : '<p class="small-note">No weight logged yet. Type today\u2019s weight above and tap Log.</p>';
+
+    /* Selected day row under the chart follows the picked dot;
+       with nothing logged this week it falls back to the newest
+       weight there is, so it never shows a made-up number. */
+    var rowDay = picked;
+    if (!rowDay && newest) rowDay = { key: newest.date, kg: newest.kg,
+      date: new Date(newest.date + "T12:00:00") };
+    if (rowDay){
+      $("weightSelectedDate").textContent = rowDay.date.toLocaleDateString("en-GB",
+        { weekday:"long", day:"numeric", month:"long" });
+      $("weightSelectedPill").textContent = formatWeightKg(rowDay.kg);
+      $("weightSelectedPill").classList.remove("hidden");
+    } else {
+      $("weightSelectedDate").textContent = "No weight logged yet. Type today's weight above and tap Log.";
+      $("weightSelectedPill").textContent = "";
+      $("weightSelectedPill").classList.add("hidden");
+    }
     renderPaceCard();
   }
 
@@ -24708,60 +24794,83 @@
     var card = $("paceCard");
     if (!card) return;
     var profile = state.profile || {};
+    var goalType = profile.goal || "keep";
+    var goalLabel = goalType === "gain" ? "Gain weight" :
+      (goalType === "lose" ? "Lose weight" : "Maintain weight");
     var pred = pacePrediction(state.weights || [], profile.goalWeightKg || null,
       profile.goal || null, new Date());
-    var paceVal = pred.paceWeek == null ? "&mdash;"
-      : Math.abs(pred.paceWeek) < 0.05 ? "Steady"
-      : (pred.paceWeek < 0 ? "&darr; " : "&uarr; ") + paceAmountText(pred.paceWeek) + "/wk";
-    var stats = '<div class="pace-stats">' +
-      '<div class="pace-stat"><div class="pace-val">' +
-        (pred.current != null ? esc(formatWeightKg(pred.current)) : "&mdash;") +
-        '</div><div class="pace-name">Now</div></div>' +
-      '<div class="pace-stat"><div class="pace-val">' +
-        (pred.goal ? esc(goalWeightText(pred.goal)) : "Not set") +
-        '</div><div class="pace-name">Goal</div></div>' +
-      '<div class="pace-stat"><div class="pace-val">' + paceVal +
-        '</div><div class="pace-name">Pace</div></div></div>';
-    var head = "", sub = "", button = "";
+    var current = pred.current != null ? pred.current
+      : (profile.weight ? profile.weight : null);
+    var goalKg = pred.goal;
+
+    /* Start of the progress bar: the first weight ever logged,
+       else the profile weight. */
+    var sorted = (state.weights || []).slice()
+      .sort(function(a,b){ return a.date < b.date ? -1 : 1; });
+    var startKg = sorted.length ? sorted[0].kg : current;
+    var pct = 0;
+    if (goalKg && current != null && startKg != null){
+      if (Math.abs(goalKg - startKg) < 0.05)
+        pct = Math.abs(current - goalKg) <= 0.5 ? 100 : 0;
+      else
+        pct = Math.max(0, Math.min(100,
+          (current - startKg) / (goalKg - startKg) * 100));
+    }
+
+    var toGoVal = "&mdash;", toGoName = "To go";
+    if (goalKg && current != null){
+      if (pred.state === "at-goal"){ toGoVal = "Done"; toGoName = "Reached"; }
+      else if (pred.state === "passed"){ toGoVal = "Done"; toGoName = "Passed"; }
+      else toGoVal = esc(goalWeightText(Math.abs(goalKg - current)));
+    }
+
+    var line = "", button = "";
     if (pred.state === "no-goal"){
-      head = "When will you hit your goal weight?";
-      sub = "Set a goal weight in Profile. Then Pro shows your pace and roughly when you might get there.";
+      line = "Set a goal weight in Profile. Then you see your pace and roughly when you might get there.";
       button = "Set goal weight";
     } else if (pred.state === "at-goal"){
-      head = "You are at your goal weight";
-      sub = "Nice work. Keep logging now and then.";
+      line = "You are at your goal weight. Nice work. Keep logging now and then.";
     } else if (pred.state === "passed"){
-      head = "You have passed your goal weight";
-      sub = "Time for a new goal? You can change it in Profile.";
+      line = "You have passed your goal weight. Time for a new goal?";
       button = "Change goal weight";
     } else if (pred.state === "flat"){
-      head = "Your weight is holding steady";
-      sub = "Your weight is barely moving. There is no honest date to show yet. Keep logging your weight.";
+      line = "Your weight is holding steady, so there is no honest date yet. Keep logging your weight.";
     } else if (pred.state === "wrong-way"){
-      head = "Moving away from your goal";
-      sub = "No date to show yet. Keep logging. Your pace updates as you go.";
+      line = "Moving away from your goal right now, so no date yet. Keep logging. Your pace updates as you go.";
     } else if (pred.state === "too-fast"){
-      head = "That pace is too fast to guess from";
-      sub = "Your weight is moving very fast. Check the numbers are right. Keep logging. A steadier pace gives a date worth trusting.";
+      line = "Your weight is moving very fast. Check the numbers are right. A steadier pace gives a date worth trusting.";
     } else if (pred.state === "long-way"){
-      head = "A long way off at this pace";
-      sub = "At " + paceAmountText(pred.paceWeek) + " a week, " + goalWeightText(pred.goal) +
-        " is years away. Keep logging and watch the pace. Small changes move it.";
+      line = "At " + paceAmountText(pred.paceWeek) + " a week, " + goalWeightText(goalKg) +
+        " is years away. Small changes move it.";
     } else if (pred.state === "date"){
       var monthYear = pred.date.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
-      head = "At this pace you hit " + goalWeightText(pred.goal) + " around " + monthYear + ".";
-      sub = "You are " + (pred.paceWeek < 0 ? "losing" : "gaining") + " about " +
-        paceAmountText(pred.paceWeek) + " a week, from your last " + pred.count + " weigh-ins.";
+      line = "At this pace you hit " + goalWeightText(goalKg) + " around " + monthYear +
+        " (" + (pred.paceWeek < 0 ? "losing" : "gaining") + " about " +
+        paceAmountText(pred.paceWeek) + " a week). A rough guess, not a promise.";
     } else {
-      head = "Not enough weigh-ins yet";
-      sub = "Log your weight a few times. Then your date shows here. Three entries over at least 10 days is enough to start.";
+      line = "Log 3 times over 10 days to see your pace.";
     }
-    card.innerHTML = '<p class="pace-label">Your goal date</p>' +
-      '<h2>' + esc(head) + '</h2>' +
-      '<p class="pace-sub">' + sub + '</p>' + stats +
+
+    card.innerHTML =
+      '<div class="goal-card-head"><h2>Your goal</h2>' +
+      '<span class="goal-direction">' + esc(goalLabel) + "</span></div>" +
+      '<div class="goal-stats">' +
+      '<div class="goal-stat"><div class="goal-stat-val">' +
+        (current != null ? esc(formatWeightKg(current)) : "&mdash;") +
+        '</div><div class="goal-stat-name">Now</div></div>' +
+      '<div class="goal-stat"><div class="goal-stat-val">' +
+        (goalKg ? esc(goalWeightText(goalKg)) : "Not set") +
+        '</div><div class="goal-stat-name">Goal</div></div>' +
+      '<div class="goal-stat"><div class="goal-stat-val to-go">' + toGoVal +
+        '</div><div class="goal-stat-name">' + toGoName + "</div></div></div>" +
+      '<div class="goal-track" aria-hidden="true"><div class="goal-fill" style="width:' +
+        Math.round(pct) + '%"></div></div>' +
+      '<div class="goal-scale"><span>' +
+        (startKg != null ? esc(formatWeightKg(startKg)) : "") + "</span><span>" +
+        (goalKg ? esc(goalWeightText(goalKg)) : "") + "</span></div>" +
+      '<p class="goal-pace-line">' + esc(line) + "</p>" +
       (button ? '<div class="btn-stack"><button type="button" class="ghost-btn" id="paceGoalBtn">' +
-        esc(button) + '</button></div>' : "") +
-      '<p class="pace-note">A rough guess from your logged weights. Not a promise. Weight rarely moves in a straight line.</p>';
+        esc(button) + "</button></div>" : "");
     var goalBtn = $("paceGoalBtn");
     if (goalBtn) goalBtn.addEventListener("click", function(){ goTo("profile"); });
   }
