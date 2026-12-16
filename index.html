@@ -2391,7 +2391,7 @@
         </div>
         <div class="form-block">
           <label class="field-label" for="cConfirm">Confirm your password</label>
-          <div class="auth-field pw-row"><input class="text-input" id="cConfirm" type="password" placeholder="Same password again" aria-describedby="cConfirmMsg" autocomplete="new-password" maxlength="128" /><button type="button" class="pw-toggle" data-pw-toggle="cConfirm" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button></div>
+          <div class="auth-field pw-row"><input class="text-input" id="cConfirm" type="password" placeholder="Enter your password again" aria-describedby="cConfirmMsg" autocomplete="new-password" maxlength="128" /><button type="button" class="pw-toggle" data-pw-toggle="cConfirm" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button></div>
           <p class="field-msg hidden" id="cConfirmMsg" role="status"></p>
         </div>
         <p class="error-text hidden" id="createError" role="alert"></p>
@@ -2602,14 +2602,14 @@
       <div class="form-block">
         <label class="field-label" for="recoveryNewPassword">New password</label>
         <div class="pw-row">
-          <input class="text-input" id="recoveryNewPassword" type="password" placeholder="Use at least 8 characters" autocomplete="new-password" maxlength="128" />
+          <input class="text-input" id="recoveryNewPassword" type="password" placeholder="Enter a new password" autocomplete="new-password" maxlength="128" />
           <button type="button" class="pw-toggle" data-pw-toggle="recoveryNewPassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button>
         </div>
       </div>
       <div class="form-block">
         <label class="field-label" for="recoveryConfirmPassword">Type the new password again</label>
         <div class="pw-row">
-          <input class="text-input" id="recoveryConfirmPassword" type="password" placeholder="Same password again" autocomplete="new-password" maxlength="128" />
+          <input class="text-input" id="recoveryConfirmPassword" type="password" placeholder="Enter your password again" autocomplete="new-password" maxlength="128" />
           <button type="button" class="pw-toggle" data-pw-toggle="recoveryConfirmPassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button>
         </div>
       </div>
@@ -2654,8 +2654,8 @@
         <!-- 1: age -->
         <div class="setup-step current" data-step="0">
           <label class="setup-question" for="fAge">How old are you?</label>
-          <p class="setup-help">In years. For example, 45.</p>
-          <input class="text-input" id="fAge" type="number" inputmode="numeric" min="10" max="110" placeholder="For example: 45" autocomplete="off" />
+          <p class="setup-help">In years.</p>
+          <input class="text-input" id="fAge" type="number" inputmode="numeric" min="10" max="110" placeholder="Enter your age" autocomplete="off" />
         </div>
 
         <!-- 3: sex -->
@@ -2683,17 +2683,17 @@
           <label class="setup-question" for="fHeight" id="heightQuestion">How tall are you?</label>
           <p class="setup-help" id="heightHelp">Your height in centimetres.</p>
           <div id="heightMetric">
-            <input class="text-input" id="fHeight" type="number" inputmode="decimal" min="100" max="230" placeholder="For example: 168 cm" autocomplete="off" aria-label="Height in centimetres" />
+            <input class="text-input" id="fHeight" type="number" inputmode="decimal" min="100" max="230" placeholder="Enter your height" autocomplete="off" aria-label="Height in centimetres" />
           </div>
           <div id="heightImperial" class="hidden">
             <div class="unit-pair">
               <div class="unit-field">
                 <label for="fHeightFt">Feet</label>
-                <input class="text-input" id="fHeightFt" type="number" inputmode="numeric" min="3" max="7" placeholder="5" autocomplete="off" />
+                <input class="text-input" id="fHeightFt" type="number" inputmode="numeric" min="3" max="7" placeholder="Enter feet" autocomplete="off" />
               </div>
               <div class="unit-field">
                 <label for="fHeightIn">Inches</label>
-                <input class="text-input" id="fHeightIn" type="number" inputmode="decimal" min="0" max="11" placeholder="6" autocomplete="off" />
+                <input class="text-input" id="fHeightIn" type="number" inputmode="decimal" min="0" max="11" placeholder="Enter inches" autocomplete="off" />
               </div>
             </div>
           </div>
@@ -2703,7 +2703,7 @@
         <div class="setup-step" data-step="4">
           <label class="setup-question" for="fWeight">How much do you weigh?</label>
           <p class="setup-help" id="weightHelp">Your weight in kilograms.</p>
-          <input class="text-input" id="fWeight" type="number" inputmode="decimal" min="30" max="300" placeholder="For example: 74 kg" autocomplete="off" />
+          <input class="text-input" id="fWeight" type="number" inputmode="decimal" min="30" max="300" placeholder="Enter your weight" autocomplete="off" />
         </div>
 
         <!-- 6: activity -->
@@ -2991,7 +2991,7 @@
                 <ul class="ingredient-list" id="recognitionPossible" style="margin-top:8px;"></ul>
               </div>
               <div style="display:flex; gap:10px; margin-top:14px;">
-                <input class="text-input" id="addIngredientInput" type="text" placeholder="Something missing? Type it here" autocomplete="off" aria-label="Add a missing ingredient" style="flex:1; min-width:0;" maxlength="60" />
+                <input class="text-input" id="addIngredientInput" type="text" placeholder="Enter the ingredient" autocomplete="off" aria-label="Add a missing ingredient" style="flex:1; min-width:0;" maxlength="60" />
                 <button type="button" class="mini-btn" id="addIngredientBtn" style="flex:0 0 auto;">Add</button>
               </div>
               <p class="recognition-note" id="recognitionIngredientsNote">A photo can miss things. Cheese under egg. Sauce. Oil. Check the list. Tap anything wrong to remove it.</p>
@@ -3039,7 +3039,7 @@
             <div id="barcodeCodeWrap" class="hidden" style="margin-top:16px;">
               <label class="field-label" for="barcodeCodeInput">Barcode numbers</label>
               <div class="code-row">
-                <input class="text-input" id="barcodeCodeInput" type="text" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="For example: 3017620422003" />
+                <input class="text-input" id="barcodeCodeInput" type="text" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="Enter the barcode numbers" />
                 <button type="button" class="mini-btn solid" id="barcodeLookupBtn">Look it up</button>
               </div>
               <p class="field-help">They are printed under the barcode lines.</p>
@@ -3059,30 +3059,30 @@
 
             <div class="form-block" style="margin-top:18px;">
               <label class="field-label" for="barcodeName">Food name</label>
-              <input class="text-input" id="barcodeName" type="text" autocomplete="off" maxlength="120" placeholder="For example: Nutella" />
+              <input class="text-input" id="barcodeName" type="text" autocomplete="off" maxlength="120" placeholder="Enter the food name" />
             </div>
 
             <div class="amount-grid" id="barcodeAmountGrid">
               <div>
                 <label class="field-label" for="barcodeGrams">How many grams?</label>
-                <input class="text-input grams-input" id="barcodeGrams" type="number" inputmode="decimal" min="1" max="5000" placeholder="For example: 150" autocomplete="off" />
+                <input class="text-input grams-input" id="barcodeGrams" type="number" inputmode="decimal" min="1" max="5000" placeholder="Enter grams" autocomplete="off" />
               </div>
               <div id="barcodeServingsWrap">
                 <label class="field-label" for="barcodeServings" id="barcodeServingsLabel">Or servings?</label>
-                <input class="text-input grams-input" id="barcodeServings" type="number" inputmode="decimal" min="0" max="100" step="0.5" placeholder="1" autocomplete="off" />
+                <input class="text-input grams-input" id="barcodeServings" type="number" inputmode="decimal" min="0" max="100" step="0.5" placeholder="Enter servings" autocomplete="off" />
               </div>
             </div>
             <p class="field-help" id="barcodeAmountHelp">Check the packet if you can. Guessing is fine too. A slice of bread is about 40g. An apple is about 180g.</p>
 
             <span class="field-label" style="margin-top:18px;">Nutrition per 100g <span style="font-weight:500; color:var(--ink-soft);">(from the database or the label)</span></span>
             <div class="nutri-edit-grid" style="margin-top:8px;">
-              <div><label for="bKcal">Calories per 100g *</label><input class="text-input" id="bKcal" type="number" inputmode="decimal" min="0" placeholder="e.g. 250" max="1000" /></div>
-              <div><label for="bProtein">Protein per 100g (g)</label><input class="text-input" id="bProtein" type="number" inputmode="decimal" min="0" max="100" /></div>
-              <div><label for="bCarbs">Carbs per 100g (g)</label><input class="text-input" id="bCarbs" type="number" inputmode="decimal" min="0" max="100" /></div>
-              <div><label for="bFat">Fat per 100g (g)</label><input class="text-input" id="bFat" type="number" inputmode="decimal" min="0" max="100" /></div>
-              <div><label for="bFiber">Fibre per 100g (g)</label><input class="text-input" id="bFiber" type="number" inputmode="decimal" min="0" max="100" /></div>
-              <div><label for="bSugar">Sugar per 100g (g)</label><input class="text-input" id="bSugar" type="number" inputmode="decimal" min="0" max="100" /></div>
-              <div><label for="bSodium">Sodium per 100g (mg)</label><input class="text-input" id="bSodium" type="number" inputmode="decimal" min="0" max="40000" /></div>
+              <div><label for="bKcal">Calories per 100g *</label><input class="text-input" id="bKcal" type="number" inputmode="decimal" min="0" placeholder="Enter calories" max="1000" /></div>
+              <div><label for="bProtein">Protein per 100g (g)</label><input class="text-input" id="bProtein" type="number" inputmode="decimal" min="0" max="100" placeholder="Enter protein" /></div>
+              <div><label for="bCarbs">Carbs per 100g (g)</label><input class="text-input" id="bCarbs" type="number" inputmode="decimal" min="0" max="100" placeholder="Enter carbs" /></div>
+              <div><label for="bFat">Fat per 100g (g)</label><input class="text-input" id="bFat" type="number" inputmode="decimal" min="0" max="100" placeholder="Enter fat" /></div>
+              <div><label for="bFiber">Fibre per 100g (g)</label><input class="text-input" id="bFiber" type="number" inputmode="decimal" min="0" max="100" placeholder="Enter fibre" /></div>
+              <div><label for="bSugar">Sugar per 100g (g)</label><input class="text-input" id="bSugar" type="number" inputmode="decimal" min="0" max="100" placeholder="Enter sugar" /></div>
+              <div><label for="bSodium">Sodium per 100g (mg)</label><input class="text-input" id="bSodium" type="number" inputmode="decimal" min="0" max="40000" placeholder="Enter sodium" /></div>
             </div>
             <div class="btn-stack">
               <button type="button" class="big-btn" id="barcodeSaveBtn">Save this meal</button>
@@ -3098,7 +3098,7 @@
       <button type="button" class="back-to-today" id="manualBackBtn"><span class="back-arrow" aria-hidden="true">&larr;</span><span>Back</span></button>
       <div class="form-block" style="margin-top:4px;">
         <label class="field-label" for="mealName">Meal name</label>
-        <input class="text-input" id="mealName" type="text" placeholder="For example: chicken salad, cheese burger…" autocomplete="off" maxlength="120" />
+        <input class="text-input" id="mealName" type="text" placeholder="Enter the meal name" autocomplete="off" maxlength="120" />
         <p class="field-help">A photo fills this in for you. Wrong name? Just type over it.</p>
       </div>
 
@@ -3133,13 +3133,13 @@
           </div>
           <p class="small-note" id="estimateNote">Type the numbers in. Calories matter most. The rest are up to you.</p>
           <div class="nutri-edit-grid">
-            <div><label for="nKcal">Calories (kcal)</label><input class="text-input" id="nKcal" type="number" inputmode="numeric" min="0" max="20000" /></div>
-            <div><label for="nProtein">Protein (g)</label><input class="text-input" id="nProtein" type="number" inputmode="decimal" min="0" max="2000" /></div>
-            <div><label for="nCarbs">Carbs (g)</label><input class="text-input" id="nCarbs" type="number" inputmode="decimal" min="0" max="2000" /></div>
-            <div><label for="nFat">Fat (g)</label><input class="text-input" id="nFat" type="number" inputmode="decimal" min="0" max="2000" /></div>
-            <div><label for="nFiber">Fibre (g)</label><input class="text-input" id="nFiber" type="number" inputmode="decimal" min="0" max="500" /></div>
-            <div><label for="nSugar">Sugar (g)</label><input class="text-input" id="nSugar" type="number" inputmode="decimal" min="0" max="2000" /></div>
-            <div><label for="nSodium">Salt / sodium (mg)</label><input class="text-input" id="nSodium" type="number" inputmode="numeric" min="0" max="100000" /></div>
+            <div><label for="nKcal">Calories (kcal)</label><input class="text-input" id="nKcal" type="number" inputmode="numeric" min="0" max="20000" placeholder="Enter calories" /></div>
+            <div><label for="nProtein">Protein (g)</label><input class="text-input" id="nProtein" type="number" inputmode="decimal" min="0" max="2000" placeholder="Enter protein" /></div>
+            <div><label for="nCarbs">Carbs (g)</label><input class="text-input" id="nCarbs" type="number" inputmode="decimal" min="0" max="2000" placeholder="Enter carbs" /></div>
+            <div><label for="nFat">Fat (g)</label><input class="text-input" id="nFat" type="number" inputmode="decimal" min="0" max="2000" placeholder="Enter fat" /></div>
+            <div><label for="nFiber">Fibre (g)</label><input class="text-input" id="nFiber" type="number" inputmode="decimal" min="0" max="500" placeholder="Enter fibre" /></div>
+            <div><label for="nSugar">Sugar (g)</label><input class="text-input" id="nSugar" type="number" inputmode="decimal" min="0" max="2000" placeholder="Enter sugar" /></div>
+            <div><label for="nSodium">Salt / sodium (mg)</label><input class="text-input" id="nSodium" type="number" inputmode="numeric" min="0" max="100000" placeholder="Enter sodium" /></div>
           </div>
         </div>
       </div>
@@ -3162,7 +3162,7 @@
         <h2 style="font-size:21px;font-weight:800;">Log weight</h2>
         <label class="field-label" for="weightLogInput" id="weightLogLabel" style="margin-top:12px;">Weight today (kg)</label>
         <div style="display:flex;gap:10px;">
-          <input class="text-input" id="weightLogInput" type="number" inputmode="decimal" min="0" placeholder="Weight in kg" style="flex:1;min-width:0;" max="660" />
+          <input class="text-input" id="weightLogInput" type="number" inputmode="decimal" min="0" placeholder="Enter your weight" style="flex:1;min-width:0;" max="660" />
           <button type="button" class="mini-btn solid" id="logWeightBtn" style="flex:0 0 auto;min-height:56px;padding:10px 26px;border-radius:16px;">Log</button>
         </div>
         <p class="field-help">Logged it twice today? The new number replaces the old one. Your calorie target does not change. Change that in Profile.</p>
@@ -3252,14 +3252,14 @@
       </div>
 
       <div class="calc-grid" style="margin-top:18px;">
-        <div><label for="editAge">Age</label><input class="text-input" id="editAge" type="number" inputmode="numeric" min="10" max="110" /></div>
+        <div><label for="editAge">Age</label><input class="text-input" id="editAge" type="number" inputmode="numeric" min="10" max="110" placeholder="Enter your age" /></div>
         <div><label for="editSex">Sex</label><select class="text-input" id="editSex"><option value="male">Male</option><option value="female">Female</option></select></div>
-        <div id="editHeightMetric"><label for="editHeightCm">Height (cm)</label><input class="text-input" id="editHeightCm" type="number" inputmode="decimal" max="230" /></div>
-        <div id="editWeightMetric"><label for="editWeightKg">Weight (kg)</label><input class="text-input" id="editWeightKg" type="number" inputmode="decimal" max="300" /></div>
-        <div id="editHeightImperial" class="hidden"><label>Height (ft / in)</label><div style="display:flex;gap:8px;"><input class="text-input" id="editFeet" type="number" inputmode="numeric" aria-label="Feet" placeholder="ft" max="7" /><input class="text-input" id="editInches" type="number" inputmode="decimal" aria-label="Inches" placeholder="in" max="11" /></div></div>
-        <div id="editWeightImperial" class="hidden"><label for="editWeightLbs">Weight (lbs)</label><input class="text-input" id="editWeightLbs" type="number" inputmode="decimal" max="660" /></div>
-        <div id="editGoalWeightMetric" class="goal-field"><label class="goal-label" for="editGoalWeightKg">Goal weight (kg)<button type="button" class="info-dot" data-goal-info aria-label="About saving your goal weight" aria-expanded="false">i</button></label><input class="text-input" id="editGoalWeightKg" type="number" inputmode="decimal" min="25" max="300" placeholder="Optional" /><div class="info-pop hidden" id="goalWeightInfo" role="status"><span>Tap &ldquo;Save profile &amp; update Today&rdquo; below, or your goal weight won&rsquo;t save.</span><button type="button" class="info-pop-close" id="goalWeightInfoClose" aria-label="Close">&times;</button></div></div>
-        <div id="editGoalWeightImperial" class="goal-field hidden"><label class="goal-label" for="editGoalWeightLbs">Goal weight (lbs)<button type="button" class="info-dot" data-goal-info aria-label="About saving your goal weight" aria-expanded="false">i</button></label><input class="text-input" id="editGoalWeightLbs" type="number" inputmode="decimal" min="55" max="660" placeholder="Optional" /></div>
+        <div id="editHeightMetric"><label for="editHeightCm">Height (cm)</label><input class="text-input" id="editHeightCm" type="number" inputmode="decimal" max="230" placeholder="Enter your height" /></div>
+        <div id="editWeightMetric"><label for="editWeightKg">Weight (kg)</label><input class="text-input" id="editWeightKg" type="number" inputmode="decimal" max="300" placeholder="Enter your weight" /></div>
+        <div id="editHeightImperial" class="hidden"><label>Height (ft / in)</label><div style="display:flex;gap:8px;"><input class="text-input" id="editFeet" type="number" inputmode="numeric" aria-label="Feet" placeholder="Enter feet" max="7" /><input class="text-input" id="editInches" type="number" inputmode="decimal" aria-label="Inches" placeholder="Enter inches" max="11" /></div></div>
+        <div id="editWeightImperial" class="hidden"><label for="editWeightLbs">Weight (lbs)</label><input class="text-input" id="editWeightLbs" type="number" inputmode="decimal" max="660" placeholder="Enter your weight" /></div>
+        <div id="editGoalWeightMetric" class="goal-field"><label class="goal-label" for="editGoalWeightKg">Goal weight (kg)<button type="button" class="info-dot" data-goal-info aria-label="About saving your goal weight" aria-expanded="false">i</button></label><input class="text-input" id="editGoalWeightKg" type="number" inputmode="decimal" min="25" max="300" placeholder="Enter your goal weight" /><div class="info-pop hidden" id="goalWeightInfo" role="status"><span>Tap &ldquo;Save profile &amp; update Today&rdquo; below, or your goal weight won&rsquo;t save.</span><button type="button" class="info-pop-close" id="goalWeightInfoClose" aria-label="Close">&times;</button></div></div>
+        <div id="editGoalWeightImperial" class="goal-field hidden"><label class="goal-label" for="editGoalWeightLbs">Goal weight (lbs)<button type="button" class="info-dot" data-goal-info aria-label="About saving your goal weight" aria-expanded="false">i</button></label><input class="text-input" id="editGoalWeightLbs" type="number" inputmode="decimal" min="55" max="660" placeholder="Enter your goal weight" /></div>
       </div>
       <p class="field-help" style="margin-top:10px;">Optional. Pro uses it in Progress to show your pace and when you might get there. Leave it empty if you like.</p>
 
@@ -3303,7 +3303,7 @@
       <h2 class="section-head">Change the target yourself</h2>
       <div class="card">
         <label class="field-label" for="manualTarget">Daily calories</label>
-        <input class="text-input" id="manualTarget" type="number" inputmode="numeric" min="800" max="6000" />
+        <input class="text-input" id="manualTarget" type="number" inputmode="numeric" min="800" max="6000" placeholder="Enter your calorie target" />
         <div class="btn-stack" style="margin-top:14px;">
           <button type="button" class="big-btn" id="saveTargetBtn">Save new target</button>
         </div>
@@ -3406,7 +3406,7 @@
           <div class="form-block" id="deletePasswordWrap">
             <label class="field-label" for="deletePassword">Type your password to prove it is you</label>
             <div class="pw-row">
-              <input class="text-input" id="deletePassword" type="password" autocomplete="current-password" maxlength="128" />
+              <input class="text-input" id="deletePassword" type="password" autocomplete="current-password" maxlength="128" placeholder="Enter your password" />
               <button type="button" class="pw-toggle" data-pw-toggle="deletePassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button>
             </div>
           </div>
@@ -3454,7 +3454,7 @@
         <form id="editAccountForm" novalidate>
           <div class="form-block">
             <label class="field-label" for="aEmail">Email</label>
-            <input class="text-input" id="aEmail" type="email" autocomplete="email" maxlength="254" />
+            <input class="text-input" id="aEmail" type="email" autocomplete="email" maxlength="254" placeholder="Enter your email" />
           </div>
           <p class="error-text hidden" id="accountEditError" role="alert"></p>
           <button type="submit" class="big-btn">Save changes</button>
@@ -3471,21 +3471,21 @@
           <div class="form-block" id="curPasswordWrap">
             <label class="field-label" for="curPassword">Current password</label>
             <div class="pw-row">
-              <input class="text-input" id="curPassword" type="password" autocomplete="current-password" maxlength="128" />
+              <input class="text-input" id="curPassword" type="password" autocomplete="current-password" maxlength="128" placeholder="Enter your current password" />
               <button type="button" class="pw-toggle" data-pw-toggle="curPassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button>
             </div>
           </div>
           <div class="form-block">
             <label class="field-label" for="newPassword" id="newPasswordLabel">New password</label>
             <div class="pw-row">
-              <input class="text-input" id="newPassword" type="password" placeholder="Use at least 8 characters" autocomplete="new-password" maxlength="128" />
+              <input class="text-input" id="newPassword" type="password" placeholder="Enter a new password" autocomplete="new-password" maxlength="128" />
               <button type="button" class="pw-toggle" data-pw-toggle="newPassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button>
             </div>
           </div>
           <div class="form-block">
             <label class="field-label" for="confirmNewPassword" id="confirmNewPasswordLabel">Type the new password again</label>
             <div class="pw-row">
-              <input class="text-input" id="confirmNewPassword" type="password" autocomplete="new-password" maxlength="128" />
+              <input class="text-input" id="confirmNewPassword" type="password" autocomplete="new-password" maxlength="128" placeholder="Enter your password again" />
               <button type="button" class="pw-toggle" data-pw-toggle="confirmNewPassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button>
             </div>
           </div>
@@ -3533,7 +3533,7 @@
     <div class="form-block" id="unsubscribePasswordWrap">
       <label class="field-label" for="unsubscribePassword">Type your password to confirm</label>
       <div class="pw-row">
-        <input class="text-input" id="unsubscribePassword" type="password" autocomplete="current-password" maxlength="128" />
+        <input class="text-input" id="unsubscribePassword" type="password" autocomplete="current-password" maxlength="128" placeholder="Enter your password" />
         <button type="button" class="pw-toggle" data-pw-toggle="unsubscribePassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button>
       </div>
     </div>
@@ -8397,12 +8397,12 @@
     $("heightImperial").classList.toggle("hidden", !imp);
     $("heightQuestion").setAttribute("for", imp ? "fHeightFt" : "fHeight");
     $("heightHelp").textContent = imp
-      ? "In feet and inches. For example, 5 feet 6 inches."
-      : "In centimetres. For example, 168 cm.";
+      ? "In feet and inches."
+      : "In centimetres.";
     $("weightHelp").textContent = imp
-      ? "In pounds. For example, 163 lb."
-      : "In kilograms. For example, 74 kg.";
-    $("fWeight").placeholder = imp ? "For example: 163 lb" : "For example: 74 kg";
+      ? "In pounds."
+      : "In kilograms.";
+    $("fWeight").placeholder = "Enter your weight";
   }
   /* Returns an error message for this step, or null when the answer is fine. */
   function validateStep(n){
@@ -8414,11 +8414,11 @@
     if (n === 1 && !setupSel.units) return "Pick metric or imperial. Then tap Continue.";
     if (n === 3 && (isNaN(height) || height < 100 || height > 230))
       return isImperial()
-        ? "Type your height in feet and inches. For example, 5 feet 6 inches."
+        ? "Type your height in feet and inches."
         : "Type your height in centimetres. Between 100 and 230.";
     if (n === 3 && isImperial()){
       var inch = parseFloat($("fHeightIn").value);
-      if (!isNaN(inch) && (inch < 0 || inch >= 12)) return "Inches go from 0 to 11. For example, 5 feet 6 inches.";
+      if (!isNaN(inch) && (inch < 0 || inch >= 12)) return "Inches go from 0 to 11.";
     }
     if (n === 4 && (isNaN(weight) || weight < 30 || weight > 300))
       return isImperial()
@@ -11950,12 +11950,12 @@
         if (!isNaN(servings) && servings > 0) grams = servings * barcodeServingGrams;
       }
       if (isNaN(grams) || grams <= 0 || grams > 5000){
-        barcodeFieldError("barcodeGrams", "Type how many grams you ate. For example, 150.");
+        barcodeFieldError("barcodeGrams", "Type how many grams you ate.");
         return;
       }
       var kcal100 = parseFloat($("bKcal").value);
       if (isNaN(kcal100) || kcal100 <= 0){
-        barcodeFieldError("bKcal", "Type the calories per 100g from the label. For example, 250.");
+        barcodeFieldError("bKcal", "Type the calories per 100g from the label.");
         return;
       }
       var f = grams / 100;
@@ -12329,7 +12329,7 @@
   function renderWeightSection(){
     var imp = isImperialProfile();
     $("weightLogLabel").textContent = "Weight today (" + (imp ? "lb" : "kg") + ")";
-    $("weightLogInput").placeholder = imp ? "Weight in lb" : "Weight in kg";
+    $("weightLogInput").placeholder = "Enter your weight";
     var byDate = {};
     (state.weights || []).forEach(function(w){ byDate[w.date] = w.kg; });
     var days = [];
