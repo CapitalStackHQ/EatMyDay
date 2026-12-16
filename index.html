@@ -15913,6 +15913,13 @@
     var billingCaches = [cloud.paidBilling, local.paidBilling].filter(Boolean)
       .sort(function(a, b){ return (a.fetchedAt || 0) - (b.fetchedAt || 0); });
     out.paidBilling = billingCaches.length ? billingCaches[billingCaches.length - 1] : null;
+    /* Owner wins in a merge: if either cached copy learned the
+       account is an owner, a copy fetched earlier (or on another
+       device, clock skew and all) must not lose it. A fresh server
+       fetch still overwrites the cache whole, so removing owner
+       in Supabase takes effect as soon as the app can fetch. */
+    if (out.paidBilling && billingCaches.some(function(b){ return b.isOwner; }))
+      out.paidBilling = Object.assign({}, out.paidBilling, { isOwner: true });
     out.proTrialUsed = !!(cloud.proTrialUsed || local.proTrialUsed);
     var trialEnds = Math.max(cloud.proTrialEndsAt || 0, local.proTrialEndsAt || 0);
     out.proTrialEndsAt = trialEnds > 0 ? trialEnds : null;
@@ -16098,9 +16105,17 @@
       return !!end && Date.now() < end + PAST_DUE_GRACE_MS;
     return false;
   }
+  function ownerAccount(){
+    var b = billingInfo();
+    return !!(b && b.isOwner);
+  }
   function paidSubscriptionActive(){
     var b = billingInfo();
-    return !!(b && b.hasSubscription && paidProActive());
+    /* Owner wins over any subscription row left behind (for
+       example a fake-card test subscription): an owner has
+       nothing to manage, change or cancel, whatever the
+       status/plan on the row says. */
+    return !!(b && !b.isOwner && b.hasSubscription && paidProActive());
   }
   function legacyProActive(){
     if (!PAYMENTS_TEST_MODE || !state.pro) return false;
@@ -16123,10 +16138,16 @@
     if (currentAccount && !$("page-account").classList.contains("hidden")) renderAccount();
     if (document.querySelector("#page-today.active")) renderToday();
   }
+  var billingFetchPromise = null;
+  var billingFetchPromiseFor = null;
+  var billingLastFetchAt = 0;
   function fetchBilling(){
     if (!isCloudAccount() || !isCloudMode()) return Promise.resolve(false);
     var acctId = currentAccount.id;
-    return getSupabase().from("billing")
+    if (billingFetchPromise && billingFetchPromiseFor === acctId)
+      return billingFetchPromise;
+    billingLastFetchAt = Date.now();
+    var promise = getSupabase().from("billing")
       .select("status,plan,current_period_end,cancel_at_period_end,is_owner,stripe_subscription_id")
       .eq("user_id", acctId).maybeSingle()
       .then(function(res){
@@ -16159,6 +16180,22 @@
            a fetch failed. */
         return false;
       });
+    billingFetchPromise = promise;
+    billingFetchPromiseFor = acctId;
+    promise.then(function(){
+      if (billingFetchPromise === promise){
+        billingFetchPromise = null;
+        billingFetchPromiseFor = null;
+      }
+    });
+    return promise;
+  }
+  /* Re-check the server row when the app comes back or the Pro
+       tab opens, so a change made in Supabase/Stripe (owner
+       switched on, subscription cancelled) shows without a full
+       reload. Throttled so tab taps do not hammer it. */
+  function refreshBillingIfStale(){
+    if (Date.now() - billingLastFetchAt > 30000) fetchBilling();
   }
   /* Call one of the payment Edge Functions with the login token.
      Resolves with the Stripe page address, or throws a plain
@@ -16207,7 +16244,7 @@
      password in it) when the person comes back. */
   var forceCloseUnsubscribePopup = null;
   function openBillingPortal(onError, beforeRedirect){
-    if (portalInFlight) return;
+    if (portalInFlight || ownerAccount()) return;
     portalInFlight = true;
     toast("Opening payment page...");
     ["buyProBtn","changePlanBtn"].forEach(function(id){
@@ -18876,7 +18913,7 @@
     if (page === "history" && !lockedPage) renderHistory();
     if (page === "add") updatePhotoAllowanceUI();
     if (page === "profile") renderGoal();
-    if (page === "pro") renderPro();
+    if (page === "pro"){ renderPro(); refreshBillingIfStale(); }
     if (page === "account" || page === "editprofile") renderAccount();
     updateHeaderAvatar();
     window.scrollTo(0, 0);
@@ -24912,7 +24949,7 @@
     $("proBanner").classList.toggle("hidden", !$("proBanner").textContent);
     /* One useful line under the buttons, different per state,
        never just repeating that Pro is on. */
-    if (owner && !paidSub){
+    if (owner){
       $("proStatus").textContent = "Owner account. No payment, no renewal, nothing to cancel.";
     } else if (paidSub && b && b.status === "past_due"){
       $("proStatus").textContent = "Your last payment did not go through. Pro stays on for a few days. Tap Manage Pro to fix your card.";
@@ -24920,8 +24957,6 @@
       $("proStatus").textContent = "After " + endText + " you go back to Free. Your account and meals stay. Changed your mind? Tap Manage Pro before then.";
     } else if (paidSub){
       $("proStatus").textContent = "Switching from Monthly to Yearly happens right away, and you only pay the difference. Yearly to Monthly starts when your paid year ends.";
-    } else if (owner){
-      $("proStatus").textContent = "Owner account. No payment, no renewal, nothing to cancel.";
     } else if (paid){
       $("proStatus").textContent = PAYMENTS_TEST_MODE
         ? "This is the old test Pro. No payment was taken."
@@ -24937,8 +24972,10 @@
     notice.classList.toggle("hidden", !notice.textContent);
     updatePhotoAllowanceUI();
     renderUpgradeButtons();
-    $("changePlanBtn").classList.toggle("hidden", !paidSub);
-    $("cancelTrialBtn").classList.toggle("hidden", !hasPro() || (b && b.isOwner && !paidSub));
+    $("changePlanBtn").classList.toggle("hidden", owner || !paidSub);
+    $("cancelTrialBtn").classList.toggle("hidden", owner || !hasPro());
+    /* No payment note for an owner: there is no payment. */
+    $("proPaymentsNote").classList.toggle("hidden", owner);
   }
   function buyPro(source){
     /* Already paying: Buy Pro is the way to manage it. */
@@ -25078,7 +25115,7 @@
       updateUnsubscribeGate();
     }
     function openUnsubscribePopup(){
-      if (!hasPro() || unsubscribeInFlight) return;
+      if (ownerAccount() || !hasPro() || unsubscribeInFlight) return;
       resetUnsubscribePopup();
       if (paidSubscriptionActive()){
         var endText = proEndDateText();
@@ -25133,6 +25170,13 @@
       finishUnsubscribe();
     }
     function finishUnsubscribe(){
+      if (ownerAccount()){
+        unsubscribeInFlight = false;
+        $("unsubscribeModal").classList.add("hidden");
+        resetUnsubscribePopup();
+        renderPro();
+        return;
+      }
       unsubscribeInFlight = false;
       state.pro = false;
       if (state.proTrialEndsAt) state.proTrialEndsAt = Date.now();
@@ -25505,7 +25549,9 @@
     window.addEventListener("pagehide", function(){ finalizePendingMealDelete(); if (cloudSyncTimer){ clearTimeout(cloudSyncTimer); cloudSyncTimer = null; syncCloudNow(); } });
     document.addEventListener("visibilitychange", function(){
       if (document.visibilityState === "hidden"){ finalizePendingMealDelete(); if (cloudSyncTimer){ clearTimeout(cloudSyncTimer); cloudSyncTimer = null; syncCloudNow(); } }
+      else if (document.visibilityState === "visible" && currentAccount) refreshBillingIfStale();
     });
+    window.addEventListener("focus", function(){ if (currentAccount) refreshBillingIfStale(); });
   } else if (cloudConfigured){
     /* Cloud client could not load (e.g. fully offline): a cached cloud
        account can still open; new accounts wait for a connection. */
