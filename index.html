@@ -191,16 +191,15 @@
      it lives in Supabase Edge Function secrets, and checkout is
      created there. Prices are tax-inclusive; Stripe Managed
      Payments handles tax, fraud and disputes.
-     Going live later is a small swap: PAYMENTS_TEST_MODE false,
-     the live publishable key, the live price ids here and in the
-     create-checkout-session / stripe-webhook functions, and the
-     live secret keys in Supabase secrets.
+     Live since 17 Dec 2026: live publishable key and price ids
+here and in the create-checkout-session / stripe-webhook
+functions, live secret keys in Supabase secrets.
      ============================================================ */
   window.EATMYDAY_STRIPE_CONFIG = {
-    PAYMENTS_TEST_MODE: true,
-    STRIPE_PUBLISHABLE_KEY: "pk_test_51UkJAvQyNUFXFe0FFqkQnEQnq7G9DD3V2K3GlAEtji0F4DoQYX9Ctlgq97ixYiqTIhV3nuL84CVar6LJ9KjwMWvE00x6PXfbZ1",
-    PRICE_MONTHLY: "price_1UmyEaQyNUFXFe0Fka5wI6eK",
-    PRICE_YEARLY: "price_1UmyHSQyNUFXFe0FCd80FhHc"
+    PAYMENTS_TEST_MODE: false,
+    STRIPE_PUBLISHABLE_KEY: "pk_live_51UmlT3JLsPbMjmWsjl7IASvnkStlkQO1bEhyhCpM3xESFgdGsUgksxJDAe3VsSd0rC6TA4jwBHcjXjnv6Yg92imO006pOY2DU2",
+    PRICE_MONTHLY: "price_1UnQjPJLsPbMjmWsSphAmxOK",
+    PRICE_YEARLY: "price_1UnQo4JLsPbMjmWs3hydVRoz"
   };
 </script>
 <script>
@@ -2787,11 +2786,11 @@
 
       <h2>Pro and the free trial</h2>
       <p>Pro takes the daily limit off photo meals. It opens Progress and History too. The full weekly report, the protein coach on Today and the goal date in Progress are Pro as well. Pro costs <strong>$4.99/mo</strong> or <strong>$24.99/yr ($2.08/mo)</strong>. These are <strong>launch prices</strong>. They may go up later for new subscribers. If you are already subscribed, your price stays the same while you stay subscribed. There is a <strong>7 day free trial</strong>, once per account and once per device.</p>
-      <div class="legal-note"><p>Payments are in test mode for now. Buy Pro opens a Stripe payment page, but no real money is taken yet. The free trial asks for no card and charges nothing.</p></div>
+      <div class="legal-note"><p>The free trial asks for no card and charges nothing when it ends.</p></div>
       <p>Card payments are taken by Stripe. The price is shown before you buy, and tax is included in it. A paid plan renews on its own until you cancel. Cancelling stops the next payment, and Pro stays on until the end of the time you already paid for. You can unsubscribe inside the app, on the Pro page. Switching from Monthly to Yearly happens straight away, with credit for the unused part of the month. Switching from Yearly to Monthly happens at the end of the paid year.</p>
 
       <h2>Refunds</h2>
-      <p>Once paid Pro is switched on: if you change your mind, email <a href="mailto:eatmyday.support@gmail.com">eatmyday.support@gmail.com</a> within <strong>7 days of your first Pro payment</strong> and we will refund that payment in full.</p>
+      <p>If you change your mind, email <a href="mailto:eatmyday.support@gmail.com">eatmyday.support@gmail.com</a> within <strong>7 days of your first Pro payment</strong> and we will refund that payment in full.</p>
       <p>After those 7 days, we refund only if something went wrong on our side. Say you were charged twice. Or you paid and Pro never turned on. Or you were charged after cancelling. Email us and we will sort it out.</p>
       <p>Refunds go back to the payment method you paid with. When a payment is refunded, Pro ends.</p>
 
@@ -3705,7 +3704,7 @@
           <button type="button" class="ghost-btn hidden" id="cancelTrialBtn">Unsubscribe</button>
         </div>
         <p class="small-note" id="proStatus" style="margin-top:14px;">You are on Free. 1 photo meal a day.</p>
-        <p class="field-help" id="proPaymentsNote">Card payment is through Stripe. Payments are in test mode for now, so no real money is taken.</p>
+        <p class="field-help" id="proPaymentsNote">Card payment is through Stripe. Tax is included in the price.</p>
       </div>
 
       <h2 class="section-head pro-includes-head">Pro includes</h2>
@@ -16439,12 +16438,7 @@
        status/plan on the row says. */
     return !!(b && !b.isOwner && b.hasSubscription && paidProActive());
   }
-  function legacyProActive(){
-    if (!PAYMENTS_TEST_MODE || !state.pro) return false;
-    var b = billingInfo();
-    /* Never had a subscription: old test Pro still counts. */
-    return !(b && b.hasSubscription);
-  }
+  function legacyProActive(){ return false; }
   function hasPro(){ return paidProActive() || legacyProActive() || trialActive(); }
   function proEndDateText(){
     var b = billingInfo();
@@ -25589,7 +25583,7 @@
   }
 
   /* ---------------- Pro ----------------
-     Buy Pro opens Stripe checkout (test mode for now). Paid Pro
+     Buy Pro opens Stripe checkout. Paid Pro
      is decided by the server billing row, never by this page.
      The free trial is unchanged: no card, once per account for
      a real 7 days, and once per device/browser. When it ends,
