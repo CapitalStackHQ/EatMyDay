@@ -21441,11 +21441,34 @@ functions, live secret keys in Supabase secrets.
        count a merely-full frame. */
     var rampFrom = discrete ? 0.65 : (containerFood ? 0.45 : 0.05);
     var largeAt = discrete ? 1.40 : (containerFood ? 1.10 : 0.65);
+    /* One sandwich / burger / toast is already a whole item and its
+       base numbers are a full regular one. A close-up fills the
+       frame and saturates every portion axis (measured: a long
+       grilled sandwich scored the maximum at every framing, and a
+       bitten one photographed closer read MORE than the full one).
+       So this family ramps later and caps at 1.15: filling the
+       frame alone can nudge it up a little, never to Large. The
+       person can still tap Large, or type grams, for a truly big
+       one. Pizza slices are not in this family: a very large slice
+       legitimately reads Large. */
+    var singleSolid = items && items.length === 1 && totalCount === 1 &&
+      ["sandwich","grilledCheese","princessaToast","chickenSandwich",
+       "clubSandwich","bltSandwich","subSandwich","croqueMonsieur",
+       "reuben","monteCristo","sloppyJoe","phillyCheesesteak",
+       "lobsterRoll","banhMi","choripan","burger","cheeseburger",
+       "chickenBurger","fishBurger","hotDog","burrito","wrap",
+       "kebabWrap","quesadilla","calzone","eggCheeseToast",
+       "cheeseOnToast","pizzaToast","avocadoToast","lyutenitsaToast",
+       "peanutButterToast","honeyToast","nutellaToast"]
+        .indexOf(items[0].key) !== -1;
+    if (singleSolid){ rampFrom = 0.90; largeAt = 1.50; }
     if (totalCount === 2){ rampFrom = Math.max(rampFrom, 0.35); largeAt = Math.max(largeAt, 0.95); }
     if (score > rampFrom){
       var t = Math.min(1, (score - rampFrom) / (largeAt - rampFrom));
       var smooth = t * t * (3 - 2 * t);
-      return Math.round((1 + 0.4 * smooth) * 1000) / 1000;
+      var factor = 1 + 0.4 * smooth;
+      if (singleSolid) factor = Math.min(1.15, factor);
+      return Math.round(factor * 1000) / 1000;
     }
     if (score >= -0.05) return 1;
     /* Small is not one size. A small-but-real serving stays around
