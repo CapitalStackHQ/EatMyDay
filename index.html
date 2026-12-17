@@ -16884,7 +16884,7 @@ functions, live secret keys in Supabase secrets.
     goTo("pro");
   }
   function openPhotoMeal(){
-    if (photoScanInProgress()){ goTo("add"); return; }
+    if (unsavedMealInProgress()){ goTo("add"); return; }
     if (!canUsePhotoMeal()){ showProUpgrade("photo"); return; }
     resetAddForm();
     goTo("add");
@@ -19304,13 +19304,25 @@ functions, live secret keys in Supabase secrets.
     return !!pendingPhoto || !!recognition ||
       !$("recognitionLoading").classList.contains("hidden");
   }
+  /* Any unsaved meal: photo scan, manual typing, barcode result
+     or an edit. Switching tabs never throws it away; only Back
+     on the Add page does, on purpose. */
+  function unsavedMealInProgress(){
+    if (photoScanInProgress() || editingId) return true;
+    if (manualFormIsOpen() &&
+        ($("mealName").value.trim() || $("nKcal").value.trim())) return true;
+    if (!$("barcodePanel").classList.contains("hidden") &&
+        ($("barcodeCodeInput").value.trim() ||
+         !$("barcodeResult").classList.contains("hidden"))) return true;
+    return false;
+  }
   Array.prototype.forEach.call(document.querySelectorAll(".nav-btn"), function(b){
     b.addEventListener("click", function(){
       var page = b.getAttribute("data-page");
       /* A photo being checked keeps checking on other tabs.
          Tapping Today brings the scan back, never resets it. */
-      if (page === "today" && photoScanInProgress()){ goTo("add"); return; }
-      if (page === "add" && editingId === null && !photoScanInProgress()) resetAddForm();
+      if (page === "today" && unsavedMealInProgress()){ goTo("add"); return; }
+      if (page === "add" && editingId === null && !unsavedMealInProgress()) resetAddForm();
       goTo(page);
     });
   });
@@ -19525,11 +19537,15 @@ functions, live secret keys in Supabase secrets.
   function wireToday(){
     $("headerAccountBtn").addEventListener("click", function(){ accountReturnPage = lastMainPage || "today"; goTo("account"); });
     $("todayManualBtn").addEventListener("click", function(){
+      if (unsavedMealInProgress()){ goTo("add"); return; }
       resetAddForm(); goTo("add"); setManualFormOpen(true);
       setTimeout(function(){ $("addTitle").scrollIntoView({ block:"start" }); $("mealName").focus({ preventScroll:true }); }, 60);
     });
     $("todayPhotoBtn").addEventListener("click", openPhotoMeal);
-    $("todayBarcodeBtn").addEventListener("click", function(){ resetAddForm(); goTo("add"); openBarcodePanel(); });
+    $("todayBarcodeBtn").addEventListener("click", function(){
+      if (unsavedMealInProgress()){ goTo("add"); return; }
+      resetAddForm(); goTo("add"); openBarcodePanel();
+    });
     $("backToTodayBtn").addEventListener("click", function(){
       resetAddForm();
       /* Came here from "Add it another way" on the first-meal
