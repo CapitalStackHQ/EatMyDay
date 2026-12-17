@@ -25680,10 +25680,12 @@ functions, live secret keys in Supabase secrets.
       /* Owner never picked a plan and has nothing to cancel:
          no plan note, and neither card looks chosen. */
       $("billingNote").textContent = "";
+      /* Yearly stays shown as the picked plan, same as a new
+         user sees it pre-picked. */
+      $("pillYearly").setAttribute("aria-pressed", "true");
+      $("pillMonthly").setAttribute("aria-pressed", "false");
       [["pillMonthly"], ["pillYearly"]].forEach(function(pair){
-        var el = $(pair[0]);
-        el.setAttribute("aria-pressed", "false");
-        el.classList.remove("is-locked-other");
+        $(pair[0]).classList.remove("is-locked-other");
       });
     } else if (paidSub && b && b.cancelAtPeriodEnd){
       $("billingNote").textContent = "You are on " + planName +
