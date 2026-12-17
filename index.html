@@ -16884,6 +16884,7 @@ functions, live secret keys in Supabase secrets.
     goTo("pro");
   }
   function openPhotoMeal(){
+    if (photoScanInProgress()){ goTo("add"); return; }
     if (!canUsePhotoMeal()){ showProUpgrade("photo"); return; }
     resetAddForm();
     goTo("add");
@@ -18687,16 +18688,20 @@ functions, live secret keys in Supabase secrets.
     if (!card) return;
     var show = !!currentAccount && !!state.installCardPending &&
       !state.installCardDismissed && !installDeviceDismissed() &&
-      !isStandaloneApp() && !isPast &&
-      (!!deferredInstallPrompt || isIOSDevice());
+      !isStandaloneApp() && !isPast;
     card.classList.toggle("hidden", !show);
     if (!show) return;
     var ios = !deferredInstallPrompt && isIOSDevice();
-    $("installSteps").classList.toggle("hidden", !ios);
-    $("installCardSub").textContent = ios
+    var manual = !deferredInstallPrompt && !ios;
+    var steps = $("installSteps");
+    steps.classList.toggle("hidden", !ios && !manual);
+    steps.innerHTML = ios
+      ? "<li>Tap <strong>Share</strong> at the bottom of Safari.</li><li>Tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li>"
+      : "<li>Tap the browser menu (the three dots).</li><li>Tap <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li>";
+    $("installCardSub").textContent = (ios || manual)
       ? "One tap opens it, like an app. Two taps to put it there:"
       : "One tap opens it, like an app. No hunting for the tab.";
-    $("installAddBtn").textContent = ios ? "Got it" : "Add";
+    $("installAddBtn").textContent = deferredInstallPrompt ? "Add" : "Got it";
   }
   function noteFirstMealSaved(wasFirstMeal){
     state.firstMealSaved = true;
@@ -19295,10 +19300,18 @@ functions, live secret keys in Supabase secrets.
     updateHeaderAvatar();
     window.scrollTo(0, 0);
   }
+  function photoScanInProgress(){
+    return !!pendingPhoto || !!recognition ||
+      !$("recognitionLoading").classList.contains("hidden");
+  }
   Array.prototype.forEach.call(document.querySelectorAll(".nav-btn"), function(b){
     b.addEventListener("click", function(){
-      if (b.getAttribute("data-page") === "add" && editingId === null) resetAddForm();
-      goTo(b.getAttribute("data-page"));
+      var page = b.getAttribute("data-page");
+      /* A photo being checked keeps checking on other tabs.
+         Tapping Today brings the scan back, never resets it. */
+      if (page === "today" && photoScanInProgress()){ goTo("add"); return; }
+      if (page === "add" && editingId === null && !photoScanInProgress()) resetAddForm();
+      goTo(page);
     });
   });
 
