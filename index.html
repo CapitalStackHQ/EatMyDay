@@ -19986,7 +19986,7 @@ functions, live secret keys in Supabase secrets.
       return '<div class="recognition-item">' +
         '<span class="recognition-item-name">' + esc(name) + "</span>" +
         '<span class="count-control">' +
-          '<button type="button" class="count-btn" data-recognition-index="' + i + '" data-recognition-delta="-1" aria-label="One fewer ' + esc(oneName) + '"' + (item.count <= 1 ? " disabled" : "") + ">−</button>" +
+          '<button type="button" class="count-btn" data-recognition-index="' + i + '" data-recognition-delta="-1" aria-label="One fewer ' + esc(oneName) + '"' + (item.count <= 1 && recognition.items.length <= 1 ? " disabled" : "") + ">−</button>" +
           '<span class="count-value" aria-label="Count">' + item.count + "</span>" +
           '<button type="button" class="count-btn" data-recognition-index="' + i + '" data-recognition-delta="1" aria-label="One more ' + esc(oneName) + '"' + (item.count >= 20 ? " disabled" : "") + ">+</button>" +
         "</span></div>";
@@ -20405,7 +20405,7 @@ functions, live secret keys in Supabase secrets.
       var key = COCO_FOOD_KEYS[detection.class];
       if (!key || detection.score < 0.45) return;
       if (!groups[key]) groups[key] = { key:key, count:0, confidence:0 };
-      groups[key].count++;
+      groups[key].count = Math.min(12, groups[key].count + 1);
       groups[key].confidence = Math.max(groups[key].confidence, detection.score);
     });
     return Object.keys(groups).map(function(key){ return groups[key]; })
@@ -22915,11 +22915,15 @@ functions, live secret keys in Supabase secrets.
       var item = recognition.items[index];
       if (!item) return;
       recognitionEdited = true;
-      item.count = Math.max(1, Math.min(20, item.count + delta));
-      /* Count and portion must not double-count: many items are
-         regular each, not large each. */
-      var totalCount = recognition.items.reduce(function(sum, it){ return sum + it.count; }, 0);
-      if (totalCount >= 3 && portion > 1 && !portionEditedByUser){ portion = 1; syncPortionSelector(); }
+      /* Minus on 1 removes a wrong spread item. Adding a piece must
+         never drop the total, so a count tap never resets portion;
+         the many-items-are-regular rule applies at estimate time. */
+      if (delta < 0 && item.count <= 1 && recognition.items.length > 1){
+        recognition.items.splice(index, 1);
+      } else {
+        item.count = delta > 0 ? Math.min(20, item.count + 1)
+          : Math.max(1, item.count - 1);
+      }
       recognition.saved = false;
       estimateSource = "photo";
       renderRecognition();
