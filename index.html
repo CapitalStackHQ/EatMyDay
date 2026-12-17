@@ -3223,7 +3223,6 @@ functions, live secret keys in Supabase secrets.
 
       <div class="past-day-bar hidden" id="pastDayBar">
         <p>You are looking at a past day. Meals cannot be added here.</p>
-        <button type="button" id="backToTodayDayBtn">Back to today</button>
       </div>
 
       <div class="today-actions" id="todayActions">
@@ -19528,7 +19527,6 @@ functions, live secret keys in Supabase secrets.
       else goTo("today");
     });
     $("lockedTodayBtn").addEventListener("click", function(){ goTo("today"); });
-    $("backToTodayDayBtn").addEventListener("click", function(){ viewDayKey = null; renderToday(); });
     $("proteinTeaser").addEventListener("click", function(){ goTo("pro"); });
   }
 
