@@ -22769,13 +22769,13 @@ functions, live secret keys in Supabase secrets.
       setRecognitionStage("Opening your photo");
       decodePhotoBlob(blob).then(function(canvas){
         /* Smaller copy is what gets saved with the meal. */
-        var storeMax = 720, scale = Math.min(1, storeMax / Math.max(canvas.width, canvas.height));
+        var storeMax = 480, scale = Math.min(1, storeMax / Math.max(canvas.width, canvas.height));
         var store = document.createElement("canvas");
         store.width = Math.max(1, Math.round(canvas.width * scale));
         store.height = Math.max(1, Math.round(canvas.height * scale));
         store.getContext("2d").drawImage(canvas, 0, 0, store.width, store.height);
         var dataUrl;
-        try { dataUrl = store.toDataURL("image/jpeg", 0.72); }
+        try { dataUrl = store.toDataURL("image/jpeg", 0.65); }
         catch(e){ dataUrl = null; }
         if (dataUrl) setPhoto(dataUrl);
         else pendingPhoto = null;
