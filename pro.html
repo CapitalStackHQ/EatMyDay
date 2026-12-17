@@ -29,13 +29,17 @@
   ul{margin:0;padding:0;list-style:none}
   li{padding:7px 0 7px 30px;position:relative;font-size:16.5px}
   li::before{content:"✓";position:absolute;left:0;font-weight:800;color:#B45309}
-  .prices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .price{border:1px solid #E7E7E7;border-radius:18px;padding:18px;text-align:center}
-  .price .name{font-weight:700;color:#555}
-  .price .amount{font-size:34px;font-weight:800;white-space:nowrap}
-  .price .amount small{font-size:16px;color:#555}
-  .price .note{color:#555;font-size:14.5px}
-  .save{display:inline-block;background:#FFF7E6;color:#B45309;font-weight:800;border-radius:999px;padding:3px 12px;font-size:14px;margin-top:6px}
+  .prices{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+  .price{position:relative;display:flex;align-items:center;gap:14px;border:2px solid #E7E7E7;border-radius:16px;padding:16px 18px;background:#fff;min-height:84px}
+  .price.yearly{border-color:#F5A300;box-shadow:0 0 0 1px #F5A300,0 0 18px rgba(245,163,0,.25)}
+  .price .main{display:flex;flex-direction:column;min-width:0}
+  .price .name{font-size:18px;font-weight:800}
+  .price .amount{font-size:28px;font-weight:800;line-height:1.15;white-space:nowrap;margin-top:2px}
+  .price .amount small{font-size:15px;color:#555}
+  .price .side{margin-left:auto;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+  .price .note{font-size:16px;font-weight:800;white-space:nowrap}
+  .save{display:inline-block;background:#FFF1D6;color:#B45309;font-weight:800;border-radius:999px;padding:3px 10px;font-size:14px;white-space:nowrap}
+  .best{position:absolute;top:-13px;right:14px;background:#F5A300;color:#111;font-size:12px;font-weight:900;letter-spacing:.06em;padding:5px 12px;border-radius:999px}
   .badges{margin-bottom:14px}
   .badge{display:inline-block;background:#111;color:#fff;font-weight:800;border-radius:999px;padding:4px 13px;font-size:13.5px;margin-right:8px}
   .badge.light{background:#FFF7E6;color:#B45309}
@@ -58,15 +62,13 @@
   <section class="card">
     <div class="badges"><span class="badge">7 DAYS FREE</span><span class="badge light">Launch price</span></div>
     <div class="prices">
-      <div class="price">
-        <div class="name">Monthly</div>
-        <div class="amount">$4.99<small>/mo</small></div>
+      <div class="price yearly">
+        <span class="best">BEST VALUE</span>
+        <div class="main"><div class="name">Yearly</div><div class="amount">$24.99<small>/yr</small></div></div>
+        <div class="side"><div class="note">$2.08/mo</div><span class="save">Save 58%</span></div>
       </div>
       <div class="price">
-        <div class="name">Yearly</div>
-        <div class="amount">$24.99<small>/yr</small></div>
-        <div class="note">$2.08/mo</div>
-        <span class="save">Save 58%</span>
+        <div class="main"><div class="name">Monthly</div><div class="amount">$4.99<small>/mo</small></div></div>
       </div>
     </div>
     <p>Tax is included in the price. Pro is bought inside the app, on the Pro page. Card payment is through Stripe.</p>
