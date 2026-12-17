@@ -1522,6 +1522,23 @@ functions, live secret keys in Supabase secrets.
   .price-card.is-locked-other{opacity:.45}
   .trial-badge.hidden + .pricing-grid{margin-top:0}
 
+  /* Pro pricing stacked: Yearly first, wide rows, radio check */
+  #page-pro .pricing-grid{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+  #page-pro .price-card{position:relative;display:flex;flex-direction:row;align-items:center;gap:14px;width:100%;height:auto;min-height:92px;padding:18px;border-radius:16px;text-align:left}
+  #page-pro .price-card[aria-pressed="true"]{border-color:#F5A300;background:#FFF7E6;box-shadow:0 0 0 1px #F5A300}
+  #page-pro .pc-radio{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:2px solid #C9C9C9;display:grid;place-items:center;font-size:15px;font-weight:900;color:#111111}
+  #page-pro .price-card[aria-pressed="true"] .pc-radio{background:#F5A300;border-color:#F5A300}
+  #page-pro .price-card[aria-pressed="true"] .pc-radio::after{content:"\2713"}
+  #page-pro .pc-main{display:flex;flex-direction:column;min-width:0}
+  #page-pro .pc-name{font-size:18px;font-weight:800}
+  #page-pro .pc-price{font-size:34px;line-height:1.15;margin:2px 0 0}
+  #page-pro .pc-side{margin-left:auto;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+  #page-pro .pc-equiv{min-height:0;font-size:16px;color:inherit}
+  #page-pro .pc-save{min-height:0;margin:0;padding:3px 10px;border-radius:999px;background:#FFF1D6}
+  #page-pro .pc-best{position:absolute;top:-13px;right:14px;background:#F5A300;color:#111111;font-size:12px;font-weight:900;letter-spacing:.06em;padding:5px 12px;border-radius:999px}
+  html[data-theme="dark"] #page-pro .price-card[aria-pressed="true"]{background:var(--accent-bg);border-color:#F5A300}
+  html[data-theme="dark"] #page-pro .pc-save{background:rgba(245,163,0,.18)}
+
 
   /* ---------- streak, weekly report, usual meals, barcode ---------- */
   .today-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:30px}
@@ -3683,17 +3700,15 @@ functions, live secret keys in Supabase secrets.
       <div class="card pro-pricing" style="margin-top:16px;padding:22px 20px;">
         <div class="pro-badges"><span class="trial-badge" id="trialBadge">7 DAYS FREE</span><span class="launch-badge">Launch price</span></div>
         <div class="pricing-grid" role="group" aria-label="Billing period">
-          <button type="button" class="price-card" id="pillMonthly" aria-pressed="true">
-            <span class="pc-name" style="display:block;">Monthly</span>
-            <span class="pc-price" style="display:block;">$4.99<small>/mo</small></span>
-            <span class="pc-equiv" aria-hidden="true"></span>
-            <span class="pc-save" aria-hidden="true"></span>
+          <button type="button" class="price-card" id="pillYearly" aria-pressed="true">
+            <span class="pc-best">BEST VALUE</span>
+            <span class="pc-radio" aria-hidden="true"></span>
+            <span class="pc-main"><span class="pc-name">Yearly</span><span class="pc-price">$24.99<small>/yr</small></span></span>
+            <span class="pc-side"><span class="pc-equiv">$2.08/mo</span><span class="pc-save">Save 58%</span></span>
           </button>
-          <button type="button" class="price-card" id="pillYearly" aria-pressed="false">
-            <span class="pc-name" style="display:block;">Yearly</span>
-            <span class="pc-price" style="display:block;">$24.99<small>/yr</small></span>
-            <span class="pc-equiv">$2.08/mo</span>
-            <span class="pc-save">Save 58%</span>
+          <button type="button" class="price-card" id="pillMonthly" aria-pressed="false">
+            <span class="pc-radio" aria-hidden="true"></span>
+            <span class="pc-main"><span class="pc-name">Monthly</span><span class="pc-price">$4.99<small>/mo</small></span></span>
           </button>
         </div>
         <p class="small-note hidden" id="billingNote" style="margin-top:12px;font-weight:700;"></p>
@@ -15031,7 +15046,7 @@ functions, live secret keys in Supabase secrets.
      Each account owns its own data (profile, target, meals, weights, Pro
      flag). `state` always points at the logged-in account's data, so every
      screen below works per account without knowing about accounts. */
-  function blankData(){ return { profile: null, target: 0, meals: [], deletedMeals: [], deletedUsuals: [], weights: [], usuals: [], dismissedUsuals: [], weeklyReportSeen: null, pro: false, proTrialEndsAt: null, proTrialUsed: false, billing: "monthly", paidBilling: null, setupDraft: null, photoMealUsage: { date: null, count: 0 }, goalCelebratedKg: null, passwordPromptSeen: false, hasPassword: false, theme: null, themeChangedAt: 0, firstMealPromptSeen: false, firstMealSaved: false, installCardPending: false, installCardDismissed: false, resetAt: 0, updatedAt: 0 }; }
+  function blankData(){ return { profile: null, target: 0, meals: [], deletedMeals: [], deletedUsuals: [], weights: [], usuals: [], dismissedUsuals: [], weeklyReportSeen: null, pro: false, proTrialEndsAt: null, proTrialUsed: false, billing: "yearly", paidBilling: null, setupDraft: null, photoMealUsage: { date: null, count: 0 }, goalCelebratedKg: null, passwordPromptSeen: false, hasPassword: false, theme: null, themeChangedAt: 0, firstMealPromptSeen: false, firstMealSaved: false, installCardPending: false, installCardDismissed: false, resetAt: 0, updatedAt: 0 }; }
   var state = blankData();
 
   /* ---------------- dark mode ----------------
