@@ -3516,7 +3516,6 @@ functions, live secret keys in Supabase secrets.
     <!-- ===== PROGRESS ===== -->
     <section class="page" id="page-progress" aria-label="Progress">
       <h1 class="page-title">Progress</h1>
-      <p class="page-sub" id="progressSub">Goal: Maintain weight · Target 2,000 cal</p>
 
       <div class="card prog-card prog-weekly">
         <div class="prog-card-head">
@@ -24559,7 +24558,6 @@ functions, live secret keys in Supabase secrets.
   function renderProgress(){
     var goal = (state.profile && state.profile.goal) || "keep";
     var goalLabel = goal === "gain" ? "Gain weight" : (goal === "lose" ? "Lose weight" : "Maintain weight");
-    $("progressSub").textContent = "Goal: " + goalLabel + " \u00B7 Target " + fmt(state.target) + " cal";
     $("chartGoalLegend").textContent = "Goal " + fmt(state.target) + " cal";
     $("weeklyGoalText").textContent = "Goal " + fmt(state.target) + " cal";
 
