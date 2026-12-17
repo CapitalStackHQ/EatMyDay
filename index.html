@@ -1524,19 +1524,19 @@ functions, live secret keys in Supabase secrets.
 
   /* Pro pricing stacked: Yearly first, wide rows, radio check */
   #page-pro .pricing-grid{display:flex;flex-direction:column;gap:12px;margin-top:18px}
-  #page-pro .price-card{position:relative;display:flex;flex-direction:row;align-items:center;gap:14px;width:100%;height:auto;min-height:92px;padding:18px;border-radius:16px;text-align:left}
-  #page-pro .price-card[aria-pressed="true"]{border-color:#F5A300;background:#FFF7E6;box-shadow:0 0 0 1px #F5A300}
+  #page-pro .price-card{position:relative;display:flex;flex-direction:row;align-items:center;gap:14px;width:100%;height:auto;min-height:84px;padding:16px 18px;border-radius:16px;text-align:left}
+  #page-pro .price-card[aria-pressed="true"]{border-color:#F5A300;background:#FFFFFF;box-shadow:0 0 0 1px #F5A300,0 0 18px rgba(245,163,0,.25)}
   #page-pro .pc-radio{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:2px solid #C9C9C9;display:grid;place-items:center;font-size:15px;font-weight:900;color:#111111}
   #page-pro .price-card[aria-pressed="true"] .pc-radio{background:#F5A300;border-color:#F5A300}
   #page-pro .price-card[aria-pressed="true"] .pc-radio::after{content:"\2713"}
   #page-pro .pc-main{display:flex;flex-direction:column;min-width:0}
   #page-pro .pc-name{font-size:18px;font-weight:800}
-  #page-pro .pc-price{font-size:34px;line-height:1.15;margin:2px 0 0}
+  #page-pro .pc-price{font-size:28px;line-height:1.15;margin:2px 0 0}
   #page-pro .pc-side{margin-left:auto;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
   #page-pro .pc-equiv{min-height:0;font-size:16px;color:inherit}
   #page-pro .pc-save{min-height:0;margin:0;padding:3px 10px;border-radius:999px;background:#FFF1D6}
   #page-pro .pc-best{position:absolute;top:-13px;right:14px;background:#F5A300;color:#111111;font-size:12px;font-weight:900;letter-spacing:.06em;padding:5px 12px;border-radius:999px}
-  html[data-theme="dark"] #page-pro .price-card[aria-pressed="true"]{background:var(--accent-bg);border-color:#F5A300}
+  html[data-theme="dark"] #page-pro .price-card[aria-pressed="true"]{background:var(--surface);border-color:#F5A300}
   html[data-theme="dark"] #page-pro .pc-save{background:rgba(245,163,0,.18)}
 
 
