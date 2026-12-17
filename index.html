@@ -4107,7 +4107,7 @@ functions, live secret keys in Supabase secrets.
     pizza:          { label:"Pizza", plural:"pizza portions", countLabel:"Pizza portion", countPlural:"Pizza portions", mobileIndex:963, ingredients:["pizza dough","tomato sauce","cheese","toppings"], nutrition:[570,24,66,22,4,6,1180] },
     potPie:         { label:"Pot pie", plural:"pot pies", countLabel:"Pot pie", countPlural:"Pot pies", mobileIndex:964, ingredients:["pastry","meat or vegetables","gravy"], nutrition:[650,24,58,36,5,6,1050] },
     burrito:        { label:"Burrito", plural:"burritos", countLabel:"Burrito", countPlural:"Burritos", mobileIndex:965, ingredients:["tortilla","rice","beans","meat","cheese","salsa","vegetables"], nutrition:[720,30,78,30,9,5,1250] },
-    redWine:        { label:"Red wine", plural:"glasses of red wine", countLabel:"Glass of red wine", countPlural:"Glasses of red wine", mobileIndex:966, ingredients:["grapes"], nutrition:[125,0,4,0,0,1,5] },
+    redWine:        { label:"Red wine", plural:"glasses of red wine", countLabel:"Glass of red wine", countPlural:"Glasses of red wine", mobileIndex:966, ingredients:["grapes","alcohol"], nutrition:[125,0,4,0,0,1,5] /* alcohol calories are in the 125, not in protein/carbs/fat */ },
     espresso:       { label:"Espresso", plural:"espressos", countLabel:"Espresso", countPlural:"Espressos", mobileIndex:967, ingredients:["coffee beans","water"], nutrition:[5,0,1,0,0,0,5] },
     eggnog:         { label:"Eggnog", plural:"glasses of eggnog", countLabel:"Glass of eggnog", countPlural:"Glasses of eggnog", mobileIndex:969, ingredients:["milk","cream","egg","sugar","nutmeg"], nutrition:[350,10,38,17,0,36,180] },
     sandwich:       { label:"Sandwich", plural:"sandwiches", countLabel:"Sandwich", countPlural:"Sandwiches", ingredients:["bread","filling","salad","spread"], nutrition:[520,24,48,24,4,6,950] },
@@ -19670,9 +19670,14 @@ functions, live secret keys in Supabase secrets.
      however they got there: typed, photo guess, barcode or edit.
      Until then the hint under Save says what is missing. */
   function updateSaveState(){
-    var ready = !!$("mealName").value.trim() && numVal("nKcal") > 0;
+    var checking = !!(typeof recognition !== "undefined" && recognition && recognition.stillChecking);
+    var ready = !!$("mealName").value.trim() && numVal("nKcal") > 0 && !checking;
     $("saveMealBtn").disabled = !ready;
-    $("saveHint").classList.toggle("hidden", ready);
+    var hint = $("saveHint");
+    hint.textContent = checking
+      ? "Still checking this photo. Save will work in a moment."
+      : "Type the name and calories. Then Save will work.";
+    hint.classList.toggle("hidden", ready);
     if (!estimateSource || estimateSource === "manual"){
       $("estimateName").textContent = $("mealName").value.trim() || "The numbers";
     }
@@ -19897,8 +19902,7 @@ functions, live secret keys in Supabase secrets.
     $("recognitionAlternativesText").textContent = text || "Tap a different guess if this is wrong. Or type it in yourself below.";
     $("recognitionAlternatives").innerHTML = displayedRecognitionAlternatives.map(function(alt, i){
       var p = RECOGNITION_FOODS[alt.key];
-      var pct = alt.confidence != null ? " · " + Math.round(alt.confidence * 100) + "%" : "";
-      return '<button type="button" class="choice" data-recognition-alt="' + i + '">' + esc(p.label + pct) + "</button>";
+      return '<button type="button" class="choice" data-recognition-alt="' + i + '">' + esc(p.label) + "</button>";
     }).join("");
     wrap.classList.remove("hidden");
   }
@@ -19961,15 +19965,17 @@ functions, live secret keys in Supabase secrets.
       if (recognition.stillChecking){
         confidenceText = "First guess. Still checking this photo.";
       } else {
-        var pct = Math.round(recognition.confidence * 100);
-        var wording = recognition.confidence >= 0.75 ? "Fairly sure" :
-          (recognition.confidence >= 0.45 ? "Best guess" : "Not sure. Please check");
-        confidenceText = wording + ": about " + pct + "% sure. It is still a guess.";
+        confidenceText = recognition.confidence >= 0.75
+          ? "Fairly sure about this one. Check it anyway."
+          : (recognition.confidence >= 0.45
+            ? "Best guess. Check it before you save."
+            : "Not sure about this one. Please check.");
       }
     } else {
       confidenceText = "Saved guess. Check it still looks right.";
     }
     if (recognition.saved) confidenceText = "Saved guess. " + confidenceText;
+    updateSaveState();
     if (recognition.stillChecking) confidenceText += " The guess may change in a moment. Wait a second before you save.";
     $("recognitionConfidence").textContent = confidenceText;
 
@@ -20273,12 +20279,14 @@ functions, live secret keys in Supabase secrets.
       function(error){ return { ok:false, error:error }; });
   }
   function withTimeout(promise, milliseconds){
+    var timer = null;
     return Promise.race([
       promise,
       new Promise(function(resolve, reject){
-        setTimeout(function(){ reject(new Error("Timed out")); }, milliseconds);
+        timer = setTimeout(function(){ reject(new Error("Timed out")); }, milliseconds);
       })
-    ]);
+    ]).then(function(value){ clearTimeout(timer); return value; },
+      function(err){ clearTimeout(timer); throw err; });
   }
   function loadRecognitionModels(onProgress){
     if (recognitionModelsPromise) return recognitionModelsPromise;
@@ -20335,6 +20343,10 @@ functions, live secret keys in Supabase secrets.
     });
     return output.data().then(function(values){
       output.dispose();
+      /* ImageNet table below assumes exactly 1000 outputs; a model
+         with a background class would shift every index by one. */
+      if (!values || values.length !== 1000)
+        throw new Error("Photo checker gave an unexpected answer");
       var candidates = [];
       Object.keys(MOBILE_FOOD_BY_INDEX).forEach(function(indexText){
         var index = parseInt(indexText, 10);
@@ -20347,9 +20359,49 @@ functions, live secret keys in Supabase secrets.
       throw err;
     });
   }
+  function boxOverlap(a, b){
+    var x = Math.max(0, Math.min(a[0] + a[2], b[0] + b[2]) - Math.max(a[0], b[0]));
+    var y = Math.max(0, Math.min(a[1] + a[3], b[1] + b[3]) - Math.max(a[1], b[1]));
+    return x * y;
+  }
+  /* COCO sometimes boxes the same item twice. Keep the surest box;
+     drop a same-class box that mostly overlaps or sits inside one
+     already kept, so one banana never counts as two. */
+  function dedupeDetections(detections, sameClassOnly){
+    var sorted = (detections || []).slice().sort(function(a, b){ return b.score - a.score; });
+    var kept = [];
+    sorted.forEach(function(d){
+      if (!d.bbox || d.bbox[2] <= 0 || d.bbox[3] <= 0){ kept.push(d); return; }
+      var area = d.bbox[2] * d.bbox[3];
+      var duplicate = kept.some(function(k){
+        if (!k.bbox || (sameClassOnly && k.class !== d.class)) return false;
+        var inter = boxOverlap(d.bbox, k.bbox);
+        var union = area + k.bbox[2] * k.bbox[3] - inter;
+        return (union > 0 && inter / union >= 0.5) || inter / area >= 0.8;
+      });
+      if (!duplicate) kept.push(d);
+    });
+    return kept;
+  }
+  function unionBoxArea(boxes){
+    if (!boxes.length) return 0;
+    var xs = [], ys = [];
+    boxes.forEach(function(b){ xs.push(b[0], b[0] + b[2]); ys.push(b[1], b[1] + b[3]); });
+    xs.sort(function(a, b){ return a - b; }); ys.sort(function(a, b){ return a - b; });
+    var total = 0;
+    for (var i = 0; i + 1 < xs.length; i++)
+      for (var j = 0; j + 1 < ys.length; j++){
+        var cx = (xs[i] + xs[i + 1]) / 2, cy = (ys[j] + ys[j + 1]) / 2;
+        var inside = boxes.some(function(b){
+          return cx >= b[0] && cx <= b[0] + b[2] && cy >= b[1] && cy <= b[1] + b[3];
+        });
+        if (inside) total += (xs[i + 1] - xs[i]) * (ys[j + 1] - ys[j]);
+      }
+    return total;
+  }
   function groupCocoFoodDetections(detections){
     var groups = {};
-    (detections || []).forEach(function(detection){
+    dedupeDetections(detections, true).forEach(function(detection){
       var key = COCO_FOOD_KEYS[detection.class];
       if (!key || detection.score < 0.45) return;
       if (!groups[key]) groups[key] = { key:key, count:0, confidence:0 };
@@ -21089,7 +21141,11 @@ functions, live secret keys in Supabase secrets.
       for (i = 0; i < dim; i++) mean[i] /= meanNorm;
       var tiles = [];
       for (r = 3; r < rects.length; r++) tiles.push(rowEmbedding(r));
-      return { mean: mean, whole: rowEmbedding(1), tiles: tiles };
+      var embeddings = { mean: mean, whole: rowEmbedding(1), tiles: tiles };
+      /* Free the WASM-side tensors; embeddings above are plain copies. */
+      try { if (tensor.dispose) tensor.dispose(); } catch(e){}
+      try { Object.keys(results).forEach(function(k){ if (results[k].dispose) results[k].dispose(); }); } catch(e){}
+      return embeddings;
     });
   }
   function clipPromptSimilarities(embedding){
@@ -21238,7 +21294,7 @@ functions, live secret keys in Supabase secrets.
       found = cocoCount("cake");
       /* Nutrition is per slice; 2+ whole cakes are many slices. One
          box may be one slice, so it stays 1 and portion covers size. */
-      if (found && found.count >= 2) found = { count: found.count * 8, counted: found.counted, approx: true };
+      if (found && found.count >= 2) found = { count: Math.min(16, found.count * 8), counted: found.counted, approx: true };
     }
     else if (key === "fruit"){
       var total = 0, bestConf = 0;
@@ -21261,7 +21317,7 @@ functions, live secret keys in Supabase secrets.
     else if (key === "pizza"){
       found = cocoCount("pizza");
       /* Nutrition is per portion; 2+ whole pizzas are many portions. */
-      if (found && found.count >= 2) found = { count: found.count * 4, counted: found.counted, approx: true };
+      if (found && found.count >= 2) found = { count: Math.min(8, found.count * 4), counted: found.counted, approx: true };
     }
     else if (key === "hotDog") found = cocoCount("hotDog");
     /* COCO calls a burger a sandwich; its boxes still count them. */
@@ -21342,12 +21398,12 @@ functions, live secret keys in Supabase secrets.
   function geometryPortionScore(detections, width, height){
     if (!detections || !detections.length || !width || !height) return null;
     var votes = [];
-    var foodArea = 0, foodWidth = 0, bowlArea = 0, utensilLen = 0;
-    detections.forEach(function(d){
+    var foodBoxes = [], foodWidth = 0, bowlArea = 0, utensilLen = 0;
+    dedupeDetections(detections, false).forEach(function(d){
       if (!d.bbox || d.score < 0.45) return;
       var w = d.bbox[2], h = d.bbox[3];
       if (COCO_FOOD_KEYS[d.class]){
-        foodArea += w * h;
+        foodBoxes.push(d.bbox);
         foodWidth = Math.max(foodWidth, w);
       } else if (d.class === "bowl"){
         bowlArea = Math.max(bowlArea, w * h);
@@ -21355,8 +21411,9 @@ functions, live secret keys in Supabase secrets.
         utensilLen = Math.max(utensilLen, Math.sqrt(w * w + h * h));
       }
     });
+    var foodArea = unionBoxArea(foodBoxes);
     if (foodArea > 0){
-      var frac = Math.min(0.9, foodArea / (width * height)); /* overlapping boxes double-count */
+      var frac = Math.min(0.9, foodArea / (width * height)); /* union area: overlaps count once */
       votes.push(clampSizeScore((Math.sqrt(frac) - 0.45) / 0.30));
       if (bowlArea > 0){
         votes.push(clampSizeScore((Math.min(1.4, foodArea / bowlArea) - 0.62) / 0.38));
@@ -22897,6 +22954,8 @@ functions, live secret keys in Supabase secrets.
         if (altPortion > 1.2 && CLIP_DISCRETE_KEYS.indexOf(alt.key) !== -1) altPortion = 1;
       }
       applyRecognition({
+        removed: recognition ? recognition.removed : null,
+        addedIngredients: recognition ? recognition.addedIngredients : null,
         items:[{ key:alt.key, count:alt.count || 1, confidence:alt.confidence, counted:!!alt.counted }],
         confidence:alt.confidence,
         confidenceLabel:"You picked this one. Check the numbers before you save.",
@@ -22904,7 +22963,7 @@ functions, live secret keys in Supabase secrets.
         countApprox:!!alt.approx,
         portion:altPortion,
         alternatives:alternatives.slice(0, 3)
-      });
+      }, !!(recognition && recognition.stillChecking));
     });
     $("recognitionRetryBtn").addEventListener("click", function(){
       if (pendingPhoto) analyzePhoto(pendingPhoto);
@@ -22942,9 +23001,9 @@ functions, live secret keys in Supabase secrets.
     });
     $("addIngredientBtn").addEventListener("click", function(){
       if (!recognition) return;
-      recognitionEdited = true;
       var value = $("addIngredientInput").value.trim().toLowerCase();
       if (!value) return;
+      recognitionEdited = true;
       recognition.addedIngredients = recognition.addedIngredients || [];
       if (recognition.addedIngredients.indexOf(value) === -1) recognition.addedIngredients.push(value);
       if (recognition.removed) delete recognition.removed[value];
@@ -23042,6 +23101,7 @@ functions, live secret keys in Supabase secrets.
         var tapped = parseFloat(b.getAttribute("data-portion")) || 1;
         portion = tapped;
         portionEditedByUser = true;
+        if (recognition && estimateSource === "photo") recognitionEdited = true;
         clearManualGrams(); /* tapping a size means back to the camera guess */
         setPressed(portionBtns, b);
         if (recognition && (estimateSource === "photo" || estimateSource === "saved")){
@@ -23054,12 +23114,18 @@ functions, live secret keys in Supabase secrets.
 
     /* The boxes are always on the form, so typing the name and
        calories is all it takes to light Save up. */
-    ["mealName", "nKcal"].forEach(function(id){
-      $(id).addEventListener("input", updateSaveState);
+    ["mealName", "nKcal", "nProtein", "nCarbs", "nFat", "nFiber", "nSugar", "nSodium", "mealGrams"].forEach(function(id){
+      $(id).addEventListener("input", function(){
+        /* Typing over a photo guess is a correction: a late checker
+           result must not undo it. */
+        if (recognition && estimateSource === "photo") recognitionEdited = true;
+        updateSaveState();
+      });
     });
 
     $("saveMealBtn").addEventListener("click", function(){
       var name = $("mealName").value.trim();
+      if (recognition && recognition.stillChecking){ toast("Still checking this photo. Wait a moment, then Save"); return; }
       if (!name){ toast("Type the meal name first, then tap Save"); $("mealName").focus(); return; }
       if (numVal("nKcal") <= 0){ toast("Type the calories first, then tap Save"); $("nKcal").focus(); return; }
       /* A photo meal is one saved from photo recognition. Editing a
