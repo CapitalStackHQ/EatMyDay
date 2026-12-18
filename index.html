@@ -16029,6 +16029,9 @@ functions, live secret keys in Supabase secrets.
     if (p.heightFt != null) out.heightFt = cleanNum(p.heightFt, 3, 7);
     if (p.heightIn != null) out.heightIn = cleanNum(p.heightIn, 0, 11);
     if (p.weightLb != null) out.weightLb = cleanNum(p.weightLb, 55, 772);
+    /* When the weight itself was last stated (weigh-in or Profile
+       save), so sync can tell a fresh weigh-in from a stale copy. */
+    out.weightUpdatedAt = clampTime(p.weightUpdatedAt);
     return out;
   }
   /* Cached copy of the server billing row, so Pro still shows
@@ -16146,6 +16149,21 @@ functions, live secret keys in Supabase secrets.
           count: Math.max(0, Math.min(100, Math.floor(Number(d.photoMealUsage.count) || 0)))
         };
       }
+      /* Profile weight and the weight log are one fact. If the
+         newest weigh-in was stated after the profile weight was,
+         the profile follows it — this also heals copies saved
+         before logging a weight updated the profile. Entries
+         with no stamp (very old copies) never override. */
+      if (out.profile && out.weights.length){
+        var newestWeighIn = out.weights.slice().sort(function(a, b){
+          return ((b.updatedAt || 0) - (a.updatedAt || 0)) ||
+            (a.date < b.date ? 1 : -1);
+        })[0];
+        if (newestWeighIn && (newestWeighIn.updatedAt || 0) > (out.profile.weightUpdatedAt || 0)){
+          out.profile.weight = newestWeighIn.kg;
+          out.profile.weightUpdatedAt = newestWeighIn.updatedAt;
+        }
+      }
     }
     return out;
   }
@@ -16246,6 +16264,29 @@ functions, live secret keys in Supabase secrets.
     addWeights(newer, newer === cloud ? cloudPre : localPre);
     out.weights = Object.keys(weightByDate).map(function(k){ return weightByDate[k]; })
       .sort(function(a, b){ return a.date < b.date ? -1 : 1; });
+    /* The weight itself follows its own stamp, not the whole
+       profile's: a weigh-in on one device must not be reverted
+       by an unrelated Profile save from a stale device, and a
+       deliberate Profile weight edit must not be reverted by an
+       older weigh-in. Newest weight statement wins. */
+    if (out.profile){
+      var weightPick = null;
+      [[cloud, cloudPre], [local, localPre]].forEach(function(pair){
+        var d = pair[0];
+        if (pair[1] || !d.profile) return;
+        var stamp = d.profile.weightUpdatedAt || 0;
+        if (stamp && (!weightPick || stamp > weightPick.stamp))
+          weightPick = { kg: d.profile.weight, stamp: stamp };
+      });
+      out.weights.forEach(function(w){
+        if ((w.updatedAt || 0) > (weightPick ? weightPick.stamp : 0))
+          weightPick = { kg: w.kg, stamp: w.updatedAt };
+      });
+      if (weightPick && weightPick.stamp > (out.profile.weightUpdatedAt || 0)){
+        out.profile.weight = weightPick.kg;
+        out.profile.weightUpdatedAt = weightPick.stamp;
+      }
+    }
     /* usuals: union by id, removed usuals stay removed (tombstones) */
     var usualTomb = Object.create(null);
     [cloud, local].forEach(function(d){
@@ -19193,7 +19234,7 @@ functions, live secret keys in Supabase secrets.
     var prevGoalWeightKg = state.profile && state.profile.goalWeightKg;
     state.profile = {
       age: Math.round(age), gender: setupSel.gender, units: setupSel.units || "metric",
-      height: height, weight: weight,
+      height: height, weight: weight, weightUpdatedAt: Date.now(),
       activity: setupSel.activity, goal: setupSel.goal
     };
     /* The slider answer saves straight into the profile goal weight
@@ -25490,7 +25531,16 @@ functions, live secret keys in Supabase secrets.
         profile.goalWeightKg || null, profile.goal || null,
         state.goalCelebratedKg || null);
       state.weights = (state.weights || []).filter(function(w){ return w.date !== key; });
-      state.weights.push({ date:key, kg:kg, updatedAt: Date.now() });
+      var weighInAt = Date.now();
+      state.weights.push({ date:key, kg:kg, updatedAt: weighInAt });
+      /* A weigh-in is the current weight everywhere, Profile
+         included. The calorie target does not move on its own —
+         daily ups and downs should not change it; Save profile
+         is where a new target is worked out. */
+      if (state.profile){
+        state.profile.weight = kg;
+        state.profile.weightUpdatedAt = weighInAt;
+      }
       if (reached) state.goalCelebratedKg = profile.goalWeightKg;
       save();
       $("weightLogInput").value = "";
@@ -26019,8 +26069,25 @@ functions, live secret keys in Supabase secrets.
     var r = readProfileInputs();
     if (r.error){ toast(r.error); return false; }
     var keepOwn = state.targetManual && state.target > 0 && !profileBodyChanged(r.profile);
+    var oldProfile = state.profile;
+    var savedAt = Date.now();
+    var weightChanged = !oldProfile ||
+      Math.abs((oldProfile.weight || 0) - r.profile.weight) > 0.05;
+    r.profile.weightUpdatedAt = weightChanged ? savedAt
+      : (oldProfile.weightUpdatedAt || 0);
     state.profile = r.profile;
-    state.profileUpdatedAt = Date.now();
+    state.profileUpdatedAt = savedAt;
+    /* Keep the weight log in step the other way too: a changed
+       Profile weight is today's weight, and if today was already
+       logged the log follows the weight box just saved. Saving
+       Profile without touching weight never invents a weigh-in. */
+    var today = todayKey();
+    var loggedToday = (state.weights || []).some(function(w){ return w.date === today; });
+    if (weightChanged || loggedToday){
+      state.weights = (state.weights || []).filter(function(w){ return w.date !== today; });
+      state.weights.push({ date: today, kg: r.profile.weight, updatedAt: savedAt });
+      state.profile.weightUpdatedAt = savedAt;
+    }
     if (keepOwn){
       save();
       renderGoal();
