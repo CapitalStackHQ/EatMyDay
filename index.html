@@ -1666,6 +1666,13 @@ functions, live secret keys in Supabase secrets.
   /* ---------- add to home screen card (Today, after the first meal) ---------- */
   .install-card{position:relative;display:flex;gap:14px;align-items:center;margin-top:14px;padding:16px 46px 16px 16px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 6px rgba(0,0,0,.04)}
   .install-card .app-logo{width:48px;height:48px;flex:0 0 48px;border-radius:14px}
+  .draft-card{margin-top:14px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 6px rgba(0,0,0,.04)}
+  .draft-card h2{font-size:19px;margin:0 0 4px}
+  .draft-card p{color:var(--ink-soft);margin:0}
+  .draft-card .draft-btns{display:flex;gap:10px;margin-top:14px}
+  .draft-card .draft-btns button{flex:1;min-height:52px;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer}
+  .draft-continue{background:var(--btn-bg);color:var(--btn-ink);border:1.5px solid var(--btn-bg)}
+  .draft-throw{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
   .install-text{flex:1;min-width:0}
   .install-text h2{font-size:19px;font-weight:800;line-height:1.25;color:var(--ink)}
   .install-text p{font-size:15.5px;font-weight:600;color:var(--ink-soft);margin-top:2px;line-height:1.4}
@@ -1968,7 +1975,7 @@ functions, live secret keys in Supabase secrets.
     /* Today: calories and macros on the left, add-meal buttons
        and today's food on the right. */
     #page-today.active{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:30px;align-items:start}
-    #page-today .today-top,#page-today .page-title,#page-today .week-strip,#weeklyReport,#installCard{grid-column:1/-1}
+    #page-today .today-top,#page-today .page-title,#page-today .week-strip,#weeklyReport,#installCard,#mealDraftCard{grid-column:1/-1}
     #installCard{grid-row:4}
     #weeklyReport{grid-row:5}
     #page-today .remaining-card{grid-column:1;grid-row:6}
@@ -2964,7 +2971,7 @@ functions, live secret keys in Supabase secrets.
       <p>Passwords are handled by Supabase Auth, the login service behind EatMyDay. <strong>We never see your password and we do not store it in plain text.</strong> If you sign in with Google, Google checks who you are and we never see that password either.</p>
 
       <h2>Meal photos</h2>
-      <p>When you snap a meal, the photo is checked <strong>in your browser, on your device</strong>. That is how the app guesses the food and the portion size. If you save the meal, a small copy of the photo is saved with it in your account, so the meal looks the same on your other devices. Delete the meal and the photo goes too. If you do not save the meal, no copy is kept. A profile picture works the same way: if you add one, it is saved to your account so it shows on every device.</p>
+      <p>When you snap a meal, the photo is checked <strong>in your browser, on your device</strong>. That is how the app guesses the food and the portion size. If you save the meal, a small copy of the photo is saved with it in your account, so the meal looks the same on your other devices. Delete the meal and the photo goes too. If you do not save the meal yet, a draft stays only on your phone, so a refresh does not lose it. Save the meal or throw the draft away and it goes. The draft is never sent to your account. A profile picture works the same way: if you add one, it is saved to your account so it shows on every device.</p>
 
       <h2>Where your data lives</h2>
       <p>Your account and saved data live with <strong>Supabase</strong>. Log in on another phone or computer and everything comes back. When you scan a barcode, only the barcode number is sent to <strong>Open Food Facts</strong>, a public product database, to look the product up. No account details go with it.</p>
@@ -3278,6 +3285,17 @@ functions, live secret keys in Supabase secrets.
         </div>
         <button type="button" class="install-add" id="installAddBtn">Add</button>
         <button type="button" class="install-dismiss" id="installDismissBtn" aria-label="Not now. Do not show this again">&times;</button>
+      </div>
+
+      <!-- Unsaved meal draft older than a day: plain choice, never
+           a surprise restore. Filled in by maybeRestoreMealDraft(). -->
+      <div class="draft-card hidden" id="mealDraftCard">
+        <h2>Unsaved meal</h2>
+        <p id="mealDraftText">You have a meal you did not save.</p>
+        <div class="draft-btns">
+          <button type="button" class="draft-continue" id="mealDraftContinueBtn">Continue</button>
+          <button type="button" class="draft-throw" id="mealDraftThrowBtn">Throw it away</button>
+        </div>
       </div>
 
       <!-- Weekly report: shows once a week (Monday, or the first open
@@ -15270,6 +15288,10 @@ functions, live secret keys in Supabase secrets.
   var recognitionScriptPromises = {};
   var lastRecognitionContext = null;
   var editingId = null;
+  var mealDraftTimer = null;   /* debounce for the on-phone unsaved-meal draft */
+  var mealDraftHold = false;   /* true while restoring/resetting: never capture then */
+  var mealDraftCheckedFor = null; /* account id whose draft was already offered */
+  var mealDraftPrompt = null;  /* old draft waiting on Continue / Throw it away */
   var newPhotoTaken = false; /* a fresh camera/gallery photo in this add/edit session */
   var proUpgradeNotice = "";
   var viewDayKey = null; /* past day shown on the Today page (Pro only); null = today */
@@ -15850,6 +15872,7 @@ functions, live secret keys in Supabase secrets.
     accountsStore.sessionId = null;
     legacyData = null;
     try { localStorage.removeItem(STORE_KEY); } catch(e){}
+    clearMealDraft(deletingId);
     clearPendingClaim(deletingEmail);
     pendingAccountPhoto = null;
     clearSetupForm();
@@ -17567,8 +17590,9 @@ functions, live secret keys in Supabase secrets.
     }
     updateHeaderAvatar();
     if (state.profile && state.target > 0){
-      showApp("today");
-      if (!silent) toast(isNew ? "Welcome to EatMyDay" : "Welcome back");
+      var draftResult = maybeRestoreMealDraft();
+      showApp(draftResult === "restored" ? "add" : "today");
+      if (!silent && draftResult !== "restored") toast(isNew ? "Welcome to EatMyDay" : "Welcome back");
     } else if (state.profile && !(state.target > 0)){
       fillSetupFromProfile();
       setupEditing = false;
@@ -18622,7 +18646,8 @@ functions, live secret keys in Supabase secrets.
       currentAccount = null;
       state = blankData();
       document.body.classList.remove("account-open");
-      resetAddForm();
+      resetAddForm(true); /* the unsaved draft stays on this phone for this account */
+      mealDraftCheckedFor = null;
       updateHeaderAvatar();
       /* Put the Account buttons back as they were, ready for the
          next account that opens this page. */
@@ -18674,7 +18699,7 @@ functions, live secret keys in Supabase secrets.
     $("logoutBtn").addEventListener("click", function(){
       if (logoutInFlight || deleteInFlight) return;
       if (unsavedMealInProgress()){
-        toast("You have a meal you did not save. Logging out throws it away.",
+        toast("You have a meal you did not save. It stays on this phone for your account.",
           "Log out anyway", function(){ proceedLogout(); }, 8000);
         return;
       }
@@ -18682,6 +18707,7 @@ functions, live secret keys in Supabase secrets.
     });
     function proceedLogout(){
       if (logoutInFlight || deleteInFlight) return;
+      captureMealDraft(); /* flush the draft before the account goes away */
       logoutInFlight = true;
       /* Say so straight away, before any waiting, so the tap
          never looks ignored. The double frame lets the phone
@@ -18981,6 +19007,8 @@ functions, live secret keys in Supabase secrets.
     else if (document.querySelector("#page-progress.active") && hasPro()) renderProgress();
   }
   function deleteMealWithUndo(mealId, afterDelete){
+    var openDraft = readMealDraft();
+    if (openDraft && openDraft.editingId === mealId) clearMealDraft();
     var index = -1, meal = null;
     state.meals.forEach(function(m, i){ if (m.id === mealId){ index = i; meal = m; } });
     if (!meal){ toast("That meal is already gone"); return; }
@@ -19706,6 +19734,309 @@ functions, live secret keys in Supabase secrets.
          !$("barcodeResult").classList.contains("hidden"))) return true;
     return false;
   }
+
+  /* ---------------- unsaved meal draft (this phone only) ----------------
+     Refreshing or closing the app used to throw away a meal that was
+     checked but not saved. Now every change quietly saves a draft in
+     this phone's local storage, under this account's own key, so one
+     account can never see another account's draft. It is never synced
+     to the cloud. Saving, Back, Cancel or deleting the meal clears
+     it. Logging out keeps it for the same account's next login.
+     Same-day drafts restore straight to the meal; older than a day
+     asks first on Today. A restored photo meal counts against the
+     free photo limit only when it is saved, exactly like a fresh one. */
+  function mealDraftKey(acctId){ return "eatMyDayMealDraft.v1." + acctId; }
+  function clearMealDraft(acctId){
+    if (mealDraftTimer){ clearTimeout(mealDraftTimer); mealDraftTimer = null; }
+    var id = acctId || (currentAccount && currentAccount.id);
+    if (id){ try { localStorage.removeItem(mealDraftKey(id)); } catch(e){} }
+    if (!acctId || (currentAccount && acctId === currentAccount.id)){
+      mealDraftPrompt = null;
+      var card = $("mealDraftCard");
+      if (card) card.classList.add("hidden");
+    }
+  }
+  function scheduleMealDraftSave(){
+    if (mealDraftHold || !currentAccount) return;
+    if (mealDraftTimer) clearTimeout(mealDraftTimer);
+    mealDraftTimer = setTimeout(function(){ mealDraftTimer = null; captureMealDraft(); }, 250);
+  }
+  function mealDraftField(id){ var el = $(id); return el ? el.value : ""; }
+  function captureMealDraft(){
+    if (mealDraftHold || !currentAccount) return;
+    var barcodeOpen = !$("barcodePanel").classList.contains("hidden");
+    var barcodeResultOpen = !$("barcodeResult").classList.contains("hidden");
+    var meaningful = !!editingId || !!recognition || !!pendingPhoto ||
+      (barcodeOpen && (!!mealDraftField("barcodeCodeInput").trim() || barcodeResultOpen)) ||
+      (manualFormIsOpen() && (!!mealDraftField("mealName").trim() || !!mealDraftField("nKcal").trim()));
+    if (!meaningful){
+      if ($("page-add").classList.contains("active")) clearMealDraft();
+      return;
+    }
+    var failureOpen = !$("recognitionFailure").classList.contains("hidden");
+    var draft = {
+      v: 1, ts: Date.now(),
+      mode: editingId ? "edit" : (barcodeOpen ? "barcode" :
+        ((recognition || pendingPhoto) ? "photo" : "manual")),
+      editingId: editingId, editingReturn: editingReturn,
+      estimateSource: estimateSource, newPhotoTaken: !!newPhotoTaken,
+      portion: portion, portionEditedByUser: !!portionEditedByUser,
+      manualGrams: manualGrams, recognitionEdited: !!recognitionEdited,
+      name: mealDraftField("mealName"), type: mealDraftField("mealType"),
+      nutrition: { kcal: mealDraftField("nKcal"), protein: mealDraftField("nProtein"),
+        carbs: mealDraftField("nCarbs"), fat: mealDraftField("nFat"),
+        fiber: mealDraftField("nFiber"), sugar: mealDraftField("nSugar"),
+        sodium: mealDraftField("nSodium") },
+      estimateName: $("estimateName").textContent,
+      estimateNote: $("estimateNote").textContent,
+      photo: (pendingPhoto && String(pendingPhoto).indexOf("data:image/") === 0) ? pendingPhoto : null,
+      manualOpen: manualFormIsOpen(),
+      usual: $("usualToggleBtn").getAttribute("aria-pressed") === "true",
+      addIngredient: mealDraftField("addIngredientInput"),
+      gramsInput: mealDraftField("mealGrams"),
+      checking: !$("recognitionLoading").classList.contains("hidden"),
+      failure: failureOpen ? { title: $("recognitionFailureTitle").textContent,
+        text: $("recognitionFailureText").textContent,
+        alternatives: displayedRecognitionAlternatives.map(function(alt){
+          return { key: alt.key, count: alt.count || 1, confidence: alt.confidence,
+            counted: !!alt.counted, approx: !!alt.approx, sliced: !!alt.sliced };
+        }) } : null,
+      recognition: recognition ? {
+        items: recognition.items.map(function(item){
+          return { key: item.key, count: item.count, confidence: item.confidence,
+            counted: !!item.counted, approx: !!item.approx,
+            sliced: !!item.sliced, sliceChosen: !!item.sliceChosen };
+        }),
+        confidence: recognition.confidence,
+        confidenceLabel: recognition.confidenceLabel || null,
+        countKnown: !!recognition.countKnown, countApprox: !!recognition.countApprox,
+        alternatives: (displayedRecognitionAlternatives.length
+          ? displayedRecognitionAlternatives : (recognition.alternatives || [])).map(function(alt){
+            return { key: alt.key, count: alt.count || 1, confidence: alt.confidence,
+              counted: !!alt.counted, approx: !!alt.approx, sliced: !!alt.sliced };
+          }),
+        removed: recognition.removed || {},
+        addedIngredients: (recognition.addedIngredients || []).slice(),
+        portion: recognition.portion, saved: !!recognition.saved,
+        generatedName: recognition.generatedName || null
+      } : null,
+      barcode: barcodeOpen ? {
+        code: mealDraftField("barcodeCodeInput"),
+        codeWrapOpen: !$("barcodeCodeWrap").classList.contains("hidden"),
+        resultOpen: barcodeResultOpen,
+        productName: $("barcodeProductName").textContent,
+        brand: $("barcodeProductBrand").textContent,
+        sourceNote: $("barcodeSourceNote").textContent,
+        resultNote: $("barcodeResultNote").textContent,
+        name: mealDraftField("barcodeName"), grams: mealDraftField("barcodeGrams"),
+        servings: mealDraftField("barcodeServings"),
+        servingGrams: barcodeServingGrams,
+        servingsLabel: $("barcodeServingsLabel").textContent,
+        per100: { kcal: mealDraftField("bKcal"), protein: mealDraftField("bProtein"),
+          carbs: mealDraftField("bCarbs"), fat: mealDraftField("bFat"),
+          fiber: mealDraftField("bFiber"), sugar: mealDraftField("bSugar"),
+          sodium: mealDraftField("bSodium") }
+      } : null
+    };
+    try { localStorage.setItem(mealDraftKey(currentAccount.id), JSON.stringify(draft)); }
+    catch(e){
+      /* Storage full: keep everything except the photo copy. The meal
+         in front of the person is untouched either way, no nagging. */
+      try {
+        draft.photo = null;
+        localStorage.setItem(mealDraftKey(currentAccount.id), JSON.stringify(draft));
+      } catch(e2){ /* in-memory unsaved protection still works */ }
+    }
+  }
+  function readMealDraft(){
+    if (!currentAccount) return null;
+    var draft = null;
+    try { draft = JSON.parse(localStorage.getItem(mealDraftKey(currentAccount.id)) || "null"); }
+    catch(e){ draft = null; }
+    if (!draft || draft.v !== 1 || !isFinite(Number(draft.ts)) ||
+        ["photo","manual","barcode","edit"].indexOf(draft.mode) === -1){
+      if (draft) clearMealDraft();
+      return null;
+    }
+    return draft;
+  }
+  function restoreMealDraft(draft){
+    if (!draft || !currentAccount) return false;
+    if (draft.mode === "edit" &&
+        !state.meals.some(function(m){ return m.id === draft.editingId; })){
+      clearMealDraft(); /* the meal itself is gone; the draft goes too */
+      return false;
+    }
+    mealDraftHold = true;
+    try {
+      resetAddForm(true);
+      editingId = draft.mode === "edit" ? draft.editingId : null;
+      editingReturn = ["today","history","progress"].indexOf(draft.editingReturn) >= 0
+        ? draft.editingReturn : "today";
+      estimateSource = ["photo","manual","barcode","usual","saved"].indexOf(draft.estimateSource) >= 0
+        ? draft.estimateSource : null;
+      newPhotoTaken = !!draft.newPhotoTaken;
+      portion = isFinite(Number(draft.portion)) && Number(draft.portion) > 0
+        ? Math.min(3, Number(draft.portion)) : 1;
+      portionEditedByUser = !!draft.portionEditedByUser;
+      manualGrams = isFinite(Number(draft.manualGrams)) && Number(draft.manualGrams) > 0
+        ? Math.min(5000, Number(draft.manualGrams)) : null;
+      recognitionEdited = !!draft.recognitionEdited;
+      var photo = safePhotoUrl(draft.photo);
+      if (photo) setPhoto(photo);
+      var rec = draft.recognition;
+      if (rec && Array.isArray(rec.items)){
+        var items = rec.items.filter(function(item){
+          return item && RECOGNITION_FOODS[item.key];
+        }).slice(0, 40).map(function(item){
+          return { key: cleanText(item.key, 60),
+            count: Math.max(1, Math.min(20, Math.round(item.count) || 1)),
+            confidence: isFinite(Number(item.confidence)) ? Number(item.confidence) : null,
+            counted: !!item.counted, approx: !!item.approx,
+            sliced: !!item.sliced, sliceChosen: !!item.sliceChosen };
+        });
+        if (items.length){
+          var removed = {};
+          if (rec.removed && typeof rec.removed === "object")
+            Object.keys(rec.removed).slice(0, 40).forEach(function(k){
+              removed[cleanText(k, 60).toLowerCase()] = true;
+            });
+          recognition = {
+            items: items,
+            confidence: isFinite(Number(rec.confidence)) ? Number(rec.confidence) : null,
+            confidenceLabel: cleanText(rec.confidenceLabel, 200) || null,
+            countKnown: !!rec.countKnown, countApprox: !!rec.countApprox,
+            alternatives: (Array.isArray(rec.alternatives) ? rec.alternatives : [])
+              .filter(function(alt){ return alt && RECOGNITION_FOODS[alt.key]; })
+              .slice(0, 3).map(function(alt){
+                return { key: cleanText(alt.key, 60),
+                  count: Math.max(1, Math.min(20, Math.round(alt.count) || 1)),
+                  confidence: isFinite(Number(alt.confidence)) ? Number(alt.confidence) : null,
+                  counted: !!alt.counted, approx: !!alt.approx, sliced: !!alt.sliced };
+              }),
+            removed: removed,
+            addedIngredients: cleanTextList(rec.addedIngredients, 40, 60),
+            portion: isFinite(Number(rec.portion)) ? Number(rec.portion) : portion,
+            saved: !!rec.saved, stillChecking: false,
+            generatedName: cleanText(rec.generatedName, 120) || null
+          };
+          renderRecognition();
+        }
+      }
+      if (!recognition && draft.failure){
+        $("recognitionPanel").classList.remove("hidden");
+        $("recognitionLoading").classList.add("hidden");
+        $("recognitionResult").classList.add("hidden");
+        $("recognitionFailure").classList.remove("hidden");
+        $("recognitionFailureTitle").textContent = cleanText(draft.failure.title, 120);
+        $("recognitionFailureText").textContent = cleanText(draft.failure.text, 400);
+        $("recognitionRetryBtn").classList.toggle("hidden", !pendingPhoto);
+        var failAlts = (Array.isArray(draft.failure.alternatives)
+          ? draft.failure.alternatives : [])
+          .filter(function(alt){ return alt && RECOGNITION_FOODS[alt.key]; })
+          .slice(0, 3).map(function(alt){
+            return { key: cleanText(alt.key, 60),
+              count: Math.max(1, Math.min(20, Math.round(alt.count) || 1)),
+              confidence: isFinite(Number(alt.confidence)) ? Number(alt.confidence) : null,
+              counted: !!alt.counted, approx: !!alt.approx, sliced: !!alt.sliced };
+          });
+        if (failAlts.length)
+          renderRecognitionAlternatives(failAlts, "Maybe one of these?",
+            "None of these was clear enough to pick for you.");
+        else renderRecognitionAlternatives([]);
+      }
+      var bc = draft.barcode;
+      if (bc && typeof bc === "object"){
+        $("barcodePanel").classList.remove("hidden");
+        $("barcodeCodeInput").value = cleanText(bc.code, 14);
+        $("barcodeCodeWrap").classList.toggle("hidden", !bc.codeWrapOpen);
+        if (bc.resultOpen){
+          $("barcodeResult").classList.remove("hidden");
+          $("barcodeProductName").textContent = cleanText(bc.productName, 160);
+          $("barcodeProductBrand").textContent = cleanText(bc.brand, 80);
+          $("barcodeProductBrand").classList.toggle("hidden", !cleanText(bc.brand, 80));
+          $("barcodeSourceNote").textContent = cleanText(bc.sourceNote, 200);
+          $("barcodeResultNote").textContent = cleanText(bc.resultNote, 300);
+          $("barcodeName").value = cleanText(bc.name, 120);
+          $("barcodeGrams").value = cleanText(bc.grams, 12);
+          $("barcodeServings").value = cleanText(bc.servings, 12);
+          barcodeServingGrams = isFinite(Number(bc.servingGrams)) && Number(bc.servingGrams) > 0
+            ? Math.min(5000, Number(bc.servingGrams)) : null;
+          $("barcodeServingsWrap").classList.toggle("hidden", !barcodeServingGrams);
+          $("barcodeAmountGrid").classList.toggle("one", !barcodeServingGrams);
+          if (cleanText(bc.servingsLabel, 60))
+            $("barcodeServingsLabel").textContent = cleanText(bc.servingsLabel, 60);
+          var per = bc.per100 || {};
+          $("bKcal").value = cleanText(per.kcal, 12); $("bProtein").value = cleanText(per.protein, 12);
+          $("bCarbs").value = cleanText(per.carbs, 12); $("bFat").value = cleanText(per.fat, 12);
+          $("bFiber").value = cleanText(per.fiber, 12); $("bSugar").value = cleanText(per.sugar, 12);
+          $("bSodium").value = cleanText(per.sodium, 12);
+          $("barcodeSaveBtn").disabled = false;
+        }
+      }
+      /* Exact name and numbers last, so nothing recalculates over
+         what the person had typed before the refresh. */
+      $("mealName").value = cleanText(draft.name, 120);
+      if (["Breakfast","Lunch","Dinner","Snack"].indexOf(draft.type) >= 0)
+        $("mealType").value = draft.type;
+      var nut = draft.nutrition || {};
+      $("nKcal").value = cleanText(nut.kcal, 12); $("nProtein").value = cleanText(nut.protein, 12);
+      $("nCarbs").value = cleanText(nut.carbs, 12); $("nFat").value = cleanText(nut.fat, 12);
+      $("nFiber").value = cleanText(nut.fiber, 12); $("nSugar").value = cleanText(nut.sugar, 12);
+      $("nSodium").value = cleanText(nut.sodium, 12);
+      if (cleanText(draft.estimateName, 120)) $("estimateName").textContent = cleanText(draft.estimateName, 120);
+      if (cleanText(draft.estimateNote, 400)) $("estimateNote").textContent = cleanText(draft.estimateNote, 400);
+      $("addIngredientInput").value = cleanText(draft.addIngredient, 60);
+      if (!manualGrams && cleanText(draft.gramsInput, 12)){
+        $("mealGrams").value = cleanText(draft.gramsInput, 12);
+        $("gramsPanel").classList.remove("hidden");
+        $("gramsToggleBtn").setAttribute("aria-expanded", "true");
+      }
+      if (editingId){
+        $("addTitle").textContent = "Change this meal";
+        $("addSub").textContent = "Fix what looks wrong. Then tap Save changes.";
+        $("saveMealBtn").textContent = "Save changes";
+        $("deleteMealBtn").classList.remove("hidden");
+        $("cancelEditBtn").classList.remove("hidden");
+        syncUsualToggleBtn();
+      }
+      syncPortionBlock();
+      syncPortionSelector();
+      syncGramsBlock();
+      setManualFormOpen(!!draft.manualOpen || !!recognition || !!editingId);
+      updateSaveState();
+      updatePhotoAllowanceUI();
+    } finally {
+      mealDraftHold = false;
+    }
+    mealDraftPrompt = null;
+    $("mealDraftCard").classList.add("hidden");
+    goTo("add");
+    /* Refreshed while the photo was still being checked and no guess
+       had landed yet: check the saved photo copy again. */
+    if (draft.checking && pendingPhoto && !recognition && !draft.failure)
+      analyzePhoto(pendingPhoto);
+    else captureMealDraft(); /* fresh timestamp: it is today's meal again */
+    return true;
+  }
+  /* On login / app open: same-day draft goes straight back to the
+     meal, older asks on Today. Returns "restored", "prompt" or null. */
+  function maybeRestoreMealDraft(){
+    if (!currentAccount || mealDraftCheckedFor === currentAccount.id) return null;
+    mealDraftCheckedFor = currentAccount.id;
+    if (unsavedMealInProgress()) return null;
+    var draft = readMealDraft();
+    if (!draft) return null;
+    if (Date.now() - Number(draft.ts) <= 24 * 60 * 60 * 1000)
+      return restoreMealDraft(draft) ? "restored" : null;
+    mealDraftPrompt = draft;
+    var label = cleanText(draft.name, 60) ||
+      (draft.barcode && cleanText(draft.barcode.name, 60)) || "a meal";
+    $("mealDraftText").textContent =
+      "You have an unsaved meal from before: " + label + ". Continue it, or throw it away?";
+    $("mealDraftCard").classList.remove("hidden");
+    return "prompt";
+  }
   Array.prototype.forEach.call(document.querySelectorAll(".nav-btn"), function(b){
     b.addEventListener("click", function(){
       var page = b.getAttribute("data-page");
@@ -19936,6 +20267,13 @@ functions, live secret keys in Supabase secrets.
       if (unsavedMealInProgress()){ goTo("add"); return; }
       resetAddForm(); goTo("add"); openBarcodePanel();
     });
+    $("mealDraftContinueBtn").addEventListener("click", function(){
+      if (mealDraftPrompt) restoreMealDraft(mealDraftPrompt);
+    });
+    $("mealDraftThrowBtn").addEventListener("click", function(){
+      clearMealDraft();
+      toast("Unsaved meal thrown away");
+    });
     $("backToTodayBtn").addEventListener("click", function(){
       resetAddForm();
       /* Came here from "Add it another way" on the first-meal
@@ -19989,7 +20327,9 @@ functions, live secret keys in Supabase secrets.
     var form = $("manualMealForm");
     return !!form && !form.classList.contains("hidden");
   }
-  function resetAddForm(){
+  function resetAddForm(keepDraft){
+    var prevHold = mealDraftHold;
+    if (keepDraft) mealDraftHold = true;
     editingId = null;
     newPhotoTaken = false;
     pendingPhoto = null;
@@ -20043,9 +20383,12 @@ functions, live secret keys in Supabase secrets.
       b.setAttribute("aria-pressed", b.getAttribute("data-portion") === "1" ? "true" : "false");
     });
     updatePhotoAllowanceUI();
+    mealDraftHold = prevHold;
+    if (!keepDraft) clearMealDraft();
   }
   function setPhoto(dataUrl){
     pendingPhoto = dataUrl;
+    scheduleMealDraftSave();
     if (dataUrl){
       $("photoPreview").src = dataUrl;
       $("photoEmpty").classList.add("hidden");
@@ -20125,6 +20468,7 @@ functions, live secret keys in Supabase secrets.
       $("estimateName").textContent = $("mealName").value.trim() || "The numbers";
     }
     syncCheckScreen();
+    scheduleMealDraftSave();
   }
   function fillEstimate(name, e, note){
     $("estimateName").textContent = name;
@@ -20508,6 +20852,7 @@ functions, live secret keys in Supabase secrets.
     }
     renderRecognitionAlternatives(recognition.alternatives || []);
     syncCheckScreen();
+    scheduleMealDraftSave();
   }
   function updateRecognitionEstimate(){
     if (!recognition) return;
@@ -20658,6 +21003,7 @@ functions, live secret keys in Supabase secrets.
       ? "Working out what the food is. This can take a bit."
       : "First photo check downloads about 90 MB. Use Wi-Fi if you can. A first guess shows up before the download finishes.";
     recognitionStartedAt = Date.now();
+    scheduleMealDraftSave();
     setRecognitionProgress("Starting…");
     stopRecognitionTicker();
     recognitionTicker = setInterval(function(){
@@ -20703,11 +21049,11 @@ functions, live secret keys in Supabase secrets.
       $("recognitionFailureText").textContent = "Try a closer photo. Fill the picture with the food. Or type the name and numbers yourself below.";
       renderRecognitionAlternatives([]);
     }
+    scheduleMealDraftSave();
     setTimeout(function(){
       $("recognitionPanel").scrollIntoView({ block:"start" });
     }, 50);
   }
-
   function loadClassicScript(src, globalName, fallbackSrc, integrity){
     if (window[globalName]) return Promise.resolve(window[globalName]);
     if (recognitionScriptPromises[src]) return recognitionScriptPromises[src];
@@ -23543,6 +23889,7 @@ functions, live secret keys in Supabase secrets.
       $("addIngredientInput").value = "";
       renderRecognition();
     });
+    $("addIngredientInput").addEventListener("input", scheduleMealDraftSave);
     $("recognitionPanel").addEventListener("click", function(ev){
       var btn = ev.target.closest ? ev.target.closest("[data-remove-ingredient]") : null;
       if (!btn || !recognition) return;
@@ -23561,6 +23908,7 @@ functions, live secret keys in Supabase secrets.
        the snap screen, instead of losing it to Today. */
     $("addManualBtn").addEventListener("click", function(){
       setManualFormOpen(true);
+      scheduleMealDraftSave();
       $("addTitle").scrollIntoView({ block:"start" });
       setTimeout(function(){ $("mealName").focus({ preventScroll:true }); }, 80);
     });
@@ -24945,6 +25293,7 @@ functions, live secret keys in Supabase secrets.
     $("barcodeResult").scrollIntoView({ block: "start" });
     var focusEl = !product ? $("barcodeName")
       : (p.kcal != null ? $("barcodeGrams") : $("bKcal"));
+    scheduleMealDraftSave();
     setTimeout(function(){ focusEl.focus({ preventScroll: true }); }, 350);
   }
 
@@ -24975,6 +25324,7 @@ functions, live secret keys in Supabase secrets.
         sodium: numVal("nSodium"),
         ingredients: recognition ? recognitionIngredients() : []
       }, true);
+      scheduleMealDraftSave();
     });
     ["mealName", "nKcal"].forEach(function(id){
       $(id).addEventListener("input", function(){ if (editingId) syncUsualToggleBtn(); });
@@ -24994,6 +25344,11 @@ functions, live secret keys in Supabase secrets.
     $("barcodeCloseBtn").addEventListener("click", function(){
       barcodeLookupToken++;
       $("barcodePanel").classList.add("hidden");
+      clearMealDraft(); /* closing the panel throws the barcode meal away */
+    });
+    ["barcodeCodeInput","barcodeName","barcodeGrams","barcodeServings",
+     "bKcal","bProtein","bCarbs","bFat","bFiber","bSugar","bSodium"].forEach(function(id){
+      $(id).addEventListener("input", scheduleMealDraftSave);
     });
     $("barcodeTypeBtn").addEventListener("click", function(){
       $("barcodeCodeWrap").classList.remove("hidden");
@@ -26908,6 +27263,12 @@ functions, live secret keys in Supabase secrets.
   wireGoal();
   wireProgress();
   wirePro();
+  /* Last chance before a refresh/close: write the draft now, not
+     after the debounce. */
+  window.addEventListener("pagehide", captureMealDraft);
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "hidden") captureMealDraft();
+  });
   /* Coming back with the Back button (from Google, from Stripe
      checkout or the portal, anywhere) can restore this page from
      the browser's back-forward cache exactly as it was left:
