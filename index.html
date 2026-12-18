@@ -2689,9 +2689,13 @@ functions, live secret keys in Supabase secrets.
      Cards like Richard's inspiration, EatMyDay colours/words kept.
      Scoped to #page-add.check-mode so manual/barcode entry is unchanged
      until a photo guess is on screen. */
-  #page-add.check-mode .page-title{ text-align:center; font-size:24px; }
-  #page-add.check-mode #manualBackBtn{ margin-bottom:2px; }
-  #page-add.check-mode #recognitionPanel{ background:transparent; border:none; padding:0; margin-top:14px; }
+  /* Back left, title centre-right on the same row, no dead space under */
+  #page-add.check-mode.active{ display:grid; grid-template-columns:auto 1fr; align-items:center; column-gap:10px; }
+  #page-add.check-mode .page-title{ grid-column:2; grid-row:1; text-align:center; font-size:24px; }
+  #page-add.check-mode #manualBackBtn, #page-add.check-mode #backToTodayBtn{ grid-column:1; grid-row:1; margin:0; padding:8px 2px; }
+  #page-add.check-mode #addSub{ grid-column:1 / -1; }
+  #page-add.check-mode > div{ grid-column:1 / -1; margin-top:8px !important; }
+  #page-add.check-mode #recognitionPanel{ background:transparent; border:none; padding:0; margin-top:0; }
   .check-card{ background:var(--surface); border:1.5px solid var(--line); border-radius:18px; padding:16px; margin-top:12px; }
   .check-head{ display:grid; grid-template-columns:92px 1fr; gap:10px 14px; align-items:start; margin-top:0; }
   .check-photo-slot, .check-photo-slot #photoPreviewWrap{ display:contents; }
@@ -2715,20 +2719,16 @@ functions, live secret keys in Supabase secrets.
   #page-add.check-mode .ingredient-list li{ background:var(--surface-2); }
   .check-add-row{ display:flex; gap:10px; margin-top:12px; }
   .check-add-row .text-input{ flex:1; min-width:0; min-height:52px; font-size:17px; }
-  .check-add-row .mini-btn{ flex:0 0 auto; min-height:52px; padding:10px 18px; border-radius:14px; background:var(--good); border-color:var(--good); color:#FFFFFF; }
-  html[data-theme="dark"] .check-add-row .mini-btn{ background:#1E9E4A; border-color:#1E9E4A; color:#FFFFFF; }
+  .check-add-row .mini-btn{ flex:0 0 auto; min-height:52px; padding:10px 18px; border-radius:14px; background:var(--btn-bg); border-color:var(--btn-bg); color:var(--btn-ink); }
   /* alternatives: 3 across, wide third only when fewer */
   #page-add.check-mode #recognitionAlternatives{ grid-template-columns:repeat(3,1fr); gap:10px; }
   #page-add.check-mode #recognitionAlternatives .choice{
     position:relative;
     display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:7px;
-    min-height:0; padding:11px 24px 11px 11px; text-align:left; font-size:15px; border-radius:16px; background:var(--surface-2);
+    min-height:56px; padding:12px 11px; text-align:left; font-size:14.5px; line-height:1.3; border-radius:16px; background:var(--surface-2);
   }
   #page-add.check-mode #recognitionAlternatives .choice:last-child:nth-child(odd){ grid-column:auto; }
-  .alt-icon{ width:34px; height:34px; flex:none; border-radius:12px; background:var(--surface); border:1.5px solid var(--line); display:flex; align-items:center; justify-content:center; }
-  .alt-icon svg{ width:20px; height:20px; stroke:var(--accent-dark); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-  .alt-name{ overflow-wrap:anywhere; line-height:1.25; }
-  .alt-chev{ position:absolute; right:10px; top:14px; color:var(--ink-faint); font-weight:800; }
+  .alt-name{ overflow-wrap:break-word; word-break:normal; hyphens:none; line-height:1.3; }
   #page-add.check-mode .bug-btn{ width:auto; min-height:44px; margin:8px auto 0; padding:8px 10px; border:none; background:none; font-size:15.5px; font-weight:600; color:var(--ink-soft); text-decoration:underline; text-underline-offset:3px; }
   #page-add.check-mode .recognition-privacy{ text-align:center; font-size:13.5px; margin-top:8px; }
   /* manual form cards in check mode */
@@ -2744,11 +2744,6 @@ functions, live secret keys in Supabase secrets.
   #page-add.check-mode #portionBlock .choice-row{ flex-wrap:nowrap; gap:0; background:var(--surface-2); border:1.5px solid var(--line); border-radius:14px; padding:4px; }
   #page-add.check-mode #portionBlock .choice{ flex:1 1 0; min-height:48px; padding:8px 2px; font-size:15.5px; border:none; background:transparent; border-radius:11px; }
   #page-add.check-mode #portionBlock .choice[aria-pressed="true"]{ background:var(--btn-bg); color:var(--btn-ink); }
-  .portion-track{ position:relative; height:6px; border-radius:999px; background:var(--track); margin:16px 8px 4px; }
-  .portion-track-fill{ position:absolute; left:0; top:0; bottom:0; border-radius:999px; background:var(--accent); }
-  .portion-track-dot{ position:absolute; top:50%; width:20px; height:20px; border-radius:50%; background:var(--surface); border:3px solid var(--accent); transform:translate(-50%,-50%); }
-  .portion-scale{ display:flex; justify-content:space-between; font-size:13.5px; font-weight:700; color:var(--ink-faint); margin:4px 2px 0; }
-  .portion-scale .on{ color:var(--ink); }
   #page-add.check-mode #gramsBlock{ margin-top:8px; margin-bottom:0; }
   #page-add.check-mode .grams-btn{ width:auto; min-height:44px; margin-left:auto; padding:8px 4px; border:none; background:none; font-size:16px; font-weight:700; text-decoration:underline; text-underline-offset:3px; display:flex; }
   /* nutrition card */
@@ -3581,8 +3576,6 @@ functions, live secret keys in Supabase secrets.
           <button type="button" class="choice" data-portion="1" aria-pressed="true">Regular</button>
           <button type="button" class="choice" data-portion="1.4" aria-pressed="false">Large</button>
         </div>
-        <div class="portion-track" aria-hidden="true"><div class="portion-track-fill" id="portionTrackFill"></div><div class="portion-track-dot" id="portionTrackDot"></div></div>
-        <div class="portion-scale" aria-hidden="true"><span data-portion-scale="0.2">Tiny</span><span data-portion-scale="0.7">Small</span><span data-portion-scale="1">Regular</span><span data-portion-scale="1.4">Large</span></div>
       </div>
 
       <div class="form-block hidden" id="gramsBlock">
@@ -20068,8 +20061,8 @@ functions, live secret keys in Supabase secrets.
      Until then the hint under Save says what is missing. */
 
   /* Check-this-meal screen sync: plain verbal tier (never a fake %),
-     photo thumbnail in the header card, calorie ring + macro bars,
-     portion track. Display only — every
+     photo thumbnail in the header card, calorie ring + macro bars.
+     Display only — every
      number still lives in the editable boxes. */
   function syncCheckScreen(){
     var page = $("page-add"); if (!page) return;
@@ -20112,16 +20105,6 @@ functions, live secret keys in Supabase secrets.
       $("cmProteinBar").style.width = Math.round(protein / maxMacro * 100) + "%";
       $("cmCarbsBar").style.width = Math.round(carbs / maxMacro * 100) + "%";
       $("cmFatBar").style.width = Math.round(fat / maxMacro * 100) + "%";
-    }
-    var bucket = portionBucket(portion);
-    var idx = bucket === 0.2 ? 0 : (bucket === 0.7 ? 1 : (bucket === 1.4 ? 3 : 2));
-    var pct = idx / 3 * 100;
-    if ($("portionTrackFill")){
-      $("portionTrackFill").style.width = pct + "%";
-      $("portionTrackDot").style.left = pct + "%";
-      Array.prototype.forEach.call(document.querySelectorAll("[data-portion-scale]"), function(el){
-        el.classList.toggle("on", parseFloat(el.getAttribute("data-portion-scale")) === bucket);
-      });
     }
     var totalCount = recognition
       ? recognition.items.reduce(function(sum, item){ return sum + item.count; }, 0) : 1;
@@ -20372,8 +20355,7 @@ functions, live secret keys in Supabase secrets.
     $("recognitionAlternatives").innerHTML = displayedRecognitionAlternatives.map(function(alt, i){
       var p = RECOGNITION_FOODS[alt.key];
       return '<button type="button" class="choice" data-recognition-alt="' + i + '">' +
-        '<span class="alt-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4.5"></circle></svg></span>' +
-        '<span class="alt-name">' + esc(p.label) + '</span><span class="alt-chev" aria-hidden="true">&rsaquo;</span></button>';
+        '<span class="alt-name">' + esc(p.label) + '</span></button>';
     }).join("");
     wrap.classList.remove("hidden");
   }
