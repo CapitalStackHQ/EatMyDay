@@ -2684,6 +2684,112 @@ functions, live secret keys in Supabase secrets.
     #page-profile .activity-list{display:flex;flex-direction:column}
     #page-profile .profile-target-card{padding:28px 26px 24px}
   }
+
+  /* ===== Check this meal (photo result redesign, 2026-12-18) =====
+     Cards like Richard's inspiration, EatMyDay colours/words kept.
+     Scoped to #page-add.check-mode so manual/barcode entry is unchanged
+     until a photo guess is on screen. */
+  #page-add.check-mode .page-title{ text-align:center; font-size:24px; }
+  #page-add.check-mode #manualBackBtn{ margin-bottom:2px; }
+  #page-add.check-mode #recognitionPanel{ background:transparent; border:none; padding:0; margin-top:14px; }
+  .check-card{ background:var(--surface); border:1.5px solid var(--line); border-radius:18px; padding:16px; margin-top:12px; }
+  .check-head{ display:flex; gap:14px; align-items:flex-start; margin-top:0; }
+  .check-photo-slot{ flex:0 0 92px; width:92px; min-width:0; }
+  .check-photo-slot .photo-preview{ border-radius:14px; }
+  .check-photo-slot .photo-preview img{ width:92px; height:92px; max-height:92px; object-fit:cover; }
+  .check-photo-slot .photo-actions{ flex-direction:column; gap:6px; margin-top:8px; }
+  .check-photo-slot .photo-actions .mini-btn{ flex:none; width:100%; min-height:44px; padding:6px 4px; font-size:13.5px; border-radius:12px; }
+  .check-head-text{ flex:1; min-width:0; }
+  .check-tier{ display:inline-block; background:var(--good-bg); color:var(--good); border-radius:999px; padding:3px 10px; font-size:13.5px; font-weight:800; line-height:1.3; }
+  html[data-theme="dark"] .check-tier{ color:#4ADE80; }
+  #page-add.check-mode .recognition-title{ font-size:30px; margin-top:8px; }
+  .check-meta{ color:var(--ink-soft); font-size:16px; margin-top:4px; overflow-wrap:anywhere; }
+  .check-change{ display:inline-flex; align-items:center; gap:4px; min-height:44px; margin-top:2px; padding:6px 0; background:none; border:none; color:var(--ink-soft); font-size:16px; font-weight:600; text-align:left; }
+  .check-change strong{ color:var(--ink); }
+  #page-add.check-mode .recognition-confidence{ font-size:15px; }
+  #page-add.check-mode .recognition-section{ margin-top:12px; }
+  #page-add.check-mode .recognition-section h3{ font-size:18px; margin-bottom:6px; }
+  #page-add.check-mode .recognition-item{ padding:6px 0; }
+  #page-add.check-mode .count-btn{ width:46px; height:46px; }
+  #page-add.check-mode .count-btn[data-recognition-delta="1"]:not(:disabled){ background:var(--btn-bg); color:var(--btn-ink); border-color:var(--btn-bg); }
+  #page-add.check-mode .ingredient-list li{ background:var(--surface-2); }
+  .check-add-row{ display:flex; gap:10px; margin-top:12px; }
+  .check-add-row .text-input{ flex:1; min-width:0; min-height:52px; font-size:17px; }
+  .check-add-row .mini-btn{ flex:0 0 auto; min-height:52px; padding:10px 18px; border-radius:14px; background:var(--good); border-color:var(--good); color:#FFFFFF; }
+  html[data-theme="dark"] .check-add-row .mini-btn{ background:#1E9E4A; border-color:#1E9E4A; color:#FFFFFF; }
+  /* alternatives: 3 across, wide third only when fewer */
+  #page-add.check-mode #recognitionAlternatives{ grid-template-columns:repeat(3,1fr); gap:10px; }
+  #page-add.check-mode #recognitionAlternatives .choice{
+    display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:8px;
+    min-height:104px; padding:12px; text-align:left; font-size:15.5px; border-radius:16px; background:var(--surface-2);
+  }
+  #page-add.check-mode #recognitionAlternatives .choice:last-child:nth-child(odd){ grid-column:auto; }
+  .alt-icon{ width:40px; height:40px; border-radius:12px; background:var(--surface); border:1.5px solid var(--line); display:flex; align-items:center; justify-content:center; }
+  .alt-icon svg{ width:24px; height:24px; stroke:var(--accent-dark); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .alt-name{ overflow-wrap:anywhere; line-height:1.25; }
+  .alt-chev{ margin-left:auto; color:var(--ink-faint); font-weight:800; }
+  #page-add.check-mode .bug-btn{ width:auto; min-height:44px; margin:8px auto 0; padding:8px 10px; border:none; background:none; font-size:15.5px; font-weight:600; color:var(--ink-soft); text-decoration:underline; text-underline-offset:3px; }
+  #page-add.check-mode .recognition-privacy{ text-align:center; font-size:13.5px; margin-top:8px; }
+  /* manual form cards in check mode */
+  #page-add.check-mode #manualMealForm{ margin-top:0 !important; }
+  .check-name-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .check-name-grid .form-block{ margin-bottom:0; min-width:0; }
+  @media (max-width:380px){ .check-name-grid{ grid-template-columns:1fr; } }
+  #page-add.check-mode .check-name-grid{ margin-top:12px; }
+  #page-add.check-mode .check-name-grid .text-input{ min-height:54px; font-size:17px; }
+  #page-add.check-mode #portionBlock{ margin-top:12px; margin-bottom:0; }
+  #page-add.check-mode #portionBlock .choice-row{ flex-wrap:nowrap; gap:0; background:var(--surface-2); border:1.5px solid var(--line); border-radius:14px; padding:4px; }
+  #page-add.check-mode #portionBlock .choice{ flex:1 1 0; min-height:48px; padding:8px 2px; font-size:15.5px; border:none; background:transparent; border-radius:11px; }
+  #page-add.check-mode #portionBlock .choice[aria-pressed="true"]{ background:var(--btn-bg); color:var(--btn-ink); }
+  .portion-track{ position:relative; height:6px; border-radius:999px; background:var(--track); margin:16px 8px 4px; }
+  .portion-track-fill{ position:absolute; left:0; top:0; bottom:0; border-radius:999px; background:var(--accent); }
+  .portion-track-dot{ position:absolute; top:50%; width:20px; height:20px; border-radius:50%; background:var(--surface); border:3px solid var(--accent); transform:translate(-50%,-50%); }
+  .portion-scale{ display:flex; justify-content:space-between; font-size:13.5px; font-weight:700; color:var(--ink-faint); margin:4px 2px 0; }
+  .portion-scale .on{ color:var(--ink); }
+  #page-add.check-mode #gramsBlock{ margin-top:8px; margin-bottom:0; }
+  #page-add.check-mode .grams-btn{ width:auto; min-height:44px; margin-left:auto; padding:8px 4px; border:none; background:none; font-size:16px; font-weight:700; text-decoration:underline; text-underline-offset:3px; display:flex; }
+  /* nutrition card */
+  #page-add.check-mode #estimateWrap{ margin-top:12px; }
+  .check-nutri-top{ display:flex; gap:16px; align-items:center; margin-top:10px; }
+  .check-ring{ position:relative; flex:0 0 118px; width:118px; height:118px; }
+  .check-ring svg{ width:100%; height:100%; transform:rotate(-90deg); }
+  .check-ring .ring-track{ stroke:var(--track); }
+  .check-ring-fill{ stroke:var(--accent); transition:stroke-dashoffset .4s ease; }
+  .check-ring-center{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .check-ring-center .cr-label{ font-size:12.5px; font-weight:700; color:var(--ink-faint); }
+  .check-ring-center .cr-num{ font-size:30px; font-weight:800; line-height:1.05; overflow-wrap:anywhere; }
+  .check-ring-center .cr-unit{ font-size:13px; font-weight:700; color:var(--ink-soft); }
+  .check-macros{ flex:1; min-width:0; display:flex; flex-direction:column; gap:12px; }
+  .check-macro-row{ display:grid; grid-template-columns:52px 44px 1fr; align-items:center; gap:8px; font-size:15px; }
+  .check-macro-row .cm-name{ font-weight:600; color:var(--ink-soft); }
+  .check-macro-row .cm-val{ font-weight:800; text-align:right; white-space:nowrap; }
+  .cm-track{ height:7px; border-radius:999px; background:var(--track); overflow:hidden; }
+  .cm-fill{ height:100%; border-radius:999px; }
+  .cm-fill.protein{ background:var(--protein); } .cm-fill.carbs{ background:var(--carbs); } .cm-fill.fat{ background:var(--fat); }
+  #page-add.check-mode .nutri-edit-grid{ grid-template-columns:repeat(3,1fr); gap:10px; }
+  #page-add.check-mode .nutri-edit-grid .text-input{ min-height:50px; font-size:17px; padding:10px 8px; text-align:center; font-weight:700; }
+  #page-add.check-mode .nutri-edit-grid label{ font-size:13.5px; text-align:center; }
+  @media (max-width:380px){
+    .check-nutri-top{ gap:10px; } .check-ring{ flex-basis:102px; width:102px; height:102px; }
+    .check-macro-row{ grid-template-columns:46px 40px 1fr; font-size:14px; }
+    .check-photo-slot{ flex-basis:76px; width:76px; } .check-photo-slot .photo-preview img{ width:76px; height:76px; max-height:76px; }
+  }
+  /* sticky save bar */
+  .check-save-bar{ display:flex; align-items:center; gap:14px; margin-top:16px; }
+  .check-save-summary{ display:none; min-width:0; }
+  #page-add.check-mode .check-save-bar{
+    position:sticky; bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 10px);
+    z-index:40; background:var(--surface); border:1.5px solid var(--line); border-radius:18px;
+    padding:12px; box-shadow:0 10px 28px rgba(0,0,0,.16);
+  }
+  #page-add.check-mode .check-save-summary{ display:block; flex:1 1 38%; }
+  .check-save-summary .css-name{ font-size:16.5px; font-weight:800; line-height:1.25; overflow-wrap:anywhere; }
+  .check-save-summary .css-meta{ font-size:14px; color:var(--ink-soft); margin-top:2px; }
+  .check-save-bar .big-btn{ flex:1 1 62%; border-radius:16px; }
+  #page-add.check-mode .check-save-bar .big-btn{ background:var(--good); border-color:var(--good); color:#FFFFFF; }
+  html[data-theme="dark"] #page-add.check-mode .check-save-bar .big-btn{ background:#1E9E4A; border-color:#1E9E4A; color:#FFFFFF; }
+  #page-add.check-mode{ padding-bottom:8px; }
+
 </style>
 </head>
 <body>
@@ -3305,6 +3411,7 @@ functions, live secret keys in Supabase secrets.
           </div>
         </div>
 
+        <div id="photoPreviewHome"></div>
         <!-- Automatic photo recognition. The models run in this browser;
              the result is always shown as a guess that can be corrected. -->
         <div id="recognitionPanel" class="card recognition-card hidden" aria-live="polite">
@@ -3323,26 +3430,33 @@ functions, live secret keys in Supabase secrets.
           </div>
 
           <div id="recognitionResult" class="hidden">
-            <p class="small-note" style="font-weight:800;">Our guess</p>
-            <h2 class="recognition-title" id="recognitionTitle" style="margin-top:4px;"></h2>
-            <p class="recognition-confidence" id="recognitionConfidence"></p>
+            <div class="check-card check-head">
+              <div class="check-photo-slot" id="checkPhotoSlot"></div>
+              <div class="check-head-text">
+                <span class="check-tier" id="recognitionTier">Our guess</span>
+                <h2 class="recognition-title" id="recognitionTitle"></h2>
+                <p class="check-meta" id="recognitionMeta"></p>
+                <p class="recognition-confidence" id="recognitionConfidence"></p>
+                <button type="button" class="check-change" id="recognitionChangeBtn">Not quite right? <strong>Change it</strong> <span aria-hidden="true">&rsaquo;</span></button>
+              </div>
+            </div>
 
-            <div class="recognition-section">
+            <div class="recognition-section check-card">
               <h3>How many?</h3>
               <div id="recognitionItems"></div>
               <p class="recognition-note" id="recognitionCountNote"></p>
             </div>
 
-            <div class="recognition-section">
-              <h3>What we think is in it</h3>
+            <div class="recognition-section check-card">
+              <h3>What&rsquo;s in it</h3>
               <ul class="ingredient-list" id="recognitionIngredients"></ul>
               <div id="recognitionPossibleWrap" class="hidden">
                 <p class="recognition-note">Maybe these too. We are not sure:</p>
                 <ul class="ingredient-list" id="recognitionPossible" style="margin-top:8px;"></ul>
               </div>
-              <div style="display:flex; gap:10px; margin-top:14px;">
-                <input class="text-input" id="addIngredientInput" type="text" placeholder="Enter the ingredient" autocomplete="off" aria-label="Add a missing ingredient" style="flex:1; min-width:0;" maxlength="60" />
-                <button type="button" class="mini-btn" id="addIngredientBtn" style="flex:0 0 auto;">Add</button>
+              <div class="check-add-row">
+                <input class="text-input" id="addIngredientInput" type="text" placeholder="Enter the ingredient" autocomplete="off" aria-label="Add a missing ingredient" maxlength="60" />
+                <button type="button" class="mini-btn" id="addIngredientBtn">Add</button>
               </div>
               <p class="recognition-note" id="recognitionIngredientsNote">A photo can miss things. Cheese under egg. Sauce. Oil. Check the list. Tap anything wrong to remove it.</p>
             </div>
@@ -3358,9 +3472,9 @@ functions, live secret keys in Supabase secrets.
             </div>
           </div>
 
-          <div id="recognitionAlternativesWrap" class="recognition-section hidden">
-            <h3 id="recognitionAlternativesTitle">Not right?</h3>
-            <p class="small-note" id="recognitionAlternativesText">Tap a different guess if this is wrong. Or type it in yourself below.</p>
+          <div id="recognitionAlternativesWrap" class="recognition-section check-card hidden">
+            <h3 id="recognitionAlternativesTitle">Could it be this instead?</h3>
+            <p class="small-note" id="recognitionAlternativesText">Tap one to swap the guess.</p>
             <div class="choice-row" id="recognitionAlternatives" style="margin-top:10px;"></div>
           </div>
 
@@ -3448,6 +3562,7 @@ functions, live secret keys in Supabase secrets.
       <!-- Manual meal form: hidden until "Add meal manually" is tapped
            (or a photo guess / barcode result / meal edit needs it). -->
       <div id="manualMealForm" class="hidden">
+      <div class="check-name-grid">
       <div class="form-block" style="margin-top:4px;">
         <label class="field-label" for="mealName">Meal name</label>
         <input class="text-input" id="mealName" type="text" placeholder="Enter the meal name" autocomplete="off" maxlength="120" />
@@ -3460,8 +3575,9 @@ functions, live secret keys in Supabase secrets.
           <option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option>
         </select>
       </div>
+      </div>
 
-      <div class="form-block hidden" id="portionBlock">
+      <div class="form-block check-card hidden" id="portionBlock">
         <span class="field-label" id="portionLabel">How big is each portion?</span>
         <p class="field-help" style="margin:4px 0 10px;">We guessed the size from your photo. Wrong size? Tap another one and the numbers update.</p>
         <div class="choice-row" role="group" aria-labelledby="portionLabel">
@@ -3470,6 +3586,8 @@ functions, live secret keys in Supabase secrets.
           <button type="button" class="choice" data-portion="1" aria-pressed="true">Regular</button>
           <button type="button" class="choice" data-portion="1.4" aria-pressed="false">Large</button>
         </div>
+        <div class="portion-track" aria-hidden="true"><div class="portion-track-fill" id="portionTrackFill"></div><div class="portion-track-dot" id="portionTrackDot"></div></div>
+        <div class="portion-scale" aria-hidden="true"><span data-portion-scale="0.2">Tiny</span><span data-portion-scale="0.7">Small</span><span data-portion-scale="1">Regular</span><span data-portion-scale="1.4">Large</span></div>
       </div>
 
       <div class="form-block hidden" id="gramsBlock">
@@ -3501,6 +3619,17 @@ functions, live secret keys in Supabase secrets.
             <span class="e-name" id="estimateName">The numbers</span>
           </div>
           <p class="small-note" id="estimateNote">Type the numbers in. Calories matter most. The rest are up to you.</p>
+          <div class="check-nutri-top" id="checkNutriTop">
+            <div class="check-ring" aria-hidden="true">
+              <svg viewBox="0 0 120 120"><circle class="ring-track" cx="60" cy="60" r="52" fill="none" stroke-width="11"></circle><circle class="check-ring-fill" id="checkRingFill" cx="60" cy="60" r="52" fill="none" stroke-width="11" stroke-linecap="round"></circle></svg>
+              <div class="check-ring-center"><span class="cr-label">Calories</span><span class="cr-num" id="checkRingNum">0</span><span class="cr-unit">kcal</span></div>
+            </div>
+            <div class="check-macros" aria-hidden="true">
+              <div class="check-macro-row"><span class="cm-name">Protein</span><span class="cm-val" id="cmProtein">0g</span><span class="cm-track"><span class="cm-fill protein" id="cmProteinBar" style="display:block;width:0%"></span></span></div>
+              <div class="check-macro-row"><span class="cm-name">Carbs</span><span class="cm-val" id="cmCarbs">0g</span><span class="cm-track"><span class="cm-fill carbs" id="cmCarbsBar" style="display:block;width:0%"></span></span></div>
+              <div class="check-macro-row"><span class="cm-name">Fat</span><span class="cm-val" id="cmFat">0g</span><span class="cm-track"><span class="cm-fill fat" id="cmFatBar" style="display:block;width:0%"></span></span></div>
+            </div>
+          </div>
           <div class="nutri-edit-grid">
             <div><label for="nKcal">Calories (kcal)</label><input class="text-input" id="nKcal" type="number" inputmode="numeric" min="0" max="20000" placeholder="Enter calories" /></div>
             <div><label for="nProtein">Protein (g)</label><input class="text-input" id="nProtein" type="number" inputmode="decimal" min="0" max="2000" placeholder="Enter protein" /></div>
@@ -3512,9 +3641,15 @@ functions, live secret keys in Supabase secrets.
           </div>
         </div>
       </div>
+      <div class="check-save-bar" id="checkSaveBar">
+        <div class="check-save-summary" aria-hidden="true">
+          <p class="css-name" id="checkSaveName">Your meal</p>
+          <p class="css-meta" id="checkSaveMeta"></p>
+        </div>
+        <button type="button" class="big-btn" id="saveMealBtn" disabled>Save this meal</button>
+      </div>
       <div class="btn-stack">
         <button type="button" class="ghost-btn hidden" id="usualToggleBtn" aria-pressed="false">Save as a usual</button>
-        <button type="button" class="big-btn" id="saveMealBtn" disabled>Save this meal</button>
         <button type="button" class="ghost-btn hidden" id="deleteMealBtn">Delete this meal</button>
         <button type="button" class="ghost-btn hidden" id="cancelEditBtn">Cancel</button>
       </div>
@@ -19936,6 +20071,69 @@ functions, live secret keys in Supabase secrets.
   /* Save works as soon as a name and calories are in the boxes,
      however they got there: typed, photo guess, barcode or edit.
      Until then the hint under Save says what is missing. */
+
+  /* Check-this-meal screen sync: plain verbal tier (never a fake %),
+     photo thumbnail in the header card, calorie ring + macro bars,
+     portion track and the sticky save summary. Display only — every
+     number still lives in the editable boxes. */
+  function syncCheckScreen(){
+    var page = $("page-add"); if (!page) return;
+    var resultVisible = !!recognition && !$("recognitionPanel").classList.contains("hidden") &&
+      !$("recognitionResult").classList.contains("hidden");
+    page.classList.toggle("check-mode", resultVisible);
+    if (resultVisible && !editingId) $("addTitle").textContent = "Check this meal";
+    else if (!resultVisible && $("addTitle").textContent === "Check this meal")
+      $("addTitle").textContent = "Add a meal";
+    var wrap = $("photoPreviewWrap"), slot = $("checkPhotoSlot"), home = $("photoPreviewHome");
+    if (wrap && slot && home){
+      if (resultVisible && wrap.parentNode !== slot) slot.appendChild(wrap);
+      else if (!resultVisible && wrap.parentNode !== home) home.parentNode.insertBefore(wrap, home);
+    }
+    if (resultVisible){
+      var tier = "Our guess";
+      if (recognition.stillChecking) tier = "Still checking";
+      else if (recognition.saved) tier = "Saved guess";
+      else if (recognition.confidence != null)
+        tier = recognition.confidence >= 0.75 ? "Fairly sure" :
+          (recognition.confidence >= 0.45 ? "Best guess" : "Not sure");
+      $("recognitionTier").textContent = tier;
+      var pw = portionWord();
+      $("recognitionMeta").textContent = $("mealType").value + " \u00B7 " +
+        pw.charAt(0).toUpperCase() + pw.slice(1) + " portion";
+    }
+    var kcal = numVal("nKcal"), protein = numVal("nProtein"),
+        carbs = numVal("nCarbs"), fat = numVal("nFat");
+    var ring = $("checkRingFill");
+    if (ring){
+      var circ = 2 * Math.PI * 52;
+      var frac = Math.max(0, Math.min(1, kcal / 1000));
+      ring.style.strokeDasharray = circ;
+      ring.style.strokeDashoffset = circ * (1 - frac);
+      $("checkRingNum").textContent = Math.round(kcal);
+      $("cmProtein").textContent = Math.round(protein) + "g";
+      $("cmCarbs").textContent = Math.round(carbs) + "g";
+      $("cmFat").textContent = Math.round(fat) + "g";
+      var maxMacro = Math.max(protein, carbs, fat, 1);
+      $("cmProteinBar").style.width = Math.round(protein / maxMacro * 100) + "%";
+      $("cmCarbsBar").style.width = Math.round(carbs / maxMacro * 100) + "%";
+      $("cmFatBar").style.width = Math.round(fat / maxMacro * 100) + "%";
+    }
+    var bucket = portionBucket(portion);
+    var idx = bucket === 0.2 ? 0 : (bucket === 0.7 ? 1 : (bucket === 1.4 ? 3 : 2));
+    var pct = idx / 3 * 100;
+    if ($("portionTrackFill")){
+      $("portionTrackFill").style.width = pct + "%";
+      $("portionTrackDot").style.left = pct + "%";
+      Array.prototype.forEach.call(document.querySelectorAll("[data-portion-scale]"), function(el){
+        el.classList.toggle("on", parseFloat(el.getAttribute("data-portion-scale")) === bucket);
+      });
+    }
+    var totalCount = recognition
+      ? recognition.items.reduce(function(sum, item){ return sum + item.count; }, 0) : 1;
+    var name = $("mealName").value.trim() || "Your meal";
+    $("checkSaveName").textContent = totalCount + " \u00D7 " + name;
+    $("checkSaveMeta").textContent = Math.round(kcal) + " kcal \u00B7 " + $("mealType").value;
+  }
   function updateSaveState(){
     var checking = !!(typeof recognition !== "undefined" && recognition && recognition.stillChecking);
     var ready = !!$("mealName").value.trim() && numVal("nKcal") > 0 && !checking;
@@ -19948,6 +20146,7 @@ functions, live secret keys in Supabase secrets.
     if (!estimateSource || estimateSource === "manual"){
       $("estimateName").textContent = $("mealName").value.trim() || "The numbers";
     }
+    syncCheckScreen();
   }
   function fillEstimate(name, e, note){
     $("estimateName").textContent = name;
@@ -20173,11 +20372,13 @@ functions, live secret keys in Supabase secrets.
       $("recognitionAlternatives").innerHTML = "";
       return;
     }
-    $("recognitionAlternativesTitle").textContent = title || "Not right?";
-    $("recognitionAlternativesText").textContent = text || "Tap a different guess if this is wrong. Or type it in yourself below.";
+    $("recognitionAlternativesTitle").textContent = title || "Could it be this instead?";
+    $("recognitionAlternativesText").textContent = text || "Tap one to swap the guess.";
     $("recognitionAlternatives").innerHTML = displayedRecognitionAlternatives.map(function(alt, i){
       var p = RECOGNITION_FOODS[alt.key];
-      return '<button type="button" class="choice" data-recognition-alt="' + i + '">' + esc(p.label) + "</button>";
+      return '<button type="button" class="choice" data-recognition-alt="' + i + '">' +
+        '<span class="alt-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4.5"></circle></svg></span>' +
+        '<span class="alt-name">' + esc(p.label) + '</span><span class="alt-chev" aria-hidden="true">&rsaquo;</span></button>';
     }).join("");
     wrap.classList.remove("hidden");
   }
@@ -20329,6 +20530,7 @@ functions, live secret keys in Supabase secrets.
       possibleWrap.classList.add("hidden");
     }
     renderRecognitionAlternatives(recognition.alternatives || []);
+    syncCheckScreen();
   }
   function updateRecognitionEstimate(){
     if (!recognition) return;
@@ -20362,6 +20564,7 @@ functions, live secret keys in Supabase secrets.
     Array.prototype.forEach.call(document.querySelectorAll("[data-portion]"), function(b){
       b.setAttribute("aria-pressed", parseFloat(b.getAttribute("data-portion")) === bucket ? "true" : "false");
     });
+    syncCheckScreen();
   }
   function syncPortionBlock(){
     var block = $("portionBlock");
@@ -23448,6 +23651,12 @@ functions, live secret keys in Supabase secrets.
       toast("Back to the camera guess");
     });
 
+    $("mealType").addEventListener("change", updateSaveState);
+    $("recognitionChangeBtn").addEventListener("click", function(){
+      var alt = $("recognitionAlternativesWrap");
+      if (alt && !alt.classList.contains("hidden")) alt.scrollIntoView({ block:"center" });
+      else { $("mealName").scrollIntoView({ block:"center" }); $("mealName").focus({ preventScroll:true }); }
+    });
     var portionBtns = Array.prototype.slice.call(document.querySelectorAll("[data-portion]"));
     portionBtns.forEach(function(b){
       b.addEventListener("click", function(){
