@@ -3682,7 +3682,7 @@ functions, live secret keys in Supabase secrets.
       <h2 class="section-head profile-more-head">More options</h2>
       <div class="card">
         <label class="field-label" for="manualTarget">Change the target yourself</label>
-        <input class="text-input" id="manualTarget" type="number" inputmode="numeric" min="800" max="6000" placeholder="Enter your calorie target" />
+        <input class="text-input" id="manualTarget" type="number" inputmode="numeric" min="1200" max="6000" placeholder="Enter your calorie target" />
         <div class="btn-stack" style="margin-top:14px;">
           <button type="button" class="big-btn" id="saveTargetBtn">Save new target</button>
         </div>
@@ -15055,7 +15055,7 @@ functions, live secret keys in Supabase secrets.
      Each account owns its own data (profile, target, meals, weights, Pro
      flag). `state` always points at the logged-in account's data, so every
      screen below works per account without knowing about accounts. */
-  function blankData(){ return { profile: null, target: 0, meals: [], deletedMeals: [], deletedUsuals: [], weights: [], usuals: [], dismissedUsuals: [], dismissedUsualEvents: [], weeklyReportSeen: null, weeklyFullReportSeen: null, pro: false, proTrialEndsAt: null, proTrialStartedAt: 0, proTrialCancelledAt: 0, proTrialUsed: false, targetManual: false, profileUpdatedAt: 0, billing: "yearly", paidBilling: null, setupDraft: null, photoMealUsage: { date: null, count: 0 }, goalCelebratedKg: null, passwordPromptSeen: false, hasPassword: false, theme: null, themeChangedAt: 0, firstMealPromptSeen: false, firstMealSaved: false, installCardPending: false, installCardDismissed: false, resetAt: 0, updatedAt: 0 }; }
+  function blankData(){ return { profile: null, target: 0, meals: [], deletedMeals: [], deletedUsuals: [], weights: [], usuals: [], dismissedUsuals: [], dismissedUsualEvents: [], weeklyReportSeen: null, weeklyFullReportSeen: null, pro: false, proTrialEndsAt: null, proTrialStartedAt: 0, proTrialCancelledAt: 0, proTrialUsed: false, targetManual: false, profileUpdatedAt: 0, billing: "yearly", paidBilling: null, setupDraft: null, photoMealUsage: { date: null, count: 0 }, goalCelebratedKg: null, passwordPromptSeen: false, hasPassword: false, theme: null, themeChangedAt: 0, firstMealPromptSeen: false, firstMealSaved: false, installCardPending: false, installCardDismissed: false, coachRecent: [], resetAt: 0, updatedAt: 0 }; }
   var state = blankData();
 
   /* ---------------- dark mode ----------------
@@ -16105,6 +16105,12 @@ functions, live secret keys in Supabase secrets.
         .sort(function(a, b){ return b.at - a.at; }).slice(0, 200);
       out.dismissedUsuals = out.dismissedUsualEvents.filter(function(e){ return e.dismissed; })
         .slice(0, 50).map(function(e){ return e.key; });
+      out.coachRecent = (Array.isArray(d.coachRecent) ? d.coachRecent : []).map(function(e){
+        if (!e || typeof e !== "object") return null;
+        var k = cleanText(e.key, 120);
+        if (!k || !/^\d{4}-\d{2}-\d{2}$/.test(String(e.date || ""))) return null;
+        return { key: k, date: e.date };
+      }).filter(Boolean).sort(function(a, b){ return a.date < b.date ? 1 : -1; }).slice(0, 60);
       out.weeklyReportSeen = /^\d{4}-\d{2}-\d{2}$/.test(String(d.weeklyReportSeen || "")) ? d.weeklyReportSeen : null;
       out.weeklyFullReportSeen = /^\d{4}-\d{2}-\d{2}$/.test(String(d.weeklyFullReportSeen || "")) ? d.weeklyFullReportSeen : null;
       var celebratedKg = Number(d.goalCelebratedKg);
@@ -16322,6 +16328,14 @@ functions, live secret keys in Supabase secrets.
     out.proTrialStartedAt = Math.max(cloud.proTrialStartedAt || 0, local.proTrialStartedAt || 0);
     out.proTrialCancelledAt = Math.max(cloud.proTrialCancelledAt || 0, local.proTrialCancelledAt || 0);
     if (out.proTrialEndsAt) out.proTrialUsed = true;
+    var coachMerged = {};
+    [cloud, local].forEach(function(d){
+      (d.coachRecent || []).forEach(function(e){
+        if (!coachMerged[e.key] || e.date > coachMerged[e.key].date) coachMerged[e.key] = e;
+      });
+    });
+    out.coachRecent = Object.keys(coachMerged).map(function(k){ return coachMerged[k]; })
+      .sort(function(a, b){ return a.date < b.date ? 1 : -1; }).slice(0, 60);
     var seen = [cloud.weeklyReportSeen, local.weeklyReportSeen].filter(Boolean).sort();
     out.weeklyReportSeen = seen.length ? seen[seen.length - 1] : null;
     var seenFull = [cloud.weeklyFullReportSeen, local.weeklyFullReportSeen].filter(Boolean).sort();
@@ -18994,9 +19008,14 @@ functions, live secret keys in Supabase secrets.
     var bmr = 10 * p.weight + 6.25 * p.height - 5 * p.age + (p.gender === "male" ? 5 : -161);
     var tdee = bmr * (ACTIVITY_MULT[p.activity] || 1.55);
     var target = tdee;
-    if (p.goal === "lose") target -= 500;
-    if (p.goal === "gain") target += 300;
-    target = Math.round(Math.max(1200, target) / 10) * 10;
+    /* Gentle, safe steps: never cut more than a fifth of the
+       day's needs (500 at most), never add more than 300, and
+       never set a target under the plain floor for their sex.
+       A smaller person gets a smaller cut, not the same 500. */
+    if (p.goal === "lose") target -= Math.min(500, tdee * 0.20);
+    if (p.goal === "gain") target += Math.min(300, tdee * 0.15);
+    var floor = p.gender === "male" ? 1500 : 1200;
+    target = Math.round(Math.max(floor, target) / 10) * 10;
     var m = macroTargets(target);
     return { bmr:Math.round(bmr), tdee:Math.round(tdee), target:target,
              protein:m.protein, carbs:m.carbs, fat:m.fat };
@@ -23696,9 +23715,13 @@ functions, live secret keys in Supabase secrets.
      "You may like" pill and their own saved numbers. Only meals
      with at least 27g protein and at least a quarter of their
      calories from protein qualify, so no 5-6g nonsense. A personal
-     pick joins every second set, so the first "Other ideas" tap
-     always surfaces one when the user has any. Only the user's
-     own account data already in the app is used. */
+     pick leads every set while the user has one unseen, ranked
+     by how often and how recently they enjoyed it, so ideas do
+     not feel random. Then new foods scored by how well they fit
+     the protein gap and calories left, with easy-to-make foods
+     first. Foods shown in the last few days are pushed down so
+     the same 3 do not keep coming back day after day. Only the
+     user's own account data already in the app is used. */
   var PROTEIN_FOODS = [
     { key:"yogurt", name:"Greek yogurt", short:"Greek yogurt", cat:"dairy", grams:200, protein:20, kcal:120, carbs:7, fat:0, fiber:0, sugar:6, sodium:70, maxMult:2, match:"yogurt" },
     { key:"skyr", name:"Skyr", short:"Skyr", cat:"dairy", grams:170, protein:19, kcal:110, carbs:7, fat:0, fiber:0, sugar:5, sodium:60, maxMult:2, match:"skyr" },
@@ -23722,6 +23745,21 @@ functions, live secret keys in Supabase secrets.
     { key:"proteinBar", name:"Protein bar", short:"A protein bar", cat:"shake", grams:null, unit:"bar", protein:20, kcal:210, carbs:22, fat:7, fiber:3, sugar:2, sodium:200, maxMult:2, match:"protein bar" },
     { key:"milk", name:"Milk, big glass", short:"A big glass of milk", cat:"dairy", grams:400, protein:14, kcal:190, carbs:19, fat:7, fiber:0, sugar:19, sodium:170, maxMult:1.25, match:"milk" }
   ];
+  /* How much work a food is: 0 = open and eat, higher = cooking.
+     Easy foods win ties, so ideas stay realistic. */
+  var COACH_EASY = { yogurt:0, skyr:0, cottage:0, eggs:2, chicken:6,
+    tuna:0, shake:0, tofu:6, lentils:8, edamame:3, salmon:7,
+    turkey:6, beef:7, shrimp:7, sardines:1, eggWhites:3, quark:0,
+    tempeh:6, seitan:6, proteinBar:0, milk:0 };
+  function coachRecentPenalty(key){
+    var today = todayKey();
+    var recent = (state.coachRecent || []).filter(function(e){ return e.key === key; })[0];
+    if (!recent || recent.date >= today) return 0;
+    var days = Math.round((new Date(today) - new Date(recent.date)) / 86400000);
+    if (days <= 3) return 16;
+    if (days <= 7) return 8;
+    return 0;
+  }
   function proteinFoodLabel(food, mult){
     if (food.unit === "egg") return mult + (mult === 1 ? " egg" : " eggs");
     if (food.unit === "scoop")
@@ -23751,8 +23789,9 @@ functions, live secret keys in Supabase secrets.
       var kcal = food.kcal * mult;
       var score = Math.abs(protein - target) * 2.2
         + Math.max(0, protein - target) * 1.2
-        + (kcal > calLeft ? (kcal - calLeft) * (lean ? 0.8 : 0.2) : 0)
-        + (lean ? kcal * 0.12 : 0)
+        + (kcal > calLeft ? (kcal - calLeft) * (lean ? 0.8 : 0.35) : 0)
+        - (kcal > 0 ? Math.min(protein * 4 / kcal, 1) * 8 : 0)
+        + (lean ? kcal * 0.2 : 0)
         + (calLeft <= 0 ? kcal * 0.25 : 0)
         + (mult > 1.5 && food.unit !== "egg" ? (mult - 1.5) * 6 : 0)
         + jitter;
@@ -23793,12 +23832,13 @@ functions, live secret keys in Supabase secrets.
         && (m.protein || 0) * 4 >= (m.kcal || 0) * 0.25
         && !eatenToday[coachNameKey(name)];
     }
-    function toFood(m, fromUsual, count){
+    function toFood(m, fromUsual, count, lastDate){
       return {
         key: "mine:" + coachNameKey(m.name),
         name: String(m.name).trim(), short: String(m.name).trim(),
         cat: "mine", personal: true, fromUsual: !!fromUsual,
-        count: count || 0, usualRef: fromUsual ? m : null,
+        count: count || 0, lastDate: lastDate || m.lastUsed || m.date || null,
+        usualRef: fromUsual ? m : null,
         kcal: Math.round(m.kcal || 0), protein: Math.round(m.protein || 0),
         carbs: Math.round(m.carbs || 0), fat: Math.round(m.fat || 0),
         fiber: Math.round(m.fiber || 0), sugar: Math.round(m.sugar || 0),
@@ -23837,7 +23877,7 @@ functions, live secret keys in Supabase secrets.
         var k = coachNameKey(g.meal.name);
         if (seen[k] || !qualifies(g.meal)) return;
         seen[k] = true;
-        out.push(toFood(g.meal, false, g.count));
+        out.push(toFood(g.meal, false, g.count, g.meal.date));
       });
     return out.slice(0, 12);
   }
@@ -23847,11 +23887,17 @@ functions, live secret keys in Supabase secrets.
     var lean = calLeft < 250;
     var score = Math.abs(food.protein - target) * 2.2
       + Math.max(0, food.protein - target) * 1.2
-      + (food.kcal > calLeft ? (food.kcal - calLeft) * (lean ? 0.8 : 0.2) : 0)
-      + (lean ? food.kcal * 0.12 : 0)
+      + (food.kcal > calLeft ? (food.kcal - calLeft) * (lean ? 0.8 : 0.35) : 0)
+      - (food.kcal > 0 ? Math.min(food.protein * 4 / food.kcal, 1) * 8 : 0)
+      + (lean ? food.kcal * 0.2 : 0)
       + (calLeft <= 0 ? food.kcal * 0.25 : 0)
-      - (food.fromUsual ? 6 : 0)
-      - Math.min(food.count || 0, 5)
+      /* Enjoyed before beats new: a saved usual they reach for
+         often, or a meal eaten again and again lately, leads. */
+      - (food.fromUsual ? 14 : 0)
+      - Math.min(food.count || 0, 10) * 1.6
+      - (food.lastDate && food.lastDate >= addDaysKey(todayKey(), -14) ? 5
+         : food.lastDate && food.lastDate >= addDaysKey(todayKey(), -30) ? 2 : 0)
+      + coachRecentPenalty(food.key)
       + jitter;
     return {
       food: food, mult: 1, score: score, personal: true,
@@ -23877,6 +23923,8 @@ functions, live secret keys in Supabase secrets.
         proteinDayJitter(dayKey + ":" + food.key));
       if (food.match && eaten.indexOf(food.match) >= 0) pick.score += 18;
       if (food.niche) pick.score += food.niche; /* familiar foods first */
+      pick.score += COACH_EASY[food.key] || 0; /* easy to make first */
+      pick.score += coachRecentPenalty(food.key); /* not the same as recent days */
       return pick;
     });
     var personal = (personalFoods || []).filter(function(food){
@@ -24044,11 +24092,11 @@ functions, live secret keys in Supabase secrets.
     Object.keys(proteinCoachCycle.avoidKeys).forEach(function(key){
       excludedKeys[key] = true;
     });
-    /* A personal pick joins every second set: the first set is
-       familiar generic foods, the first "Other ideas" tap brings
-       one of the user's own, and so on until theirs run out. */
-    var wantPersonal = personalFoods.length > 0
-      && proteinCoachCycle.setCount % 2 === 1;
+    /* A meal they enjoyed before leads every set while one is
+       still unseen in this cycle; new easy foods fill the rest.
+       "Other ideas" moves to their next enjoyed meal, then to
+       new foods, so it never feels random or repeats. */
+    var wantPersonal = personalFoods.length > 0;
     var picks = proteinSuggestions(gap, calLeft, todayKey(),
       eatenNames, excludedKeys, personalFoods, wantPersonal);
     if (picks.length < 3){
@@ -24067,11 +24115,24 @@ functions, live secret keys in Supabase secrets.
     proteinCoachCycle.shownKeys = picks.map(function(pick){
       return pick.food.key;
     });
+    /* Remember what was shown today so tomorrow starts with
+       different ideas. Only past days push a food down, so
+       today's set never shuffles under the user. */
+    var coachToday = todayKey(), coachAdded = false;
+    state.coachRecent = (state.coachRecent || []).filter(function(e){
+      return e.date >= addDaysKey(coachToday, -14);
+    });
+    proteinCoachCycle.shownKeys.forEach(function(key){
+      var found = state.coachRecent.filter(function(e){ return e.key === key; })[0];
+      if (!found){ state.coachRecent.push({ key: key, date: coachToday }); coachAdded = true; }
+      else if (found.date < coachToday){ found.date = coachToday; coachAdded = true; }
+    });
+    if (coachAdded) save();
     var sub;
     if (calLeft <= 0)
-      sub = "You are out of calories today. Still want more protein? These add the most for the fewest calories.";
+      sub = "You are at your calories today. Protein can wait until tomorrow. Still hungry? These are light.";
     else if (calLeft < 250)
-      sub = "Only " + fmt(calLeft) + " calories left. These fit best.";
+      sub = "Only " + fmt(calLeft) + " calories left. These are light and fit best. No need to squeeze protein in.";
     else if (picks.length && picks[0].protein >= gap - 5)
       sub = picks[0].food.short + " gets you there. Tap one to add it to today.";
     else if (picks.every(function(pick){ return pick.kcal <= calLeft; }))
@@ -25695,7 +25756,7 @@ functions, live secret keys in Supabase secrets.
     });
     $("saveTargetBtn").addEventListener("click", function(){
       var v = parseFloat($("manualTarget").value);
-      if (isNaN(v) || v < 800 || v > 6000){ toast("Pick a number between 800 and 6,000"); return; }
+      if (isNaN(v) || v < 1200 || v > 6000){ toast("That is too low to be safe. Pick 1,200 or more."); return; }
       state.target = Math.round(v);
       state.targetManual = true;
       state.profileUpdatedAt = Date.now();
