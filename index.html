@@ -262,7 +262,7 @@ functions, live secret keys in Supabase secrets.
     --surface-3:#E7E7E7;
     --ink:#111111;
     --ink-soft:#6B6B6B;
-    --ink-faint:#8A8A8A;
+    --ink-faint:#6B6B6B;
     --line:#E7E7E7;
     --line-strong:#D4D4D4;
     --primary:#111111;
@@ -455,9 +455,14 @@ functions, live secret keys in Supabase secrets.
   /* small grey "i" beside the Profile goal-weight box + its popup.
      min-width/min-height must be reset here: the global button rule
      (min-height:2.75rem) otherwise stretches the circle into an oval. */
-  .calc-grid label.goal-label{ display:flex; align-items:center; gap:7px; min-height:22px; }
+  .calc-grid label.goal-label{ display:flex; align-items:center; gap:2px; min-height:44px; }
   .info-dot{ display:inline-flex; flex:0 0 22px; align-items:center; justify-content:center; width:22px; height:22px; min-width:22px; min-height:22px; aspect-ratio:1; margin:0; padding:0; border:none; border-radius:50%; background:#9a9a9a; color:#ffffff; font-size:13px; font-weight:800; font-style:italic; line-height:1; cursor:pointer; }
   .info-dot:focus-visible{ outline:3px solid var(--ink); outline-offset:2px; }
+  button.info-dot{ flex:0 0 44px; width:44px; height:44px; min-width:44px; min-height:44px; background:transparent; position:relative; z-index:0; }
+  button.info-dot::before{ content:""; position:absolute; z-index:-1; left:11px; top:11px; width:22px; height:22px; border-radius:50%; background:#767676; }
+  button.info-dot span, button.info-dot{ color:#ffffff; }
+  html[data-theme="dark"] button.info-dot{ background:transparent; }
+  html[data-theme="dark"] button.info-dot::before{ background:var(--ink-faint); }
   .goal-field{ position:relative; }
   .info-pop{ position:absolute; top:calc(100% + 8px); left:0; z-index:30; display:flex; align-items:center; gap:10px; width:calc(200% + 12px); max-width:calc(100vw - 36px); box-sizing:border-box; padding:13px 15px; background:var(--surface); border:1.5px solid var(--line); border-radius:14px; box-shadow:0 10px 28px rgba(0,0,0,.14); font-size:16px; font-weight:600; color:var(--ink); line-height:1.4; animation:info-pop-in .18s ease-out; }
   @keyframes info-pop-in{ from{ opacity:0; transform:translateY(-4px); } to{ opacity:1; transform:translateY(0); } }
@@ -597,7 +602,7 @@ functions, live secret keys in Supabase secrets.
     padding:7px 12px; font-size:16px; font-weight:650; overflow-wrap:normal; word-break:normal; hyphens:none; max-width:100%;
   }
   .ingredient-list li button{
-    background:none; border:none; padding:2px 0; min-height:32px;
+    background:none; border:none; padding:10px 4px; min-height:44px;
     font-size:16px; font-weight:650; color:inherit; cursor:pointer;
   }
   .ingredient-list li.possible-chip{ border-style:dashed; background:transparent; }
@@ -1207,7 +1212,7 @@ functions, live secret keys in Supabase secrets.
   .auth-social{text-align:center}
   .auth-divider{display:flex;align-items:center;gap:14px;margin:14px 0 13px}
   .auth-divider::before,.auth-divider::after{content:"";flex:1;height:1.5px;background:#E7E7E7;border-radius:2px}
-  .auth-divider span{font-size:15px;color:#A3A3A3}
+  .auth-divider span{font-size:15px;color:#6B6B6B}
   /* Google's own guidance: white button, dark text, the real
      multicolour G, never recoloured. Same width, height and
      moderately rounded shape as the Log in / Sign up button. */
@@ -1238,8 +1243,8 @@ functions, live secret keys in Supabase secrets.
   .welcome-btn.secondary{background:#FFFFFF;border-color:#E7E7E7;color:#111111}
   .welcome-btn:active{transform:scale(.99)}
   .welcome-btn:focus-visible{outline:3px solid rgba(17,17,17,.45);outline-offset:2px}
-  .welcome-legal{font-size:13px;color:#A3A3A3;line-height:1.55;margin-top:20px}
-  .welcome-legal a{color:#8A8A8A;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:6px 2px;white-space:nowrap}
+  .welcome-legal{font-size:13px;color:#6B6B6B;line-height:1.55;margin-top:20px}
+  .welcome-legal a{color:#6B6B6B;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:6px 2px;white-space:nowrap}
   .welcome-legal a:focus-visible{outline:3px solid rgba(17,17,17,.45);outline-offset:1px;border-radius:6px}
   .welcome-note{background:#FFF7E6;border:1.5px solid #F5A300;border-radius:14px;padding:13px 16px;margin-top:22px;font-size:16px;font-weight:600;line-height:1.45;color:#111111;text-align:center}
   /* ===== opening loading screen: shown on first paint while the saved
@@ -1283,8 +1288,8 @@ functions, live secret keys in Supabase secrets.
   .legal-cross a{color:#111111;font-weight:800;text-decoration:underline;text-underline-offset:3px}
   .legal-inner p a{color:#111111;font-weight:800;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
   .legal-inner p a:focus-visible{outline:3px solid rgba(245,163,0,.55);outline-offset:2px;border-radius:6px}
-  .account-legal{margin-top:26px;text-align:center;font-size:15px;color:#8A8A8A}
-  .account-legal a{color:#6B6B6B;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;white-space:nowrap}
+  .account-legal{margin-top:26px;text-align:center;font-size:15px;color:#6B6B6B}
+  .account-legal a{color:#6B6B6B;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:14px 4px;display:inline-block;white-space:nowrap}
   /* FAQ: tap a question, the answer slides open (~200ms) and any
      other open answer closes. One open at a time. */
   .faq-list{display:flex;flex-direction:column;gap:12px;margin-top:22px}
@@ -1362,7 +1367,7 @@ functions, live secret keys in Supabase secrets.
   .welcome-btn.primary{background:#111111;border-color:#111111;color:#FFFFFF}
   .welcome-btn.secondary{background:#FFFFFF;border-color:#D4D4D4;color:#111111}
   .welcome-btn:focus-visible,.welcome-legal a:focus-visible{outline:3px solid rgba(245,163,0,.45)}
-  .welcome-legal{color:#A3A3A3}
+  .welcome-legal{color:#6B6B6B}
   .welcome-legal a{color:#6B6B6B}
   #authScreen{background:#F5F5F5;color:#111111}
   .auth-card{background:#FFFFFF;border:1px solid #E7E7E7}
@@ -1384,13 +1389,13 @@ functions, live secret keys in Supabase secrets.
 
   /* bottom tabs: black active, grey inactive */
   .bottom-nav{background:#FFFFFF;border-top:1px solid #E7E7E7}
-  .nav-btn{color:#A3A3A3}
+  .nav-btn{color:#6B6B6B}
   .nav-btn.active{background:#F5F5F5;color:#111111}
 
   /* Today, like the reference */
   .week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:16px 0 4px}
   .week-day{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
-  .week-day .wd-name{font-size:13px;font-weight:600;color:#8A8A8A}
+  .week-day .wd-name{font-size:13px;font-weight:600;color:#6B6B6B}
   .week-day .wd-num{display:flex;align-items:center;justify-content:center;width:100%;max-width:46px;height:44px;border-radius:12px;background:#F5F5F5;color:#111111;font-size:17px;font-weight:700}
   .week-day.is-today .wd-name{color:#111111;font-weight:800}
   /* today is marked with a small amber dot only; black fill is for the selected day alone */
@@ -1417,7 +1422,7 @@ functions, live secret keys in Supabase secrets.
   .macro-row.carbs .macro-dot{background:#F59E0B}
   .macro-row.fat .macro-dot{background:#7C5CFC}
   .macro-val{font-size:clamp(22px,6.5vw,28px);font-weight:800;line-height:1.15;color:#111111;white-space:nowrap;margin-top:6px}
-  .macro-val span{font-size:14px;font-weight:600;color:#A3A3A3}
+  .macro-val span{font-size:14px;font-weight:600;color:#6B6B6B}
   .macro-track{height:6px;background:#F0F0F0;border-radius:999px;margin-top:10px}
   .macro-row.protein .macro-fill{background:#E5484D}
   .macro-row.carbs .macro-fill{background:#F59E0B}
@@ -1443,9 +1448,9 @@ functions, live secret keys in Supabase secrets.
   .meal-pill{background:#F5F5F5;color:#6B6B6B;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
   .meal-sub{color:#8A8A8A;font-size:13.5px;margin-top:6px}
   .meal-side{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:0 0 auto}
-  .meal-time{font-size:12.5px;color:#A3A3A3;white-space:nowrap}
+  .meal-time{font-size:12.5px;color:#6B6B6B;white-space:nowrap}
   .meal-kcal{font-size:19px;color:#111111}
-  .meal-kcal small{color:#A3A3A3;font-size:12px}
+  .meal-kcal small{color:#6B6B6B;font-size:12px}
   .meal-delete{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:44px;min-height:44px;border:none;background:transparent;color:#A3A3A3;font-size:24px;font-weight:600;line-height:1;padding:0}
   .meal-delete:active{color:#111111}
   .empty-box{background:#FFFFFF;border-color:#D4D4D4;color:#6B6B6B}
@@ -1565,12 +1570,12 @@ functions, live secret keys in Supabase secrets.
   .weekly-report .wr-label{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:#FBBF24;text-transform:uppercase}
   .weekly-report h2{font-size:23px;font-weight:800;line-height:1.2;margin-top:6px;padding-right:36px}
   .weekly-report .wr-sub{font-size:16px;color:#D4D4D4;margin-top:6px;line-height:1.45}
-  .wr-dismiss{position:absolute;top:10px;right:10px;width:40px;height:44px;min-height:44px;border:none;background:transparent;color:#A3A3A3;font-size:24px;font-weight:600;line-height:1;padding:0;cursor:pointer}
+  .wr-dismiss{position:absolute;top:10px;right:10px;width:44px;height:44px;min-height:44px;border:none;background:transparent;color:#6B6B6B;font-size:24px;font-weight:600;line-height:1;padding:0;cursor:pointer}
   .wr-dismiss:active{color:#FFFFFF}
   .wr-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:16px}
   .wr-stat .wr-val{font-size:27px;font-weight:800;line-height:1.1;white-space:nowrap}
-  .wr-stat .wr-val small{font-size:15px;font-weight:700;color:#A3A3A3}
-  .wr-stat .wr-name{font-size:13.5px;font-weight:700;color:#A3A3A3;margin-top:3px;line-height:1.35}
+  .wr-stat .wr-val small{font-size:15px;font-weight:700;color:#6B6B6B}
+  .wr-stat .wr-name{font-size:13.5px;font-weight:700;color:#6B6B6B;margin-top:3px;line-height:1.35}
   .weekly-report .btn-stack{margin-top:18px}
   .weekly-report .big-btn{background:#FFFFFF;color:#111111;border-color:#FFFFFF;border-radius:16px;min-height:56px;font-size:18px}
   .weekly-report .ghost-btn{color:#FFFFFF;border-color:#525252;border-radius:16px;min-height:56px;font-size:18px}
@@ -1625,7 +1630,7 @@ functions, live secret keys in Supabase secrets.
   .meal-thumb-empty svg{width:24px;height:24px}
   .meal-info{display:block;flex:1;min-width:0}
   .meal-name{font-size:17px;line-height:1.2}
-  .meal-meta{display:block;font-size:13px;font-weight:600;color:#A3A3A3;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .meal-meta{display:block;font-size:13px;font-weight:600;color:#6B6B6B;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .meal-pills{flex-wrap:nowrap;gap:5px;margin-top:6px}
   .meal-pill{min-width:0;overflow:hidden;text-overflow:ellipsis;padding:2px 8px;font-size:12px}
   .meal-sub{display:block;margin-top:5px;font-size:13.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
@@ -1652,7 +1657,7 @@ functions, live secret keys in Supabase secrets.
     .usual-chip .uc-name{font-size:16px}
     .usual-chip .uc-sub{font-size:12px}
   }
-  .toast-action{background:none;border:none;color:#FBBF24;font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:4px 2px 4px 12px;cursor:pointer;min-height:32px}
+  .toast-action{background:none;border:none;color:#FBBF24;font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:10px 6px 10px 16px;cursor:pointer;min-height:44px;min-width:44px}
 
   /* ---------- add to home screen card (Today, after the first meal) ---------- */
   .install-card{position:relative;display:flex;gap:14px;align-items:center;margin-top:14px;padding:16px 46px 16px 16px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 6px rgba(0,0,0,.04)}
@@ -1820,7 +1825,7 @@ functions, live secret keys in Supabase secrets.
   .prog-legendbar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:14px;padding:15px 16px}
   .legend-item{display:inline-flex;align-items:center;gap:7px;font-size:14.5px;font-weight:600;white-space:nowrap}
   .legend-dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
-  .legend-dot.good{background:var(--good)} .legend-dot.warn{background:var(--accent)}
+  .legend-dot.good{background:var(--good)} .legend-dot.warn{background:var(--accent)} .legend-dot.bad{background:var(--bad)} .legend-dot.close{background:var(--accent)}
   .legend-dot.neutral{background:var(--neutral-bar,#9CA3AF)}
   .legend-dot.toolittle{border-radius:3px;background:repeating-linear-gradient(45deg,var(--accent) 0 3px,var(--bad) 3px 6px)}
   @media (max-width:380px){
@@ -2067,7 +2072,7 @@ functions, live secret keys in Supabase secrets.
   }
 
   /* ===== Account: Dark mode row + Help / Contact Support ===== */
-  .theme-row{display:flex;align-items:center;gap:14px;margin-top:12px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 6px rgba(0,0,0,.04)}
+  .theme-row{display:flex;align-items:center;gap:14px;cursor:pointer;margin-top:12px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 6px rgba(0,0,0,.04)}
   .theme-row-text{flex:1;min-width:0}
   .theme-row-title{font-size:19px;font-weight:800;line-height:1.25;color:var(--ink)}
   .theme-row-sub{font-size:15px;font-weight:600;color:var(--ink-soft);margin-top:2px;line-height:1.4}
@@ -2780,7 +2785,7 @@ functions, live secret keys in Supabase secrets.
 
     <article id="legalTerms" aria-labelledby="legalTermsTitle">
       <h1 id="legalTermsTitle" tabindex="-1">Terms of Service</h1>
-      <p class="legal-updated">Last updated: 15 December 2026</p>
+      <p class="legal-updated">Last updated: 18 December 2026</p>
       <p class="legal-lead">These are the rules for EatMyDay. Use the app and you agree to them.</p>
 
       <h2>What EatMyDay does</h2>
@@ -2799,10 +2804,10 @@ functions, live secret keys in Supabase secrets.
       </ul>
 
       <h2>The free plan</h2>
-      <p>The free account is yours to keep. Free gives you the Today and Profile pages and <strong>1 saved photo meal a day</strong>. Typed-in meals and barcode scans have no limit. Your usual meals and your streak are free. So is a short weekly report. Progress and History are Pro. So are past days, the full weekly report, the protein coach and the goal date.</p>
+      <p>The free account is yours to keep. Free gives you the Today, Add a meal, Profile and Account pages and <strong>1 saved photo meal a day</strong>. Typed-in meals and barcode scans have no limit. Your usual meals and your streak are free. So is a short weekly report. Progress and History are Pro. So are past days, the full weekly report, the protein coach and the goal date.</p>
 
       <h2>Pro and the free trial</h2>
-      <p>Pro takes the daily limit off photo meals. It opens Progress and History too. The full weekly report, the protein coach on Today and the goal date in Progress are Pro as well. Pro costs <strong>$4.99/mo</strong> or <strong>$24.99/yr ($2.08/mo)</strong>. These are <strong>launch prices</strong>. They may go up later for new subscribers. If you are already subscribed, your price stays the same while you stay subscribed. There is a <strong>7 day free trial</strong>, once per account and once per device.</p>
+      <p>Pro takes the daily limit off photo meals. It opens Progress and History too. The full weekly report, the protein coach on Today, the goal date in Progress and downloading your meals as a file are Pro as well. Pro costs <strong>$4.99/mo</strong> or <strong>$24.99/yr ($2.08/mo)</strong>. These are <strong>launch prices</strong>. They may go up later for new subscribers. If you are already subscribed, your price stays the same while you stay subscribed. There is a <strong>7 day free trial</strong>, once per account and once per device.</p>
       <div class="legal-note"><p>The free trial asks for no card and charges nothing when it ends.</p></div>
       <p>Card payments are taken by Stripe. The price is shown before you buy, and tax is included in it. A paid plan renews on its own until you cancel. Cancelling stops the next payment, and Pro stays on until the end of the time you already paid for. You can unsubscribe inside the app, on the Pro page. Switching from Monthly to Yearly happens straight away, with credit for the unused part of the month. Switching from Yearly to Monthly happens at the end of the paid year.</p>
 
@@ -2820,7 +2825,7 @@ functions, live secret keys in Supabase secrets.
       <p>If an account is used this way, we may close it.</p>
 
       <h2>Your data, and deleting your account</h2>
-      <p>The Privacy Policy says what we collect and why. You can delete your account inside the app, on the Account page. Deleting removes your account and everything you saved. You can't undo it.</p>
+      <p>The Privacy Policy says what we collect and why. You can delete your account inside the app, on the Account page. If you pay for Pro, unsubscribe first, or the payments will keep going. Deleting removes your account and everything you saved. Payment records stay with Stripe, as the law requires. You can't undo it.</p>
 
       <h2>Changes to the app and to these terms</h2>
       <p>EatMyDay will change. Features may change too, and the app may stop one day. If these terms change, the new version goes on this page with a new date at the top. Keep using the app after a change and you agree to the new terms.</p>
@@ -2839,18 +2844,18 @@ functions, live secret keys in Supabase secrets.
 
     <article id="legalPrivacy" class="hidden" aria-labelledby="legalPrivacyTitle">
       <h1 id="legalPrivacyTitle" tabindex="-1">Privacy Policy</h1>
-      <p class="legal-updated">Last updated: 15 December 2026</p>
+      <p class="legal-updated">Last updated: 18 December 2026</p>
       <p class="legal-lead">This page says what EatMyDay collects, why, and what you can do about it.</p>
 
       <h2>The short version</h2>
-      <p>We collect what the app needs to work. Your account. Your setup answers. The meals you save. <strong>We do not sell your personal data. There are no ads.</strong> Meal photos are checked on your own device and are not saved to your account.</p>
+      <p>We collect what the app needs to work. Your account. Your setup answers. The meals you save. <strong>We do not sell your personal data. There are no ads.</strong> Meal photos are checked on your own device. A small copy of the photo is saved with the meal in your account, so you can see it on your other devices.</p>
 
       <h2>What we collect</h2>
       <ul>
         <li><strong>Your email address</strong>, so you can log in and reset your password.</li>
         <li><strong>Basic profile details from Google</strong> (your email and name), only if you choose Sign in with Google.</li>
         <li><strong>Your setup answers</strong>: age, sex, height, weight, your goal weight if you set one, how active you are, and your goal. These work out your daily calorie target.</li>
-        <li><strong>Your meals</strong>: what you saved, with calories, protein, carbs and fat, plus any weight entries you add.</li>
+        <li><strong>Your meals</strong>: what you saved, with calories, protein, carbs and fat, plus any weight entries you add. A small copy of a meal photo is saved with that meal.</li>
         <li><strong>Your profile picture</strong>, only if you add one.</li>
         <li><strong>Your plan</strong>: Free, Pro or free trial, and how many free photo meals you used today.</li>
       </ul>
@@ -2859,14 +2864,14 @@ functions, live secret keys in Supabase secrets.
       <p>Passwords are handled by Supabase Auth, the login service behind EatMyDay. <strong>We never see your password and we do not store it in plain text.</strong> If you sign in with Google, Google checks who you are and we never see that password either.</p>
 
       <h2>Meal photos</h2>
-      <p>When you snap a meal, the photo is checked <strong>in your browser, on your device</strong>. That is how the app guesses the food and the portion size. The photo itself is not sent to us and is not saved to your account. Only the meal numbers you choose to save are kept. The one exception is a profile picture: if you add one, that picture is saved to your account so it shows on every device.</p>
+      <p>When you snap a meal, the photo is checked <strong>in your browser, on your device</strong>. That is how the app guesses the food and the portion size. If you save the meal, a small copy of the photo is saved with it in your account, so the meal looks the same on your other devices. Delete the meal and the photo goes too. If you do not save the meal, no copy is kept. A profile picture works the same way: if you add one, it is saved to your account so it shows on every device.</p>
 
       <h2>Where your data lives</h2>
       <p>Your account and saved data live with <strong>Supabase</strong>. Log in on another phone or computer and everything comes back. When you scan a barcode, only the barcode number is sent to <strong>Open Food Facts</strong>, a public product database, to look the product up. No account details go with it.</p>
       <p>The app itself is hosted on <strong>GitHub Pages</strong>. <strong>Google</strong> only comes into it if you use Sign in with Google. Card payments go through <strong>Stripe</strong>. Your card details go to Stripe, never to us. We only keep whether Pro is paid for and until when. These services only get your data to run EatMyDay.</p>
 
       <h2>On your device</h2>
-      <p>The app saves a few things in your browser. Your login, so Remember me works. Your settings, including light or dark mode. That choice is saved to your account too, so it follows you to another device. A copy of your data, so the app still opens offline. And a marker that the free trial was used on this device. None of this is used for ads, or to follow you around the web. Clear your browser data and it all goes. You get logged out too.</p>
+      <p>The app saves a few things in your browser. Your login, so Remember me works. Your settings, including light or dark mode. That choice is saved to your account too, so it follows you to another device. A copy of your data, so the app still opens offline. If you log out while the connection is slow or offline, that copy can stay on the device until you log in again and it syncs, so no meal is lost. The app tells you when that happens. And a marker that the free trial was used on this device. None of this is used for ads, or to follow you around the web. Clear your browser data and it all goes. You get logged out too.</p>
 
       <h2>What we never do</h2>
       <ul>
@@ -2876,7 +2881,7 @@ functions, live secret keys in Supabase secrets.
       </ul>
 
       <h2>Your choices</h2>
-      <p>You can change your email, password and profile picture in the app, under Account and Edit profile. You can also <strong>delete your account</strong> there. Deleting removes your account and everything you saved. You can't undo it. Want to know what we hold about you? Or want it removed another way? Email us. The address is below.</p>
+      <p>You can change your email, password and profile picture in the app, under Account and Edit profile. You can also <strong>delete your account</strong> there. If you pay for Pro, unsubscribe first, or the payments will keep going. Deleting removes your account and everything you saved. Payment records stay with Stripe, as the law requires. You can't undo it. Want to know what we hold about you? Or want it removed another way? Email us. The address is below.</p>
 
       <h2>Keeping your data safe</h2>
       <p>Your account can only open its own data. We look after it, but no system is perfect. We cannot promise nobody else will ever get in. Use a strong password, and do not reuse it elsewhere. That part is in your hands.</p>
@@ -3045,7 +3050,7 @@ functions, live secret keys in Supabase secrets.
         <div class="setup-step" data-step="4">
           <label class="setup-question" for="fWeight">How much do you weigh?</label>
           <p class="setup-help" id="weightHelp">Your weight in kilograms.</p>
-          <input class="text-input" id="fWeight" type="number" inputmode="decimal" min="30" max="300" placeholder="Enter your weight" autocomplete="off" />
+          <input class="text-input" id="fWeight" type="number" inputmode="decimal" min="30" max="350" placeholder="Enter your weight" autocomplete="off" />
         </div>
 
         <!-- 6: activity -->
@@ -3261,7 +3266,7 @@ functions, live secret keys in Supabase secrets.
         <p class="photo-allowance" id="photoAllowanceNote">You get 1 free photo meal today. Barcode scans are free forever.</p>
         <div id="photoLockedCard" class="card locked-inline hidden">
           <h2>Free photo meal used today</h2>
-          <p>Pro removes the photo limit and opens Progress, History and the full weekly report.</p>
+          <p>Pro removes the photo limit and opens Progress, History, the full weekly report, the protein coach and your goal date.</p>
           <div class="btn-stack">
             <button type="button" class="big-btn buy-pro-btn" id="photoBuyProBtn">Buy Pro</button>
             <button type="button" class="ghost-btn trial-btn" id="photoTrialBtn">Start 7 day free trial</button>
@@ -3358,7 +3363,7 @@ functions, live secret keys in Supabase secrets.
           <div class="btn-stack" style="margin-top:16px;">
             <button type="button" class="ghost-btn bug-btn" data-bug-report="add">Wrong guess? Report a bug</button>
           </div>
-          <p class="recognition-privacy">Your photo stays on your phone. First photo check downloads about 90 MB. Use Wi-Fi if you can.</p>
+          <p class="recognition-privacy">The check happens on your phone. A small copy of the photo is saved with the meal. First photo check downloads about 90 MB. Use Wi-Fi if you can.</p>
         </div>
         <!-- Camera inputs carry capture="environment" so the camera opens;
              gallery inputs have no capture attribute, so the photo picker
@@ -3538,7 +3543,7 @@ functions, live secret keys in Supabase secrets.
         <div class="prog-log-row">
           <h2 class="prog-log-title">Log weight</h2>
           <div class="weight-input-wrap">
-            <input class="text-input" id="weightLogInput" type="number" inputmode="decimal" min="0" placeholder="Enter your weight" aria-label="Weight today" max="660" />
+            <input class="text-input" id="weightLogInput" type="number" inputmode="decimal" min="0" placeholder="Enter your weight" aria-label="Weight today" max="772" />
             <span class="weight-unit-suffix" id="weightUnitSuffix">kg</span>
           </div>
           <button type="button" class="mini-btn solid prog-log-btn" id="logWeightBtn">Log</button>
@@ -3568,9 +3573,10 @@ functions, live secret keys in Supabase secrets.
       <div class="card pace-card prog-predict" id="paceCard" aria-live="polite"></div>
 
       <div class="card prog-legendbar" aria-label="Chart colours">
-        <span class="legend-item"><span class="legend-dot good"></span>On target</span>
-        <span class="legend-item"><span class="legend-dot warn"></span>Under goal</span>
-        <span class="legend-item"><span class="legend-dot toolittle"></span>Striped: too little</span>
+        <span class="legend-item"><span class="legend-dot good"></span>Good day</span>
+        <span class="legend-item"><span class="legend-dot warn"></span>A bit off</span>
+        <span class="legend-item"><span class="legend-dot bad"></span>Far off</span>
+        <span class="legend-item"><span class="legend-dot toolittle"></span>Striped: very low</span>
         <span class="legend-item"><span class="legend-dot neutral"></span>No log</span>
       </div>
     </section>
@@ -3596,7 +3602,7 @@ functions, live secret keys in Supabase secrets.
           <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
         </div>
         <h2 id="lockedHeading">Progress is in Pro</h2>
-        <p id="lockedText">Your last 7 days in a graph. Your weekly average. When you might hit your goal weight. Pro also opens the full weekly report and the protein coach on Today.</p>
+        <p id="lockedText">Your last 7 days in a graph. Your weekly average. Your goal date: when you might hit your goal weight. Pro also opens the full weekly report, the protein coach on Today and downloading your meals as a file.</p>
         <div class="btn-stack">
           <button type="button" class="big-btn buy-pro-btn" id="lockedBuyProBtn">Buy Pro</button>
           <button type="button" class="ghost-btn trial-btn" id="lockedTrialBtn">Start 7 day free trial</button>
@@ -3640,11 +3646,11 @@ functions, live secret keys in Supabase secrets.
         <div class="profile-field"><label for="editAge">Age</label><input class="text-input" id="editAge" type="number" inputmode="numeric" min="13" max="110" placeholder="Enter your age" /></div>
         <div class="profile-field"><label for="editSex">Sex</label><select class="text-input" id="editSex"><option value="male">Male</option><option value="female">Female</option></select></div>
         <div id="editHeightMetric" class="profile-field"><label for="editHeightCm">Height (cm)</label><input class="text-input" id="editHeightCm" type="number" inputmode="decimal" max="230" placeholder="Enter your height" /></div>
-        <div id="editWeightMetric" class="profile-field"><label for="editWeightKg">Weight (kg)</label><input class="text-input" id="editWeightKg" type="number" inputmode="decimal" max="300" placeholder="Enter your weight" /></div>
+        <div id="editWeightMetric" class="profile-field"><label for="editWeightKg">Weight (kg)</label><input class="text-input" id="editWeightKg" type="number" inputmode="decimal" max="350" placeholder="Enter your weight" /></div>
         <div id="editHeightImperial" class="profile-field hidden"><label>Height (ft / in)</label><div class="profile-unit-pair"><input class="text-input" id="editFeet" type="number" inputmode="numeric" aria-label="Feet" placeholder="Enter feet" max="7" /><input class="text-input" id="editInches" type="number" inputmode="decimal" aria-label="Inches" placeholder="Enter inches" max="11" /></div></div>
-        <div id="editWeightImperial" class="profile-field hidden"><label for="editWeightLbs">Weight (lb)</label><input class="text-input" id="editWeightLbs" type="number" inputmode="decimal" max="660" placeholder="Enter your weight" /></div>
-        <div id="editGoalWeightMetric" class="profile-field goal-field"><label class="goal-label" for="editGoalWeightKg">Goal weight (kg)<button type="button" class="info-dot" data-goal-info aria-label="About saving your goal weight" aria-expanded="false">i</button></label><input class="text-input" id="editGoalWeightKg" type="number" inputmode="decimal" min="25" max="300" placeholder="Enter your goal weight" /><div class="info-pop hidden" id="goalWeightInfo" role="status"><span>Tap &ldquo;Save profile&rdquo; below, or your goal weight won&rsquo;t save.</span><button type="button" class="info-pop-close" id="goalWeightInfoClose" aria-label="Close">&times;</button></div></div>
-        <div id="editGoalWeightImperial" class="profile-field goal-field hidden"><label class="goal-label" for="editGoalWeightLbs">Goal weight (lb)<button type="button" class="info-dot" data-goal-info aria-label="About saving your goal weight" aria-expanded="false">i</button></label><input class="text-input" id="editGoalWeightLbs" type="number" inputmode="decimal" min="55" max="660" placeholder="Enter your goal weight" /></div>
+        <div id="editWeightImperial" class="profile-field hidden"><label for="editWeightLbs">Weight (lb)</label><input class="text-input" id="editWeightLbs" type="number" inputmode="decimal" max="772" placeholder="Enter your weight" /></div>
+        <div id="editGoalWeightMetric" class="profile-field goal-field"><label class="goal-label" for="editGoalWeightKg">Goal weight (kg)<button type="button" class="info-dot" data-goal-info aria-label="About saving your goal weight" aria-expanded="false">i</button></label><input class="text-input" id="editGoalWeightKg" type="number" inputmode="decimal" min="25" max="350" placeholder="Enter your goal weight" /><div class="info-pop hidden" id="goalWeightInfo" role="status"><span>Tap &ldquo;Save profile&rdquo; below, or your goal weight won&rsquo;t save.</span><button type="button" class="info-pop-close" id="goalWeightInfoClose" aria-label="Close">&times;</button></div></div>
+        <div id="editGoalWeightImperial" class="profile-field goal-field hidden"><label class="goal-label" for="editGoalWeightLbs">Goal weight (lb)<button type="button" class="info-dot" data-goal-info aria-label="About saving your goal weight" aria-expanded="false">i</button></label><input class="text-input" id="editGoalWeightLbs" type="number" inputmode="decimal" min="55" max="772" placeholder="Enter your goal weight" /></div>
       </div>
 
       <h2 class="section-head">Activity level</h2>
@@ -3690,10 +3696,10 @@ functions, live secret keys in Supabase secrets.
     <!-- ===== PRO ===== -->
     <section class="page" id="page-pro" aria-label="Pro">
       <h1 class="page-title">Pro</h1>
-      <p class="page-sub">Photo meals with no daily limit. Progress and History open too. Same for the full weekly report and the protein coach.</p>
+      <p class="page-sub">Photo meals with no daily limit. Progress and History open too. Same for the full weekly report, the protein coach and your goal date.</p>
 
       <p class="pro-notice hidden" id="proNotice" role="status"></p>
-      <div class="pro-banner" id="proBanner">Free plan. 1 photo meal a day. Pro opens Progress and History. It opens the weekly report and the protein coach too.</div>
+      <div class="pro-banner" id="proBanner">Free plan. 1 photo meal a day. Pro opens Progress and History. It opens the full weekly report, the protein coach and your goal date too.</div>
 
       <div class="card pro-pricing" style="margin-top:16px;padding:22px 20px;">
         <div class="pro-badges"><span class="trial-badge" id="trialBadge">7 DAYS FREE</span><span class="launch-badge">Launch price</span></div>
@@ -3728,6 +3734,7 @@ functions, live secret keys in Supabase secrets.
         <li><span class="tick">✓</span><span>Full weekly report every Monday</span></li>
         <li><span class="tick">✓</span><span>Protein coach: what to eat to hit your protein</span></li>
         <li><span class="tick">✓</span><span>Your goal date: when you might hit your goal weight</span></li>
+        <li><span class="tick">✓</span><span>Download my meals as a file</span></li>
         <li><span class="tick">✓</span><span>Everything in Free</span></li>
       </ul></div>
 
@@ -3768,6 +3775,10 @@ functions, live secret keys in Supabase secrets.
       <div class="delete-confirm hidden" id="deleteConfirmWrap">
         <p style="font-weight:800;font-size:20px;">Delete your account?</p>
         <p class="small-note" style="margin:8px 0 16px;">This deletes your account, your meals and your weight. You can't undo it.</p>
+        <p class="error-text hidden" id="deleteProWarning" role="alert" style="margin:0 0 16px;"></p>
+        <div class="btn-stack hidden" id="deleteProFirstWrap" style="margin:0 0 16px;">
+          <button type="button" class="big-btn" id="deleteUnsubscribeFirstBtn">Unsubscribe first</button>
+        </div>
         <div class="form-block" id="deletePasswordWrap">
           <label class="field-label" for="deletePassword">Type your password to prove it is you</label>
           <div class="pw-row">
@@ -3788,7 +3799,7 @@ functions, live secret keys in Supabase secrets.
           <button type="button" class="ghost-btn" id="cancelDeleteBtn">Cancel</button>
         </div>
       </div>
-      <div class="theme-row">
+      <div class="theme-row" id="themeRow">
         <div class="theme-row-text">
           <p class="theme-row-title" id="darkModeLabel">Dark mode</p>
           <p class="theme-row-sub">Easier on your eyes at night.</p>
@@ -15044,7 +15055,7 @@ functions, live secret keys in Supabase secrets.
      Each account owns its own data (profile, target, meals, weights, Pro
      flag). `state` always points at the logged-in account's data, so every
      screen below works per account without knowing about accounts. */
-  function blankData(){ return { profile: null, target: 0, meals: [], deletedMeals: [], deletedUsuals: [], weights: [], usuals: [], dismissedUsuals: [], weeklyReportSeen: null, pro: false, proTrialEndsAt: null, proTrialUsed: false, billing: "yearly", paidBilling: null, setupDraft: null, photoMealUsage: { date: null, count: 0 }, goalCelebratedKg: null, passwordPromptSeen: false, hasPassword: false, theme: null, themeChangedAt: 0, firstMealPromptSeen: false, firstMealSaved: false, installCardPending: false, installCardDismissed: false, resetAt: 0, updatedAt: 0 }; }
+  function blankData(){ return { profile: null, target: 0, meals: [], deletedMeals: [], deletedUsuals: [], weights: [], usuals: [], dismissedUsuals: [], dismissedUsualEvents: [], weeklyReportSeen: null, weeklyFullReportSeen: null, pro: false, proTrialEndsAt: null, proTrialStartedAt: 0, proTrialCancelledAt: 0, proTrialUsed: false, targetManual: false, profileUpdatedAt: 0, billing: "yearly", paidBilling: null, setupDraft: null, photoMealUsage: { date: null, count: 0 }, goalCelebratedKg: null, passwordPromptSeen: false, hasPassword: false, theme: null, themeChangedAt: 0, firstMealPromptSeen: false, firstMealSaved: false, installCardPending: false, installCardDismissed: false, resetAt: 0, updatedAt: 0 }; }
   var state = blankData();
 
   /* ---------------- dark mode ----------------
@@ -15992,6 +16003,7 @@ functions, live secret keys in Supabase secrets.
       sodium: cleanNum(u.sodium, 0, 100000),
       ingredients: cleanTextList(u.ingredients, 40, 60),
       uses: cleanNum(u.uses, 0, 100000),
+      updatedAt: clampTime(u.updatedAt),
       lastUsed: /^\d{4}-\d{2}-\d{2}$/.test(String(u.lastUsed || "")) ? u.lastUsed : null
     };
   }
@@ -16001,22 +16013,22 @@ functions, live secret keys in Supabase secrets.
        or under the 13+ rule, does not survive loading. */
     if (!(Number(p.age) >= 13 && Number(p.age) <= 110)) return null;
     if (!(Number(p.height) >= 100 && Number(p.height) <= 230)) return null;
-    if (!(Number(p.weight) >= 25 && Number(p.weight) <= 300)) return null;
+    if (!(Number(p.weight) >= 25 && Number(p.weight) <= 350)) return null;
     var out = {
       age: cleanNum(p.age, 13, 110),
       gender: p.gender === "male" ? "male" : "female",
       units: p.units === "imperial" ? "imperial" : "metric",
       height: cleanNum(p.height, 100, 230),
-      weight: Math.min(300, Math.max(25, Number(p.weight) || 0)),
+      weight: Math.min(350, Math.max(25, Number(p.weight) || 0)),
       activity: ["sedentary","light","moderate","active","very"].indexOf(p.activity) >= 0 ? p.activity : "light",
       goal: ["lose","keep","gain"].indexOf(p.goal) >= 0 ? p.goal : "keep"
     };
     var goalKg = Number(p.goalWeightKg);
-    if (isFinite(goalKg) && goalKg >= 25 && goalKg <= 300)
+    if (isFinite(goalKg) && goalKg >= 25 && goalKg <= 350)
       out.goalWeightKg = Math.round(goalKg * 10) / 10;
     if (p.heightFt != null) out.heightFt = cleanNum(p.heightFt, 3, 7);
     if (p.heightIn != null) out.heightIn = cleanNum(p.heightIn, 0, 11);
-    if (p.weightLb != null) out.weightLb = cleanNum(p.weightLb, 55, 660);
+    if (p.weightLb != null) out.weightLb = cleanNum(p.weightLb, 55, 772);
     return out;
   }
   /* Cached copy of the server billing row, so Pro still shows
@@ -16046,11 +16058,15 @@ functions, live secret keys in Supabase secrets.
         if (!w || typeof w !== "object" || !validDateKey(w.date)) return null;
         var kg = Number(w.kg);
         if (!isFinite(kg) || kg < 25 || kg > 350) return null;
-        return { date: w.date, kg: Math.round(kg * 10) / 10 };
+        return { date: w.date, kg: Math.round(kg * 10) / 10, updatedAt: clampTime(w.updatedAt) };
       }).filter(Boolean) : [];
       out.pro = !!d.pro;
       out.proTrialEndsAt = clampTime(d.proTrialEndsAt, 8 * 24 * 60 * 60 * 1000) || null;
+      out.proTrialStartedAt = clampTime(d.proTrialStartedAt);
+      out.proTrialCancelledAt = clampTime(d.proTrialCancelledAt);
       out.proTrialUsed = !!d.proTrialUsed || !!out.proTrialEndsAt;
+      out.targetManual = !!d.targetManual;
+      out.profileUpdatedAt = clampTime(d.profileUpdatedAt);
       out.billing = d.billing === "yearly" ? "yearly" : "monthly";
       out.paidBilling = cleanPaidBilling(d.paidBilling);
       if (d.setupDraft && typeof d.setupDraft === "object"){
@@ -16064,16 +16080,35 @@ functions, live secret keys in Supabase secrets.
           units: ["metric","imperial"].indexOf(sd.units) >= 0 ? sd.units : null,
           activity: ["sedentary","light","moderate","active","very"].indexOf(sd.activity) >= 0 ? sd.activity : null,
           goal: ["lose","keep","gain"].indexOf(sd.goal) >= 0 ? sd.goal : null,
-          goalWeightKg: (isFinite(Number(sd.goalWeightKg)) && Number(sd.goalWeightKg) >= 25 && Number(sd.goalWeightKg) <= 300)
+          goalWeightKg: (isFinite(Number(sd.goalWeightKg)) && Number(sd.goalWeightKg) >= 25 && Number(sd.goalWeightKg) <= 350)
             ? Math.round(Number(sd.goalWeightKg) * 10) / 10 : null,
           goalWeightSkipped: !!sd.goalWeightSkipped
         };
       }
       out.usuals = Array.isArray(d.usuals) ? d.usuals.slice(0, 24).map(cleanUsual).filter(Boolean) : [];
-      out.dismissedUsuals = cleanTextList(d.dismissedUsuals, 50, 160);
+      /* Dismissed frequent usuals carry a stamp per key, so Undo
+         (a newer "not dismissed" stamp) beats an older dismissal
+         that already synced. Old copies only had the key list:
+         those count as dismissed at time 0. */
+      var dismissEvents = {};
+      cleanTextList(d.dismissedUsuals, 200, 160).forEach(function(k){
+        dismissEvents[k] = { key: k, at: 0, dismissed: true };
+      });
+      (Array.isArray(d.dismissedUsualEvents) ? d.dismissedUsualEvents : []).forEach(function(e){
+        if (!e || typeof e !== "object") return;
+        var k = cleanText(e.key, 160); if (!k) return;
+        var at = clampTime(e.at);
+        if (!dismissEvents[k] || at >= dismissEvents[k].at)
+          dismissEvents[k] = { key: k, at: at, dismissed: !!e.dismissed };
+      });
+      out.dismissedUsualEvents = Object.keys(dismissEvents).map(function(k){ return dismissEvents[k]; })
+        .sort(function(a, b){ return b.at - a.at; }).slice(0, 200);
+      out.dismissedUsuals = out.dismissedUsualEvents.filter(function(e){ return e.dismissed; })
+        .slice(0, 50).map(function(e){ return e.key; });
       out.weeklyReportSeen = /^\d{4}-\d{2}-\d{2}$/.test(String(d.weeklyReportSeen || "")) ? d.weeklyReportSeen : null;
+      out.weeklyFullReportSeen = /^\d{4}-\d{2}-\d{2}$/.test(String(d.weeklyFullReportSeen || "")) ? d.weeklyFullReportSeen : null;
       var celebratedKg = Number(d.goalCelebratedKg);
-      out.goalCelebratedKg = (isFinite(celebratedKg) && celebratedKg >= 25 && celebratedKg <= 300)
+      out.goalCelebratedKg = (isFinite(celebratedKg) && celebratedKg >= 25 && celebratedKg <= 350)
         ? Math.round(celebratedKg * 10) / 10 : null;
       out.passwordPromptSeen = !!d.passwordPromptSeen;
       out.firstMealPromptSeen = !!d.firstMealPromptSeen;
@@ -16147,6 +16182,21 @@ functions, live secret keys in Supabase secrets.
       out.profile = older.profile;
       if (!(out.target > 0)) out.target = older.target;
     }
+    /* Profile/target have their own stamp, bumped only by a
+       profile or target save. Adding a meal on a stale device
+       must not revert a newer profile/target change. */
+    var profilePick = null;
+    [[cloud, cloudPre], [local, localPre]].forEach(function(pair){
+      var d = pair[0];
+      if (pair[1] || !(d.profileUpdatedAt > 0)) return;
+      if (!profilePick || d.profileUpdatedAt > profilePick.profileUpdatedAt) profilePick = d;
+    });
+    if (profilePick){
+      if (profilePick.profile) out.profile = profilePick.profile;
+      if (profilePick.target > 0) out.target = profilePick.target;
+      out.targetManual = !!profilePick.targetManual;
+      out.profileUpdatedAt = profilePick.profileUpdatedAt;
+    }
     /* deletion tombstones from both sides */
     var tomb = Object.create(null);
     [cloud, local].forEach(function(d){
@@ -16179,14 +16229,15 @@ functions, live secret keys in Supabase secrets.
       .sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
     /* weights: union by date, newer copy wins a clash */
     var weightByDate = Object.create(null);
-    function addWeights(d, preReset, overwrite){
+    function addWeights(d, preReset){
       if (preReset) return;
       (d.weights || []).forEach(function(w){
-        if (overwrite || !weightByDate[w.date]) weightByDate[w.date] = w;
+        var cur = weightByDate[w.date];
+        if (!cur || (w.updatedAt || 0) >= (cur.updatedAt || 0)) weightByDate[w.date] = w;
       });
     }
-    addWeights(older, older === cloud ? cloudPre : localPre, false);
-    addWeights(newer, newer === cloud ? cloudPre : localPre, true);
+    addWeights(older, older === cloud ? cloudPre : localPre);
+    addWeights(newer, newer === cloud ? cloudPre : localPre);
     out.weights = Object.keys(weightByDate).map(function(k){ return weightByDate[k]; })
       .sort(function(a, b){ return a.date < b.date ? -1 : 1; });
     /* usuals: union by id, removed usuals stay removed (tombstones) */
@@ -16202,16 +16253,30 @@ functions, live secret keys in Supabase secrets.
     function addUsuals(d, preReset){
       if (preReset) return;
       (d.usuals || []).forEach(function(u){
-        if (usualTomb[u.id]) return;
-        if (!usualById[u.id]) usualById[u.id] = u;
+        /* Undo stamps the usual newer than its tombstone, so a
+           restored usual survives a tombstone that already synced. */
+        if (usualTomb[u.id] && usualTomb[u.id] > (u.updatedAt || 0)) return;
+        var cur = usualById[u.id];
+        if (!cur || (u.updatedAt || 0) > (cur.updatedAt || 0) ||
+            ((u.updatedAt || 0) === (cur.updatedAt || 0) && (u.uses || 0) > (cur.uses || 0)))
+          usualById[u.id] = u;
       });
     }
-    addUsuals(newer, newer === cloud ? cloudPre : localPre);
     addUsuals(older, older === cloud ? cloudPre : localPre);
+    addUsuals(newer, newer === cloud ? cloudPre : localPre);
     out.usuals = Object.keys(usualById).map(function(id){ return usualById[id]; })
       .sort(function(a, b){ return (b.uses || 0) - (a.uses || 0); }).slice(0, 24);
-    out.dismissedUsuals = (cloud.dismissedUsuals || []).concat(local.dismissedUsuals || [])
-      .filter(function(v, i, arr){ return arr.indexOf(v) === i; }).slice(0, 50);
+    /* Dismissals: newest stamp per key wins, keep newest 50. */
+    var dismissMerged = {};
+    [cloud, local].forEach(function(d){
+      (d.dismissedUsualEvents || []).forEach(function(e){
+        if (!dismissMerged[e.key] || e.at >= dismissMerged[e.key].at) dismissMerged[e.key] = e;
+      });
+    });
+    out.dismissedUsualEvents = Object.keys(dismissMerged).map(function(k){ return dismissMerged[k]; })
+      .sort(function(a, b){ return b.at - a.at; }).slice(0, 200);
+    out.dismissedUsuals = out.dismissedUsualEvents.filter(function(e){ return e.dismissed; })
+      .slice(0, 50).map(function(e){ return e.key; });
     /* a goal already celebrated on either copy stays celebrated, so the
        popup never repeats for the same goal value */
     if (!out.goalCelebratedKg && older.goalCelebratedKg && !(older === cloud ? cloudPre : localPre))
@@ -16254,9 +16319,13 @@ functions, live secret keys in Supabase secrets.
     out.proTrialUsed = !!(cloud.proTrialUsed || local.proTrialUsed);
     var trialEnds = Math.max(cloud.proTrialEndsAt || 0, local.proTrialEndsAt || 0);
     out.proTrialEndsAt = trialEnds > 0 ? trialEnds : null;
+    out.proTrialStartedAt = Math.max(cloud.proTrialStartedAt || 0, local.proTrialStartedAt || 0);
+    out.proTrialCancelledAt = Math.max(cloud.proTrialCancelledAt || 0, local.proTrialCancelledAt || 0);
     if (out.proTrialEndsAt) out.proTrialUsed = true;
     var seen = [cloud.weeklyReportSeen, local.weeklyReportSeen].filter(Boolean).sort();
     out.weeklyReportSeen = seen.length ? seen[seen.length - 1] : null;
+    var seenFull = [cloud.weeklyFullReportSeen, local.weeklyFullReportSeen].filter(Boolean).sort();
+    out.weeklyFullReportSeen = seenFull.length ? seenFull[seenFull.length - 1] : null;
     var usage = [cloud.photoMealUsage, local.photoMealUsage].filter(function(u){ return u && u.date; })
       .sort(function(a, b){ return a.date < b.date ? -1 : (a.date > b.date ? 1 : (a.count || 0) - (b.count || 0)); });
     if (usage.length) out.photoMealUsage = usage[usage.length - 1];
@@ -16401,7 +16470,15 @@ functions, live secret keys in Supabase secrets.
      the camera, cancelling, or a failed recognition does not. */
   var lockedReturnPage = "progress";
   var trialWasActive = null;
-  function trialMsLeft(){ return state.proTrialEndsAt ? state.proTrialEndsAt - Date.now() : 0; }
+  function trialMsLeft(){
+    if (!state.proTrialEndsAt) return 0;
+    /* A cancel stamped after the trial started ends it for good,
+       even if a stale cloud copy still holds the old end time. */
+    if ((state.proTrialCancelledAt || 0) > (state.proTrialStartedAt || 0) &&
+        state.proTrialStartedAt) return 0;
+    if ((state.proTrialCancelledAt || 0) >= state.proTrialEndsAt) return 0;
+    return state.proTrialEndsAt - Date.now();
+  }
   function trialActive(){ return trialMsLeft() > 0; }
 
   /* ---------------- paid Pro (Stripe) ----------------
@@ -16461,10 +16538,17 @@ functions, live secret keys in Supabase secrets.
         { day: "numeric", month: "short", year: "numeric" });
     } catch(e){ return ""; }
   }
+  function relockProPagesIfNeeded(){
+    if (hasPro()) return false;
+    if (document.querySelector("#page-progress.active")){ goTo("progress"); return true; }
+    if (document.querySelector("#page-history.active")){ goTo("history"); return true; }
+    return false;
+  }
   function refreshProUI(){
     renderPro();
     updatePhotoAllowanceUI();
     if (currentAccount && !$("page-account").classList.contains("hidden")) renderAccount();
+    if (relockProPagesIfNeeded()) return;
     if (document.querySelector("#page-today.active")) renderToday();
   }
   var billingFetchPromise = null;
@@ -16879,7 +16963,7 @@ functions, live secret keys in Supabase secrets.
   }
   function showProUpgrade(reason){
     proUpgradeNotice = reason === "photo"
-      ? "You used your free photo meal today. Pro has no photo limit. Progress, History and the full weekly report open with it too."
+      ? "You used your free photo meal today. Pro has no photo limit. Progress, History, the full weekly report, the protein coach and your goal date open with it too."
       : "";
     goTo("pro");
   }
@@ -16895,8 +16979,8 @@ functions, live secret keys in Supabase secrets.
     $("lockedTitle").textContent = isProgress ? "Progress" : "History";
     $("lockedHeading").textContent = (isProgress ? "Progress" : "History") + " is in Pro";
     $("lockedText").textContent = isProgress
-      ? "Your last 7 days in a graph. Your weekly average. When you might hit your goal weight. Pro also opens the full weekly report and the protein coach on Today."
-      : "Look back at meals from past days. Download them as a file if you want. Pro also opens Progress, the full weekly report and the protein coach.";
+      ? "Your last 7 days in a graph. Your weekly average. Your goal date: when you might hit your goal weight. Pro also opens the full weekly report, the protein coach on Today and downloading your meals as a file."
+      : "Look back at meals from past days. Download my meals as a file if you want. Pro also opens Progress, the full weekly report, the protein coach and your goal date.";
     /* Do not leave the person's progress/history sitting in the page
        behind the paywall; Pro renders it all again when unlocked. */
     ["progressChart", "weightChart", "paceCard", "historyWeekList", "historyList"].forEach(function(id){
@@ -17665,10 +17749,29 @@ functions, live secret keys in Supabase secrets.
   var logoutInFlight = false;
   /* The delete button stays off until the password is typed — or,
      for a Google-only account with no password, until DELETE is. */
+  /* Paid Pro that would renew blocks account deletion: deleting
+     must never leave payments running with no account to stop
+     them from. Already unsubscribed (ends, will not renew) is fine. */
+  function deleteBlockedByPro(){
+    var b = billingInfo();
+    return !!(paidSubscriptionActive() && !(b && b.cancelAtPeriodEnd));
+  }
+  function syncDeleteProWarning(){
+    var warn = $("deleteProWarning");
+    if (!warn) return;
+    var blocked = deleteBlockedByPro();
+    var endText = proEndDateText();
+    warn.textContent = blocked
+      ? "You still have Pro" + (endText ? " paid until " + endText : "") +
+        ". Unsubscribe first, or the payments will keep going after your account is gone."
+      : "";
+    warn.classList.toggle("hidden", !blocked);
+    $("deleteProFirstWrap").classList.toggle("hidden", !blocked);
+  }
   function updateDeleteGate(){
     var btn = $("confirmDeleteBtn");
     if (!btn) return;
-    btn.disabled = deleteInFlight || (accountHasNoPassword()
+    btn.disabled = deleteInFlight || deleteBlockedByPro() || (accountHasNoPassword()
       ? !typedConfirmMatches("deleteTypeConfirm", "DELETE")
       : !($("deletePassword") && $("deletePassword").value.length));
   }
@@ -17680,6 +17783,7 @@ functions, live secret keys in Supabase secrets.
     $("deleteGoogleNote").classList.toggle("hidden", !noPassword);
     $("deleteTypeWrap").classList.toggle("hidden", !noPassword);
     $("deleteForgotRow").classList.toggle("hidden", !isCloudAccount() || noPassword);
+    syncDeleteProWarning();
   }
   /* Back to a clean, closed delete confirm: nothing left in the boxes. */
   function resetDeleteConfirm(){
@@ -18121,7 +18225,7 @@ functions, live secret keys in Supabase secrets.
     });
     $("accountBackBtn").addEventListener("click", function(){ goTo(accountReturnPage || "today"); });
     $("editProfileBtn").addEventListener("click", function(){ goTo("editprofile"); });
-    $("darkModeToggle").addEventListener("click", function(){
+    $("themeRow").addEventListener("click", function(){
       setThemeChoice(currentTheme() === "dark" ? "light" : "dark");
     });
     $("editProfileBackBtn").addEventListener("click", function(){ goTo("account"); });
@@ -18328,7 +18432,7 @@ functions, live secret keys in Supabase secrets.
       /* Land on the Welcome page, with every box empty (showWelcome
          resets both forms). The cloud account and its data are untouched. */
       showWelcome();
-      toast(message);
+      toast(message, null, null, message && message.length > 40 ? 7000 : 2600);
     }
     /* Give a slow network a short chance, then stop waiting on it.
        Logging out must never hang: anything not synced stays in
@@ -18366,6 +18470,15 @@ functions, live secret keys in Supabase secrets.
     }
     $("logoutBtn").addEventListener("click", function(){
       if (logoutInFlight || deleteInFlight) return;
+      if (unsavedMealInProgress()){
+        toast("You have a meal you did not save. Logging out throws it away.",
+          "Log out anyway", function(){ proceedLogout(); }, 8000);
+        return;
+      }
+      proceedLogout();
+    });
+    function proceedLogout(){
+      if (logoutInFlight || deleteInFlight) return;
       logoutInFlight = true;
       /* Say so straight away, before any waiting, so the tap
          never looks ignored. The double frame lets the phone
@@ -18381,7 +18494,10 @@ functions, live secret keys in Supabase secrets.
           flushSyncBeforeLogout().then(function(ok){
             synced = !!ok;
             return capWait(getSupabase().auth.signOut(), 1500, null);
-          }).then(function(){ finishLogout("Logged out", synced); });
+          }).then(function(){
+            finishLogout(synced ? "Logged out"
+              : "Logged out. A copy stays on this phone until you log in again and it syncs, so no meal is lost.", synced);
+          });
           return;
         }
         finishLogout("Logged out");
@@ -18389,10 +18505,22 @@ functions, live secret keys in Supabase secrets.
       if (window.requestAnimationFrame)
         requestAnimationFrame(function(){ requestAnimationFrame(start); });
       else setTimeout(start, 0);
+    }
+    $("deleteUnsubscribeFirstBtn").addEventListener("click", function(){
+      resetDeleteConfirm();
+      goTo("pro");
+      toast("Tap Unsubscribe, then come back to delete your account.");
     });
     $("deleteAccountBtn").addEventListener("click", function(){
       if (!currentAccount || deleteInFlight) return;
       resetDeleteConfirm();
+      /* Fresh billing truth before deciding the Pro warning. */
+      if (isCloudAccount() && isCloudMode())
+        fetchBilling().then(function(){
+          if (!$("deleteConfirmWrap").classList.contains("hidden")){
+            syncDeleteProWarning(); updateDeleteGate();
+          }
+        });
       $("deleteConfirmWrap").classList.remove("hidden");
       $("deleteConfirmWrap").scrollIntoView({ block:"center" });
       $(accountHasNoPassword() ? "deleteTypeConfirm" : "deletePassword")
@@ -18418,6 +18546,11 @@ functions, live secret keys in Supabase secrets.
     });
     $("confirmDeleteBtn").addEventListener("click", function(){
       if (!currentAccount || deleteInFlight) return;
+      if (deleteBlockedByPro()){
+        syncDeleteProWarning();
+        return authError("deleteError",
+          "Unsubscribe from Pro first. Nothing was deleted, and no payment was changed.");
+      }
       var noPassword = accountHasNoPassword();
       var password = $("deletePassword").value;
       if (noPassword && !typedConfirmMatches("deleteTypeConfirm", "DELETE"))
@@ -18506,6 +18639,36 @@ functions, live secret keys in Supabase secrets.
             if (!user || user.id !== deletingId) throw new Error("delete-wrong-password");
           });
         proveIt.then(function(){
+          /* 1b. Cancel paid Pro on the server first, so no payment
+                can renew after the account is gone. The in-app guard
+                already blocks a renewing subscription, so if this
+                step is not deployed yet and Pro is already set to
+                end, deleting is still safe. */
+          if (!paidSubscriptionActive()) return null;
+          btn.textContent = "Cancelling Pro";
+          return getSupabase().auth.getSession().then(function(res){
+            var session = res && res.data ? res.data.session : null;
+            if (!session || !session.access_token) throw new Error("delete-pro-cancel-failed");
+            return withTimeout(fetch(SUPABASE_URL + "/functions/v1/cancel-pro-on-delete", {
+              method: "POST",
+              headers: {
+                "Authorization": "Bearer " + session.access_token,
+                "apikey": SUPABASE_ANON_KEY,
+                "Content-Type": "application/json"
+              },
+              body: "{}"
+            }), 20000);
+          }).then(function(r){
+            if (r && r.ok) return null;
+            var b = billingInfo();
+            if (b && b.cancelAtPeriodEnd) return null; /* will not renew either way */
+            throw new Error("delete-pro-cancel-failed");
+          }).catch(function(err){
+            var b = billingInfo();
+            if (b && b.cancelAtPeriodEnd) return null;
+            throw err;
+          });
+        }).then(function(){
           /* 2. Really delete: delete_own_account() removes the auth user,
                 and the user_data row goes with it (on delete cascade), so
                 this account can never log in again. There is
@@ -18521,7 +18684,9 @@ functions, live secret keys in Supabase secrets.
         }).then(function(){
           return sb.auth.signOut({ scope: "local" }).catch(function(){});
         }).then(finishDelete).catch(function(err){
-          if (err && err.message === "delete-wrong-password"){
+          if (err && err.message === "delete-pro-cancel-failed"){
+            failDelete("We could not cancel Pro, so nothing was deleted. Unsubscribe first, then delete your account.");
+          } else if (err && err.message === "delete-wrong-password"){
             failDelete("That password is wrong. Nothing was deleted.");
           } else {
             failDelete(cloudErrorMessage(err, "We could not delete your account. Try again.") +
@@ -18562,7 +18727,7 @@ functions, live secret keys in Supabase secrets.
   var toastTimer = null;
   var toastActionFn = null;
   var pendingMealDelete = null; /* meal deleted, Undo still tappable; tombstone not written yet */
-  function toast(msg, actionLabel, actionFn){
+  function toast(msg, actionLabel, actionFn, durationMs){
     /* A new toast replaces the "Meal deleted. Undo" bar, so Undo is
        gone: write the deletion tombstone now, like the 5 seconds
        running out. */
@@ -18576,7 +18741,7 @@ functions, live secret keys in Supabase secrets.
     t.classList.remove("hidden");
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ t.classList.add("hidden"); toastActionFn = null; },
-      toastActionFn ? 5000 : 2600);
+      durationMs || (toastActionFn ? 8000 : 2600));
   }
   function numVal(id){
     var v = parseFloat($(id).value);
@@ -18626,7 +18791,7 @@ functions, live secret keys in Supabase secrets.
     pendingMealDelete = {
       id: mealId,
       accountId: accountId,
-      timer: setTimeout(finalizePendingMealDelete, 5200)
+      timer: setTimeout(finalizePendingMealDelete, 8200)
     };
     toast("Meal deleted", "Undo", function(){
       if (pendingMealDelete && pendingMealDelete.id === mealId){
@@ -18876,7 +19041,7 @@ functions, live secret keys in Supabase secrets.
       var inch = parseFloat($("fHeightIn").value);
       if (isNaN(ft)) return NaN;
       if (isNaN(inch)) inch = 0;
-      return (ft * 12 + inch) * 2.54;
+      return (Math.floor(ft) * 12 + inch) * 2.54;
     }
     return parseFloat($("fHeight").value);
   }
@@ -18914,10 +19079,10 @@ functions, live secret keys in Supabase secrets.
       var inch = parseFloat($("fHeightIn").value);
       if (!isNaN(inch) && (inch < 0 || inch >= 12)) return "Inches go from 0 to 11.";
     }
-    if (n === 4 && (isNaN(weight) || weight < 30 || weight > 300))
+    if (n === 4 && (isNaN(weight) || weight < 30 || weight > 350))
       return isImperial()
-        ? "Type your weight in pounds. Between 66 and 660 lb."
-        : "Type your weight in kilograms. Between 30 and 300.";
+        ? "Type your weight in pounds. Between 66 and 770 lb."
+        : "Type your weight in kilograms. Between 30 and 350.";
     if (n === 5 && !setupSel.activity) return "Pick how active you are. Then tap Continue.";
     if (n === 6 && !setupSel.goal) return "Pick your goal. Then tap Continue.";
     return null;
@@ -18948,7 +19113,7 @@ functions, live secret keys in Supabase secrets.
     var imp = isImperial();
     var toDisp = function(kg){ return imp ? kg * 2.20462 : kg; };
     var minKg = Math.max(25, Math.round(currentKg * 0.6));
-    var maxKg = Math.min(300, Math.round(currentKg * 1.4));
+    var maxKg = Math.min(350, Math.round(currentKg * 1.4));
     if (maxKg - minKg < 10) maxKg = minKg + 10;
     var startKg = setupGoalWeightKg || currentKg;
     startKg = Math.min(maxKg, Math.max(minKg, startKg));
@@ -18956,10 +19121,14 @@ functions, live secret keys in Supabase secrets.
     slider.max = imp ? Math.round(toDisp(maxKg)) : maxKg;
     slider.step = imp ? 1 : 0.5;
     slider.value = imp ? Math.round(toDisp(startKg)) : Math.round(startKg * 2) / 2;
+    var wasSkipped = setupGoalSkipped;
     $("goalWeightUnit").textContent = imp ? "lb" : "kg";
     $("goalScaleMin").textContent = slider.min + " " + (imp ? "lb" : "kg");
     $("goalScaleMax").textContent = slider.max + " " + (imp ? "lb" : "kg");
     updateGoalWeightSlider();
+    /* Coming back to this question must not un-skip the skip:
+       only touching the slider itself counts as picking. */
+    setupGoalSkipped = wasSkipped;
   }
   function updateGoalWeightSlider(){
     var slider = $("goalWeightSlider");
@@ -19026,8 +19195,9 @@ functions, live secret keys in Supabase secrets.
     }
     var plan = calcPlan(state.profile);
     pendingTarget = plan.target;
+    var totalInches = Math.round(height / 2.54);
     var heightText = isImperial()
-      ? Math.floor(height / 30.48) + " ft " + Math.round((height / 2.54) % 12) + " in"
+      ? Math.floor(totalInches / 12) + " ft " + (totalInches % 12) + " in"
       : Math.round(height) + " cm";
     var weightText = isImperial() ? Math.round(weight * 2.20462) + " lbs" : Math.round(weight) + " kg";
     var goalText = setupSel.goal === "lose" ? "Lose weight" : (setupSel.goal === "gain" ? "Gain weight" : "Maintain weight");
@@ -19116,7 +19286,17 @@ functions, live secret keys in Supabase secrets.
     var unitBtns = Array.prototype.slice.call(document.querySelectorAll("[data-units]"));
     unitBtns.forEach(function(b){
       b.addEventListener("click", function(){
-        setupSel.units = b.getAttribute("data-units");
+        var nextUnits = b.getAttribute("data-units");
+        /* Convert a weight already typed, so 70 kg does not
+           quietly become 70 lb (or the other way round). */
+        if (setupSel.units && setupSel.units !== nextUnits){
+          var typed = parseFloat($("fWeight").value);
+          if (!isNaN(typed) && typed > 0)
+            $("fWeight").value = nextUnits === "imperial"
+              ? Math.round(typed * 2.20462)
+              : Math.round(typed / 2.20462 * 10) / 10;
+        }
+        setupSel.units = nextUnits;
         setPressed(unitBtns, b);
         updateUnitUI();
         clearSetupError();
@@ -19177,6 +19357,8 @@ functions, live secret keys in Supabase secrets.
     $("startBtn").addEventListener("click", function(){
       var wasEditing = setupEditing;
       state.target = pendingTarget;
+      state.targetManual = false;
+      state.profileUpdatedAt = Date.now();
       state.setupDraft = null;
       setupEditing = false;
       save();
@@ -23261,7 +23443,7 @@ functions, live secret keys in Supabase secrets.
       fat: m.fat || 0, fiber: m.fiber || 0, sugar: m.sugar || 0,
       sodium: m.sodium || 0,
       ingredients: Array.isArray(m.ingredients) ? m.ingredients.slice(0, 40) : [],
-      uses: 0, lastUsed: null
+      uses: 0, lastUsed: null, updatedAt: Date.now()
     };
   }
   function refreshUsualUI(fromEdit){
@@ -23280,6 +23462,7 @@ functions, live secret keys in Supabase secrets.
       refreshUsualUI(fromEdit);
       toast("Removed from your usuals", "Undo", function(){
         if (!currentAccount || currentAccount.id !== acctId) return;
+        existing.updatedAt = Date.now();
         clearDeletedUsual(existing.id);
         state.usuals.splice(Math.min(index, state.usuals.length), 0, existing);
         save();
@@ -23351,6 +23534,7 @@ functions, live secret keys in Supabase secrets.
     if (item.starred){
       m.uses = (m.uses || 0) + 1;
       m.lastUsed = meal.date;
+      m.updatedAt = Date.now();
     }
     var acctId = currentAccount ? currentAccount.id : null;
     save();
@@ -23364,6 +23548,15 @@ functions, live secret keys in Supabase secrets.
       renderToday();
     });
   }
+  function setDismissedUsual(key, dismissed){
+    state.dismissedUsualEvents = (state.dismissedUsualEvents || [])
+      .filter(function(e){ return e.key !== key; });
+    state.dismissedUsualEvents.unshift({ key: key, at: Date.now(), dismissed: !!dismissed });
+    state.dismissedUsualEvents = state.dismissedUsualEvents.slice(0, 200);
+    state.dismissedUsuals = state.dismissedUsualEvents
+      .filter(function(e){ return e.dismissed; }).slice(0, 50)
+      .map(function(e){ return e.key; });
+  }
   function removeUsualItem(item){
     var acctId = currentAccount ? currentAccount.id : null;
     if (item.starred){
@@ -23374,6 +23567,7 @@ functions, live secret keys in Supabase secrets.
       renderToday();
       toast("Taken off your usuals", "Undo", function(){
         if (!currentAccount || currentAccount.id !== acctId) return;
+        item.meal.updatedAt = Date.now();
         clearDeletedUsual(item.meal.id);
         state.usuals.splice(Math.min(Math.max(index, 0), state.usuals.length), 0, item.meal);
         save();
@@ -23381,15 +23575,12 @@ functions, live secret keys in Supabase secrets.
       });
     } else {
       var key = usualKey(item.meal.name, item.meal.kcal);
-      state.dismissedUsuals = state.dismissedUsuals || [];
-      if (state.dismissedUsuals.indexOf(key) === -1) state.dismissedUsuals.push(key);
-      if (state.dismissedUsuals.length > 50)
-        state.dismissedUsuals = state.dismissedUsuals.slice(-50);
+      setDismissedUsual(key, true);
       save();
       renderToday();
       toast("Taken off your usuals", "Undo", function(){
         if (!currentAccount || currentAccount.id !== acctId) return;
-        state.dismissedUsuals = state.dismissedUsuals.filter(function(k){ return k !== key; });
+        setDismissedUsual(key, false);
         save();
         renderToday();
       });
@@ -23458,7 +23649,10 @@ functions, live secret keys in Supabase secrets.
       remove.type = "button";
       remove.className = "usual-chip-remove";
       remove.textContent = "\u00D7";
-      remove.setAttribute("aria-label", "Take " + item.meal.name + " off your usuals");
+      /* The chip itself already does this in manage mode, so the
+         x is visual only: one tab stop per usual, not two. */
+      remove.setAttribute("aria-hidden", "true");
+      remove.tabIndex = -1;
       remove.addEventListener("click", function(ev){
         ev.stopPropagation();
         removeUsualItem(item);
@@ -23998,8 +24192,11 @@ functions, live secret keys in Supabase secrets.
     var thisMonday = mondayKeyOf(new Date());
     var last = weekStats(addDaysKey(thisMonday, -7));
     var setupComplete = !!(state.profile && state.target > 0);
-    var due = !isPast && setupComplete &&
-      state.weeklyReportSeen !== thisMonday;
+    /* Short (Free) and full (Pro) reports are remembered apart:
+       closing the short one must not hide the full one after
+       starting the trial or buying Pro later that week. */
+    var seenKey = hasPro() ? state.weeklyFullReportSeen : state.weeklyReportSeen;
+    var due = !isPast && setupComplete && seenKey !== thisMonday;
     card.classList.toggle("hidden", !due);
     if (!due) return;
     var start = new Date(last.monday + "T12:00:00");
@@ -24388,7 +24585,8 @@ functions, live secret keys in Supabase secrets.
     });
     /* Weekly report */
     $("weeklyDismissBtn").addEventListener("click", function(){
-      state.weeklyReportSeen = mondayKeyOf(new Date());
+      if (hasPro()) state.weeklyFullReportSeen = mondayKeyOf(new Date());
+      else state.weeklyReportSeen = mondayKeyOf(new Date());
       save();
       renderWeeklyReport(false);
     });
@@ -24522,7 +24720,7 @@ functions, live secret keys in Supabase secrets.
        gain: up/equal = green, down = red
        lose: down-but-not-too-far = green, up = red,
              far under = orange "quite low", under the healthy floor =
-             orange/red stripes "too little" (never shown as a good thing)
+             orange/red stripes "very low" (never shown as a good thing)
        keep: close to the goal = green, far either way = red
      Eating under the healthy floor is a warning for every goal.
      Today is not finished, so it stays grey until the result is
@@ -24571,7 +24769,7 @@ functions, live secret keys in Supabase secrets.
     }
     /* finished days */
     if (eaten < floor){
-      s.kind = "toolittle"; s.word = "Too little food";
+      s.kind = "toolittle"; s.word = "Very low day";
       return s;
     }
     if (goal === "gain"){
@@ -25231,7 +25429,7 @@ functions, live secret keys in Supabase secrets.
         profile.goalWeightKg || null, profile.goal || null,
         state.goalCelebratedKg || null);
       state.weights = (state.weights || []).filter(function(w){ return w.date !== key; });
-      state.weights.push({ date:key, kg:kg });
+      state.weights.push({ date:key, kg:kg, updatedAt: Date.now() });
       if (reached) state.goalCelebratedKg = profile.goalWeightKg;
       save();
       $("weightLogInput").value = "";
@@ -25499,6 +25697,8 @@ functions, live secret keys in Supabase secrets.
       var v = parseFloat($("manualTarget").value);
       if (isNaN(v) || v < 800 || v > 6000){ toast("Pick a number between 800 and 6,000"); return; }
       state.target = Math.round(v);
+      state.targetManual = true;
+      state.profileUpdatedAt = Date.now();
       save();
       renderGoal();
       toast("Target saved: " + fmt(state.target) + " calories a day");
@@ -25524,6 +25724,8 @@ functions, live secret keys in Supabase secrets.
            or paid Pro — those are account facts, not meal data. */
         proTrialUsed: state.proTrialUsed,
         proTrialEndsAt: state.proTrialEndsAt,
+        proTrialStartedAt: state.proTrialStartedAt,
+        proTrialCancelledAt: state.proTrialCancelledAt,
         photoMealUsage: state.photoMealUsage,
         paidBilling: state.paidBilling,
         billing: state.billing,
@@ -25636,13 +25838,13 @@ functions, live secret keys in Supabase secrets.
     if (convert){
       if (imp){
         var cm = parseFloat($("editHeightCm").value), kg = parseFloat($("editWeightKg").value);
-        if (!isNaN(cm)){ var ti = cm / 2.54; $("editFeet").value = Math.floor(ti / 12); $("editInches").value = Math.round(ti % 12); }
+        if (!isNaN(cm)){ var ti = Math.round(cm / 2.54); $("editFeet").value = Math.floor(ti / 12); $("editInches").value = ti % 12; }
         if (!isNaN(kg)) $("editWeightLbs").value = Math.round(kg * 2.20462);
         var goalKg = parseFloat($("editGoalWeightKg").value);
         $("editGoalWeightLbs").value = isNaN(goalKg) ? "" : Math.round(goalKg * 2.20462);
       } else {
         var ft = parseFloat($("editFeet").value), inch = parseFloat($("editInches").value) || 0, lbs = parseFloat($("editWeightLbs").value);
-        if (!isNaN(ft)) $("editHeightCm").value = Math.round((ft * 12 + inch) * 2.54);
+        if (!isNaN(ft)) $("editHeightCm").value = Math.round((Math.floor(ft) * 12 + inch) * 2.54);
         if (!isNaN(lbs)) $("editWeightKg").value = Math.round(lbs / 2.20462 * 10) / 10;
         var goalLbs = parseFloat($("editGoalWeightLbs").value);
         $("editGoalWeightKg").value = isNaN(goalLbs) ? "" : Math.round(goalLbs / 2.20462 * 10) / 10;
@@ -25687,7 +25889,7 @@ functions, live secret keys in Supabase secrets.
       var ft = parseFloat($("editFeet").value), inchRaw = parseFloat($("editInches").value);
       var inch = isNaN(inchRaw) ? 0 : inchRaw;
       if (inch < 0 || inch >= 12) return { error: "Inches go from 0 to 11" };
-      heightCm = isNaN(ft) ? NaN : (ft * 12 + inch) * 2.54;
+      heightCm = isNaN(ft) ? NaN : (Math.floor(ft) * 12 + inch) * 2.54;
       var lbs = parseFloat($("editWeightLbs").value);
       weightKg = isNaN(lbs) ? NaN : lbs / 2.20462;
     } else {
@@ -25706,7 +25908,7 @@ functions, live secret keys in Supabase secrets.
     if (goalRaw !== ""){
       var goalVal = parseFloat(goalRaw);
       goalWeightKg = units === "imperial" ? goalVal / 2.20462 : goalVal;
-      if (isNaN(goalWeightKg) || goalWeightKg < 25 || goalWeightKg > 300)
+      if (isNaN(goalWeightKg) || goalWeightKg < 25 || goalWeightKg > 350)
         return { error: "Check your goal weight, or leave it empty" };
       goalWeightKg = Math.round(goalWeightKg * 10) / 10;
     }
@@ -25723,25 +25925,50 @@ functions, live secret keys in Supabase secrets.
      leaving Profile without tapping Save keeps the old target. While a
      box is half-typed (empty or out of range) the last good numbers
      stay on screen instead of jumping to nonsense. */
+  /* Did the answers that change the worked-out target change?
+     Units and goal weight do not count, and small rounding from
+     switching units (182 cm becoming 6 ft) does not either. */
+  function profileBodyChanged(next){
+    var p = state.profile;
+    if (!p || !next) return true;
+    return p.age !== next.age || p.gender !== next.gender ||
+      Math.abs(p.height - next.height) > 1.5 ||
+      Math.abs(p.weight - next.weight) > 0.6 ||
+      p.activity !== next.activity || p.goal !== next.goal;
+  }
   function previewTarget(){
     var r = readProfileInputs();
     if (r.error) return;
-    var plan = calcPlan(r.profile);
-    $("goalNumber").textContent = fmt(plan.target);
+    /* A target set by hand stays put while only the goal weight
+       or units change. The card says so, instead of jumping. */
+    var keepOwn = state.targetManual && state.target > 0 && !profileBodyChanged(r.profile);
+    var shown = keepOwn ? state.target : calcPlan(r.profile).target;
+    var mt = macroTargets(shown);
+    $("goalNumber").textContent = fmt(shown);
     $("targetMeta").textContent = (GOAL_ARROWS[r.profile.goal] || "") +
-      " Goal: " + (GOAL_TEXT[r.profile.goal] || "");
-    $("proteinBox").innerHTML = plan.protein + "<small>g</small>";
-    $("carbsBox").innerHTML = plan.carbs + "<small>g</small>";
-    $("fatBox").innerHTML = plan.fat + "<small>g</small>";
+      " Goal: " + (GOAL_TEXT[r.profile.goal] || "") +
+      (keepOwn ? " \u00B7 your own target" : " \u00B7 not saved yet");
+    $("proteinBox").innerHTML = mt.protein + "<small>g</small>";
+    $("carbsBox").innerHTML = mt.carbs + "<small>g</small>";
+    $("fatBox").innerHTML = mt.fat + "<small>g</small>";
   }
   /* The one place Profile answers are saved: the "Save profile"
      button under the goal cards. */
   function saveCalculator(){
     var r = readProfileInputs();
     if (r.error){ toast(r.error); return false; }
+    var keepOwn = state.targetManual && state.target > 0 && !profileBodyChanged(r.profile);
     state.profile = r.profile;
+    state.profileUpdatedAt = Date.now();
+    if (keepOwn){
+      save();
+      renderGoal();
+      toast("Profile saved. Your target stays " + fmt(state.target) + " calories a day");
+      return true;
+    }
     var plan = calcPlan(state.profile);
     state.target = plan.target;
+    state.targetManual = false;
     save();
     renderGoal();
     toast("New target: " + fmt(plan.target) + " calories a day");
@@ -25779,7 +26006,7 @@ functions, live secret keys in Supabase secrets.
       /* On the locked Progress/History screen, a finished trial button
          only wastes space, so hide it there. The Pro screen still
          shows that the trial ended. */
-      btn.classList.toggle("hidden", paid || ((btn.id === "lockedTrialBtn" || btn.id === "weeklyTrialBtn") && ended));
+      btn.classList.toggle("hidden", paid || ((btn.id === "lockedTrialBtn" || btn.id === "weeklyTrialBtn" || btn.id === "photoTrialBtn") && ended));
       btn.classList.toggle("is-timer", !paid && active);
       btn.classList.toggle("is-ended", ended);
       if (active && !paid){
@@ -25862,7 +26089,7 @@ functions, live secret keys in Supabase secrets.
         ? "Your free trial ended. You are back on Free. 1 photo meal a day."
         : (deviceUsed
           ? ""
-          : "Free plan. 1 photo meal a day. Pro opens Progress and History. It opens the weekly report and the protein coach too."));
+          : "Free plan. 1 photo meal a day. Pro opens Progress and History. It opens the full weekly report, the protein coach and your goal date too."));
     $("proBanner").classList.toggle("hidden", !$("proBanner").textContent);
     /* One useful line under the buttons, different per state,
        never just repeating that Pro is on. */
@@ -25971,6 +26198,7 @@ functions, live secret keys in Supabase secrets.
       return;
     }
     var now = Date.now();
+    state.proTrialStartedAt = now;
     state.proTrialEndsAt = now + TRIAL_LENGTH_MS;
     state.proTrialUsed = true;
     trialWasActive = true;
@@ -26096,7 +26324,12 @@ functions, live secret keys in Supabase secrets.
       }
       unsubscribeInFlight = false;
       state.pro = false;
-      if (state.proTrialEndsAt) state.proTrialEndsAt = Date.now();
+      if (state.proTrialEndsAt){
+        if (!state.proTrialStartedAt)
+          state.proTrialStartedAt = Math.max(1, state.proTrialEndsAt - TRIAL_LENGTH_MS);
+        state.proTrialCancelledAt = Date.now();
+        state.proTrialEndsAt = Date.now();
+      }
       trialWasActive = false;
       proUpgradeNotice = "";
       save();
@@ -26489,6 +26722,7 @@ functions, live secret keys in Supabase secrets.
   setInterval(function(){
     if ($("app").classList.contains("hidden")) return;
     updatePhotoAllowanceUI();
+    if (relockProPagesIfNeeded()) return;
     if (document.querySelector("#page-today.active")) renderToday();
     if (document.querySelector("#page-progress.active") && hasPro()) renderProgress();
     if (document.querySelector("#page-history.active") && hasPro()) renderHistory();
