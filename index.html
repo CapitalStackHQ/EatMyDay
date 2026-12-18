@@ -185,7 +185,7 @@
 </script>
 <script>
   /* ============================================================
-     STRIPE PAYMENTS — TEST MODE.
+     STRIPE PAYMENTS — LIVE.
      The publishable key below is safe in a browser, like the
      Supabase one above. The secret key is never in this file:
      it lives in Supabase Edge Function secrets, and checkout is
@@ -1069,6 +1069,7 @@ functions, live secret keys in Supabase secrets.
   .pw-toggle[aria-pressed="true"] .eye{display:none}
   .pw-toggle[aria-pressed="true"] .eye-off{display:block}
   .pw-toggle:focus-visible{outline:3px solid rgba(17,17,17,.45);outline-offset:1px}
+  html[data-theme="dark"] .pw-toggle:focus-visible{outline-color:rgba(245,163,0,.65)}
   .auth-switch{margin-top:18px;text-align:center;font-size:17px;color:#6B6B6B}
   .auth-switch button{background:none;border:none;color:#111111;font-size:17px;font-weight:800;text-decoration:underline;text-underline-offset:4px;padding:8px 4px}
   .auth-note{font-size:14.5px;color:#8A8A8A;margin-top:20px;text-align:center;line-height:1.5}
@@ -2786,6 +2787,9 @@ functions, live secret keys in Supabase secrets.
     min-height:56px; padding:12px 11px; text-align:left; font-size:14.5px; line-height:1.3; border-radius:16px; background:var(--surface-2);
   }
   #page-add.check-mode #recognitionAlternatives .choice:last-child:nth-child(odd){ grid-column:auto; }
+  #page-add.check-mode #recognitionAlternatives[data-count="1"]{ grid-template-columns:1fr; }
+  #page-add.check-mode #recognitionAlternatives[data-count="2"]{ grid-template-columns:1fr 1fr; }
+  #page-pro .price-card[aria-pressed="true"]:hover{ border-color:#F5A300; }
   .alt-name{ overflow-wrap:break-word; word-break:normal; hyphens:none; line-height:1.3; }
   #page-add.check-mode .bug-btn{ width:auto; min-height:44px; margin:8px auto 0; padding:8px 10px; border:none; background:none; font-size:15.5px; font-weight:600; color:var(--ink-soft); text-decoration:underline; text-underline-offset:3px; }
   #page-add.check-mode .recognition-privacy{ text-align:center; font-size:13.5px; margin-top:8px; }
@@ -2815,6 +2819,8 @@ functions, live secret keys in Supabase secrets.
   .check-ring-center .cr-label{ font-size:12.5px; font-weight:700; color:var(--ink-faint); }
   .check-ring-center .cr-num{ font-size:30px; font-weight:800; line-height:1.05; overflow-wrap:anywhere; }
   .check-ring-center .cr-unit{ font-size:13px; font-weight:700; color:var(--ink-soft); }
+  .check-scale-note{ display:none; }
+  #page-add.check-mode .check-scale-note{ display:block; margin-top:8px; }
   .check-macros{ flex:1; min-width:0; display:flex; flex-direction:column; gap:12px; }
   .check-macro-row{ display:grid; grid-template-columns:52px 44px 1fr; align-items:center; gap:8px; font-size:15px; }
   .check-macro-row .cm-name{ font-weight:600; color:var(--ink-soft); }
@@ -3049,7 +3055,7 @@ functions, live secret keys in Supabase secrets.
       <p>Passwords are handled by Supabase Auth, the login service behind EatMyDay. <strong>We never see your password and we do not store it in plain text.</strong> If you sign in with Google, Google checks who you are and we never see that password either.</p>
 
       <h2>Meal photos</h2>
-      <p>When you snap a meal, the photo is checked <strong>in your browser, on your device</strong>. That is how the app guesses the food and the portion size. If you save the meal, a small copy of the photo is saved with it in your account, so the meal looks the same on your other devices. Delete the meal and the photo goes too. If you do not save the meal yet, a draft stays only on your phone, so a refresh does not lose it. Save the meal or throw the draft away and it goes. The draft is never sent to your account. A profile picture works the same way: if you add one, it is saved to your account so it shows on every device.</p>
+      <p>When you snap a meal, the photo is checked <strong>in your browser, on your device</strong>. That is how the app guesses the food and the portion size. If you save the meal, a small copy of the photo is saved with it in your account, so the meal looks the same on your other devices. Delete the meal and the photo goes too. If you do not save the meal yet, a draft stays only on your phone, so a refresh does not lose it. Save the meal or throw the draft away and it goes. The draft is never sent to your account. It stays on this phone if you log out, so it is there when you log back in. Only your account on this phone can open it. A profile picture works the same way: if you add one, it is saved to your account so it shows on every device.</p>
 
       <h2>Where your data lives</h2>
       <p>Your account and saved data live with <strong>Supabase</strong>. Log in on another phone or computer and everything comes back. When you scan a barcode, only the barcode number is sent to <strong>Open Food Facts</strong>, a public product database, to look the product up. No account details go with it.</p>
@@ -3728,6 +3734,7 @@ functions, live secret keys in Supabase secrets.
               <div class="check-macro-row"><span class="cm-name">Fat</span><span class="cm-val" id="cmFat">0g</span><span class="cm-track"><span class="cm-fill fat" id="cmFatBar" style="display:block;width:0%"></span></span></div>
             </div>
           </div>
+          <p class="small-note check-scale-note">Ring fills to 1,000 kcal. Bars compare protein, carbs and fat with each other.</p>
           <div class="nutri-edit-grid">
             <div><label for="nKcal">Calories (kcal)</label><input class="text-input" id="nKcal" type="number" inputmode="numeric" min="0" max="20000" placeholder="Enter calories" /></div>
             <div><label for="nProtein">Protein (g)</label><input class="text-input" id="nProtein" type="number" inputmode="decimal" min="0" max="2000" placeholder="Enter protein" /></div>
@@ -3735,7 +3742,7 @@ functions, live secret keys in Supabase secrets.
             <div><label for="nFat">Fat (g)</label><input class="text-input" id="nFat" type="number" inputmode="decimal" min="0" max="2000" placeholder="Enter fat" /></div>
             <div><label for="nFiber">Fibre (g)</label><input class="text-input" id="nFiber" type="number" inputmode="decimal" min="0" max="500" placeholder="Enter fibre" /></div>
             <div><label for="nSugar">Sugar (g)</label><input class="text-input" id="nSugar" type="number" inputmode="decimal" min="0" max="2000" placeholder="Enter sugar" /></div>
-            <div><label for="nSodium">Salt (mg)</label><input class="text-input" id="nSodium" type="number" inputmode="numeric" min="0" max="100000" placeholder="Enter sodium" /></div>
+            <div><label for="nSodium">Sodium (mg)</label><input class="text-input" id="nSodium" type="number" inputmode="numeric" min="0" max="100000" placeholder="Enter sodium" /></div>
           </div>
         </div>
       </div>
@@ -16240,7 +16247,9 @@ functions, live secret keys in Supabase secrets.
         if (!it || typeof it !== "object") return null;
         return { key: cleanText(it.key, 60), count: cleanNum(it.count, 1, 20),
           confidence: isFinite(Number(it.confidence)) ? Math.min(1, Math.max(0, Number(it.confidence))) : null,
-          counted: !!it.counted, approx: !!it.approx, sliced: !!it.sliced };
+          counted: !!it.counted, approx: !!it.approx,
+          sliced: it.sliced == null ? null : !!it.sliced,
+          sliceChosen: !!it.sliceChosen };
       }).filter(Boolean) : [],
       recognitionConfidence: isFinite(Number(m.recognitionConfidence)) && m.recognitionConfidence != null
         ? Math.min(1, Math.max(0, Number(m.recognitionConfidence))) : null,
@@ -16844,6 +16853,16 @@ functions, live secret keys in Supabase secrets.
     var b = billingInfo();
     return !!(b && b.isOwner);
   }
+  /* A subscription Stripe may still charge: active, trialing,
+     past_due (even past our Pro grace), unpaid or incomplete.
+     These people must never be sold a second subscription; they
+     fix the card in the portal, and deleting the account must
+     cancel it on the server first. */
+  function liveSubscription(){
+    var b = billingInfo();
+    return !!(b && !b.isOwner && b.hasSubscription &&
+      ["active","trialing","past_due","unpaid","incomplete"].indexOf(b.status) !== -1);
+  }
   function paidSubscriptionActive(){
     var b = billingInfo();
     /* Owner wins over any subscription row left behind (for
@@ -17066,7 +17085,7 @@ functions, live secret keys in Supabase secrets.
     if (!checkoutReturn || checkoutReturnHandled || !currentAccount) return;
     checkoutReturnHandled = true;
     if (checkoutReturn === "cancel"){
-      toast("No payment made. You are still on Free.");
+      toast(trialActive() ? "No payment made. Your free trial is still on." : (paidProActive() ? "No payment made. Pro is still on." : "No payment made. You are still on Free."));
       return;
     }
     toast("Payment done. Turning Pro on...");
@@ -17080,7 +17099,7 @@ functions, live secret keys in Supabase secrets.
         }
         tries++;
         if (tries < 6){ setTimeout(poll, 2000); return; }
-        toast("Payment done. Pro can take a minute to turn on. Close and reopen the app if it does not.");
+        toast("Payment done. Pro can take a minute to turn on. Tap the Pro tab or reopen the app if it does not.");
       });
     })();
   }
@@ -17292,6 +17311,7 @@ functions, live secret keys in Supabase secrets.
     goTo("pro");
   }
   function openPhotoMeal(){
+    if (mealDraftPromptBlocks()) return;
     if (unsavedMealInProgress()){ goTo("add"); return; }
     if (!canUsePhotoMeal()){ showProUpgrade("photo"); return; }
     resetAddForm();
@@ -18078,7 +18098,7 @@ functions, live secret keys in Supabase secrets.
      them from. Already unsubscribed (ends, will not renew) is fine. */
   function deleteBlockedByPro(){
     var b = billingInfo();
-    return !!(paidSubscriptionActive() && !(b && b.cancelAtPeriodEnd));
+    return !!(liveSubscription() && !(b && b.cancelAtPeriodEnd));
   }
   function syncDeleteProWarning(){
     var warn = $("deleteProWarning");
@@ -18995,7 +19015,8 @@ functions, live secret keys in Supabase secrets.
                 already blocks a renewing subscription, so if this
                 step is not deployed yet and Pro is already set to
                 end, deleting is still safe. */
-          if (!paidSubscriptionActive()) return null;
+          var billingForDelete = billingInfo();
+          if (!(billingForDelete && billingForDelete.hasSubscription && !billingForDelete.isOwner)) return null;
           btn.textContent = "Cancelling Pro";
           return getSupabase().auth.getSession().then(function(res){
             var session = res && res.data ? res.data.session : null;
@@ -19836,14 +19857,46 @@ functions, live secret keys in Supabase secrets.
   /* Any unsaved meal: photo scan, manual typing, barcode result
      or an edit. Switching tabs never throws it away; only Back
      on the Add page does, on purpose. */
+  function manualFormHasWork(){
+    if (!manualFormIsOpen()) return false;
+    var ids = ["mealName","nKcal","nProtein","nCarbs","nFat","nFiber",
+      "nSugar","nSodium","mealGrams","addIngredientInput"];
+    for (var i = 0; i < ids.length; i++){
+      var el = $(ids[i]);
+      if (el && el.value.trim()) return true;
+    }
+    var hr = new Date().getHours();
+    var usualType = hr < 11 ? "Breakfast" : (hr < 15 ? "Lunch" :
+      (hr < 21 ? "Dinner" : "Snack"));
+    return $("mealType").value !== usualType;
+  }
+  function barcodeFormHasWork(){
+    if ($("barcodePanel").classList.contains("hidden")) return false;
+    if (!$("barcodeResult").classList.contains("hidden")) return true;
+    var ids = ["barcodeCodeInput","barcodeName","barcodeGrams",
+      "barcodeServings","bKcal","bProtein","bCarbs","bFat","bFiber",
+      "bSugar","bSodium"];
+    for (var i = 0; i < ids.length; i++){
+      var el = $(ids[i]);
+      if (el && el.value.trim()) return true;
+    }
+    return false;
+  }
   function unsavedMealInProgress(){
     if (photoScanInProgress() || editingId) return true;
-    if (manualFormIsOpen() &&
-        ($("mealName").value.trim() || $("nKcal").value.trim())) return true;
-    if (!$("barcodePanel").classList.contains("hidden") &&
-        ($("barcodeCodeInput").value.trim() ||
-         !$("barcodeResult").classList.contains("hidden"))) return true;
+    if (manualFormHasWork()) return true;
+    if (barcodeFormHasWork()) return true;
     return false;
+  }
+  /* An old draft is waiting on Continue / Throw it away on Today.
+     Starting another meal must not silently delete it. */
+  function mealDraftPromptBlocks(){
+    if (!mealDraftPrompt) return false;
+    toast("You have an unsaved meal from before. Continue it or throw it away first.");
+    goTo("today");
+    var card = $("mealDraftCard");
+    if (card) card.scrollIntoView({ block:"center" });
+    return true;
   }
 
   /* ---------------- unsaved meal draft (this phone only) ----------------
@@ -19878,8 +19931,7 @@ functions, live secret keys in Supabase secrets.
     var barcodeOpen = !$("barcodePanel").classList.contains("hidden");
     var barcodeResultOpen = !$("barcodeResult").classList.contains("hidden");
     var meaningful = !!editingId || !!recognition || !!pendingPhoto ||
-      (barcodeOpen && (!!mealDraftField("barcodeCodeInput").trim() || barcodeResultOpen)) ||
-      (manualFormIsOpen() && (!!mealDraftField("mealName").trim() || !!mealDraftField("nKcal").trim()));
+      barcodeFormHasWork() || manualFormHasWork();
     if (!meaningful){
       if ($("page-add").classList.contains("active")) clearMealDraft();
       return;
@@ -20154,7 +20206,7 @@ functions, live secret keys in Supabase secrets.
       /* A photo being checked keeps checking on other tabs.
          Tapping Today brings the scan back, never resets it. */
       if (page === "today" && unsavedMealInProgress()){ goTo("add"); return; }
-      if (page === "add" && editingId === null && !unsavedMealInProgress()) resetAddForm();
+      if (page === "add" && editingId === null && !unsavedMealInProgress() && !mealDraftPrompt) resetAddForm();
       goTo(page);
     });
   });
@@ -20369,12 +20421,14 @@ functions, live secret keys in Supabase secrets.
   function wireToday(){
     $("headerAccountBtn").addEventListener("click", function(){ accountReturnPage = lastMainPage || "today"; goTo("account"); });
     $("todayManualBtn").addEventListener("click", function(){
+      if (mealDraftPromptBlocks()) return;
       if (unsavedMealInProgress()){ goTo("add"); return; }
       resetAddForm(); goTo("add"); setManualFormOpen(true);
       setTimeout(function(){ $("addTitle").scrollIntoView({ block:"start" }); $("mealName").focus({ preventScroll:true }); }, 60);
     });
     $("todayPhotoBtn").addEventListener("click", openPhotoMeal);
     $("todayBarcodeBtn").addEventListener("click", function(){
+      if (mealDraftPromptBlocks()) return;
       if (unsavedMealInProgress()){ goTo("add"); return; }
       resetAddForm(); goTo("add"); openBarcodePanel();
     });
@@ -20590,6 +20644,7 @@ functions, live secret keys in Supabase secrets.
     updateSaveState();
   }
   function startEdit(id, fromPage){
+    if (mealDraftPromptBlocks()) return;
     editingReturn = fromPage || "today";
     var m = null;
     state.meals.forEach(function(x){ if (x.id === id) m = x; });
@@ -20614,7 +20669,8 @@ functions, live secret keys in Supabase secrets.
           /* Heal meals saved before slice counting: 4+ of a
              sliceable food with no mode saved was slices. */
           sliced: item.sliced != null ? !!item.sliced
-            : !!(SLICE_COUNT_FOODS[item.key] && item.count >= 4 && !item.counted)
+            : !!(SLICE_COUNT_FOODS[item.key] && item.count >= 4 && !item.counted),
+          sliceChosen: !!item.sliceChosen || item.sliced != null
         };
       });
       if (savedItems.length){
@@ -20800,6 +20856,8 @@ functions, live secret keys in Supabase secrets.
       return true;
     });
     var wrap = $("recognitionAlternativesWrap");
+    $("recognitionAlternatives").setAttribute("data-count",
+      String(Math.min(3, displayedRecognitionAlternatives.length)));
     if (!displayedRecognitionAlternatives.length){
       wrap.classList.add("hidden");
       $("recognitionAlternatives").innerHTML = "";
@@ -21507,7 +21565,7 @@ functions, live secret keys in Supabase secrets.
     "cornDog","samosa","empanadas","tamales","enchiladas","dolma","idli",
     "beignets","profiteroles","dates","crabCakes","kibbeh","kofta","pakora",
     "breadRolls","apple","banana","orange","pear","peach","kiwi","fig",
-    "avocado","tomato","carrot","cornOnCob","bellPepper","bakedPotato",
+    "avocado","tomato","cucumber","lemon","carrot","cornOnCob","bellPepper","bakedPotato",
     "sweetPotato","eggplant","zucchini","arepas","pupusa","tostada",
     "imamBayildi"];
 
@@ -23564,9 +23622,10 @@ functions, live secret keys in Supabase secrets.
         return {
           result: {
             items: spreadItems,
-            /* A spread like this is a large amount of food; the
-               numbers add up across every food on the list. */
-            portion: 1.4,
+            /* Each listed food is at its regular size; the list
+               itself is the large amount. Multiplying every item
+               by Large as well double-counted the size. */
+            portion: 1,
             confidence: 0.6,
             confidenceLabel: "We found a few different foods in this photo and added them all. It is still a guess. Check the list and the numbers before you save.",
             countKnown: false,
@@ -23899,15 +23958,12 @@ functions, live secret keys in Supabase secrets.
       if (delta < 0 && item.count <= 1 && recognition.items.length > 1){
         recognition.items.splice(index, 1);
       } else {
-        var beforeCount = item.count;
         item.count = delta > 0 ? Math.min(20, item.count + 1)
           : Math.max(1, item.count - 1);
-        /* Tapping up to 4+ from a small count means counting the
-           visible slices, not whole fruit. The Whole/Slices
-           buttons above can undo this guess. */
-        if (delta > 0 && beforeCount <= 3 && item.count >= 4 &&
-            SLICE_COUNT_FOODS[item.key] && !item.sliceChosen)
-          item.sliced = true;
+        /* A count tap never flips whole/slices: 3 whole apples +1
+           is 4 whole apples, never 4 slices with the total crashing.
+           Only the checker (counting visible slices in the photo)
+           or the Whole/Slices buttons choose slice mode. */
       }
       recognition.saved = false;
       estimateSource = "photo";
@@ -24100,7 +24156,9 @@ functions, live secret keys in Supabase secrets.
         portion = tapped;
         portionEditedByUser = true;
         if (recognition && estimateSource === "photo") recognitionEdited = true;
+        var hadGrams = !!manualGrams || !!$("mealGrams").value.trim();
         clearManualGrams(); /* tapping a size means back to the camera guess */
+        if (hadGrams) toast("Grams cleared. Back to the camera guess.");
         setPressed(portionBtns, b);
         if (recognition && (estimateSource === "photo" || estimateSource === "saved")){
           recognition.saved = false;
@@ -24121,11 +24179,43 @@ functions, live secret keys in Supabase secrets.
       });
     });
 
+    var sugarHintKey = "";
+    function nutritionBoxError(){
+      var boxes = [
+        ["nKcal","Calories",20000],["nProtein","Protein",2000],
+        ["nCarbs","Carbs",2000],["nFat","Fat",2000],
+        ["nFiber","Fibre",500],["nSugar","Sugar",2000],
+        ["nSodium","Sodium",100000]
+      ];
+      for (var i = 0; i < boxes.length; i++){
+        var raw = $(boxes[i][0]).value.trim();
+        if (!raw) continue;
+        var v = parseFloat(raw);
+        if (isNaN(v) || v < 0){
+          toast(boxes[i][1] + " cannot be below 0. Check that number.");
+          $(boxes[i][0]).focus(); return true;
+        }
+        if (v > boxes[i][2]){
+          toast(boxes[i][1] + " is over " + boxes[i][2].toLocaleString("en-GB") +
+            ", the most the app takes. Check that number.");
+          $(boxes[i][0]).focus(); return true;
+        }
+      }
+      return false;
+    }
     $("saveMealBtn").addEventListener("click", function(){
       var name = $("mealName").value.trim();
       if (recognition && recognition.stillChecking){ toast("Still checking this photo. Wait a moment, then Save"); return; }
       if (!name){ toast("Type the meal name first, then tap Save"); $("mealName").focus(); return; }
       if (numVal("nKcal") <= 0){ toast("Type the calories first, then tap Save"); $("nKcal").focus(); return; }
+      if (nutritionBoxError()) return;
+      var sugarNow = numVal("nSugar"), carbsNow = numVal("nCarbs");
+      var sugarKey = sugarNow + "/" + carbsNow;
+      if (sugarNow > carbsNow && carbsNow > 0 && sugarHintKey !== sugarKey){
+        sugarHintKey = sugarKey;
+        toast("Sugar is usually part of carbs. Check the numbers, then tap Save again if they are right.");
+        $("nSugar").focus(); return;
+      }
       /* A photo meal is one saved from photo recognition. Editing a
          saved meal only counts again if a fresh photo was taken;
          manual, barcode and usual meals never count against it. */
@@ -24148,7 +24238,7 @@ functions, live secret keys in Supabase secrets.
           recognitionItems: recognition ? recognition.items.map(function(item){
           return { key:item.key, count:item.count, confidence:item.confidence,
             counted:!!item.counted, approx:!!recognition.countApprox,
-            sliced:!!item.sliced };
+            sliced:!!item.sliced, sliceChosen:!!item.sliceChosen };
         }) : [],
         recognitionConfidence: recognition ? recognition.confidence : null,
         removedIngredients: recognition && recognition.removed ? Object.keys(recognition.removed) : [],
@@ -25549,6 +25639,22 @@ functions, live secret keys in Supabase secrets.
         barcodeFieldError("bKcal", "Type the calories per 100g from the label.");
         return;
       }
+      var per100Boxes = [
+        ["bKcal","Calories per 100g",1000],["bProtein","Protein per 100g",100],
+        ["bCarbs","Carbs per 100g",100],["bFat","Fat per 100g",100],
+        ["bFiber","Fibre per 100g",100],["bSugar","Sugar per 100g",100],
+        ["bSodium","Sodium per 100g",40000]
+      ];
+      for (var bi = 0; bi < per100Boxes.length; bi++){
+        var bRaw = $(per100Boxes[bi][0]).value.trim();
+        if (!bRaw) continue;
+        var bVal = parseFloat(bRaw);
+        if (isNaN(bVal) || bVal < 0 || bVal > per100Boxes[bi][2]){
+          barcodeFieldError(per100Boxes[bi][0],
+            per100Boxes[bi][1] + " looks wrong. Check that number.");
+          return;
+        }
+      }
       var f = grams / 100;
       if (Math.round(kcal100 * f) <= 0){
         barcodeFieldError("barcodeGrams", "That amount works out to 0 calories. Type how many grams you ate.");
@@ -26880,7 +26986,7 @@ functions, live secret keys in Supabase secrets.
       if (checkoutInFlight){
         btn.textContent = "Opening payment...";
         btn.disabled = true;
-      } else if (paidSubscriptionActive()){
+      } else if (paidSubscriptionActive() || liveSubscription()){
         btn.textContent = "Manage Pro";
         btn.disabled = false;
       } else if (paid){
@@ -26917,18 +27023,19 @@ functions, live secret keys in Supabase secrets.
   function renderPro(){
     var b = billingInfo();
     var paidSub = paidSubscriptionActive();
+    var liveSub = liveSubscription();
     var paid = paidProActive() || legacyProActive();
     var active = trialActive();
     /* Paid plan wins over the picked card, so the highlight
        always shows the plan they are really on. */
-    var yearly = (paidSub && b && b.plan) ? b.plan === "yearly" : state.billing === "yearly";
+    var yearly = (liveSub && b && b.plan) ? b.plan === "yearly" : state.billing === "yearly";
     var deviceUsed = !paid && !active && !state.proTrialUsed && deviceTrialBlocksTrial();
     /* Once Pro or the trial is on, the plan cards stop
        responding: the current plan stays highlighted and the
        other fades. Paid users switch in the Stripe portal with
        Change plan. Trial users unlock by unsubscribing or by
        the trial ending. */
-    var planLocked = paid || active;
+    var planLocked = paid || active || liveSub;
     [["pillMonthly", !yearly], ["pillYearly", yearly]].forEach(function(pair){
       var el = $(pair[0]);
       el.setAttribute("aria-pressed", pair[1] ? "true" : "false");
@@ -26955,10 +27062,10 @@ functions, live secret keys in Supabase secrets.
       [["pillMonthly"], ["pillYearly"]].forEach(function(pair){
         $(pair[0]).classList.remove("is-locked-other");
       });
-    } else if (paidSub && b && b.cancelAtPeriodEnd){
+    } else if (liveSub && b && b.cancelAtPeriodEnd){
       $("billingNote").textContent = "You are on " + planName +
         ". Pro ends on " + endText + ". It will not renew.";
-    } else if (paidSub){
+    } else if (liveSub){
       $("billingNote").textContent = "You are on " + planName +
         (endText ? ". It renews on " + endText + "." : ".");
     } else if (planLocked){
@@ -26985,11 +27092,13 @@ functions, live secret keys in Supabase secrets.
        never just repeating that Pro is on. */
     if (owner){
       $("proStatus").textContent = "Owner account. No payment, no renewal, nothing to cancel.";
-    } else if (paidSub && b && b.status === "past_due"){
-      $("proStatus").textContent = "Your last payment did not go through. Pro stays on for a few days. Tap Manage Pro to fix your card.";
-    } else if (paidSub && b && b.cancelAtPeriodEnd){
+    } else if (liveSub && b && (b.status === "past_due" || b.status === "unpaid" || b.status === "incomplete")){
+      $("proStatus").textContent = paid
+        ? "Your last payment did not go through. Pro stays on for a few days. Tap Manage Pro to fix your card."
+        : "Your last payment did not go through, so Pro is off for now. Tap Manage Pro to fix your card. Do not buy Pro again, that would charge you twice.";
+    } else if (liveSub && b && b.cancelAtPeriodEnd){
       $("proStatus").textContent = "After " + endText + " you go back to Free. Your account and meals stay. Changed your mind? Tap Manage Pro before then.";
-    } else if (paidSub){
+    } else if (liveSub){
       $("proStatus").textContent = "Switching from Monthly to Yearly happens right away, and you only pay the difference. Yearly to Monthly starts when your paid year ends.";
     } else if (paid){
       $("proStatus").textContent = PAYMENTS_TEST_MODE
@@ -27006,14 +27115,14 @@ functions, live secret keys in Supabase secrets.
     notice.classList.toggle("hidden", !notice.textContent);
     updatePhotoAllowanceUI();
     renderUpgradeButtons();
-    $("changePlanBtn").classList.toggle("hidden", owner || !paidSub);
+    $("changePlanBtn").classList.toggle("hidden", owner || !liveSub);
     $("cancelTrialBtn").classList.toggle("hidden", owner || !hasPro());
     /* No payment note for an owner: there is no payment. */
     $("proPaymentsNote").classList.toggle("hidden", owner);
   }
   function buyPro(source){
     /* Already paying: Buy Pro is the way to manage it. */
-    if (paidSubscriptionActive()){ openBillingPortal(); return; }
+    if (paidSubscriptionActive() || liveSubscription()){ openBillingPortal(); return; }
     if (paidProActive() || legacyProActive()) return;
     if (checkoutInFlight) return;
     if (!currentAccount || !isCloudAccount()){
@@ -27036,6 +27145,9 @@ functions, live secret keys in Supabase secrets.
       checkoutInFlight = false;
       renderUpgradeButtons();
       toast(err.message);
+      /* Already Pro on another device: refetch so Buy Pro turns
+         into Manage Pro right away instead of staying stale. */
+      if (/already on/i.test(err.message || "")) fetchBilling();
     });
   }
   var trialStartInFlight = false;
