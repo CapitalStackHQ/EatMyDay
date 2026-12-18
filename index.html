@@ -2693,13 +2693,13 @@ functions, live secret keys in Supabase secrets.
   #page-add.check-mode #manualBackBtn{ margin-bottom:2px; }
   #page-add.check-mode #recognitionPanel{ background:transparent; border:none; padding:0; margin-top:14px; }
   .check-card{ background:var(--surface); border:1.5px solid var(--line); border-radius:18px; padding:16px; margin-top:12px; }
-  .check-head{ display:flex; gap:14px; align-items:flex-start; margin-top:0; }
-  .check-photo-slot{ flex:0 0 92px; width:92px; min-width:0; }
-  .check-photo-slot .photo-preview{ border-radius:14px; }
+  .check-head{ display:grid; grid-template-columns:92px 1fr; gap:10px 14px; align-items:start; margin-top:0; }
+  .check-photo-slot, .check-photo-slot #photoPreviewWrap{ display:contents; }
+  .check-photo-slot .photo-preview{ grid-column:1; grid-row:1; border-radius:14px; }
   .check-photo-slot .photo-preview img{ width:92px; height:92px; max-height:92px; object-fit:cover; }
-  .check-photo-slot .photo-actions{ flex-direction:column; gap:6px; margin-top:8px; }
-  .check-photo-slot .photo-actions .mini-btn{ flex:none; width:100%; min-height:44px; padding:6px 4px; font-size:13.5px; border-radius:12px; }
-  .check-head-text{ flex:1; min-width:0; }
+  .check-photo-slot .photo-actions{ grid-column:1 / -1; grid-row:2; display:flex; flex-direction:row; gap:8px; margin-top:0; }
+  .check-photo-slot .photo-actions .mini-btn{ flex:1 1 0; width:auto; min-width:0; min-height:44px; padding:6px 4px; font-size:14px; border-radius:12px; }
+  .check-head-text{ grid-column:2; grid-row:1; min-width:0; }
   .check-tier{ display:inline-block; background:var(--good-bg); color:var(--good); border-radius:999px; padding:3px 10px; font-size:13.5px; font-weight:800; line-height:1.3; }
   html[data-theme="dark"] .check-tier{ color:#4ADE80; }
   #page-add.check-mode .recognition-title{ font-size:30px; margin-top:8px; }
@@ -2720,19 +2720,22 @@ functions, live secret keys in Supabase secrets.
   /* alternatives: 3 across, wide third only when fewer */
   #page-add.check-mode #recognitionAlternatives{ grid-template-columns:repeat(3,1fr); gap:10px; }
   #page-add.check-mode #recognitionAlternatives .choice{
-    display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:8px;
-    min-height:104px; padding:12px; text-align:left; font-size:15.5px; border-radius:16px; background:var(--surface-2);
+    position:relative;
+    display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:7px;
+    min-height:0; padding:11px 24px 11px 11px; text-align:left; font-size:15px; border-radius:16px; background:var(--surface-2);
   }
   #page-add.check-mode #recognitionAlternatives .choice:last-child:nth-child(odd){ grid-column:auto; }
-  .alt-icon{ width:40px; height:40px; border-radius:12px; background:var(--surface); border:1.5px solid var(--line); display:flex; align-items:center; justify-content:center; }
-  .alt-icon svg{ width:24px; height:24px; stroke:var(--accent-dark); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .alt-icon{ width:34px; height:34px; flex:none; border-radius:12px; background:var(--surface); border:1.5px solid var(--line); display:flex; align-items:center; justify-content:center; }
+  .alt-icon svg{ width:20px; height:20px; stroke:var(--accent-dark); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
   .alt-name{ overflow-wrap:anywhere; line-height:1.25; }
-  .alt-chev{ margin-left:auto; color:var(--ink-faint); font-weight:800; }
+  .alt-chev{ position:absolute; right:10px; top:14px; color:var(--ink-faint); font-weight:800; }
   #page-add.check-mode .bug-btn{ width:auto; min-height:44px; margin:8px auto 0; padding:8px 10px; border:none; background:none; font-size:15.5px; font-weight:600; color:var(--ink-soft); text-decoration:underline; text-underline-offset:3px; }
   #page-add.check-mode .recognition-privacy{ text-align:center; font-size:13.5px; margin-top:8px; }
   /* manual form cards in check mode */
   #page-add.check-mode #manualMealForm{ margin-top:0 !important; }
-  .check-name-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .check-name-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start; }
+  .check-name-grid .field-label{ margin-bottom:8px; }
+  .check-name-help{ margin-top:8px; }
   .check-name-grid .form-block{ margin-bottom:0; min-width:0; }
   @media (max-width:380px){ .check-name-grid{ grid-template-columns:1fr; } }
   #page-add.check-mode .check-name-grid{ margin-top:12px; }
@@ -2768,27 +2771,19 @@ functions, live secret keys in Supabase secrets.
   .cm-fill.protein{ background:var(--protein); } .cm-fill.carbs{ background:var(--carbs); } .cm-fill.fat{ background:var(--fat); }
   #page-add.check-mode .nutri-edit-grid{ grid-template-columns:repeat(3,1fr); gap:10px; }
   #page-add.check-mode .nutri-edit-grid .text-input{ min-height:50px; font-size:17px; padding:10px 8px; text-align:center; font-weight:700; }
-  #page-add.check-mode .nutri-edit-grid label{ font-size:13.5px; text-align:center; }
+  #page-add.check-mode .nutri-edit-grid label{ font-size:13.5px; text-align:center; white-space:nowrap; }
+  #page-add.check-mode #estimateWrap .nutri-edit-grid > div:last-child{ grid-column:1 / -1; }
   @media (max-width:380px){
     .check-nutri-top{ gap:10px; } .check-ring{ flex-basis:102px; width:102px; height:102px; }
     .check-macro-row{ grid-template-columns:46px 40px 1fr; font-size:14px; }
-    .check-photo-slot{ flex-basis:76px; width:76px; } .check-photo-slot .photo-preview img{ width:76px; height:76px; max-height:76px; }
+    .check-head{ grid-template-columns:76px 1fr; } .check-photo-slot .photo-preview img{ width:76px; height:76px; max-height:76px; }
   }
-  /* sticky save bar */
-  .check-save-bar{ display:flex; align-items:center; gap:14px; margin-top:16px; }
-  .check-save-summary{ display:none; min-width:0; }
-  #page-add.check-mode .check-save-bar{
-    position:sticky; bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 10px);
-    z-index:40; background:var(--surface); border:1.5px solid var(--line); border-radius:18px;
-    padding:12px; box-shadow:0 10px 28px rgba(0,0,0,.16);
-  }
-  #page-add.check-mode .check-save-summary{ display:block; flex:1 1 38%; }
-  .check-save-summary .css-name{ font-size:16.5px; font-weight:800; line-height:1.25; overflow-wrap:anywhere; }
-  .check-save-summary .css-meta{ font-size:14px; color:var(--ink-soft); margin-top:2px; }
-  .check-save-bar .big-btn{ flex:1 1 62%; border-radius:16px; }
-  #page-add.check-mode .check-save-bar .big-btn{ background:var(--good); border-color:var(--good); color:#FFFFFF; }
-  html[data-theme="dark"] #page-add.check-mode .check-save-bar .big-btn{ background:#1E9E4A; border-color:#1E9E4A; color:#FFFFFF; }
-  #page-add.check-mode{ padding-bottom:8px; }
+  /* Save: the old full-width button in normal flow (Richard, 2026-12-18:
+     no sticky green summary bar). Summary stays in the DOM, hidden,
+     because syncCheckScreen still writes to it. */
+  .check-save-bar{ margin-top:16px; }
+  .check-save-summary{ display:none; }
+  .check-save-bar .big-btn{ width:100%; border-radius:16px; }
 
 </style>
 </head>
@@ -3563,10 +3558,9 @@ functions, live secret keys in Supabase secrets.
            (or a photo guess / barcode result / meal edit needs it). -->
       <div id="manualMealForm" class="hidden">
       <div class="check-name-grid">
-      <div class="form-block" style="margin-top:4px;">
+      <div class="form-block">
         <label class="field-label" for="mealName">Meal name</label>
         <input class="text-input" id="mealName" type="text" placeholder="Enter the meal name" autocomplete="off" maxlength="120" />
-        <p class="field-help">A photo fills this in for you. Wrong name? Just type over it.</p>
       </div>
 
       <div class="form-block">
@@ -3576,6 +3570,7 @@ functions, live secret keys in Supabase secrets.
         </select>
       </div>
       </div>
+      <p class="field-help check-name-help">A photo fills the name in for you. Wrong name? Just type over it.</p>
 
       <div class="form-block check-card hidden" id="portionBlock">
         <span class="field-label" id="portionLabel">How big is each portion?</span>
@@ -3637,7 +3632,7 @@ functions, live secret keys in Supabase secrets.
             <div><label for="nFat">Fat (g)</label><input class="text-input" id="nFat" type="number" inputmode="decimal" min="0" max="2000" placeholder="Enter fat" /></div>
             <div><label for="nFiber">Fibre (g)</label><input class="text-input" id="nFiber" type="number" inputmode="decimal" min="0" max="500" placeholder="Enter fibre" /></div>
             <div><label for="nSugar">Sugar (g)</label><input class="text-input" id="nSugar" type="number" inputmode="decimal" min="0" max="2000" placeholder="Enter sugar" /></div>
-            <div><label for="nSodium">Salt / sodium (mg)</label><input class="text-input" id="nSodium" type="number" inputmode="numeric" min="0" max="100000" placeholder="Enter sodium" /></div>
+            <div><label for="nSodium">Salt (mg)</label><input class="text-input" id="nSodium" type="number" inputmode="numeric" min="0" max="100000" placeholder="Enter sodium" /></div>
           </div>
         </div>
       </div>
@@ -20074,7 +20069,7 @@ functions, live secret keys in Supabase secrets.
 
   /* Check-this-meal screen sync: plain verbal tier (never a fake %),
      photo thumbnail in the header card, calorie ring + macro bars,
-     portion track and the sticky save summary. Display only — every
+     portion track. Display only — every
      number still lives in the editable boxes. */
   function syncCheckScreen(){
     var page = $("page-add"); if (!page) return;
