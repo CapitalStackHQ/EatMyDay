@@ -1088,7 +1088,7 @@ functions, live secret keys in Supabase secrets.
   .header-account img{width:100%;height:100%;object-fit:cover}
   .account-head{display:flex;gap:14px;align-items:center;flex-wrap:nowrap}
   .account-head .avatar-preview{width:76px;height:76px;flex-basis:76px;font-size:28px}
-  .account-name{font-size:20px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+  .account-name{font-size:clamp(15px,4.6vw,20px);font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;word-break:normal;max-width:100%}
   .account-card{margin-top:16px}
   .account-card h2{font-size:21px;font-weight:800;margin-bottom:14px}
   .account-card .form-block{margin-bottom:16px}
@@ -1131,9 +1131,9 @@ functions, live secret keys in Supabase secrets.
   button.is-timer:disabled{opacity:1;background:#F5F5F4;color:#111111;border-color:#111111;font-variant-numeric:tabular-nums}
   button.is-ended:disabled{opacity:.75;font-variant-numeric:tabular-nums;line-height:1.3;text-align:center}
   /* Unsubscribe popup: sits over the page, scrolls if the keyboard is up */
-  .unsubscribe-modal{position:fixed;inset:0;height:100dvh;z-index:120;background:rgba(0,0,0,.6);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:16px 16px calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));box-sizing:border-box}
+  .unsubscribe-modal{position:fixed;inset:0;height:100dvh;z-index:120;background:rgba(0,0,0,.85);display:flex;align-items:center;align-items:safe center;justify-content:center;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:16px;box-sizing:border-box;transition:none;animation:none}
   body.modal-open,body:has(.unsubscribe-modal:not(.hidden)){overflow:hidden}
-  .unsubscribe-card{background:#FFFFFF;color:#111111;border-radius:20px;padding:24px 20px;width:100%;max-width:480px;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;box-shadow:0 18px 50px rgba(0,0,0,.35);margin:auto 0}
+  .unsubscribe-card{background:#FFFFFF;color:#111111;border-radius:20px;padding:24px 20px;width:100%;max-width:480px;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;box-shadow:0 18px 50px rgba(0,0,0,.35);margin:0 auto;flex:0 1 auto;transition:none}
   .delete-modal-card{border:1.5px solid #E5484D}
   .delete-modal-card .small-note{color:#6B6B6B}
   .unsubscribe-card h2{font-size:26px;font-weight:800;line-height:1.25}
@@ -15641,6 +15641,7 @@ functions, live secret keys in Supabase secrets.
     $("authScreen").classList.add("hidden");
     $("legalScreen").classList.add("hidden"); legalOpen = false;
     $("unsubscribeModal").classList.add("hidden");
+    document.body.classList.remove("modal-open");
     document.body.classList.remove("account-open");
     $("recoveryScreen").classList.remove("hidden");
     window.scrollTo(0, 0);
@@ -18047,8 +18048,10 @@ functions, live secret keys in Supabase secrets.
     if (!currentAccount) return;
     setAvatar($("accountAvatar"), currentAccount);
     setAvatar($("editAvatar"), currentAccount);
-    /* Let a long email break before the @ (and after dots), never mid-word. */
-    $("accountEmail").innerHTML = esc(currentAccount.email).replace("@", "<wbr />@").replace(/\./g, ".<wbr />");
+    /* One line, shrinks then ellipsises — never breaks mid-domain.
+       Full address stays available as the title. */
+    $("accountEmail").textContent = currentAccount.email;
+    $("accountEmail").title = currentAccount.email;
     $("accountPlan").textContent = (paidProActive() || legacyProActive())
       ? "Pro" : (trialActive() ? "Pro trial" : "Free plan");
     $("darkModeToggle").setAttribute("aria-checked", currentTheme() === "dark" ? "true" : "false");
@@ -18064,7 +18067,10 @@ functions, live secret keys in Supabase secrets.
     authError("editForgotInfo", ""); authError("editForgotError", "");
     resetForgotButton($("forgotPasswordEditBtn"));
     $("editForgotRow").classList.toggle("hidden", !isCloudAccount() || accountHasNoPassword());
-    if (!deleteInFlight) resetDeleteConfirm();
+    /* Never reset an OPEN delete popup: a billing refresh landing
+       just after it opens used to close it in ~0.1s. */
+    if (!deleteInFlight && $("deleteConfirmWrap").classList.contains("hidden"))
+      resetDeleteConfirm();
   }
   /* Google-only accounts have no password to change, so the card
      offers to set one instead: no current-password box, just the new
@@ -18104,12 +18110,14 @@ functions, live secret keys in Supabase secrets.
       if (legalOpen || recoveryActive()) return;
       if ($("app").classList.contains("hidden")) return;
       if (!$("unsubscribeModal").classList.contains("hidden")) return;
+      document.body.classList.add("modal-open");
       $("passwordPromptModal").classList.remove("hidden");
-      $("passwordPromptSetBtn").focus();
+      $("passwordPromptSetBtn").focus({ preventScroll: true });
     }, 450);
   }
   function dismissPasswordPrompt(){
     $("passwordPromptModal").classList.add("hidden");
+    document.body.classList.remove("modal-open");
     if (!state.passwordPromptSeen){
       state.passwordPromptSeen = true;
       save(); /* into the cloud account data, so no nagging next login */
@@ -18751,7 +18759,9 @@ functions, live secret keys in Supabase secrets.
       goTo("pro");
       toast("Tap Unsubscribe, then come back to delete your account.");
     });
-    $("deleteAccountBtn").addEventListener("click", function(){
+    var deleteConfirmOpenedAt = 0;
+    $("deleteAccountBtn").addEventListener("click", function(ev){
+      if (ev) ev.stopPropagation();
       if (!currentAccount || deleteInFlight) return;
       resetDeleteConfirm();
       /* Fresh billing truth before deciding the Pro warning. */
@@ -18761,23 +18771,29 @@ functions, live secret keys in Supabase secrets.
             syncDeleteProWarning(); updateDeleteGate();
           }
         });
-      $("deleteConfirmWrap").classList.remove("hidden");
+      deleteConfirmOpenedAt = Date.now();
       document.body.classList.add("modal-open");
+      $("deleteConfirmWrap").classList.remove("hidden");
       /* No autofocus on the password box: the keyboard + autofill bar
          jumping up over the popup is the glitch Richard filmed.
          He taps the box when ready. */
       $("cancelDeleteBtn").focus({ preventScroll: true });
     });
-    $("cancelDeleteBtn").addEventListener("click", function(){
+    function closeDeleteConfirm(){
       if (deleteInFlight) return;
+      /* The same tap that opened it must never close it: ignore
+         backdrop/Cancel/Escape in the first 400ms (ghost click). */
+      if (Date.now() - deleteConfirmOpenedAt < 400) return;
       resetDeleteConfirm();
-    });
+      $("deleteAccountBtn").focus({ preventScroll: true });
+    }
+    $("cancelDeleteBtn").addEventListener("click", closeDeleteConfirm);
     $("deleteConfirmWrap").addEventListener("click", function(ev){
-      if (ev.target === $("deleteConfirmWrap") && !deleteInFlight) resetDeleteConfirm();
+      if (ev.target === $("deleteConfirmWrap")) closeDeleteConfirm();
     });
     document.addEventListener("keydown", function(ev){
-      if (ev.key === "Escape" && !deleteInFlight &&
-          !$("deleteConfirmWrap").classList.contains("hidden")) resetDeleteConfirm();
+      if (ev.key === "Escape" &&
+          !$("deleteConfirmWrap").classList.contains("hidden")) closeDeleteConfirm();
     });
     $("deletePassword").addEventListener("input", function(){
       authError("deleteError", "");
@@ -25992,6 +26008,7 @@ functions, live secret keys in Supabase secrets.
   function showGoalReached(kg){
     $("goalReachedWeight").textContent = formatWeightKg(kg);
     var modal = $("goalReachedModal");
+    document.body.classList.add("modal-open");
     modal.classList.remove("hidden");
     var box = $("goalConfetti");
     box.innerHTML = "";
@@ -26016,6 +26033,7 @@ functions, live secret keys in Supabase secrets.
   }
   function hideGoalReached(){
     $("goalReachedModal").classList.add("hidden");
+    document.body.classList.remove("modal-open");
     $("goalConfetti").innerHTML = "";
     if (confettiTimer){ clearTimeout(confettiTimer); confettiTimer = null; }
   }
@@ -27073,6 +27091,7 @@ functions, live secret keys in Supabase secrets.
       /* Ending a trial early uses it up, so say so before they tap. */
       $("unsubscribeTrialNote").classList.toggle("hidden",
         !(trialActive() && !paidProActive() && !legacyProActive()));
+      document.body.classList.add("modal-open");
       $("unsubscribeModal").classList.remove("hidden");
       /* No keyboard until they tap the box themselves. */
       $("keepProBtn").focus({ preventScroll: true });
@@ -27080,12 +27099,14 @@ functions, live secret keys in Supabase secrets.
     function closeUnsubscribePopup(){
       if (unsubscribeInFlight) return;
       $("unsubscribeModal").classList.add("hidden");
+      document.body.classList.remove("modal-open");
       resetUnsubscribePopup();
       $("cancelTrialBtn").focus({ preventScroll: true });
     }
     forceCloseUnsubscribePopup = function(){
       unsubscribeInFlight = false;
       $("unsubscribeModal").classList.add("hidden");
+      document.body.classList.remove("modal-open");
       resetUnsubscribePopup();
     };
     function failUnsubscribe(message){
@@ -27115,6 +27136,7 @@ functions, live secret keys in Supabase secrets.
       if (ownerAccount()){
         unsubscribeInFlight = false;
         $("unsubscribeModal").classList.add("hidden");
+        document.body.classList.remove("modal-open");
         resetUnsubscribePopup();
         renderPro();
         return;
@@ -27131,6 +27153,7 @@ functions, live secret keys in Supabase secrets.
       proUpgradeNotice = "";
       save();
       $("unsubscribeModal").classList.add("hidden");
+      document.body.classList.remove("modal-open");
       resetUnsubscribePopup();
       $("accountPlan").textContent = "Free plan";
       renderPro();
@@ -27342,7 +27365,8 @@ functions, live secret keys in Supabase secrets.
     checkoutInFlight = false;
     portalInFlight = false;
     if (forceCloseUnsubscribePopup) forceCloseUnsubscribePopup();
-    else $("unsubscribeModal").classList.add("hidden");
+    else { $("unsubscribeModal").classList.add("hidden");
+      document.body.classList.remove("modal-open"); }
     if ($("cancelTrialBtn")) $("cancelTrialBtn").disabled = false;
     if ($("changePlanBtn")) $("changePlanBtn").disabled = false;
     if (currentAccount){
