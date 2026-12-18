@@ -350,11 +350,13 @@ functions, live secret keys in Supabase secrets.
   /* Alternative guesses: two across so long food names wrap as whole
      words ("Grilled cheese / sandwich"), never mid-word. The third
      chip takes the full next row. */
+  #recognitionAlternatives{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   #recognitionAlternatives .choice{
-    flex:1 1 calc(50% - 5px); min-height:60px; padding:10px 10px;
+    min-height:56px; padding:10px 10px;
     font-size:16.5px; line-height:1.3;
   }
-  #recognitionAlternatives .choice:nth-child(3):last-child{ flex-basis:100%; }
+  .slice-mode-row{ display:flex; gap:10px; padding:2px 0 12px; border-bottom:1px solid var(--line); }
+  .slice-mode-row .choice{ min-height:48px; font-size:16px; padding:8px 10px; }
   .form-block{ margin-bottom:26px; }
   .error-text{ color:var(--ink); font-weight:700; font-size:17px; margin:0 0 14px; }
   .toast{
@@ -3360,7 +3362,7 @@ functions, live secret keys in Supabase secrets.
             <div class="choice-row" id="recognitionAlternatives" style="margin-top:10px;"></div>
           </div>
 
-          <div class="btn-stack" style="margin-top:16px;">
+          <div class="btn-stack" style="margin-top:10px;">
             <button type="button" class="ghost-btn bug-btn" data-bug-report="add">Wrong guess? Report a bug</button>
           </div>
           <p class="recognition-privacy">The check happens on your phone. A small copy of the photo is saved with the meal. First photo check downloads about 90 MB. Use Wi-Fi if you can.</p>
@@ -4554,6 +4556,27 @@ functions, live secret keys in Supabase secrets.
      low, salads low, cooked dishes mid, fried and baked higher,
      nuts/chocolate/butter highest). The camera estimate never uses
      this table. */
+  /* Whole foods often eaten cut up: base nutrition is ONE WHOLE
+     fruit/veg, but people count the visible slices. Richard's
+     7 apple wedges read 665 kcal (7 whole apples). When sliced
+     mode is on, count means slices and nutrition divides by the
+     typical slices per whole. Melon/watermelon/pineapple/pizza/
+     cake already have slice/portion bases, so they are not here.
+     Cookies/kebapcheta/bread slices/egg toast count whole units
+     already and stay untouched. */
+  var SLICE_COUNT_FOODS = {
+    apple:{ per:8, one:"Apple slice", many:"Apple slices", whole:"Whole apples" },
+    pear:{ per:8, one:"Pear slice", many:"Pear slices", whole:"Whole pears" },
+    peach:{ per:6, one:"Peach slice", many:"Peach slices", whole:"Whole peaches" },
+    orange:{ per:10, one:"Orange segment", many:"Orange segments", whole:"Whole oranges" },
+    banana:{ per:6, one:"Banana piece", many:"Banana pieces", whole:"Whole bananas" },
+    lemon:{ per:6, one:"Lemon wedge", many:"Lemon wedges", whole:"Whole lemons" },
+    kiwi:{ per:4, one:"Kiwi slice", many:"Kiwi slices", whole:"Whole kiwis" },
+    cucumber:{ per:12, one:"Cucumber slice", many:"Cucumber slices", whole:"Whole cucumbers" },
+    tomato:{ per:6, one:"Tomato slice", many:"Tomato slices", whole:"Whole tomatoes" },
+    avocado:{ per:2, one:"Avocado half", many:"Avocado halves", whole:"Whole avocados" }
+  };
+  function sliceInfo(item){ return item && SLICE_COUNT_FOODS[item.key]; }
   var FOOD_BASE_GRAMS = {
     guacamole:100, consomme:300, hotPot:600, trifle:180, iceCream:140, iceLolly:80, breadLoaf:40, bagel:105,
     pretzel:140, cheeseburger:280, hotDog:180, mashedPotato:200, cabbage:200, broccoli:200, cauliflower:200, zucchini:200,
@@ -15971,7 +15994,7 @@ functions, live secret keys in Supabase secrets.
         if (!it || typeof it !== "object") return null;
         return { key: cleanText(it.key, 60), count: cleanNum(it.count, 1, 20),
           confidence: isFinite(Number(it.confidence)) ? Math.min(1, Math.max(0, Number(it.confidence))) : null,
-          counted: !!it.counted, approx: !!it.approx };
+          counted: !!it.counted, approx: !!it.approx, sliced: !!it.sliced };
       }).filter(Boolean) : [],
       recognitionConfidence: isFinite(Number(m.recognitionConfidence)) && m.recognitionConfidence != null
         ? Math.min(1, Math.max(0, Number(m.recognitionConfidence))) : null,
@@ -19953,7 +19976,11 @@ functions, live secret keys in Supabase secrets.
           count:Math.max(1, Math.min(20, Math.round(item.count) || 1)),
           confidence:item.confidence || null,
           counted:!!item.counted,
-          approx:!!item.approx
+          approx:!!item.approx,
+          /* Heal meals saved before slice counting: 4+ of a
+             sliceable food with no mode saved was slices. */
+          sliced: item.sliced != null ? !!item.sliced
+            : !!(SLICE_COUNT_FOODS[item.key] && item.count >= 4 && !item.counted)
         };
       });
       if (savedItems.length){
@@ -20018,6 +20045,9 @@ functions, live secret keys in Supabase secrets.
     var p = RECOGNITION_FOODS[item.key];
     if (!p) return "Food";
     if (!includeCount) return p.label;
+    var sl = sliceInfo(item);
+    if (sl && item.sliced)
+      return item.count === 1 ? sl.one : item.count + " " + sl.many.toLowerCase();
     return item.count === 1 ? p.label : item.count + " " + p.plural;
   }
   function recognitionMealName(){
@@ -20085,7 +20115,8 @@ functions, live secret keys in Supabase secrets.
     }
     recognition.items.forEach(function(item){
       var values = RECOGNITION_FOODS[item.key].nutrition;
-      var scale = item.count * portion;
+      var sl2 = sliceInfo(item);
+      var scale = item.count * portion / (sl2 && item.sliced ? sl2.per : 1);
       /* A tiny salad is a lettuce leaf and two cherry tomatoes: tens
          of calories. Cap low-density foods per portion when the
          portion is tiny, scaling every number down together, so the
@@ -20223,15 +20254,24 @@ functions, live secret keys in Supabase secrets.
 
     $("recognitionItems").innerHTML = recognition.items.map(function(item, i){
       var p = RECOGNITION_FOODS[item.key];
-      var name = recognitionCountName(p, item.count);
-      var oneName = recognitionCountName(p, 1);
-      return '<div class="recognition-item">' +
+      var sl = sliceInfo(item);
+      var name = sl && item.sliced
+        ? (item.count === 1 ? sl.one : sl.many)
+        : recognitionCountName(p, item.count);
+      var oneName = sl && item.sliced ? sl.one : recognitionCountName(p, 1);
+      var row = '<div class="recognition-item">' +
         '<span class="recognition-item-name">' + esc(name) + "</span>" +
         '<span class="count-control">' +
           '<button type="button" class="count-btn" data-recognition-index="' + i + '" data-recognition-delta="-1" aria-label="One fewer ' + esc(oneName) + '"' + (item.count <= 1 && recognition.items.length <= 1 ? " disabled" : "") + ">−</button>" +
           '<span class="count-value" aria-label="Count">' + item.count + "</span>" +
           '<button type="button" class="count-btn" data-recognition-index="' + i + '" data-recognition-delta="1" aria-label="One more ' + esc(oneName) + '"' + (item.count >= 20 ? " disabled" : "") + ">+</button>" +
         "</span></div>";
+      if (sl){
+        row += '<div class="slice-mode-row" role="group" aria-label="Count whole or slices">' +
+          '<button type="button" class="choice" data-slice-index="' + i + '" data-slice-mode="whole" aria-pressed="' + (!item.sliced) + '">' + esc(sl.whole) + "</button>" +
+          '<button type="button" class="choice" data-slice-index="' + i + '" data-slice-mode="slices" aria-pressed="' + (!!item.sliced) + '">' + esc(sl.many) + "</button></div>";
+      }
+      return row;
     }).join("");
     var totalPieces = recognition.items.reduce(function(sum, item){ return sum + item.count; }, 0);
     $("recognitionCountNote").textContent = recognition.items.length >= 4
@@ -20243,6 +20283,13 @@ functions, live secret keys in Supabase secrets.
         : totalPieces === 1
           ? "We could not count them properly. It starts at 1. Tap + if there is more."
           : "Tap − or + if we counted wrong.";
+    var slicedItem = recognition.items.filter(function(it){ return sliceInfo(it) && it.sliced; })[0];
+    if (slicedItem){
+      var sInfo = sliceInfo(slicedItem);
+      $("recognitionCountNote").textContent += " Counting " + sInfo.many.toLowerCase() +
+        ": about " + sInfo.per + " make one whole " +
+        RECOGNITION_FOODS[slicedItem.key].label.toLowerCase() + ".";
+    }
 
     var likelyIngredients = [];
     var seenIngredient = {};
@@ -20370,6 +20417,10 @@ functions, live secret keys in Supabase secrets.
       if (gInput) gInput.value = "";
     }
     result.stillChecking = !!stillChecking;
+    (result.items || []).forEach(function(it){
+      if (it.sliced == null && SLICE_COUNT_FOODS[it.key] && it.count >= 4 && !it.counted)
+        it.sliced = true;
+    });
     recognition = result;
     estimateSource = "photo";
     /* The photo decides the portion size, unless the person already
@@ -23182,6 +23233,20 @@ functions, live secret keys in Supabase secrets.
 
     /* Recognition count controls, alternative guesses, and retry. */
     $("recognitionItems").addEventListener("click", function(ev){
+      var modeBtn = ev.target.closest ? ev.target.closest("[data-slice-mode]") : null;
+      if (modeBtn && recognition){
+        var mItem = recognition.items[parseInt(modeBtn.getAttribute("data-slice-index"), 10)];
+        if (mItem){
+          recognitionEdited = true;
+          mItem.sliced = modeBtn.getAttribute("data-slice-mode") === "slices";
+          mItem.sliceChosen = true;
+          recognition.saved = false;
+          estimateSource = "photo";
+          renderRecognition();
+          updateRecognitionEstimate();
+        }
+        return;
+      }
       var btn = ev.target.closest ? ev.target.closest("[data-recognition-delta]") : null;
       if (!btn || !recognition) return;
       var index = parseInt(btn.getAttribute("data-recognition-index"), 10);
@@ -23195,8 +23260,15 @@ functions, live secret keys in Supabase secrets.
       if (delta < 0 && item.count <= 1 && recognition.items.length > 1){
         recognition.items.splice(index, 1);
       } else {
+        var beforeCount = item.count;
         item.count = delta > 0 ? Math.min(20, item.count + 1)
           : Math.max(1, item.count - 1);
+        /* Tapping up to 4+ from a small count means counting the
+           visible slices, not whole fruit. The Whole/Slices
+           buttons above can undo this guess. */
+        if (delta > 0 && beforeCount <= 3 && item.count >= 4 &&
+            SLICE_COUNT_FOODS[item.key] && !item.sliceChosen)
+          item.sliced = true;
       }
       recognition.saved = false;
       estimateSource = "photo";
@@ -23218,7 +23290,7 @@ functions, live secret keys in Supabase secrets.
         if (!alternatives.some(function(a){ return a.key === previous.key; })){
           alternatives.unshift({
             key: previous.key, confidence: null, count: previous.count,
-            counted: !!previous.counted, approx: !!recognition.countApprox
+            counted: !!previous.counted, approx: !!recognition.countApprox, sliced: !!previous.sliced
           });
         }
       }
@@ -23234,7 +23306,8 @@ functions, live secret keys in Supabase secrets.
       applyRecognition({
         removed: recognition ? recognition.removed : null,
         addedIngredients: recognition ? recognition.addedIngredients : null,
-        items:[{ key:alt.key, count:alt.count || 1, confidence:alt.confidence, counted:!!alt.counted }],
+        items:[{ key:alt.key, count:alt.count || 1, confidence:alt.confidence, counted:!!alt.counted,
+          sliced: alt.sliced != null ? !!alt.sliced : !!(SLICE_COUNT_FOODS[alt.key] && (alt.count||1) >= 4 && !alt.counted) }],
         confidence:alt.confidence,
         confidenceLabel:"You picked this one. Check the numbers before you save.",
         countKnown:!!alt.counted,
@@ -23427,7 +23500,8 @@ functions, live secret keys in Supabase secrets.
         ingredients: recognition ? recognitionIngredients() : [],
           recognitionItems: recognition ? recognition.items.map(function(item){
           return { key:item.key, count:item.count, confidence:item.confidence,
-            counted:!!item.counted, approx:!!recognition.countApprox };
+            counted:!!item.counted, approx:!!recognition.countApprox,
+            sliced:!!item.sliced };
         }) : [],
         recognitionConfidence: recognition ? recognition.confidence : null,
         removedIngredients: recognition && recognition.removed ? Object.keys(recognition.removed) : [],
