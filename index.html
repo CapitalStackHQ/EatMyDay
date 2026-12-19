@@ -1462,6 +1462,22 @@ functions, live secret keys in Supabase secrets.
   .macro-row.carbs .macro-fill{background:#F59E0B}
   .macro-row.fat .macro-fill{background:#7C5CFC}
   .macro-left{font-size:13.5px;color:#8A8A8A;margin-top:8px;white-space:nowrap}
+  .macros-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .macros-head h2{min-width:0}
+  .macros-see-more{background:none;border:none;color:#6B6B6B;font-size:16px;font-weight:800;padding:8px 2px;margin:-8px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;flex:0 0 auto}
+  .macros-more-rows{margin-top:10px}
+  .macros-more-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:17px}
+  .macros-more-row:last-child{border-bottom:none}
+  .mmr-name{font-weight:700;min-width:0}
+  .macros-more-row.protein .macro-dot{background:#E5484D}
+  .macros-more-row.carbs .macro-dot{background:#F59E0B}
+  .macros-more-row.fat .macro-dot{background:#7C5CFC}
+  .mmr-val{text-align:right;font-weight:800;white-space:nowrap}
+  .mmr-sub{display:block;font-size:14px;font-weight:600;color:var(--ink-soft);margin-top:2px}
+  html[data-theme="dark"] .macros-see-more{color:var(--ink-soft)}
+  html[data-theme="dark"] .macros-more-row.protein .macro-dot{background:var(--protein)}
+  html[data-theme="dark"] .macros-more-row.carbs .macro-dot{background:var(--carbs)}
+  html[data-theme="dark"] .macros-more-row.fat .macro-dot{background:var(--fat)}
   .nutri-grid{gap:10px}
   .nutri-box{background:#FFFFFF;border:1px solid #E7E7E7;border-radius:18px;padding:12px 6px}
   .nutri-box .n-val{color:#111111}
@@ -3600,9 +3616,8 @@ functions, live secret keys in Supabase secrets.
       </div>
 
       <div class="card macros-card">
-        <h2 id="macrosTitle">Protein, carbs and fat today</h2>
+        <div class="macros-head"><h2 id="macrosTitle">Today's macros</h2><button type="button" class="macros-see-more" id="macrosSeeMoreBtn" aria-haspopup="dialog">See more</button></div>
         <div class="macro-bars" id="macroBars" style="margin-top:6px;"></div>
-        <div class="nutri-grid" id="todayNutri"></div>
       </div>
 
       <!-- Protein-gap coach (Pro): when protein is well short today,
@@ -4445,6 +4460,17 @@ functions, live secret keys in Supabase secrets.
     <div class="btn-stack">
       <button type="button" class="big-btn" id="goalReachedChangeBtn">Change goal weight</button>
       <button type="button" class="ghost-btn" id="goalReachedLaterBtn">Not now</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TODAY'S MACROS POPUP ===== -->
+<div class="unsubscribe-modal hidden" id="macrosModal">
+  <div class="unsubscribe-card" role="dialog" aria-modal="true" aria-labelledby="macrosMoreTitle">
+    <h2 id="macrosMoreTitle">Today's macros</h2>
+    <div class="macros-more-rows" id="macrosMoreRows"></div>
+    <div class="btn-stack">
+      <button type="button" class="big-btn" id="macrosCloseBtn">Close</button>
     </div>
   </div>
 </div>
@@ -19669,7 +19695,7 @@ functions, live secret keys in Supabase secrets.
       btn.focus({ preventScroll: true });
   }
   /* ---- popups: focus trap, inert background, return focus ----
-     One bookkeeping place for all four popups. Opening records
+     One bookkeeping place for all the popups. Opening records
      where focus was, makes the page behind inert where supported,
      and adds one Back layer (see the Back controller). Closing
      undoes all three; the history entry is consumed quietly
@@ -19679,7 +19705,7 @@ functions, live secret keys in Supabase secrets.
   var modalReturnFocus = null;
   var modalOpenState = {};
   var MODAL_IDS = ["unsubscribeModal", "deleteConfirmWrap",
-    "passwordPromptModal", "goalReachedModal"];
+    "passwordPromptModal", "goalReachedModal", "macrosModal"];
   function setModalInert(on){
     if (!("inert" in HTMLElement.prototype)) return;
     ["app", "welcomeScreen", "authScreen", "setupScreen",
@@ -20858,6 +20884,8 @@ functions, live secret keys in Supabase secrets.
       dismissPasswordPrompt();
     } else if (id === "goalReachedModal"){
       hideGoalReached();
+    } else if (id === "macrosModal"){
+      hideMacrosMore();
     }
   }
   function backModalBlocked(id){
@@ -20883,12 +20911,15 @@ functions, live secret keys in Supabase secrets.
         /* Forward into a popup: only the two harmless ones reopen.
            Delete/unsubscribe must never resurrect a password box. */
         if (entry.name === "passwordPromptModal" ||
-            entry.name === "goalReachedModal"){
+            entry.name === "goalReachedModal" ||
+            entry.name === "macrosModal"){
           document.body.classList.add("modal-open");
           $(entry.name).classList.remove("hidden");
           modalOpened(entry.name);
           var firstBtn = entry.name === "passwordPromptModal"
-            ? $("passwordPromptSetBtn") : $("goalReachedLaterBtn");
+            ? $("passwordPromptSetBtn")
+            : entry.name === "macrosModal" ? $("macrosCloseBtn")
+            : $("goalReachedLaterBtn");
           if (firstBtn) firstBtn.focus({ preventScroll: true });
         } else {
           var below = backStack[backStack.length - 2] || null;
@@ -21546,6 +21577,17 @@ functions, live secret keys in Supabase secrets.
     renderToday();
     restoreDay();
   }
+  function showMacrosMore(){
+    document.body.classList.add("modal-open");
+    $("macrosModal").classList.remove("hidden");
+    modalOpened("macrosModal");
+    $("macrosCloseBtn").focus({ preventScroll: true });
+  }
+  function hideMacrosMore(restore){
+    modalClosed("macrosModal", restore);
+    $("macrosModal").classList.add("hidden");
+    document.body.classList.remove("modal-open");
+  }
   function renderToday(){
     updatePhotoAllowanceUI();
     var now = new Date();
@@ -21558,7 +21600,8 @@ functions, live secret keys in Supabase secrets.
     var viewDate = isPast ? new Date(viewDayKey + "T12:00:00") : now;
     $("todayDate").textContent = viewDate.toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long", year:"numeric" });
     $("todayTitle").textContent = isPast ? viewDate.toLocaleDateString("en-GB", { weekday:"long" }) : "Today";
-    $("macrosTitle").textContent = isPast ? "Protein, carbs and fat that day" : "Protein, carbs and fat today";
+    $("macrosTitle").textContent = isPast ? "That day's macros" : "Today's macros";
+    $("macrosMoreTitle").textContent = isPast ? "That day's macros" : "Today's macros";
     $("mealsTitle").textContent = isPast ? "Food that day" : "Today's food";
     /* Read-only on a past day: no photo/barcode/manual choices, just a way back. */
     $("todayActions").classList.toggle("hidden", isPast);
@@ -21613,9 +21656,6 @@ functions, live secret keys in Supabase secrets.
       (isPast ? " that day, " : " today, ") + fmt(Math.abs(left)) +
       (left < 0 ? " over" : left === 0 ? " away, on goal" : isPast ? " short" : " remaining"));
 
-    var nutri = [
-      ["Fibre", t.fiber, "g", ""], ["Sugar", t.sugar, "g", ""], ["Sodium", t.sodium, "mg", ""]
-    ];
     var mt = macroTargets(state.target || 0, state.profile);
     var macroRows = [["Protein", t.protein, mt.protein, "protein"], ["Carbs", t.carbs, mt.carbs, "carbs"], ["Fat", t.fat, mt.fat, "fat"]];
     $("macroBars").innerHTML = macroRows.map(function(r){
@@ -21627,9 +21667,20 @@ functions, live secret keys in Supabase secrets.
         '<div class="macro-left">' + (diff < 0 ? fmt(-diff) + "g over"
           : diff === 0 ? "on goal" : fmt(diff) + (isPast ? "g short" : "g left")) + "</div></div>";
     }).join("");
-    $("todayNutri").innerHTML = nutri.map(function(n){
-      return '<div class="nutri-box ' + n[3] + '"><div class="n-val">' + fmt(n[1]) + '<span style="font-size:14px;">' + n[2] + "</span></div>" +
-             '<div class="n-name">' + n[0] + "</div></div>";
+    /* See more popup: the three macros with their goals, then
+       fibre, sugar and sodium totals. No goals invented for those
+       three. Filled here so it always matches the day on screen. */
+    $("macrosMoreRows").innerHTML = macroRows.map(function(r){
+      var diff = Math.round(r[2] - r[1]);
+      return '<div class="macros-more-row ' + r[3] + '"><span class="mmr-name"><i class="macro-dot" aria-hidden="true"></i>' + r[0] + "</span>" +
+        '<span class="mmr-val">' + fmt(r[1]) + " / " + fmt(r[2]) + "g" +
+        '<span class="mmr-sub">' + (diff < 0 ? fmt(-diff) + "g over"
+          : diff === 0 ? "on goal" : fmt(diff) + (isPast ? "g short" : "g left")) +
+        "</span></span></div>";
+    }).join("") + [["Fibre", t.fiber, "g"], ["Sugar", t.sugar, "g"],
+      ["Sodium", t.sodium, "mg"]].map(function(n){
+      return '<div class="macros-more-row"><span class="mmr-name">' + n[0] + "</span>" +
+        '<span class="mmr-val">' + fmt(n[1]) + n[2] + "</span></div>";
     }).join("");
     renderProteinCoach(isPast, list, t, left);
 
@@ -27133,6 +27184,16 @@ functions, live secret keys in Supabase secrets.
           if (activeTitle) activeTitle.focus({ preventScroll: true });
         }
       }
+    });
+    /* Today's macros See more popup */
+    $("macrosSeeMoreBtn").addEventListener("click", showMacrosMore);
+    $("macrosCloseBtn").addEventListener("click", function(){ hideMacrosMore(); });
+    $("macrosModal").addEventListener("click", function(ev){
+      if (ev.target === $("macrosModal")) hideMacrosMore();
+    });
+    document.addEventListener("keydown", function(ev){
+      if (ev.key === "Escape" && !$("macrosModal").classList.contains("hidden"))
+        hideMacrosMore();
     });
     /* Usuals */
     $("usualsEditBtn").addEventListener("click", function(){
