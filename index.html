@@ -380,7 +380,7 @@ functions, live secret keys in Supabase secrets.
     bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 14px);
     background:var(--btn-bg); color:var(--btn-ink);
     padding:13px 18px; border-radius:16px; font-size:17px; line-height:1.3; font-weight:700;
-    z-index:60; width:auto; max-width:560px; text-align:center; overflow-wrap:break-word;
+    z-index:140; width:auto; max-width:560px; text-align:center; overflow-wrap:break-word;
     box-shadow:0 8px 30px rgba(0,0,0,.25);
   }
 
@@ -1618,22 +1618,24 @@ functions, live secret keys in Supabase secrets.
   .weekly-report .ghost-btn:disabled{opacity:.55}
   .wr-copy{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:48px;padding:10px 18px;border:1.5px solid #525252;border-radius:14px;background:transparent;color:#FFFFFF;font-size:16px;font-weight:800;cursor:pointer}
   .wr-copy svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .usuals-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 4px}
+  .usuals-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 4px}
   .usuals-head h2{font-size:24px;font-weight:800}
-  .usuals-edit{background:none;border:none;color:#6B6B6B;font-size:16px;font-weight:800;padding:8px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+  .usuals-edit{background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:16px;font-weight:800;padding:8px 18px;min-height:44px;border-radius:14px;cursor:pointer}
   .usuals-hint{font-size:15px;color:#8A8A8A;margin-bottom:12px}
-  .usuals-chips{display:flex;flex-wrap:wrap;gap:10px}
-  .usual-chip-wrap{position:relative;max-width:100%}
-  .usual-chip{display:flex;align-items:center;gap:10px;max-width:100%;min-height:58px;padding:9px 16px 9px 13px;background:#FFFFFF;border:1px solid #E7E7E7;border-radius:16px;color:#111111;text-align:left;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.04)}
-  .usual-chip:active{transform:scale(.98)}
-  .usual-chip .uc-star{width:20px;height:20px;flex:0 0 20px;fill:#F5A300;stroke:#B45309;stroke-width:1.4;stroke-linejoin:round}
-  .usual-chip .uc-clock{width:20px;height:20px;flex:0 0 20px;stroke:#A3A3A3;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .usual-chip .uc-text{min-width:0}
-  .usual-chip .uc-name{display:block;font-size:16.5px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
-  .usual-chip .uc-sub{display:block;font-size:13.5px;font-weight:600;color:#8A8A8A;margin-top:1px;white-space:nowrap}
-  .usual-chip-remove{position:absolute;top:-7px;right:-7px;width:26px;height:26px;min-height:26px;border-radius:50%;border:2px solid #FFFFFF;background:#111111;color:#FFFFFF;font-size:15px;font-weight:700;line-height:1;padding:0;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:1}
-  .usuals-chips.is-managing .usual-chip-remove{display:flex}
-  .usuals-chips.is-managing .usual-chip{border-color:#D4D4D4}
+  .usuals-list{display:flex;flex-direction:column;gap:10px}
+  .usual-row{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;color:var(--ink);text-align:left;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.04);font:inherit}
+  button.usual-row:active{transform:scale(.99)}
+  .usual-pic{flex:0 0 52px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-size:38px;line-height:1}
+  .usual-pic img{width:52px;height:52px;border-radius:12px;object-fit:cover;display:block}
+  .usual-name{flex:1;min-width:0;font-size:17px;font-weight:800;line-height:1.25;overflow-wrap:normal;word-break:normal}
+  .usual-cal{flex:0 0 auto;font-size:16px;font-weight:600;color:#8A8A8A;white-space:nowrap}
+  .usual-plus{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:#F5C518;color:#111111;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;line-height:1}
+  .usual-remove{flex:0 0 44px;width:44px;height:44px;min-height:44px;border-radius:50%;border:none;background:#D92D20;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;line-height:1;padding:0;cursor:pointer}
+  .usuals-show-all{width:100%;min-height:56px;margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;color:var(--ink);font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+  .usuals-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .usuals-modal-head h2{margin:0}
+  .usuals-modal-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .usuals-modal-hint{font-size:15px;color:#8A8A8A;margin-top:8px}
   .meal-row .meal-card{padding-right:92px}
   .meal-star{position:absolute;right:44px;top:50%;transform:translateY(-50%);width:40px;height:44px;min-height:44px;border:none;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
   .meal-star svg{width:23px;height:23px;fill:none;stroke:#C9C9C9;stroke-width:1.8;stroke-linejoin:round}
@@ -1646,18 +1648,9 @@ functions, live secret keys in Supabase secrets.
      tall. Now the star and × stack in one slim rail on the right,
      the meal type/time sits under the name, the P/C/F pills stay
      on one row, and ingredients are one grey line that ends with
-     … when they are long. Usuals sit two across on a phone (three
-     on bigger screens) instead of one full-width chip per row. */
+     … when they are long. */
   .usuals-head{margin:22px 0 2px}
   .usuals-hint{margin-bottom:10px}
-  .usuals-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .usual-chip-wrap{min-width:0}
-  .usual-chip{width:100%;height:100%;min-height:56px;padding:8px 12px 8px 11px;gap:8px;border-radius:15px}
-  .usual-chip>span:first-child{display:flex;flex:0 0 auto}
-  .usual-chip .uc-star,.usual-chip .uc-clock{width:18px;height:18px;flex-basis:18px}
-  .usual-chip .uc-text{flex:1;min-width:0}
-  .usual-chip .uc-name{font-size:15.5px;max-width:none}
-  .usual-chip .uc-sub{font-size:12.5px;overflow:hidden;text-overflow:ellipsis}
   .meals-head{margin:22px 0 10px}
   .meal-row{margin-bottom:10px}
   .meal-row .meal-card{gap:11px;padding:11px 50px 11px 12px;min-height:88px}
@@ -1676,22 +1669,18 @@ functions, live secret keys in Supabase secrets.
   .meal-star svg{width:22px;height:22px}
   .meal-delete{right:6px;top:calc(50% + 1px);transform:none;width:38px;height:40px;min-height:40px;font-size:22px}
   @media (max-width:360px){
-    .usuals-chips{gap:8px}
-    .usual-chip{padding:8px 10px;gap:7px}
-    .usual-chip .uc-name{font-size:15px}
-    .usual-chip .uc-sub{font-size:12px}
+    .usual-row{gap:9px;padding:9px 10px}
+    .usual-pic{flex-basis:44px;width:44px;height:44px;font-size:32px}
+    .usual-pic img{width:44px;height:44px}
+    .usual-name{font-size:16px}
+    .usual-cal{font-size:15px}
+    .usual-plus,.usual-remove{flex-basis:40px;width:40px;height:40px}
     .meal-row .meal-card{gap:9px;padding:10px 46px 10px 10px}
     .meal-card img,.meal-thumb-empty{width:44px;height:44px;flex-basis:44px}
     .meal-name{font-size:16.5px}
     .meal-pill{padding:2px 6px;font-size:11.5px}
     .meal-kcal{font-size:17.5px}
     .meal-star,.meal-delete{right:4px}
-  }
-  @media (min-width:700px){
-    .usuals-chips{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-    .usual-chip{min-height:58px;padding:8px 10px;gap:7px}
-    .usual-chip .uc-name{font-size:16px}
-    .usual-chip .uc-sub{font-size:12px}
   }
   .toast-action{background:none;border:none;color:#FBBF24;font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:10px 6px 10px 16px;cursor:pointer;min-height:44px;min-width:44px}
 
@@ -1852,7 +1841,7 @@ functions, live secret keys in Supabase secrets.
   .pace-note{font-size:13.5px;color:#8A8A8A;margin-top:12px;line-height:1.45}
   .pace-card .btn-stack{margin-top:16px}
   @media (prefers-reduced-motion: reduce){
-    .usual-chip:active,.pc-item:active{transform:none}
+    button.usual-row:active,.pc-item:active{transform:none}
   }
 
 
@@ -2307,7 +2296,9 @@ functions, live secret keys in Supabase secrets.
   html[data-theme="dark"] .goal-choice,
   html[data-theme="dark"] .price-card,
   html[data-theme="dark"] .billing-pill,
-  html[data-theme="dark"] .usual-chip,
+  html[data-theme="dark"] .usual-row,
+  html[data-theme="dark"] .usuals-show-all,
+  html[data-theme="dark"] .usuals-edit,
   html[data-theme="dark"] .protein-teaser,
   html[data-theme="dark"] .empty-box,
   html[data-theme="dark"] .photo-drop,
@@ -2473,9 +2464,7 @@ functions, live secret keys in Supabase secrets.
   html[data-theme="dark"] .macro-left,
   html[data-theme="dark"] .meal-sub,
   html[data-theme="dark"] .meal-meta,
-  html[data-theme="dark"] .usual-chip .uc-sub,
   html[data-theme="dark"] .usuals-hint,
-  html[data-theme="dark"] .usuals-edit,
   html[data-theme="dark"] .pc-sub,
   html[data-theme="dark"] .pc-item-sub,
   html[data-theme="dark"] .pc-note,
@@ -2587,11 +2576,8 @@ functions, live secret keys in Supabase secrets.
   html[data-theme="dark"] .nav-btn.active{color:var(--ink)}
   html[data-theme="dark"] .boot-spinner,
   html[data-theme="dark"] .recognition-spinner{border-color:var(--line);border-top-color:var(--accent)}
-  html[data-theme="dark"] .usual-chip-remove{background:var(--ink);color:var(--bg);border-color:var(--surface)}
-  html[data-theme="dark"] .usuals-chips.is-managing .usual-chip{border-color:var(--line-strong)}
   html[data-theme="dark"] .meal-star svg{stroke:var(--ink-soft)}
   html[data-theme="dark"] .meal-star.is-usual svg{fill:var(--accent);stroke:var(--accent-dark)}
-  html[data-theme="dark"] .usual-chip .uc-star{fill:var(--accent);stroke:var(--accent-dark)}
   html[data-theme="dark"] .claim-box input[type="checkbox"],
   html[data-theme="dark"] .remember-label input[type="checkbox"]{accent-color:var(--accent)}
   html[data-theme="dark"] .info-dot{background:var(--ink-faint);color:var(--bg)}
@@ -3630,9 +3616,10 @@ functions, live secret keys in Supabase secrets.
       </div>
 
       <div id="usualsSection" class="hidden">
-        <div class="usuals-head"><h2>Your usuals</h2><button type="button" class="usuals-edit" id="usualsEditBtn">Edit</button></div>
-        <p class="usuals-hint" id="usualsHint">Tap one to add it to today. Star a meal below to keep it here.</p>
-        <div class="usuals-chips" id="usualsChips"></div>
+        <div class="usuals-head"><h2>Your usuals</h2><button type="button" class="usuals-edit" id="usualsEditBtn" aria-haspopup="dialog">Edit</button></div>
+        <p class="usuals-hint" id="usualsHint">Quick add to today</p>
+        <div class="usuals-list" id="usualsList"></div>
+        <button type="button" class="usuals-show-all hidden" id="usualsShowAllBtn" aria-haspopup="dialog">Show all</button>
       </div>
 
       <div class="meals-head"><h2 id="mealsTitle" tabindex="-1">Today's food</h2><span class="meals-count" id="mealsCount">0 today</span></div>
@@ -4458,6 +4445,18 @@ functions, live secret keys in Supabase secrets.
     <div class="macros-more-rows" id="macrosMoreRows"></div>
     <div class="btn-stack">
       <button type="button" class="big-btn" id="macrosCloseBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== YOUR USUALS POPUP ===== -->
+<div class="unsubscribe-modal hidden" id="usualsModal">
+  <div class="unsubscribe-card" role="dialog" aria-modal="true" aria-labelledby="usualsModalTitle">
+    <div class="usuals-modal-head"><h2 id="usualsModalTitle">Your usuals</h2><button type="button" class="usuals-edit" id="usualsModalEditBtn">Edit</button></div>
+    <p class="usuals-modal-hint" id="usualsModalHint">Tap one to add it to today.</p>
+    <div class="usuals-modal-list" id="usualsModalList"></div>
+    <div class="btn-stack">
+      <button type="button" class="big-btn" id="usualsCloseBtn">Close</button>
     </div>
   </div>
 </div>
@@ -19693,7 +19692,8 @@ functions, live secret keys in Supabase secrets.
   var modalReturnFocus = null;
   var modalOpenState = {};
   var MODAL_IDS = ["unsubscribeModal", "deleteConfirmWrap",
-    "passwordPromptModal", "goalReachedModal", "macrosModal"];
+    "passwordPromptModal", "goalReachedModal", "macrosModal",
+    "usualsModal"];
   function setModalInert(on){
     if (!("inert" in HTMLElement.prototype)) return;
     ["app", "welcomeScreen", "authScreen", "setupScreen",
@@ -20873,6 +20873,8 @@ functions, live secret keys in Supabase secrets.
       hideGoalReached();
     } else if (id === "macrosModal"){
       hideMacrosMore();
+    } else if (id === "usualsModal"){
+      hideUsualsPopup();
     }
   }
   function backModalBlocked(id){
@@ -20899,13 +20901,16 @@ functions, live secret keys in Supabase secrets.
            Delete/unsubscribe must never resurrect a password box. */
         if (entry.name === "passwordPromptModal" ||
             entry.name === "goalReachedModal" ||
-            entry.name === "macrosModal"){
+            entry.name === "macrosModal" ||
+            entry.name === "usualsModal"){
           document.body.classList.add("modal-open");
           $(entry.name).classList.remove("hidden");
+          if (entry.name === "usualsModal") renderUsualsPopup();
           modalOpened(entry.name);
           var firstBtn = entry.name === "passwordPromptModal"
             ? $("passwordPromptSetBtn")
             : entry.name === "macrosModal" ? $("macrosCloseBtn")
+            : entry.name === "usualsModal" ? $("usualsCloseBtn")
             : $("goalReachedLaterBtn");
           if (firstBtn) firstBtn.focus({ preventScroll: true });
         } else {
@@ -25916,7 +25921,7 @@ functions, live secret keys in Supabase secrets.
     var frequent = frequentUsuals().map(function(g){
       return { meal: g.meal, starred: false, count: g.count };
     });
-    return usualsManageMode ? starred.concat(frequent) : starred.concat(frequent).slice(0, 8);
+    return starred.concat(frequent);
   }
   function addUsualToToday(item){
     var m = item.meal;
@@ -25967,7 +25972,8 @@ functions, live secret keys in Supabase secrets.
       .map(function(e){ return e.key; });
   }
   function removeUsualItem(item){
-    var chipHadFocus = focusWasInside($("usualsChips"));
+    var chipHadFocus = focusWasInside($("usualsList")) ||
+      focusWasInside($("usualsModalList"));
     var acctId = currentAccount ? currentAccount.id : null;
     if (item.starred){
       var index = state.usuals.indexOf(item.meal);
@@ -25999,80 +26005,160 @@ functions, live secret keys in Supabase secrets.
     }
     focusToastUndoIfKeyboard(chipHadFocus);
   }
-  function renderUsuals(isPast){
-    var section = $("usualsSection");
-    var items = isPast ? [] : usualItems();
-    section.classList.toggle("hidden", !items.length);
-    $("page-today").classList.toggle("no-usuals", !items.length);
-    if (!items.length){ usualsManageMode = false; return; }
-    $("usualsEditBtn").textContent = usualsManageMode ? "Done" : "Edit";
-    $("usualsHint").textContent = usualsManageMode
-      ? "Tap the \u00D7 on a meal to take it off this list. Your saved meals stay."
-      : "Tap one to add it to today. Star a meal below to keep it here.";
-    var box = $("usualsChips");
-    box.className = "usuals-chips" + (usualsManageMode ? " is-managing" : "");
-    box.innerHTML = "";
-    items.forEach(function(item){
-      var wrap = document.createElement("span");
-      wrap.className = "usual-chip-wrap";
-      var chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "usual-chip";
-      chip.title = item.meal.name;
-      chip.setAttribute("aria-label", usualsManageMode
-        ? "Take " + item.meal.name + " off your usuals"
-        : "Add " + item.meal.name + ", " + fmt(item.meal.kcal) + " calories, to today");
-      var icon = document.createElement("span");
-      icon.innerHTML = item.starred
-        ? '<svg class="uc-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"></path></svg>'
-        : '<svg class="uc-clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>';
-      var text = document.createElement("span");
-      text.className = "uc-text";
-      var name = document.createElement("span");
-      name.className = "uc-name";
-      name.textContent = item.meal.name;
-      var sub = document.createElement("span");
-      sub.className = "uc-sub";
-      sub.textContent = fmt(item.meal.kcal) + " cal" +
-        (!item.starred && item.count ? " \u00B7 eaten " + item.count + " times" : "");
-      text.appendChild(name);
-      text.appendChild(sub);
-      chip.appendChild(icon);
-      chip.appendChild(text);
-      var longPressed = false;
-      var pressTimer = null;
-      chip.addEventListener("pointerdown", function(){
-        longPressed = false;
-        pressTimer = setTimeout(function(){
-          longPressed = true;
-          if (!usualsManageMode){ usualsManageMode = true; renderUsuals(false); }
-        }, 550);
-      });
-      ["pointerup", "pointerleave", "pointercancel"].forEach(function(ev){
-        chip.addEventListener(ev, function(){ if (pressTimer) clearTimeout(pressTimer); });
-      });
-      chip.addEventListener("contextmenu", function(ev){ ev.preventDefault(); });
-      chip.addEventListener("click", function(){
-        if (longPressed){ longPressed = false; return; }
-        if (usualsManageMode) removeUsualItem(item);
-        else addUsualToToday(item);
-      });
+  /* A simple picture for a usual: its own saved photo when the
+     meal carries one, else a big food emoji picked from the name.
+     No network, works offline. */
+  function usualEmoji(name){
+    var n = " " + String(name || "").toLowerCase() + " ";
+    var rules = [
+      [/pizza|пица/, "\uD83C\uDF55"],
+      [/cola|soda|pepsi|fanta|sprite|energy drink|кола|газирано/, "\uD83E\uDD64"],
+      [/burger|бургер/, "\uD83C\uDF54"],
+      [/fries|chips|пържени картофи|картофи/, "\uD83C\uDF5F"],
+      [/sandwich|toastie|сандвич|принцес/, "\uD83E\uDD6A"],
+      [/bread|toast|bun|хляб|филия|филии|кифла/, "\uD83C\uDF5E"],
+      [/chicken|пиле/, "\uD83C\uDF57"],
+      [/steak|beef|pork|meat| пържола|телешко|свинско|месо|кебап|кюфте/, "\uD83E\uDD69"],
+      [/fish|salmon|tuna|риба|сьомга|тон/, "\uD83D\uDC1F"],
+      [/egg|яйц|омлет|omelette|omelet/, "\uD83C\uDF73"],
+      [/salad|салата/, "\uD83E\uDD57"],
+      [/pasta|spaghetti|noodle|паста|спагети/, "\uD83C\uDF5D"],
+      [/rice|ориз/, "\uD83C\uDF5A"],
+      [/soup|супа|чорба/, "\uD83C\uDF72"],
+      [/cake|торта/, "\uD83C\uDF70"],
+      [/cookie|biscuit|бисквит/, "\uD83C\uDF6A"],
+      [/chocolate|шоколад/, "\uD83C\uDF6B"],
+      [/coffee|кафе/, "\u2615"],
+      [/tea|чай/, "\uD83C\uDF75"],
+      [/yogurt|yoghurt|кисело мляко|йогурт/, "\uD83E\uDD63"],
+      [/milk|мляко/, "\uD83E\uDD5B"],
+      [/cheese|сирене|кашкавал/, "\uD83E\uDDC0"],
+      [/apple|ябълк/, "\uD83C\uDF4E"],
+      [/banana|банан/, "\uD83C\uDF4C"],
+      [/orange|портокал/, "\uD83C\uDF4A"],
+      [/strawberr|ягода|ягоди/, "\uD83C\uDF53"],
+      [/avocado|авокадо/, "\uD83E\uDD51"],
+      [/pancake|палачинк/, "\uD83E\uDD5E"],
+      [/ice cream|сладолед/, "\uD83C\uDF68"],
+      [/beer|бира/, "\uD83C\uDF7A"],
+      [/wine|вино/, "\uD83C\uDF77"],
+      [/juice|сок/, "\uD83E\uDDC3"],
+      [/water|вода/, "\uD83D\uDCA7"],
+      [/oat|porridge|muesli|granola|овес|мюсли/, "\uD83E\uDD63"],
+      [/protein|протеин/, "\uD83E\uDD64"]
+    ];
+    for (var i = 0; i < rules.length; i++)
+      if (rules[i][0].test(n)) return rules[i][1];
+    return "\uD83C\uDF7D\uFE0F";
+  }
+  function buildUsualRow(item, editing, inPopup){
+    var m = item.meal;
+    var row = document.createElement(editing ? "div" : "button");
+    if (!editing) row.type = "button";
+    row.className = "usual-row";
+    row.title = m.name;
+    if (!editing)
+      row.setAttribute("aria-label", "Add " + m.name + ", " +
+        fmt(m.kcal) + " calories, to today");
+    var pic = document.createElement("span");
+    pic.className = "usual-pic";
+    pic.setAttribute("aria-hidden", "true");
+    var photo = safePhotoUrl(m.photo);
+    if (photo){
+      var img = document.createElement("img");
+      img.src = photo;
+      img.alt = "";
+      pic.appendChild(img);
+    } else {
+      pic.textContent = usualEmoji(m.name);
+    }
+    var name = document.createElement("span");
+    name.className = "usual-name";
+    name.textContent = m.name;
+    var cal = document.createElement("span");
+    cal.className = "usual-cal";
+    cal.textContent = fmt(m.kcal) + " cal";
+    row.appendChild(pic);
+    row.appendChild(name);
+    row.appendChild(cal);
+    if (editing){
       var remove = document.createElement("button");
       remove.type = "button";
-      remove.className = "usual-chip-remove";
-      remove.textContent = "\u00D7";
-      /* The chip itself already does this in manage mode, so the
-         x is visual only: one tab stop per usual, not two. */
-      remove.setAttribute("aria-hidden", "true");
-      remove.tabIndex = -1;
+      remove.className = "usual-remove";
+      remove.textContent = "\u2212";
+      remove.setAttribute("aria-label", "Remove " + m.name + " from your usuals");
       remove.addEventListener("click", function(ev){
         ev.stopPropagation();
         removeUsualItem(item);
       });
-      wrap.appendChild(chip);
-      wrap.appendChild(remove);
-      box.appendChild(wrap);
+      row.appendChild(remove);
+    } else {
+      var plus = document.createElement("span");
+      plus.className = "usual-plus";
+      plus.setAttribute("aria-hidden", "true");
+      plus.textContent = "+";
+      row.appendChild(plus);
+      row.addEventListener("click", function(){
+        if (inPopup) hideUsualsPopup(false);
+        addUsualToToday(item);
+      });
+    }
+    return row;
+  }
+  function renderUsualsPopup(){
+    var items = usualItems();
+    $("usualsModalEditBtn").textContent = usualsManageMode ? "Done" : "Edit";
+    $("usualsModalHint").textContent = usualsManageMode
+      ? "Tap the \u2212 on a meal to take it off this list. Your saved meals stay."
+      : "Tap one to add it to today.";
+    var box = $("usualsModalList");
+    box.innerHTML = "";
+    if (!items.length){
+      var empty = document.createElement("p");
+      empty.className = "usuals-modal-hint";
+      empty.textContent = "No usuals yet. Star a meal on Today to keep it here.";
+      box.appendChild(empty);
+      return;
+    }
+    items.forEach(function(item){
+      box.appendChild(buildUsualRow(item, usualsManageMode, true));
     });
+  }
+  function showUsualsPopup(editing){
+    usualsManageMode = !!editing;
+    renderUsualsPopup();
+    document.body.classList.add("modal-open");
+    $("usualsModal").classList.remove("hidden");
+    modalOpened("usualsModal");
+    $("usualsModalEditBtn").focus({ preventScroll: true });
+  }
+  function hideUsualsPopup(restore){
+    if ($("usualsModal").classList.contains("hidden")) return;
+    modalClosed("usualsModal", restore);
+    $("usualsModal").classList.add("hidden");
+    document.body.classList.remove("modal-open");
+    usualsManageMode = false;
+  }
+  function renderUsuals(isPast){
+    var section = $("usualsSection");
+    var items = isPast ? [] : usualItems();
+    section.classList.toggle("hidden", !!isPast);
+    $("page-today").classList.toggle("no-usuals", !!isPast);
+    if (isPast) return;
+    $("usualsEditBtn").classList.toggle("hidden", !items.length);
+    $("usualsHint").textContent = items.length
+      ? "Quick add to today"
+      : "Star a meal below to keep it here.";
+    var box = $("usualsList");
+    box.innerHTML = "";
+    items.slice(0, 3).forEach(function(item){
+      box.appendChild(buildUsualRow(item, false, false));
+    });
+    var showAll = $("usualsShowAllBtn");
+    showAll.classList.toggle("hidden", items.length <= 3);
+    if (items.length > 3) showAll.textContent = "Show all " + items.length;
+    if (!$("usualsModal").classList.contains("hidden"))
+      renderUsualsPopup();
   }
   function syncUsualToggleBtn(){
     var btn = $("usualToggleBtn");
@@ -27184,8 +27270,22 @@ functions, live secret keys in Supabase secrets.
     });
     /* Usuals */
     $("usualsEditBtn").addEventListener("click", function(){
+      showUsualsPopup(true);
+    });
+    $("usualsShowAllBtn").addEventListener("click", function(){
+      showUsualsPopup(false);
+    });
+    $("usualsModalEditBtn").addEventListener("click", function(){
       usualsManageMode = !usualsManageMode;
-      renderUsuals(false);
+      renderUsualsPopup();
+    });
+    $("usualsCloseBtn").addEventListener("click", function(){ hideUsualsPopup(); });
+    $("usualsModal").addEventListener("click", function(ev){
+      if (ev.target === $("usualsModal")) hideUsualsPopup();
+    });
+    document.addEventListener("keydown", function(ev){
+      if (ev.key === "Escape" && !$("usualsModal").classList.contains("hidden"))
+        hideUsualsPopup();
     });
     $("usualToggleBtn").addEventListener("click", function(){
       var name = $("mealName").value.trim();
