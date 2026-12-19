@@ -1878,6 +1878,8 @@ functions, live secret keys in Supabase secrets.
   .progress-week-nav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:8px;margin-top:16px}
   .progress-week-btn{width:48px;height:48px;min-height:48px;border:1.5px solid var(--line-strong);border-radius:14px;background:var(--surface);color:var(--ink);font-size:26px;font-weight:800;line-height:1;cursor:pointer}
   .progress-week-btn:disabled{opacity:.35;cursor:default}
+  .progress-week-btn svg{width:28px;height:22px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+  .progress-week-btn .week-arrow-left{transform:scaleX(-1)}
   .progress-week-range{min-height:48px;padding:4px 2px;border:none;background:transparent;color:var(--ink);font:inherit;text-align:center;font-size:16px;font-weight:800;line-height:1.25;overflow-wrap:normal;word-break:normal;cursor:pointer}
   .progress-week-range:disabled{cursor:default;opacity:1}
   .progress-week-range small{display:block;font-size:13.5px;font-weight:650;color:var(--ink-soft);margin-top:1px}
@@ -3953,9 +3955,9 @@ functions, live secret keys in Supabase secrets.
         </div>
         <div class="weekly-scale"><span>0</span><span id="weeklyGoalText"></span></div>
         <div class="progress-week-nav">
-          <button type="button" class="progress-week-btn" id="progressPrevWeekBtn" aria-label="Show the week before">&larr;</button>
+          <button type="button" class="progress-week-btn" id="progressPrevWeekBtn" aria-label="Show the week before"><svg class="week-arrow-left" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M4 12h22"></path><path d="m18 4 8 8-8 8"></path></svg></button>
           <button type="button" class="progress-week-range" id="progressWeekRange" aria-live="polite" disabled></button>
-          <button type="button" class="progress-week-btn" id="progressNextWeekBtn" aria-label="Show the next week" disabled>&rarr;</button>
+          <button type="button" class="progress-week-btn" id="progressNextWeekBtn" aria-label="Show the next week" disabled><svg viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M4 12h22"></path><path d="m18 4 8 8-8 8"></path></svg></button>
         </div>
         <div class="consistency" id="progressConsistency"></div>
       </div>
@@ -4024,9 +4026,9 @@ functions, live secret keys in Supabase secrets.
       <h1 class="page-title" tabindex="-1">History</h1>
       <div class="card history-week-card">
         <div class="progress-week-nav history-week-nav">
-          <button type="button" class="progress-week-btn" id="historyPrevWeekBtn" aria-label="Show the week before">&larr;</button>
+          <button type="button" class="progress-week-btn" id="historyPrevWeekBtn" aria-label="Show the week before"><svg class="week-arrow-left" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M4 12h22"></path><path d="m18 4 8 8-8 8"></path></svg></button>
           <button type="button" class="progress-week-range" id="historyWeekRange" aria-live="polite" disabled></button>
-          <button type="button" class="progress-week-btn" id="historyNextWeekBtn" aria-label="Show the next week" disabled>&rarr;</button>
+          <button type="button" class="progress-week-btn" id="historyNextWeekBtn" aria-label="Show the next week" disabled><svg viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M4 12h22"></path><path d="m18 4 8 8-8 8"></path></svg></button>
         </div>
         <div id="historyWeekList"></div>
       </div>
