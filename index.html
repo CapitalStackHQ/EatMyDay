@@ -3936,7 +3936,7 @@ functions, live secret keys in Supabase secrets.
           <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
         </div>
         <h2 id="lockedHeading">Progress is in Pro</h2>
-        <p id="lockedText">Your last 7 days in a graph. Your weekly average. Your goal date: when you might hit your goal weight. Pro also opens the full weekly report, the protein coach on Today and downloading your meals as a file.</p>
+        <p id="lockedText">Go back up to 2 years, week by week. See your average, consistency and goal date. Pro also opens the full weekly report, the protein coach on Today and downloading your meals as a file.</p>
         <div class="btn-stack">
           <button type="button" class="big-btn buy-pro-btn" id="lockedBuyProBtn">Buy Pro</button>
           <button type="button" class="ghost-btn trial-btn" id="lockedTrialBtn">Start 7 day free trial</button>
@@ -4085,7 +4085,7 @@ functions, live secret keys in Supabase secrets.
       <h2 class="section-head pro-includes-head">Pro includes</h2>
       <div class="card pro-includes"><ul class="feature-list">
         <li><span class="tick">✓</span><span>Photo meals, as many as you want</span></li>
-        <li><span class="tick">✓</span><span>Progress page, with your weight</span></li>
+        <li><span class="tick">✓</span><span>Progress page, go back up to 2 years</span></li>
         <li><span class="tick">✓</span><span>History page, with past meals</span></li>
         <li><span class="tick">✓</span><span>Full weekly report every Monday</span></li>
         <li><span class="tick">✓</span><span>Protein coach: what to eat to hit your protein</span></li>
@@ -17448,7 +17448,7 @@ functions, live secret keys in Supabase secrets.
     $("lockedTitle").textContent = isProgress ? "Progress" : "History";
     $("lockedHeading").textContent = (isProgress ? "Progress" : "History") + " is in Pro";
     $("lockedText").textContent = isProgress
-      ? "Your last 7 days in a graph. Your weekly average. Your goal date: when you might hit your goal weight. Pro also opens the full weekly report, the protein coach on Today and downloading your meals as a file."
+      ? "Go back up to 2 years, week by week. See your average, consistency and goal date. Pro also opens the full weekly report, the protein coach on Today and downloading your meals as a file."
       : "Look back at meals from past days. Download my meals as a file if you want. Pro also opens Progress, the full weekly report, the protein coach and your goal date.";
     /* Do not leave the person's progress/history sitting in the page
        behind the paywall; Pro renders it all again when unlocked. */
