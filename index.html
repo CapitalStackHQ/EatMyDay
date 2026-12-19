@@ -415,6 +415,24 @@ functions, live secret keys in Supabase secrets.
   .setup-choices.side-by-side .choice{ flex:1; }
   .setup-choices .choice{ text-align:left; }
   .setup-choices.side-by-side .choice{ text-align:center; }
+  .life-stage{ margin-top:24px; }
+  .life-stage-label{ font-size:18px; font-weight:800; color:#111111; margin:0 0 4px; }
+  .life-stage-help{ font-size:16px; color:#555555; margin:0 0 12px; line-height:1.4; }
+  .life-stage-choices{ display:flex; flex-direction:column; gap:10px; }
+  #setupScreen .life-stage-choices .choice{ min-height:56px; padding:12px 16px; font-size:18px; text-align:left; }
+  .pregnancy-stage{ margin-top:16px; }
+  .pregnancy-stage-label{ font-size:16px; font-weight:800; color:#111111; margin:0 0 8px; }
+  .pregnancy-stage-choices{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  #setupScreen .pregnancy-stage-choices .choice{ min-height:56px; padding:9px 6px; font-size:15.5px; line-height:1.2; text-align:center; }
+  .life-stage-note{ font-size:15.5px; color:#555555; line-height:1.45; margin:12px 0 0; }
+  .profile-life-stage-card{ padding:18px; }
+  .profile-life-stage-card .life-stage-label{ color:var(--ink); }
+  .profile-life-stage-card .life-stage-help,.profile-life-stage-card .life-stage-note{ color:var(--ink-soft); }
+  .profile-life-stage-card .pregnancy-stage-label{ color:var(--ink); }
+  .profile-life-stage-choices{ display:flex; flex-direction:column; gap:10px; }
+  .profile-life-stage-choices .choice{ min-height:54px; text-align:left; font-size:17px; }
+  .profile-pregnancy-choices{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .profile-pregnancy-choices .choice{ min-height:54px; padding:9px 6px; font-size:15.5px; line-height:1.2; text-align:center; }
   .setup-footer{ margin-top:auto; padding-top:36px; }
   #setupScreen .error-text{ color:#111111; margin:0 0 14px; }
   .continue-btn{
@@ -1842,6 +1860,42 @@ functions, live secret keys in Supabase secrets.
   .weekly-fill{height:100%;background:var(--accent);border-radius:999px;max-width:100%}
   .weekly-goal-marker{position:absolute;top:-5px;width:2.5px;height:20px;background:var(--ink);transform:translateX(-50%);border-radius:2px}
   .weekly-scale{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink-soft);margin-top:7px}
+  .progress-week-nav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:8px;margin-top:16px}
+  .progress-week-btn{width:48px;height:48px;min-height:48px;border:1.5px solid var(--line-strong);border-radius:14px;background:var(--surface);color:var(--ink);font-size:26px;font-weight:800;line-height:1;cursor:pointer}
+  .progress-week-btn:disabled{opacity:.35;cursor:default}
+  .progress-week-range{text-align:center;font-size:16px;font-weight:800;line-height:1.25;overflow-wrap:normal;word-break:normal}
+  .progress-week-range small{display:block;font-size:13.5px;font-weight:650;color:var(--ink-soft);margin-top:1px}
+  .consistency{margin-top:16px;padding-top:15px;border-top:1px solid var(--line)}
+  .consistency-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+  .consistency-head strong{font-size:16px}
+  .consistency-head span{font-size:14.5px;color:var(--ink-soft);font-weight:650;white-space:nowrap}
+  .consistency-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}
+  .consistency-day{text-align:center;font-size:12.5px;font-weight:750;color:var(--ink-soft)}
+  .consistency-dot{display:block;width:24px;height:24px;margin:0 auto 5px;border:2px solid var(--line-strong);border-radius:50%;background:var(--surface)}
+  .consistency-day.logged{color:var(--ink)}
+  .consistency-day.logged .consistency-dot{background:var(--accent);border-color:var(--accent)}
+  .consistency-day.future{opacity:.45}
+  .progress-macro-list{display:flex;flex-direction:column;gap:16px;margin-top:16px}
+  .progress-macro-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:16px}
+  .progress-macro-head strong{font-weight:800}
+  .progress-macro-head span{color:var(--ink-soft);font-weight:650;white-space:nowrap}
+  .progress-macro-track{height:10px;background:var(--track);border-radius:999px;overflow:hidden;margin-top:7px}
+  .progress-macro-fill{height:100%;border-radius:999px;max-width:100%}
+  .progress-macro-fill.protein{background:var(--protein)}
+  .progress-macro-fill.carbs{background:var(--carbs)}
+  .progress-macro-fill.fat{background:var(--fat)}
+  .wr-details{margin-top:18px;padding-top:16px;border-top:1px solid #333333}
+  .wr-detail-title{font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#FBBF24;margin:0 0 10px}
+  .wr-detail-title:not(:first-child){margin-top:18px}
+  .wr-detail-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:7px 0;border-bottom:1px solid #262626}
+  .wr-detail-row:last-child{border-bottom:none}
+  .wr-detail-name{font-size:16px;font-weight:750;line-height:1.3;overflow-wrap:normal;word-break:normal}
+  .wr-detail-name small{display:block;color:#A3A3A3;font-size:13.5px;font-weight:650;margin-top:1px}
+  .wr-detail-value{font-size:16px;font-weight:800;white-space:nowrap;text-align:right}
+  .wr-detail-value small{display:block;color:#A3A3A3;font-size:13px;font-weight:650;margin-top:1px}
+  html[data-theme="dark"] .wr-details{border-top-color:var(--line)}
+  html[data-theme="dark"] .wr-detail-row{border-bottom-color:var(--line)}
+  html[data-theme="dark"] .wr-detail-name small,html[data-theme="dark"] .wr-detail-value small{color:var(--ink-soft)}
   .prog-log-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"title title" "input log";gap:10px;align-items:center}
   .prog-log-title{grid-area:title;font-size:17px;font-weight:800;line-height:1.25;margin:0}
   .weight-input-wrap{grid-area:input}
@@ -2976,7 +3030,7 @@ functions, live secret keys in Supabase secrets.
 
     <article id="legalTerms" aria-labelledby="legalTermsTitle">
       <h1 id="legalTermsTitle" tabindex="-1">Terms of Service</h1>
-      <p class="legal-updated">Last updated: 18 December 2026</p>
+      <p class="legal-updated">Last updated: 19 December 2026</p>
       <p class="legal-lead">These are the rules for EatMyDay. Use the app and you agree to them.</p>
 
       <h2>What EatMyDay does</h2>
@@ -2984,7 +3038,7 @@ functions, live secret keys in Supabase secrets.
 
       <h2>The numbers are estimates</h2>
       <p>Calorie and macro numbers in EatMyDay are <strong>estimates, and they can be wrong</strong>. A photo cannot see everything on the plate. Barcode numbers come from a product database and can be out of date or wrong for your packet. Typed-in meals depend on the numbers you type. Portions and recipes change things too. Labels can be wrong.</p>
-      <p>Protein suggestions use rough numbers for typical foods. The goal date is a rough guess from the weights you logged. Neither is a promise. Need the exact number? Check the label on the food. EatMyDay is not medical advice and does not replace a doctor or a dietitian. Talk to a doctor before making big changes to how you eat, and never use the app to eat dangerously little.</p>
+      <p>Protein suggestions use rough numbers for typical foods. The goal date is a rough guess from the weights you logged. Neither is a promise. Need the exact number? Check the label on the food. EatMyDay is not medical advice and does not replace a doctor or a dietitian. Talk to a doctor before making big changes to how you eat, and never use the app to eat dangerously little. If you are pregnant or breastfeeding, ask your doctor or midwife what target is right for you.</p>
 
       <h2>Your account</h2>
       <ul>
@@ -3035,7 +3089,7 @@ functions, live secret keys in Supabase secrets.
 
     <article id="legalPrivacy" class="hidden" aria-labelledby="legalPrivacyTitle">
       <h1 id="legalPrivacyTitle" tabindex="-1">Privacy Policy</h1>
-      <p class="legal-updated">Last updated: 18 December 2026</p>
+      <p class="legal-updated">Last updated: 19 December 2026</p>
       <p class="legal-lead">This page says what EatMyDay collects, why, and what you can do about it.</p>
 
       <h2>The short version</h2>
@@ -3045,7 +3099,7 @@ functions, live secret keys in Supabase secrets.
       <ul>
         <li><strong>Your email address</strong>, so you can log in and reset your password.</li>
         <li><strong>Basic profile details from Google</strong> (your email and name), only if you choose Sign in with Google.</li>
-        <li><strong>Your setup answers</strong>: age, sex, height, weight, your goal weight if you set one, how active you are, and your goal. These work out your daily calorie target.</li>
+        <li><strong>Your setup answers</strong>: age, sex, height, weight, your goal weight if you set one, how active you are, your goal, and pregnancy, breastfeeding or menopause if you choose to tell us. These work out your daily calorie target.</li>
         <li><strong>Your meals</strong>: what you saved, with calories, protein, carbs and fat, plus any weight entries you add. A small copy of a meal photo is saved with that meal.</li>
         <li><strong>Your profile picture</strong>, only if you add one.</li>
         <li><strong>Your plan</strong>: Free, Pro or free trial, and how many free photo meals you used today.</li>
@@ -3196,6 +3250,24 @@ functions, live secret keys in Supabase secrets.
           <div class="setup-choices side-by-side" role="group" aria-labelledby="genderLabel">
             <button type="button" class="choice" id="gFemale" aria-pressed="false">Female</button>
             <button type="button" class="choice" id="gMale" aria-pressed="false">Male</button>
+          </div>
+          <div class="life-stage hidden" id="setupLifeStage">
+            <p class="life-stage-label" id="setupLifeStageLabel">Optional: does one of these apply?</p>
+            <p class="life-stage-help">Only if you want to tell us. Tap it again to clear it.</p>
+            <div class="life-stage-choices" role="group" aria-labelledby="setupLifeStageLabel">
+              <button type="button" class="choice" data-life-stage="pregnant" aria-pressed="false">Pregnant</button>
+              <button type="button" class="choice" data-life-stage="breastfeeding" aria-pressed="false">Breastfeeding</button>
+              <button type="button" class="choice" data-life-stage="menopause" aria-pressed="false">Menopause</button>
+            </div>
+            <div class="pregnancy-stage hidden" id="setupPregnancyStage">
+              <p class="pregnancy-stage-label" id="setupPregnancyStageLabel">How far along are you?</p>
+              <div class="pregnancy-stage-choices" role="group" aria-labelledby="setupPregnancyStageLabel">
+                <button type="button" class="choice" data-pregnancy-stage="first" aria-pressed="false">First 3 months</button>
+                <button type="button" class="choice" data-pregnancy-stage="second" aria-pressed="false">Middle 3 months</button>
+                <button type="button" class="choice" data-pregnancy-stage="third" aria-pressed="false">Last 3 months</button>
+              </div>
+            </div>
+            <p class="life-stage-note" id="setupLifeStageNote" role="status"></p>
           </div>
         </div>
 
@@ -3405,6 +3477,7 @@ functions, live secret keys in Supabase secrets.
         <h2 id="weeklyTitle">Last week</h2>
         <p class="wr-sub" id="weeklySub"></p>
         <div class="wr-stats" id="weeklyStats"></div>
+        <div class="wr-details hidden" id="weeklyDetails"></div>
         <div class="btn-stack hidden" id="weeklyUpgrade">
           <button type="button" class="big-btn buy-pro-btn" id="weeklyBuyProBtn">Buy Pro</button>
           <button type="button" class="ghost-btn trial-btn" id="weeklyTrialBtn">Start 7 day free trial</button>
@@ -3775,12 +3848,18 @@ functions, live secret keys in Supabase secrets.
           <div class="weekly-num"><span id="weeklyAvg">—</span> <small>cal</small></div>
           <span class="weekly-diff-pill neutral hidden" id="weeklyDiffPill"></span>
         </div>
-        <p class="weekly-average-word">Daily average</p>
+        <p class="weekly-average-word" id="weeklyAverageWord">Daily average</p>
         <div class="weekly-track" aria-hidden="true">
           <div class="weekly-fill" id="weeklyBarFill" style="width:0%"></div>
           <span class="weekly-goal-marker" id="weeklyGoalMarker" style="left:86%"></span>
         </div>
         <div class="weekly-scale"><span>0</span><span id="weeklyGoalText"></span></div>
+        <div class="progress-week-nav">
+          <button type="button" class="progress-week-btn" id="progressPrevWeekBtn" aria-label="Show the week before">&larr;</button>
+          <div class="progress-week-range" id="progressWeekRange" aria-live="polite"></div>
+          <button type="button" class="progress-week-btn" id="progressNextWeekBtn" aria-label="Show the next week" disabled>&rarr;</button>
+        </div>
+        <div class="consistency" id="progressConsistency"></div>
       </div>
 
       <div class="card prog-card prog-log">
@@ -3796,10 +3875,18 @@ functions, live secret keys in Supabase secrets.
 
       <div class="card prog-card prog-chart">
         <div class="prog-card-head">
-          <h2>Calories · last 7 days</h2>
+          <h2 id="progressChartTitle">Calories · this week</h2>
           <p class="chart-goal-legend" id="chartGoalLegend"></p>
         </div>
         <div class="chart" id="progressChart" role="img" aria-label="Bar graph of calories for the last 7 days"></div>
+      </div>
+
+      <div class="card prog-card prog-macros">
+        <div class="prog-card-head">
+          <h2>Protein, carbs and fat</h2>
+          <p class="prog-head-note" id="progressMacroNote">Average a day</p>
+        </div>
+        <div class="progress-macro-list" id="progressMacros"></div>
       </div>
 
       <div class="card prog-card prog-weight">
@@ -3895,6 +3982,28 @@ functions, live secret keys in Supabase secrets.
         <div id="editWeightImperial" class="profile-field hidden"><label for="editWeightLbs">Weight (lb)</label><input class="text-input" id="editWeightLbs" type="number" inputmode="decimal" max="772" placeholder="Enter your weight" /></div>
         <div id="editGoalWeightMetric" class="profile-field goal-field"><label class="goal-label" for="editGoalWeightKg">Goal weight (kg)<button type="button" class="info-dot" data-goal-info aria-label="About saving your goal weight" aria-expanded="false">i</button></label><input class="text-input" id="editGoalWeightKg" type="number" inputmode="decimal" min="25" max="350" placeholder="Enter your goal weight" /><div class="info-pop hidden" id="goalWeightInfo" role="status"><span>Tap &ldquo;Save profile&rdquo; below, or your goal weight won&rsquo;t save.</span><button type="button" class="info-pop-close" id="goalWeightInfoClose" aria-label="Close">&times;</button></div></div>
         <div id="editGoalWeightImperial" class="profile-field goal-field hidden"><label class="goal-label" for="editGoalWeightLbs">Goal weight (lb)<button type="button" class="info-dot" data-goal-info aria-label="About saving your goal weight" aria-expanded="false">i</button></label><input class="text-input" id="editGoalWeightLbs" type="number" inputmode="decimal" min="55" max="772" placeholder="Enter your goal weight" /></div>
+      </div>
+
+      <div id="profileLifeStage" class="hidden">
+        <h2 class="section-head">Optional</h2>
+        <div class="card profile-life-stage-card">
+          <p class="life-stage-label" id="profileLifeStageLabel">Does one of these apply?</p>
+          <p class="life-stage-help">Only if you want to tell us. Tap it again to clear it.</p>
+          <div class="profile-life-stage-choices" role="group" aria-labelledby="profileLifeStageLabel">
+            <button type="button" class="choice" data-profile-life-stage="pregnant" aria-pressed="false">Pregnant</button>
+            <button type="button" class="choice" data-profile-life-stage="breastfeeding" aria-pressed="false">Breastfeeding</button>
+            <button type="button" class="choice" data-profile-life-stage="menopause" aria-pressed="false">Menopause</button>
+          </div>
+          <div class="pregnancy-stage hidden" id="profilePregnancyStage">
+            <p class="pregnancy-stage-label" id="profilePregnancyStageLabel">How far along are you?</p>
+            <div class="profile-pregnancy-choices" role="group" aria-labelledby="profilePregnancyStageLabel">
+              <button type="button" class="choice" data-profile-pregnancy-stage="first" aria-pressed="false">First 3 months</button>
+              <button type="button" class="choice" data-profile-pregnancy-stage="second" aria-pressed="false">Middle 3 months</button>
+              <button type="button" class="choice" data-profile-pregnancy-stage="third" aria-pressed="false">Last 3 months</button>
+            </div>
+          </div>
+          <p class="life-stage-note" id="profileLifeStageNote" role="status"></p>
+        </div>
       </div>
 
       <h2 class="section-head">Activity level</h2>
@@ -15374,7 +15483,7 @@ functions, live secret keys in Supabase secrets.
       applyTheme(currentTheme());
     }
   }
-  var setupSel = { gender: null, units: null, activity: null, goal: null };
+  var setupSel = { gender: null, lifeStage: null, pregnancyStage: null, units: null, activity: null, goal: null };
   var setupGoalWeightKg = null;   /* slider answer on the last setup question */
   var setupGoalSkipped = false;   /* true only when "Skip for now" was tapped */
   var pendingTarget = 0;
@@ -15945,11 +16054,13 @@ functions, live secret keys in Supabase secrets.
      the page after log out / account deletion and would show up prefilled
      for the next account created on this device. */
   function clearSetupForm(){
-    setupSel = { gender: null, units: null, activity: null, goal: null };
+    setupSel = { gender: null, lifeStage: null, pregnancyStage: null, units: null, activity: null, goal: null };
     setupGoalWeightKg = null;
     setupGoalSkipped = false;
     setupEditing = false;
     pendingTarget = 0;
+    profileLifeStageSel = { lifeStage: null, pregnancyStage: null };
+    progressWeekOffset = 0;
     ["fAge", "fHeight", "fHeightFt", "fHeightIn", "fWeight"].forEach(function(id){
       var el = $(id); if (el) el.value = "";
     });
@@ -16301,6 +16412,13 @@ functions, live secret keys in Supabase secrets.
       activity: ["sedentary","light","moderate","active","very"].indexOf(p.activity) >= 0 ? p.activity : "light",
       goal: ["lose","keep","gain"].indexOf(p.goal) >= 0 ? p.goal : "keep"
     };
+    if (out.gender === "female" &&
+        ["pregnant","breastfeeding","menopause"].indexOf(p.lifeStage) >= 0){
+      out.lifeStage = p.lifeStage;
+      if (p.lifeStage === "pregnant")
+        out.pregnancyStage = ["first","second","third"].indexOf(p.pregnancyStage) >= 0
+          ? p.pregnancyStage : "second";
+    }
     var goalKg = Number(p.goalWeightKg);
     if (isFinite(goalKg) && goalKg >= 25 && goalKg <= 350)
       out.goalWeightKg = Math.round(goalKg * 10) / 10;
@@ -16358,6 +16476,10 @@ functions, live secret keys in Supabase secrets.
           heightFt: cleanText(sd.heightFt, 10), heightIn: cleanText(sd.heightIn, 10),
           weight: cleanText(sd.weight, 10),
           gender: ["female","male"].indexOf(sd.gender) >= 0 ? sd.gender : null,
+          lifeStage: sd.gender === "female" &&
+            ["pregnant","breastfeeding","menopause"].indexOf(sd.lifeStage) >= 0 ? sd.lifeStage : null,
+          pregnancyStage: sd.lifeStage === "pregnant" &&
+            ["first","second","third"].indexOf(sd.pregnancyStage) >= 0 ? sd.pregnancyStage : null,
           units: ["metric","imperial"].indexOf(sd.units) >= 0 ? sd.units : null,
           activity: ["sedentary","light","moderate","active","very"].indexOf(sd.activity) >= 0 ? sd.activity : null,
           goal: ["lose","keep","gain"].indexOf(sd.goal) >= 0 ? sd.goal : null,
@@ -19356,28 +19478,62 @@ functions, live secret keys in Supabase secrets.
 
   /* ---------------- plan maths (BMR / TDEE / macros) ---------------- */
   var ACTIVITY_MULT = { sedentary:1.2, light:1.375, moderate:1.55, active:1.725, very:1.9 };
-  function macroTargets(target){
+  function macroTargets(target, profile){
+    var p = profile || state.profile || {};
+    /* Menopause gets a little more protein to help keep muscle.
+       Everyone else keeps the usual split. */
+    var menopause = p.gender === "female" && p.lifeStage === "menopause";
     return {
-      protein: Math.round(target * 0.25 / 4),
-      carbs: Math.round(target * 0.45 / 4),
+      protein: Math.round(target * (menopause ? 0.30 : 0.25) / 4),
+      carbs: Math.round(target * (menopause ? 0.40 : 0.45) / 4),
       fat: Math.round(target * 0.30 / 9)
     };
   }
+  function lifeStageExtra(p){
+    if (!p || p.gender !== "female") return 0;
+    if (p.lifeStage === "pregnant")
+      return p.pregnancyStage === "first" ? 0 :
+        (p.pregnancyStage === "third" ? 450 : 340);
+    if (p.lifeStage === "breastfeeding") return 350;
+    return 0;
+  }
+  function lifeStageNote(p){
+    if (!p || p.gender !== "female" || !p.lifeStage) return "";
+    if (p.lifeStage === "pregnant"){
+      if (p.pregnancyStage === "first")
+        return "No extra calories are added in the first 3 months. We also do not take calories away for weight loss.";
+      return "We add " + lifeStageExtra(p) + " calories a day for pregnancy. We do not take calories away for weight loss.";
+    }
+    if (p.lifeStage === "breastfeeding")
+      return "We add 350 calories a day for breastfeeding. We do not take extra calories away for weight loss.";
+    return "Your age and activity already count in the maths, so menopause does not lower your target again. Protein is set a little higher, and any weight-loss cut is gentler.";
+  }
   function calcPlan(p){
-    if (!p) return { bmr:0, tdee:0, target:state.target || 0, protein:0, carbs:0, fat:0 };
+    if (!p) return { bmr:0, tdee:0, target:state.target || 0, protein:0, carbs:0, fat:0, extra:0 };
     var bmr = 10 * p.weight + 6.25 * p.height - 5 * p.age + (p.gender === "male" ? 5 : -161);
-    var tdee = bmr * (ACTIVITY_MULT[p.activity] || 1.55);
+    var baseTdee = bmr * (ACTIVITY_MULT[p.activity] || 1.55);
+    var extra = lifeStageExtra(p);
+    var tdee = baseTdee + extra;
     var target = tdee;
+    var protectedStage = p.gender === "female" &&
+      (p.lifeStage === "pregnant" || p.lifeStage === "breastfeeding");
     /* Gentle, safe steps: never cut more than a fifth of the
        day's needs (500 at most), never add more than 300, and
        never set a target under the plain floor for their sex.
-       A smaller person gets a smaller cut, not the same 500. */
-    if (p.goal === "lose") target -= Math.min(500, tdee * 0.20);
-    if (p.goal === "gain") target += Math.min(300, tdee * 0.15);
-    var floor = p.gender === "male" ? 1500 : 1200;
+       Pregnancy and breastfeeding get no weight-loss cut and no
+       extra gaining surplus on top of the calories they need.
+       Menopause gets a gentler cut, not a second age penalty. */
+    if (!protectedStage && p.goal === "lose"){
+      target -= p.lifeStage === "menopause"
+        ? Math.min(350, tdee * 0.15)
+        : Math.min(500, tdee * 0.20);
+    }
+    if (!protectedStage && p.goal === "gain") target += Math.min(300, tdee * 0.15);
+    var floor = (p.gender === "male" || protectedStage) ? 1500 : 1200;
     target = Math.round(Math.max(floor, target) / 10) * 10;
-    var m = macroTargets(target);
-    return { bmr:Math.round(bmr), tdee:Math.round(tdee), target:target,
+    var m = macroTargets(target, p);
+    return { bmr:Math.round(bmr), tdee:Math.round(tdee), baseTdee:Math.round(baseTdee),
+             extra:extra, target:target,
              protein:m.protein, carbs:m.carbs, fat:m.fat };
   }
   function isImperialProfile(){ return !!(state.profile && state.profile.units === "imperial"); }
@@ -19449,6 +19605,8 @@ functions, live secret keys in Supabase secrets.
     if (n === 0 && !isNaN(age) && age < 13) return "Sorry, EatMyDay is for ages 13 and up.";
     if (n === 0 && (isNaN(age) || age > 110)) return "Type your age. It has to be between 13 and 110.";
     if (n === 2 && !setupSel.gender) return "Tap your sex. Then tap Continue.";
+    if (n === 2 && setupSel.gender === "female" && setupSel.lifeStage === "pregnant" && !setupSel.pregnancyStage)
+      return "Pick how far along you are. Or tap Pregnant again to clear it.";
     if (n === 1 && !setupSel.units) return "Pick metric or imperial. Then tap Continue.";
     if (n === 3 && (isNaN(height) || height < 100 || height > 230))
       return isImperial()
@@ -19531,7 +19689,9 @@ functions, live secret keys in Supabase secrets.
     var heightCm = heightCmFromInputs();
     if (isNaN(heightCm) || heightCm <= 0)
       heightCm = (state.profile && state.profile.height) || 170;
-    var warn = goalWeightWarning(goalKg, heightCm);
+    var warn = setupSel.gender === "female" && setupSel.lifeStage === "pregnant"
+      ? { cls: "", text: "Pregnancy weight changes are personal. Ask your doctor or midwife what is right for you. You can also skip this." }
+      : goalWeightWarning(goalKg, heightCm);
     var box = $("goalWeightWarning");
     box.textContent = warn.text;
     box.className = "goal-warning" + (warn.cls ? " " + warn.cls : "");
@@ -19556,6 +19716,11 @@ functions, live secret keys in Supabase secrets.
       height: height, weight: weight, weightUpdatedAt: Date.now(),
       activity: setupSel.activity, goal: setupSel.goal
     };
+    if (setupSel.gender === "female" && setupSel.lifeStage){
+      state.profile.lifeStage = setupSel.lifeStage;
+      if (setupSel.lifeStage === "pregnant")
+        state.profile.pregnancyStage = setupSel.pregnancyStage || "second";
+    }
     /* The slider answer saves straight into the profile goal weight
        (and syncs to the cloud with save() below), so Profile and
        Your goal date already have it. "Skip for now" leaves it
@@ -19585,7 +19750,16 @@ functions, live secret keys in Supabase secrets.
     $("resultDetails").innerHTML =
       "<li><span>Daily target</span><span>" + fmt(plan.target) + " cal</span></li>" +
       "<li><span>Calories you burn at rest</span><span>" + fmt(plan.bmr) + " cal</span></li>" +
-      "<li><span>Calories you burn in a day</span><span>" + fmt(plan.tdee) + " cal</span></li>" +
+      "<li><span>Calories you burn in a day</span><span>" + fmt(plan.baseTdee) + " cal</span></li>" +
+      (plan.extra ? "<li><span>Extra for " +
+        (state.profile.lifeStage === "pregnant" ? "pregnancy" : "breastfeeding") +
+        "</span><span>+" + fmt(plan.extra) + " cal</span></li>" : "") +
+      (state.profile.lifeStage ? "<li><span>" +
+        (state.profile.lifeStage === "pregnant" ? "Pregnant" :
+         state.profile.lifeStage === "breastfeeding" ? "Breastfeeding" : "Menopause") +
+        "</span><span>" +
+        (state.profile.lifeStage === "menopause" ? "Gentler cut, more protein" : "No weight-loss cut") +
+        "</span></li>" : "") +
       "<li><span>Protein</span><span>" + plan.protein + "g a day</span></li>" +
       "<li><span>Carbs</span><span>" + plan.carbs + "g a day</span></li>" +
       "<li><span>Fat</span><span>" + plan.fat + "g a day</span></li>" +
@@ -19613,7 +19787,8 @@ functions, live secret keys in Supabase secrets.
       age: $("fAge").value, height: $("fHeight").value,
       heightFt: $("fHeightFt").value, heightIn: $("fHeightIn").value,
       weight: $("fWeight").value,
-      gender: setupSel.gender, units: setupSel.units,
+      gender: setupSel.gender, lifeStage: setupSel.lifeStage,
+      pregnancyStage: setupSel.pregnancyStage, units: setupSel.units,
       activity: setupSel.activity, goal: setupSel.goal,
       goalWeightKg: setupGoalWeightKg, goalWeightSkipped: setupGoalSkipped
     };
@@ -19631,12 +19806,34 @@ functions, live secret keys in Supabase secrets.
     Array.prototype.forEach.call(document.querySelectorAll("[data-goal]"), function(b){
       b.setAttribute("aria-pressed", b.getAttribute("data-goal") === setupSel.goal ? "true" : "false");
     });
+    syncSetupLifeStage();
     updateUnitUI();
+  }
+  function syncSetupLifeStage(){
+    var female = setupSel.gender === "female";
+    if (!female){ setupSel.lifeStage = null; setupSel.pregnancyStage = null; }
+    if (setupSel.lifeStage !== "pregnant") setupSel.pregnancyStage = null;
+    $("setupLifeStage").classList.toggle("hidden", !female);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-life-stage]"), function(b){
+      b.setAttribute("aria-pressed",
+        b.getAttribute("data-life-stage") === setupSel.lifeStage ? "true" : "false");
+    });
+    $("setupPregnancyStage").classList.toggle("hidden", setupSel.lifeStage !== "pregnant");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pregnancy-stage]"), function(b){
+      b.setAttribute("aria-pressed",
+        b.getAttribute("data-pregnancy-stage") === setupSel.pregnancyStage ? "true" : "false");
+    });
+    $("setupLifeStageNote").textContent = lifeStageNote({
+      gender: setupSel.gender, lifeStage: setupSel.lifeStage,
+      pregnancyStage: setupSel.pregnancyStage
+    });
   }
   function resumeSetupDraft(){
     var d = state.setupDraft || {};
     setupEditing = false;
-    setupSel = { gender: d.gender || null, units: d.units || null, activity: d.activity || null, goal: d.goal || null };
+    setupSel = { gender: d.gender || null, lifeStage: d.lifeStage || null,
+      pregnancyStage: d.pregnancyStage || null, units: d.units || null,
+      activity: d.activity || null, goal: d.goal || null };
     setupGoalWeightKg = d.goalWeightKg || null;
     setupGoalSkipped = !!d.goalWeightSkipped;
     $("fAge").value = d.age || "";
@@ -19652,8 +19849,22 @@ functions, live secret keys in Supabase secrets.
   }
   function wireSetup(){
     var female = $("gFemale"), male = $("gMale");
-    female.addEventListener("click", function(){ setupSel.gender = "female"; setPressed([female, male], female); clearSetupError(); captureSetupDraft(); });
-    male.addEventListener("click", function(){ setupSel.gender = "male"; setPressed([female, male], male); clearSetupError(); captureSetupDraft(); });
+    female.addEventListener("click", function(){ setupSel.gender = "female"; setPressed([female, male], female); syncSetupLifeStage(); clearSetupError(); captureSetupDraft(); });
+    male.addEventListener("click", function(){ setupSel.gender = "male"; setupSel.lifeStage = null; setupSel.pregnancyStage = null; setPressed([female, male], male); syncSetupLifeStage(); clearSetupError(); captureSetupDraft(); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-life-stage]"), function(b){
+      b.addEventListener("click", function(){
+        var next = b.getAttribute("data-life-stage");
+        setupSel.lifeStage = setupSel.lifeStage === next ? null : next;
+        if (setupSel.lifeStage !== "pregnant") setupSel.pregnancyStage = null;
+        syncSetupLifeStage(); clearSetupError(); captureSetupDraft();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pregnancy-stage]"), function(b){
+      b.addEventListener("click", function(){
+        setupSel.pregnancyStage = b.getAttribute("data-pregnancy-stage");
+        syncSetupLifeStage(); clearSetupError(); captureSetupDraft();
+      });
+    });
 
     var unitBtns = Array.prototype.slice.call(document.querySelectorAll("[data-units]"));
     unitBtns.forEach(function(b){
@@ -19751,7 +19962,9 @@ functions, live secret keys in Supabase secrets.
     setupGoalWeightKg = p.goalWeightKg || null;
     setupGoalSkipped = false;
     $("setupKicker").textContent = "Change your answers";
-    setupSel = { gender: p.gender, units: p.units || "metric", activity: p.activity, goal: p.goal };
+    setupSel = { gender: p.gender, lifeStage: p.lifeStage || null,
+      pregnancyStage: p.pregnancyStage || null, units: p.units || "metric",
+      activity: p.activity, goal: p.goal };
     $("fAge").value = p.age;
     if (isImperial()){
       var totalIn = p.height / 2.54;
@@ -19777,6 +19990,7 @@ functions, live secret keys in Supabase secrets.
     Array.prototype.forEach.call(document.querySelectorAll("[data-goal]"), function(b){
       b.setAttribute("aria-pressed", b.getAttribute("data-goal") === p.goal ? "true" : "false");
     });
+    syncSetupLifeStage();
   }
 
   function showSetupScreen(){
@@ -20343,7 +20557,7 @@ functions, live secret keys in Supabase secrets.
     var nutri = [
       ["Fibre", t.fiber, "g", ""], ["Sugar", t.sugar, "g", ""], ["Sodium", t.sodium, "mg", ""]
     ];
-    var mt = macroTargets(state.target || 0);
+    var mt = macroTargets(state.target || 0, state.profile);
     var macroRows = [["Protein", t.protein, mt.protein, "protein"], ["Carbs", t.carbs, mt.carbs, "carbs"], ["Fat", t.fat, mt.fat, "fat"]];
     $("macroBars").innerHTML = macroRows.map(function(r){
       var pct = r[2] > 0 ? Math.min(100, Math.round(r[1] / r[2] * 100)) : 0;
@@ -24921,7 +25135,7 @@ functions, live secret keys in Supabase secrets.
   function renderProteinCoach(isPast, list, t, calLeft){
     var card = $("proteinCoach"), teaser = $("proteinTeaser");
     if (!card || !teaser) return;
-    var mt = macroTargets(state.target || 0);
+    var mt = macroTargets(state.target || 0, state.profile);
     var gap = Math.round(mt.protein - t.protein);
     /* Nothing logged yet means the whole day is still ahead; the
        coach waits for the first meal instead of nagging at 0. */
@@ -25115,19 +25329,54 @@ functions, live secret keys in Supabase secrets.
       days.push({ key: key, list: list, totals: totals(list) });
     }
     var logged = days.filter(function(d){ return d.list.length > 0; });
-    var sumKcal = 0, sumProtein = 0, best = null;
+    var sumKcal = 0, sumProtein = 0, sumCarbs = 0, sumFat = 0, best = null;
+    var byMeal = {}, foodMap = {};
     logged.forEach(function(d){
       sumKcal += d.totals.kcal;
       sumProtein += d.totals.protein;
+      sumCarbs += d.totals.carbs;
+      sumFat += d.totals.fat;
+      d.list.forEach(function(m){
+        var type = ["Breakfast","Lunch","Dinner","Snack"].indexOf(m.type) >= 0 ? m.type : "Other";
+        byMeal[type] = (byMeal[type] || 0) + (m.kcal || 0);
+        var name = cleanMealName(m.name) || "Meal";
+        var key = name.toLowerCase().replace(/\s+/g, " ").trim();
+        if (!foodMap[key]) foodMap[key] = { name: name, kcal: 0, times: 0 };
+        foodMap[key].kcal += m.kcal || 0;
+        foodMap[key].times += 1;
+      });
       if (!best) best = d;
       else if (state.target > 0){
         if (Math.abs(d.totals.kcal - state.target) < Math.abs(best.totals.kcal - state.target)) best = d;
       } else if (d.totals.protein > best.totals.protein) best = d;
     });
+    var mealRows = ["Breakfast","Lunch","Dinner","Snack","Other"]
+      .filter(function(type){ return byMeal[type] > 0; })
+      .map(function(type){
+        var exactPct = sumKcal > 0 ? byMeal[type] / sumKcal * 100 : 0;
+        return { type: type, kcal: Math.round(byMeal[type]),
+          pct: Math.floor(exactPct), pctRemainder: exactPct - Math.floor(exactPct) };
+      });
+    var pctLeft = mealRows.length && sumKcal > 0
+      ? 100 - mealRows.reduce(function(sum, row){ return sum + row.pct; }, 0) : 0;
+    mealRows.slice().sort(function(a,b){ return b.pctRemainder - a.pctRemainder; })
+      .slice(0, pctLeft).forEach(function(row){ row.pct += 1; });
+    mealRows.forEach(function(row){ delete row.pctRemainder; });
+    var topFoods = Object.keys(foodMap).map(function(key){ return foodMap[key]; })
+      .sort(function(a,b){ return b.kcal - a.kcal || b.times - a.times; })
+      .slice(0, 3)
+      .map(function(f){
+        return { name: f.name, kcal: Math.round(f.kcal), times: f.times,
+          pct: sumKcal > 0 ? Math.round(f.kcal / sumKcal * 100) : 0 };
+      });
     return {
       monday: mondayKey, days: days, logged: logged.length,
+      totalKcal: Math.round(sumKcal),
       avgKcal: logged.length ? Math.round(sumKcal / logged.length) : 0,
       avgProtein: logged.length ? Math.round(sumProtein / logged.length) : 0,
+      avgCarbs: logged.length ? Math.round(sumCarbs / logged.length) : 0,
+      avgFat: logged.length ? Math.round(sumFat / logged.length) : 0,
+      byMeal: mealRows, topFoods: topFoods,
       best: best
     };
   }
@@ -25152,6 +25401,8 @@ functions, live secret keys in Supabase secrets.
     var upgrade = $("weeklyUpgrade");
     var copyBtn = $("weeklyCopyBtn");
     stats.innerHTML = "";
+    $("weeklyDetails").innerHTML = "";
+    $("weeklyDetails").classList.add("hidden");
     weeklyReportText = "";
     if (!last.logged){
       $("weeklyTitle").textContent = "Your first weekly report is coming";
@@ -25214,6 +25465,24 @@ functions, live secret keys in Supabase secrets.
       stat(bestDay, "", last.best
         ? "Best day \u00B7 " + fmt(last.best.totals.kcal) + " cal, closest to your goal"
         : "Best day");
+    var detailRows = "";
+    if (last.byMeal.length){
+      detailRows += '<p class="wr-detail-title">By meal</p>' + last.byMeal.map(function(row){
+        return '<div class="wr-detail-row"><span class="wr-detail-name">' + esc(row.type) +
+          '</span><span class="wr-detail-value">' + fmt(row.kcal) + ' cal<small>' +
+          row.pct + '% of the week</small></span></div>';
+      }).join("");
+    }
+    if (last.topFoods.length){
+      detailRows += '<p class="wr-detail-title">Top foods</p>' + last.topFoods.map(function(food){
+        return '<div class="wr-detail-row"><span class="wr-detail-name">' + esc(food.name) +
+          '<small>' + food.times + (food.times === 1 ? " time" : " times") +
+          '</small></span><span class="wr-detail-value">' + fmt(food.kcal) + ' cal<small>' +
+          food.pct + '% of the week</small></span></div>';
+      }).join("");
+    }
+    $("weeklyDetails").innerHTML = detailRows;
+    $("weeklyDetails").classList.toggle("hidden", !detailRows);
     upgrade.classList.add("hidden");
     copyBtn.classList.remove("hidden");
     var streak = streakDays();
@@ -25225,6 +25494,14 @@ functions, live secret keys in Supabase secrets.
         (proteinChange ? ", " + proteinChange : ""),
       "Days logged: " + last.logged + " of 7",
       last.best ? "Best day: " + bestFull + ", " + fmt(last.best.totals.kcal) + " calories" : "",
+      "Carbs: " + fmt(last.avgCarbs) + "g a day",
+      "Fat: " + fmt(last.avgFat) + "g a day",
+      last.byMeal.length ? "By meal: " + last.byMeal.map(function(row){
+        return row.type + " " + fmt(row.kcal) + " cal";
+      }).join(", ") : "",
+      last.topFoods.length ? "Top foods: " + last.topFoods.map(function(food){
+        return food.name + " " + fmt(food.kcal) + " cal";
+      }).join(", ") : "",
       streak >= 2 ? "Streak: " + streak + " days in a row" : ""
     ].filter(Boolean).join("\n");
   }
@@ -25694,7 +25971,9 @@ functions, live secret keys in Supabase secrets.
      Today is not finished, so it stays grey until the result is
      already decided (goal reached for gain, already over for lose). */
   function healthyFloor(){
-    var min = (state.profile && state.profile.gender === "male") ? 1500 : 1200;
+    var protectedStage = state.profile && state.profile.gender === "female" &&
+      (state.profile.lifeStage === "pregnant" || state.profile.lifeStage === "breastfeeding");
+    var min = ((state.profile && state.profile.gender === "male") || protectedStage) ? 1500 : 1200;
     var floor = Math.max(min, Math.round(state.target * 0.75));
     return Math.min(floor, state.target || floor);
   }
@@ -25876,14 +26155,80 @@ functions, live secret keys in Supabase secrets.
     }
   }
 
+  var progressWeekOffset = 0;
+  function progressWeekDays(){
+    var monday = addDaysKey(mondayKeyOf(new Date()), progressWeekOffset * 7);
+    var today = todayKey();
+    var days = [];
+    for (var i = 0; i < 7; i++){
+      var key = addDaysKey(monday, i);
+      var date = new Date(key + "T12:00:00");
+      var list = mealsOn(key);
+      var t = totals(list);
+      days.push({
+        date: date, key: key, list: list, totals: t,
+        isToday: key === today, isFuture: key > today,
+        eaten: t.kcal, hasMeals: list.length > 0,
+        status: dayStatus(t.kcal, list.length > 0, key === today)
+      });
+    }
+    return { monday: monday, days: days };
+  }
   function renderProgress(){
     var goal = (state.profile && state.profile.goal) || "keep";
     var goalLabel = goal === "gain" ? "Gain weight" : (goal === "lose" ? "Lose weight" : "Maintain weight");
     $("chartGoalLegend").textContent = "Goal " + fmt(state.target) + " cal";
     $("weeklyGoalText").textContent = "Goal " + fmt(state.target) + " cal";
 
-    var days = last7Days();
+    var week = progressWeekDays();
+    var days = week.days;
     var logged = days.filter(function(d){ return d.hasMeals; });
+    var rangeStart = days[0].date.toLocaleDateString("en-GB", { day:"numeric", month:"short" });
+    var rangeEnd = days[6].date.toLocaleDateString("en-GB", { day:"numeric", month:"short" });
+    var weekName = progressWeekOffset === 0 ? "This week" :
+      (progressWeekOffset === -1 ? "Last week" : Math.abs(progressWeekOffset) + " weeks ago");
+    $("progressWeekRange").innerHTML = esc(weekName) + "<small>" +
+      esc(rangeStart + " \u2013 " + rangeEnd) + "</small>";
+    $("progressPrevWeekBtn").disabled = progressWeekOffset <= -104;
+    $("progressNextWeekBtn").disabled = progressWeekOffset >= 0;
+    $("progressChartTitle").textContent = "Calories \u00B7 " +
+      (progressWeekOffset === 0 ? "this week" : rangeStart + " \u2013 " + rangeEnd);
+    $("progressConsistency").innerHTML =
+      '<div class="consistency-head"><strong>Consistency</strong><span>' +
+      logged.length + " of 7 days logged</span></div>" +
+      '<div class="consistency-days" role="img" aria-label="' + logged.length +
+      ' of 7 days logged this week">' + days.map(function(day){
+        var label = day.date.toLocaleDateString("en-GB", { weekday:"short" });
+        return '<span class="consistency-day' + (day.hasMeals ? " logged" : "") +
+          (day.isFuture ? " future" : "") + '" aria-label="' + esc(label + ", " +
+          (day.hasMeals ? "logged" : day.isFuture ? "not yet" : "no meals logged")) +
+          '"><span class="consistency-dot" aria-hidden="true"></span>' +
+          esc(label.slice(0, 2)) + "</span>";
+      }).join("") + "</div>";
+    var macroTotals = logged.reduce(function(sum, day){
+      sum.protein += day.totals.protein;
+      sum.carbs += day.totals.carbs;
+      sum.fat += day.totals.fat;
+      return sum;
+    }, { protein:0, carbs:0, fat:0 });
+    var macroGoal = macroTargets(state.target || 0, state.profile);
+    var macroRows = [
+      ["Protein", "protein", macroTotals.protein, macroGoal.protein],
+      ["Carbs", "carbs", macroTotals.carbs, macroGoal.carbs],
+      ["Fat", "fat", macroTotals.fat, macroGoal.fat]
+    ];
+    $("progressMacroNote").textContent = logged.length
+      ? "Average over " + logged.length + (logged.length === 1 ? " logged day" : " logged days")
+      : "No meals logged";
+    $("progressMacros").innerHTML = macroRows.map(function(row){
+      var avgMacro = logged.length ? Math.round(row[2] / logged.length) : 0;
+      var pct = row[3] > 0 ? Math.min(100, Math.round(avgMacro / row[3] * 100)) : 0;
+      return '<div class="progress-macro"><div class="progress-macro-head"><strong>' +
+        row[0] + '</strong><span>' + fmt(avgMacro) + "g / " + fmt(row[3]) +
+        'g goal</span></div><div class="progress-macro-track" aria-hidden="true">' +
+        '<div class="progress-macro-fill ' + row[1] + '" style="width:' + pct +
+        '%"></div></div></div>';
+    }).join("");
 
     /* Weekly average over the days with meals logged. The pill says
        how far that average sits from the goal; its colour follows
@@ -25893,7 +26238,8 @@ functions, live secret keys in Supabase secrets.
     var pill = $("weeklyDiffPill");
     if (!logged.length){
       $("weeklyAvg").textContent = "\u2014";
-      pill.textContent = "No meals logged yet";
+      $("weeklyAverageWord").textContent = "Daily average";
+      pill.textContent = progressWeekOffset === 0 ? "No meals logged yet" : "No meals logged that week";
       pill.className = "weekly-diff-pill neutral";
       $("weeklyBarFill").style.width = "0%";
       $("weeklyGoalMarker").style.left = "86%";
@@ -25901,6 +26247,9 @@ functions, live secret keys in Supabase secrets.
       var avg = Math.round(logged.reduce(function(sum, d){ return sum + d.eaten; }, 0) / logged.length);
       var diff = avg - state.target;
       $("weeklyAvg").textContent = fmt(avg);
+      $("weeklyAverageWord").textContent = state.target > 0
+        ? "Daily average \u00B7 " + Math.round(avg / state.target * 100) + "% of goal"
+        : "Daily average";
       pill.classList.remove("hidden");
       if (Math.abs(diff) <= 25){
         pill.textContent = "On goal";
@@ -25953,7 +26302,8 @@ functions, live secret keys in Supabase secrets.
       plotCols.join("") + "</div>" +
       '<div class="chart-days">' + dayCols.join("") + "</div>";
     $("progressChart").setAttribute("aria-label",
-      "Bar graph of calories for the last 7 days, goal " + fmt(state.target) + " calories. " +
+      "Bar graph of calories for " + weekName.toLowerCase() + ", " + rangeStart + " to " +
+      rangeEnd + ", goal " + fmt(state.target) + " calories. " +
       days.map(function(day){
         var name = day.isToday ? "Today" : day.date.toLocaleDateString("en-GB", { weekday:"long" });
         return name + ": " + (day.hasMeals ? fmt(day.eaten) + " calories, " + day.status.word : "no meals logged");
@@ -26330,7 +26680,9 @@ functions, live secret keys in Supabase secrets.
     }
 
     var line = "", button = "";
-    if (pred.state === "no-goal"){
+    if (profile.gender === "female" && profile.lifeStage === "pregnant"){
+      line = "Your goal date: paused while you are pregnant. Your doctor or midwife can tell you what weight change is right for you.";
+    } else if (pred.state === "no-goal"){
       line = "Your goal date: set a goal weight in Profile to see roughly when you might get there.";
       button = "Set goal weight";
     } else if (pred.state === "at-goal"){
@@ -26381,6 +26733,12 @@ functions, live secret keys in Supabase secrets.
   }
 
   function wireProgress(){
+    $("progressPrevWeekBtn").addEventListener("click", function(){
+      if (progressWeekOffset > -104){ progressWeekOffset -= 1; renderProgress(); }
+    });
+    $("progressNextWeekBtn").addEventListener("click", function(){
+      if (progressWeekOffset < 0){ progressWeekOffset += 1; renderProgress(); }
+    });
     $("logWeightBtn").addEventListener("click", function(ev){
       ev.stopPropagation(); /* logging shows today's label; the tap-elsewhere handler below must not hide it again */
       var v = parseFloat($("weightLogInput").value);
@@ -26631,12 +26989,13 @@ functions, live secret keys in Supabase secrets.
   }
 
   /* ---------------- profile ---------------- */
+  var profileLifeStageSel = { lifeStage: null, pregnancyStage: null };
   var GOAL_TEXT = { lose:"Lose weight", keep:"Maintain weight", gain:"Gain weight" };
   var GOAL_ARROWS = { lose:"\u2193", keep:"\u2014", gain:"\u2191" };
   function renderGoal(){
     $("goalNumber").textContent = fmt(state.target);
     $("manualTarget").value = state.target;
-    var mt2 = macroTargets(state.target || 0);
+    var mt2 = macroTargets(state.target || 0, state.profile);
     var goalName = state.profile ? (GOAL_TEXT[state.profile.goal] || "") : "";
     $("targetMeta").textContent = goalName
       ? (GOAL_ARROWS[state.profile.goal] || "") + " Goal: " + goalName : "";
@@ -26666,6 +27025,30 @@ functions, live secret keys in Supabase secrets.
     Array.prototype.forEach.call(document.querySelectorAll("[data-profile-goal]"), function(b){
       b.setAttribute("aria-pressed", b.getAttribute("data-profile-goal") === $("editGoal").value ? "true" : "false");
     });
+    syncProfileLifeStage();
+  }
+  function syncProfileLifeStage(){
+    var female = $("editSex").value === "female";
+    if (!female){ profileLifeStageSel.lifeStage = null; profileLifeStageSel.pregnancyStage = null; }
+    if (profileLifeStageSel.lifeStage !== "pregnant") profileLifeStageSel.pregnancyStage = null;
+    if (profileLifeStageSel.lifeStage === "pregnant" && !profileLifeStageSel.pregnancyStage)
+      profileLifeStageSel.pregnancyStage = "second";
+    $("profileLifeStage").classList.toggle("hidden", !female);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-profile-life-stage]"), function(b){
+      b.setAttribute("aria-pressed",
+        b.getAttribute("data-profile-life-stage") === profileLifeStageSel.lifeStage ? "true" : "false");
+    });
+    $("profilePregnancyStage").classList.toggle("hidden",
+      profileLifeStageSel.lifeStage !== "pregnant");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-profile-pregnancy-stage]"), function(b){
+      b.setAttribute("aria-pressed",
+        b.getAttribute("data-profile-pregnancy-stage") === profileLifeStageSel.pregnancyStage ? "true" : "false");
+    });
+    $("profileLifeStageNote").textContent = lifeStageNote({
+      gender: $("editSex").value,
+      lifeStage: profileLifeStageSel.lifeStage,
+      pregnancyStage: profileLifeStageSel.pregnancyStage
+    });
   }
   function wireGoal(){
     $("profileTargetEditBtn").addEventListener("click", function(){
@@ -26674,7 +27057,12 @@ functions, live secret keys in Supabase secrets.
     });
     $("saveTargetBtn").addEventListener("click", function(){
       var v = parseFloat($("manualTarget").value);
-      if (isNaN(v) || v < 1200 || v > 6000){ toast("That is too low to be safe. Pick 1,200 or more."); return; }
+      var manualMin = state.profile && state.profile.gender === "female" &&
+        (state.profile.lifeStage === "pregnant" || state.profile.lifeStage === "breastfeeding")
+        ? 1500 : 1200;
+      if (isNaN(v) || v < manualMin || v > 6000){
+        toast("That is too low to be safe. Pick " + fmt(manualMin) + " or more."); return;
+      }
       state.target = Math.round(v);
       state.targetManual = true;
       state.profileUpdatedAt = Date.now();
@@ -26723,7 +27111,9 @@ functions, live secret keys in Supabase secrets.
       wipeArmed = false;
       $("wipeBtnLabel").textContent = "Delete everything";
       btn.classList.remove("armed");
-      setupSel = { gender: null, units: null, activity: null, goal: null };
+      setupSel = { gender: null, lifeStage: null, pregnancyStage: null, units: null, activity: null, goal: null };
+      profileLifeStageSel = { lifeStage: null, pregnancyStage: null };
+      progressWeekOffset = 0;
       setupGoalWeightKg = null;
       setupGoalSkipped = false;
       setupEditing = false;
@@ -26810,6 +27200,24 @@ functions, live secret keys in Supabase secrets.
     Array.prototype.forEach.call(document.querySelectorAll("[data-profile-goal]"), function(b){
       b.addEventListener("click", function(){ $("editGoal").value = b.getAttribute("data-profile-goal"); syncProfileChoices(); previewTarget(); });
     });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-profile-life-stage]"), function(b){
+      b.addEventListener("click", function(){
+        var next = b.getAttribute("data-profile-life-stage");
+        profileLifeStageSel.lifeStage =
+          profileLifeStageSel.lifeStage === next ? null : next;
+        if (profileLifeStageSel.lifeStage === "pregnant" && !profileLifeStageSel.pregnancyStage)
+          profileLifeStageSel.pregnancyStage = "second";
+        if (profileLifeStageSel.lifeStage !== "pregnant")
+          profileLifeStageSel.pregnancyStage = null;
+        syncProfileChoices(); previewTarget();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-profile-pregnancy-stage]"), function(b){
+      b.addEventListener("click", function(){
+        profileLifeStageSel.pregnancyStage = b.getAttribute("data-profile-pregnancy-stage");
+        syncProfileChoices(); previewTarget();
+      });
+    });
   }
 
   function toggleCalcUnits(convert){
@@ -26844,6 +27252,10 @@ functions, live secret keys in Supabase secrets.
     $("editUnits").value = p.units || "metric";
     $("editActivity").value = ACTIVITY_MULT[p.activity] ? p.activity : "moderate";
     $("editGoal").value = p.goal || "keep";
+    profileLifeStageSel = {
+      lifeStage: p.gender === "female" ? (p.lifeStage || null) : null,
+      pregnancyStage: p.lifeStage === "pregnant" ? (p.pregnancyStage || "second") : null
+    };
     $("editHeightCm").value = Math.round(p.height);
     $("editWeightKg").value = p.weight;
     var totalIn = p.height / 2.54;
@@ -26897,6 +27309,11 @@ functions, live secret keys in Supabase secrets.
       activity: $("editActivity").value, goal: $("editGoal").value
     };
     if (goalWeightKg) profile.goalWeightKg = goalWeightKg;
+    if (profile.gender === "female" && profileLifeStageSel.lifeStage){
+      profile.lifeStage = profileLifeStageSel.lifeStage;
+      if (profile.lifeStage === "pregnant")
+        profile.pregnancyStage = profileLifeStageSel.pregnancyStage || "second";
+    }
     return { profile: profile };
   }
   /* Live preview only: updates the target card numbers the moment an
@@ -26913,16 +27330,19 @@ functions, live secret keys in Supabase secrets.
     return p.age !== next.age || p.gender !== next.gender ||
       Math.abs(p.height - next.height) > 1.5 ||
       Math.abs(p.weight - next.weight) > 0.6 ||
-      p.activity !== next.activity || p.goal !== next.goal;
+      p.activity !== next.activity || p.goal !== next.goal ||
+      (p.lifeStage || null) !== (next.lifeStage || null) ||
+      (p.pregnancyStage || null) !== (next.pregnancyStage || null);
   }
   function previewTarget(){
+    syncProfileLifeStage();
     var r = readProfileInputs();
     if (r.error) return;
     /* A target set by hand stays put while only the goal weight
        or units change. The card says so, instead of jumping. */
     var keepOwn = state.targetManual && state.target > 0 && !profileBodyChanged(r.profile);
     var shown = keepOwn ? state.target : calcPlan(r.profile).target;
-    var mt = macroTargets(shown);
+    var mt = macroTargets(shown, r.profile);
     $("goalNumber").textContent = fmt(shown);
     $("targetMeta").textContent = (GOAL_ARROWS[r.profile.goal] || "") +
       " Goal: " + (GOAL_TEXT[r.profile.goal] || "") +
