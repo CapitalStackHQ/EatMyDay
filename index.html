@@ -1863,8 +1863,11 @@ functions, live secret keys in Supabase secrets.
   .progress-week-nav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:8px;margin-top:16px}
   .progress-week-btn{width:48px;height:48px;min-height:48px;border:1.5px solid var(--line-strong);border-radius:14px;background:var(--surface);color:var(--ink);font-size:26px;font-weight:800;line-height:1;cursor:pointer}
   .progress-week-btn:disabled{opacity:.35;cursor:default}
-  .progress-week-range{text-align:center;font-size:16px;font-weight:800;line-height:1.25;overflow-wrap:normal;word-break:normal}
+  .progress-week-range{min-height:48px;padding:4px 2px;border:none;background:transparent;color:var(--ink);font:inherit;text-align:center;font-size:16px;font-weight:800;line-height:1.25;overflow-wrap:normal;word-break:normal;cursor:pointer}
+  .progress-week-range:disabled{cursor:default;opacity:1}
   .progress-week-range small{display:block;font-size:13.5px;font-weight:650;color:var(--ink-soft);margin-top:1px}
+  .progress-week-return{display:block;font-size:13.5px;font-weight:800;color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px;margin-top:3px}
+  html[data-theme="dark"] .progress-week-return{color:var(--accent)}
   .consistency{margin-top:16px;padding-top:15px;border-top:1px solid var(--line)}
   .consistency-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
   .consistency-head strong{font-size:16px}
@@ -3856,7 +3859,7 @@ functions, live secret keys in Supabase secrets.
         <div class="weekly-scale"><span>0</span><span id="weeklyGoalText"></span></div>
         <div class="progress-week-nav">
           <button type="button" class="progress-week-btn" id="progressPrevWeekBtn" aria-label="Show the week before">&larr;</button>
-          <div class="progress-week-range" id="progressWeekRange" aria-live="polite"></div>
+          <button type="button" class="progress-week-range" id="progressWeekRange" aria-live="polite" disabled></button>
           <button type="button" class="progress-week-btn" id="progressNextWeekBtn" aria-label="Show the next week" disabled>&rarr;</button>
         </div>
         <div class="consistency" id="progressConsistency"></div>
@@ -26188,7 +26191,13 @@ functions, live secret keys in Supabase secrets.
     var weekName = progressWeekOffset === 0 ? "This week" :
       (progressWeekOffset === -1 ? "Last week" : Math.abs(progressWeekOffset) + " weeks ago");
     $("progressWeekRange").innerHTML = esc(weekName) + "<small>" +
-      esc(rangeStart + " \u2013 " + rangeEnd) + "</small>";
+      esc(rangeStart + " \u2013 " + rangeEnd) + "</small>" +
+      (progressWeekOffset < 0
+        ? '<span class="progress-week-return">Back to this week</span>' : "");
+    $("progressWeekRange").disabled = progressWeekOffset === 0;
+    $("progressWeekRange").setAttribute("aria-label", progressWeekOffset < 0
+      ? weekName + ", " + rangeStart + " to " + rangeEnd + ". Back to this week"
+      : weekName + ", " + rangeStart + " to " + rangeEnd);
     $("progressPrevWeekBtn").disabled = progressWeekOffset <= -104;
     $("progressNextWeekBtn").disabled = progressWeekOffset >= 0;
     $("progressChartTitle").textContent = "Calories \u00B7 " +
@@ -26738,6 +26747,9 @@ functions, live secret keys in Supabase secrets.
     });
     $("progressNextWeekBtn").addEventListener("click", function(){
       if (progressWeekOffset < 0){ progressWeekOffset += 1; renderProgress(); }
+    });
+    $("progressWeekRange").addEventListener("click", function(){
+      if (progressWeekOffset < 0){ progressWeekOffset = 0; renderProgress(); }
     });
     $("logWeightBtn").addEventListener("click", function(ev){
       ev.stopPropagation(); /* logging shows today's label; the tap-elsewhere handler below must not hide it again */
