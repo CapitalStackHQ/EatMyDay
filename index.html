@@ -1887,9 +1887,11 @@ functions, live secret keys in Supabase secrets.
   .consistency-head span{font-size:14.5px;color:var(--ink-soft);font-weight:650;white-space:nowrap}
   .consistency-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}
   .consistency-day{text-align:center;font-size:12.5px;font-weight:750;color:var(--ink-soft)}
-  .consistency-dot{display:block;width:24px;height:24px;margin:0 auto 5px;border:2px solid var(--line-strong);border-radius:50%;background:var(--surface)}
+  .consistency-dot{display:flex;align-items:center;justify-content:center;width:24px;height:24px;margin:0 auto 5px;border:2px solid var(--line-strong);border-radius:50%;background:var(--surface);box-sizing:border-box}
+  .consistency-dot svg{display:block;width:15px;height:15px}
   .consistency-day.logged{color:var(--ink)}
-  .consistency-day.logged .consistency-dot{background:var(--accent);border-color:var(--accent)}
+  .consistency-day.logged .consistency-dot{background:#178A4C;border-color:#178A4C}
+  .consistency-day.missed .consistency-dot{background:#D92D20;border-color:#D92D20}
   .consistency-day.future{opacity:.45}
   .progress-macro-list{display:flex;flex-direction:column;gap:16px;margin-top:16px}
   .progress-macro-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:16px}
@@ -27603,12 +27605,19 @@ functions, live secret keys in Supabase secrets.
       days.map(function(day){
         var label = day.date.toLocaleDateString("en-GB", { weekday:"long" });
         return label + ": " + (day.hasMeals ? "logged" :
-          day.isFuture ? "not yet" : "no meals logged");
+          day.isFuture ? "not yet" :
+          day.isToday ? "today, no meals yet" : "no meals logged");
       }).join(". ") + '">' + days.map(function(day){
         var label = day.date.toLocaleDateString("en-GB", { weekday:"short" });
+        var missed = !day.hasMeals && !day.isToday && !day.isFuture;
+        var mark = day.hasMeals
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12.5l3.6 3.6L17.5 8.6"/></svg>'
+          : missed
+            ? '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6"/></svg>'
+            : "";
         return '<span class="consistency-day' + (day.hasMeals ? " logged" : "") +
-          (day.isFuture ? " future" : "") +
-          '"><span class="consistency-dot" aria-hidden="true"></span>' +
+          (missed ? " missed" : "") + (day.isFuture ? " future" : "") +
+          '"><span class="consistency-dot" aria-hidden="true">' + mark + "</span>" +
           esc(label.slice(0, 2)) + "</span>";
       }).join("") + "</div>";
     var macroTotals = finished.reduce(function(sum, day){
