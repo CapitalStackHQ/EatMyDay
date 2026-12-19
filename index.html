@@ -1618,9 +1618,10 @@ functions, live secret keys in Supabase secrets.
   .weekly-report .ghost-btn:disabled{opacity:.55}
   .wr-copy{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:48px;padding:10px 18px;border:1.5px solid #525252;border-radius:14px;background:transparent;color:#FFFFFF;font-size:16px;font-weight:800;cursor:pointer}
   .wr-copy svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .usuals-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 4px}
+  .usuals-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 4px}
   .usuals-head h2{font-size:24px;font-weight:800}
-  .usuals-edit{background:var(--surface);border:1px solid var(--line);color:var(--ink);font-size:16px;font-weight:800;padding:8px 18px;min-height:44px;border-radius:14px;cursor:pointer}
+  .usuals-edit{background:none;border:none;color:#6B6B6B;font:inherit;font-size:16px;font-weight:800;padding:8px 2px;margin:-8px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;flex:0 0 auto}
+  html[data-theme="dark"] .usuals-edit{color:var(--ink-soft)}
   .usuals-hint{font-size:15px;color:#8A8A8A;margin-bottom:12px}
   .usuals-list{display:flex;flex-direction:column;gap:10px}
   .usual-row{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;color:var(--ink);text-align:left;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.04);font:inherit}
@@ -1632,7 +1633,7 @@ functions, live secret keys in Supabase secrets.
   .usual-plus{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:#F5C518;color:#111111;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;line-height:1}
   .usual-remove{flex:0 0 44px;width:44px;height:44px;min-height:44px;border-radius:50%;border:none;background:#D92D20;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;line-height:1;padding:0;cursor:pointer}
   .usuals-show-all{width:100%;min-height:56px;margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;color:var(--ink);font:inherit;font-size:17px;font-weight:800;cursor:pointer}
-  .usuals-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .usuals-modal-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
   .usuals-modal-head h2{margin:0}
   .usuals-modal-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
   .usuals-modal-hint{font-size:15px;color:#8A8A8A;margin-top:8px}
@@ -2298,7 +2299,6 @@ functions, live secret keys in Supabase secrets.
   html[data-theme="dark"] .billing-pill,
   html[data-theme="dark"] .usual-row,
   html[data-theme="dark"] .usuals-show-all,
-  html[data-theme="dark"] .usuals-edit,
   html[data-theme="dark"] .protein-teaser,
   html[data-theme="dark"] .empty-box,
   html[data-theme="dark"] .photo-drop,
