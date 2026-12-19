@@ -899,14 +899,11 @@ functions, live secret keys in Supabase secrets.
   #setupScreen .choice[aria-pressed="true"]{background:#2e2e2c;color:#f5f5f2}
   .continue-btn{background:#2e2e2c;color:#f5f5f2;border-color:#2e2e2c}
   .setup-progress-fill{background:#2e2e2c}
-  .history-day-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
-  .history-day-date{font-size:21px;font-weight:800}
-  .history-day-meta{font-size:15px;color:var(--ink-soft);margin-top:2px}
-  .history-day-cal{text-align:right;flex:0 0 auto}
-  .history-day-cal .hd-num{font-size:34px;font-weight:800;line-height:1}
-  .history-day-cal .hd-unit{font-size:14px;color:var(--ink-soft);font-weight:600}
-  /* History optimized: last 7 days rows with bar, pill and total */
+  /* History: week rows with bar, pill and total */
   .history-week-card{padding:6px 14px}
+  .history-week-nav{margin:10px 0 2px}
+  .hist-empty-row.hist-plain{padding:15px 0;border-bottom:none;font-size:16px}
+  .hist-empty-row.hist-future{opacity:.55}
   .hist-day-block{border-bottom:1px solid var(--line)}
   .hist-day-block:last-child{border-bottom:none}
   .hist-row{display:grid;grid-template-columns:minmax(92px,auto) minmax(28px,1fr) auto auto 14px;align-items:center;gap:9px;width:100%;padding:14px 0;background:none;border:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
@@ -934,17 +931,10 @@ functions, live secret keys in Supabase secrets.
   .hist-total{text-align:right;min-width:52px}
   .hist-total-num{font-size:24px;font-weight:800;line-height:1.05;white-space:nowrap}
   .hist-total-unit{font-size:13px;color:var(--ink-soft);font-weight:600;line-height:1.1}
-  .hist-empty-toggle{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:52px;padding:12px 4px;background:none;border:none;color:var(--ink-soft);font-size:15.5px;font-weight:600;cursor:pointer;text-align:center}
-  .hist-empty-toggle svg{width:19px;height:19px;flex:0 0 19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .hist-empty-toggle .hist-chev{margin-left:auto;transition:transform .2s ease}
-  .hist-empty-toggle[aria-expanded="true"] .hist-chev{transform:rotate(180deg)}
-  .hist-empty-list{border-top:1px solid var(--line)}
   .hist-empty-row{display:flex;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:15.5px}
   .hist-empty-row:last-child{border-bottom:none}
   .hist-empty-row .he-date{font-weight:700}
   .hist-empty-row .he-none{color:var(--ink-soft)}
-  .hist-none{padding:22px 6px;text-align:center;color:var(--ink-soft);font-size:16.5px}
-  #historyList .day-card{padding:18px 16px}
   .macro-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 2px;vertical-align:1px}
   .macro-dot.protein{background:var(--protein)}
   .macro-dot.carbs{background:var(--carbs)}
@@ -961,9 +951,6 @@ functions, live secret keys in Supabase secrets.
     .hist-pill{font-size:12.5px;padding:4px 6px}
     .hist-total{min-width:42px}
     .hist-total-num{font-size:20px}
-    .history-day-date{font-size:19px}
-    .history-day-meta{font-size:12.5px}
-    .history-day-cal .hd-num{font-size:30px}
   }
   .back-to-today{display:inline-flex;align-items:center;gap:8px;background:none;border:none;padding:8px 0;min-height:48px;font-size:18px;font-weight:800;line-height:1;color:var(--ink)}
   @media (max-width:380px){
@@ -1450,7 +1437,6 @@ functions, live secret keys in Supabase secrets.
   .macro-bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
   .macro-row{margin:0;background:#FFFFFF;border:1px solid #E7E7E7;border-radius:18px;padding:14px 12px;min-width:0}
   .macro-row .macro-head{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6B6B6B}
-  #historyList .day-card{padding:18px 16px}
   .macro-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
   .macro-row.protein .macro-dot{background:#E5484D}
   .macro-row.carbs .macro-dot{background:#F59E0B}
@@ -2046,12 +2032,8 @@ functions, live secret keys in Supabase secrets.
     .chart-plot-area{height:216px}
     .legend{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
 
-    /* History: last 7 days two across, past days two across */
+    /* History: week days two across */
     #historyWeekList{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
-    #historyWeekList .hist-empty-wrap,#historyWeekList .hist-none{grid-column:1/-1}
-    #historyList{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-    #historyList .day-card{margin-bottom:0}
-    #historyList .empty-box{grid-column:1/-1}
     #exportWrap{max-width:420px}
 
     /* Profile / account forms stay a readable width */
@@ -3994,7 +3976,7 @@ functions, live secret keys in Supabase secrets.
           <h2 id="progressChartTitle">Calories · this week</h2>
           <p class="chart-goal-legend" id="chartGoalLegend"></p>
         </div>
-        <div class="chart" id="progressChart" role="img" aria-label="Bar graph of calories for the last 7 days"></div>
+        <div class="chart" id="progressChart" role="img" aria-label="Bar graph of calories for the selected week"></div>
       </div>
 
       <div class="card prog-card prog-macros">
@@ -4040,11 +4022,14 @@ functions, live secret keys in Supabase secrets.
 <!-- ===== HISTORY (real logged days only) ===== -->
     <section class="page" id="page-history" aria-label="History">
       <h1 class="page-title" tabindex="-1">History</h1>
-      <p class="page-sub">Tap a day to see its meals. Tap a meal to edit or delete it.</p>
-      <h2 class="section-head">Last 7 days</h2>
-      <div class="card history-week-card"><div id="historyWeekList"></div></div>
-      <h2 class="section-head hidden" id="previousDaysHead">Previous days</h2>
-      <div id="historyList"></div>
+      <div class="card history-week-card">
+        <div class="progress-week-nav history-week-nav">
+          <button type="button" class="progress-week-btn" id="historyPrevWeekBtn" aria-label="Show the week before">&larr;</button>
+          <button type="button" class="progress-week-range" id="historyWeekRange" aria-live="polite" disabled></button>
+          <button type="button" class="progress-week-btn" id="historyNextWeekBtn" aria-label="Show the next week" disabled>&rarr;</button>
+        </div>
+        <div id="historyWeekList"></div>
+      </div>
       <div class="btn-stack hidden" id="exportWrap">
         <button type="button" class="ghost-btn" id="exportBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M4 21h16"></path></svg><span>Download my meals</span></button>
       </div>
@@ -4208,7 +4193,7 @@ functions, live secret keys in Supabase secrets.
       <div class="card pro-includes"><ul class="feature-list">
         <li><span class="tick">✓</span><span>Photo meals, as many as you want</span></li>
         <li><span class="tick">✓</span><span>Progress page, go back up to 2 years</span></li>
-        <li><span class="tick">✓</span><span>History page, with past meals</span></li>
+        <li><span class="tick">✓</span><span>History page, go back up to 2 years</span></li>
         <li><span class="tick">✓</span><span>Full weekly report every Monday</span></li>
         <li><span class="tick">✓</span><span>Protein coach: what to eat to hit your protein</span></li>
         <li><span class="tick">✓</span><span>Your goal date: when you might hit your goal weight</span></li>
@@ -17144,7 +17129,8 @@ functions, live secret keys in Supabase secrets.
     if (clearBugReportDraft && currentAccount && currentAccount.id !== acct.id)
       clearBugReportDraft();
     currentAccount = acct;
-    historyShownDays = 60;
+    historyWeekOffset = 0;
+    historyOpenDay = null;
     weightEditDate = null;
     weightOlderOpen = false;
     weightOlderShown = 30;
@@ -17731,10 +17717,10 @@ functions, live secret keys in Supabase secrets.
     $("lockedHeading").textContent = (isProgress ? "Progress" : "History") + " is in Pro";
     $("lockedText").textContent = isProgress
       ? "Go back up to 2 years, week by week. See your average, consistency and goal date. Pro also opens the full weekly report, the protein coach on Today and downloading your meals as a file."
-      : "Look back at meals from past days. Download my meals as a file if you want. Pro also opens Progress, the full weekly report, the protein coach and your goal date.";
+      : "Go back up to 2 years, week by week, and look at meals from past days. Download my meals as a file if you want. Pro also opens Progress, the full weekly report, the protein coach and your goal date.";
     /* Do not leave the person's progress/history sitting in the page
        behind the paywall; Pro renders it all again when unlocked. */
-    ["progressChart", "weightChart", "paceCard", "historyWeekList", "historyList"].forEach(function(id){
+    ["progressChart", "weightChart", "paceCard", "historyWeekList", "historyWeekRange"].forEach(function(id){
       var el = $(id); if (el) el.innerHTML = "";
     });
     $("weeklyAvg").textContent = "\u2014";
@@ -19822,7 +19808,6 @@ functions, live secret keys in Supabase secrets.
   }
   function deleteMealWithUndo(mealId, afterDelete){
     var hadFocus = focusWasInside($("todayMeals")) ||
-      focusWasInside($("historyList")) ||
       focusWasInside($("historyWeekList"));
     var openDraft = readMealDraft();
     if (openDraft && openDraft.editingId === mealId) clearMealDraft();
@@ -27471,25 +27456,63 @@ functions, live secret keys in Supabase secrets.
     return s;
   }
 
-  function last7Days(){
+  /* One Monday-Sunday week, offset 0 = this week, -104 = the
+     oldest week Progress and History can show (2 years). */
+  function weekDays(offset){
+    var monday = addDaysKey(mondayKeyOf(new Date()), offset * 7);
+    var today = todayKey();
     var days = [];
-    for (var i = 6; i >= 0; i--){
-      var d = new Date();
-      d.setDate(d.getDate() - i);
-      var key = todayKey(d);
+    for (var i = 0; i < 7; i++){
+      var key = addDaysKey(monday, i);
+      var date = new Date(key + "T12:00:00");
       var list = mealsOn(key);
-      var eaten = totals(list).kcal;
+      var t = totals(list);
       days.push({
-        date: d, key: key, isToday: i === 0, eaten: eaten,
-        hasMeals: list.length > 0,
-        status: dayStatus(eaten, list.length > 0, i === 0)
+        date: date, key: key, list: list, totals: t,
+        isToday: key === today, isFuture: key > today,
+        eaten: t.kcal, hasMeals: list.length > 0,
+        status: dayStatus(t.kcal, list.length > 0, key === today)
       });
     }
-    return days;
+    return { monday: monday, days: days };
   }
-  var historyEmptyOpen = false;
-  var historyOpenDay = null; /* last-7 day whose meals are open */
-  var historyShownDays = 60; /* Previous-days cards shown; button adds 60 */
+  /* "This week" / "Last week" / "N weeks ago" plus the date
+     range, year shown once either end is not this year. Shared
+     wording so Progress and History always agree. */
+  function weekNavLabel(offset, days){
+    var thisYear = new Date().getFullYear();
+    var showYear = days[0].date.getFullYear() !== thisYear ||
+                   days[6].date.getFullYear() !== thisYear;
+    function rangePart(d){
+      return d.toLocaleDateString("en-GB",
+        showYear ? { day:"numeric", month:"short", year:"numeric" }
+                 : { day:"numeric", month:"short" });
+    }
+    return {
+      name: offset === 0 ? "This week" :
+        (offset === -1 ? "Last week" : Math.abs(offset) + " weeks ago"),
+      start: rangePart(days[0].date),
+      end: rangePart(days[6].date)
+    };
+  }
+  function renderWeekNav(rangeId, prevId, nextId, offset, days){
+    var label = weekNavLabel(offset, days);
+    var range = $(rangeId);
+    range.innerHTML = esc(label.name) + "<small>" +
+      esc(label.start + " \u2013 " + label.end) + "</small>" +
+      (offset < 0
+        ? '<span class="progress-week-return">Back to this week</span>' : "");
+    range.disabled = offset === 0;
+    range.setAttribute("aria-label", offset < 0
+      ? label.name + ", " + label.start + " to " + label.end + ". Back to this week"
+      : label.name + ", " + label.start + " to " + label.end);
+    $(prevId).disabled = offset <= -104;
+    $(nextId).disabled = offset >= 0;
+    return label;
+  }
+
+  var historyWeekOffset = 0;
+  var historyOpenDay = null; /* day in the shown week whose meals are open */
   /* "Sat 19 Dec", with the year added once it is not this year,
      so old days never read as this year's. */
   function historyDayLabel(dateObj){
@@ -27497,18 +27520,26 @@ functions, live secret keys in Supabase secrets.
     if (dateObj.getFullYear() !== new Date().getFullYear()) opts.year = "numeric";
     return dateObj.toLocaleDateString("en-GB", opts);
   }
-  function renderLast7List(){
-    var days = last7Days().slice().reverse();
-    var logged = days.filter(function(d){ return d.hasMeals; });
-    var empty = days.filter(function(d){ return !d.hasMeals; });
+  function renderHistoryWeekList(){
+    var week = weekDays(historyWeekOffset);
+    renderWeekNav("historyWeekRange", "historyPrevWeekBtn",
+      "historyNextWeekBtn", historyWeekOffset, week.days);
+    /* Newest day first, Sunday down to Monday. */
+    var days = week.days.slice().reverse();
     var box = $("historyWeekList");
-    if (!logged.length){
-      box.innerHTML = '<div class="hist-none">No meals logged in the last 7 days.</div>';
-      return;
-    }
     var goal = (state.profile && state.profile.goal) || "keep";
-    var rows = logged.map(function(day){
+    box.innerHTML = days.map(function(day){
       var name = day.isToday ? "Today" : historyDayLabel(day.date);
+      if (!day.hasMeals){
+        /* Nothing logged: a plain row, no pill judging an empty
+           day. Today and future days are not missed yet. */
+        var none = (day.isToday || day.isFuture)
+          ? "No meals yet" : "No meals logged";
+        return '<div class="hist-day-block"><div class="hist-empty-row hist-plain' +
+          (day.isFuture ? " hist-future" : "") + '"><span class="he-date">' +
+          esc(name) + '</span><span class="he-none">' + none +
+          "</span></div></div>";
+      }
       var diff = day.eaten - state.target;
       var pillText, pillKind, barKind;
       if (diff === 0){
@@ -27551,28 +27582,13 @@ functions, live secret keys in Supabase secrets.
         '<span class="hist-total-unit" style="display:block">cal</span></span>' +
         '<span class="hist-row-chev" aria-hidden="true">\u203A</span></button>' + detail + "</div>";
     }).join("");
-    if (empty.length){
-      var emptyRows = empty.map(function(day){
-        var label = day.isToday ? "Today" : historyDayLabel(day.date);
-        return '<div class="hist-empty-row"><span class="he-date">' + esc(label) +
-          '</span><span class="he-none">No meals logged</span></div>';
-      }).join("");
-      rows += '<div class="hist-empty-wrap"><button type="button" class="hist-empty-toggle" id="historyEmptyToggle" aria-expanded="' +
-        (historyEmptyOpen ? "true" : "false") + '">' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>' +
-        "<span>" + empty.length + (empty.length === 1 ? " day" : " days") + " with no meals logged</span>" +
-        '<svg class="hist-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>' +
-        '<div class="hist-empty-list' + (historyEmptyOpen ? "" : " hidden") + '" id="historyEmptyList">' +
-        emptyRows + "</div></div>";
-    }
-    box.innerHTML = rows;
     Array.prototype.forEach.call(box.querySelectorAll("[data-history-day]"), function(btn){
       btn.addEventListener("click", function(){
         var key = btn.getAttribute("data-history-day");
         if (key === todayKey()){ goTo("today"); return; }
         var dayHadFocus = focusWasInside(box);
         historyOpenDay = historyOpenDay === key ? null : key;
-        renderLast7List();
+        renderHistoryWeekList();
         if (dayHadFocus){
           var nextDay = null;
           Array.prototype.forEach.call(
@@ -27587,35 +27603,10 @@ functions, live secret keys in Supabase secrets.
     Array.prototype.forEach.call(box.querySelectorAll("[data-edit-meal]"), function(btn){
       btn.addEventListener("click", function(){ startEdit(btn.getAttribute("data-edit-meal"), "history"); });
     });
-    var toggle = $("historyEmptyToggle");
-    if (toggle){
-      toggle.addEventListener("click", function(){
-        historyEmptyOpen = !historyEmptyOpen;
-        toggle.setAttribute("aria-expanded", historyEmptyOpen ? "true" : "false");
-        $("historyEmptyList").classList.toggle("hidden", !historyEmptyOpen);
-      });
-    }
   }
 
   var progressWeekOffset = 0;
-  function progressWeekDays(){
-    var monday = addDaysKey(mondayKeyOf(new Date()), progressWeekOffset * 7);
-    var today = todayKey();
-    var days = [];
-    for (var i = 0; i < 7; i++){
-      var key = addDaysKey(monday, i);
-      var date = new Date(key + "T12:00:00");
-      var list = mealsOn(key);
-      var t = totals(list);
-      days.push({
-        date: date, key: key, list: list, totals: t,
-        isToday: key === today, isFuture: key > today,
-        eaten: t.kcal, hasMeals: list.length > 0,
-        status: dayStatus(t.kcal, list.length > 0, key === today)
-      });
-    }
-    return { monday: monday, days: days };
-  }
+  function progressWeekDays(){ return weekDays(progressWeekOffset); }
   function renderProgress(){
     var goal = (state.profile && state.profile.goal) || "keep";
     var goalLabel = goal === "gain" ? "Gain weight" : (goal === "lose" ? "Lose weight" : "Maintain weight");
@@ -27631,28 +27622,11 @@ functions, live secret keys in Supabase secrets.
        still show today as it stands. */
     var finished = logged.filter(function(d){ return !d.isToday; });
     var todayLogged = logged.some(function(d){ return d.isToday; });
-    var thisYear = new Date().getFullYear();
-    var showYear = days[0].date.getFullYear() !== thisYear ||
-                   days[6].date.getFullYear() !== thisYear;
-    function rangePart(d){
-      return d.toLocaleDateString("en-GB",
-        showYear ? { day:"numeric", month:"short", year:"numeric" }
-                 : { day:"numeric", month:"short" });
-    }
-    var rangeStart = rangePart(days[0].date);
-    var rangeEnd = rangePart(days[6].date);
-    var weekName = progressWeekOffset === 0 ? "This week" :
-      (progressWeekOffset === -1 ? "Last week" : Math.abs(progressWeekOffset) + " weeks ago");
-    $("progressWeekRange").innerHTML = esc(weekName) + "<small>" +
-      esc(rangeStart + " \u2013 " + rangeEnd) + "</small>" +
-      (progressWeekOffset < 0
-        ? '<span class="progress-week-return">Back to this week</span>' : "");
-    $("progressWeekRange").disabled = progressWeekOffset === 0;
-    $("progressWeekRange").setAttribute("aria-label", progressWeekOffset < 0
-      ? weekName + ", " + rangeStart + " to " + rangeEnd + ". Back to this week"
-      : weekName + ", " + rangeStart + " to " + rangeEnd);
-    $("progressPrevWeekBtn").disabled = progressWeekOffset <= -104;
-    $("progressNextWeekBtn").disabled = progressWeekOffset >= 0;
+    var navLabel = renderWeekNav("progressWeekRange", "progressPrevWeekBtn",
+      "progressNextWeekBtn", progressWeekOffset, days);
+    var rangeStart = navLabel.start;
+    var rangeEnd = navLabel.end;
+    var weekName = navLabel.name;
     $("progressChartTitle").textContent = "Calories \u00B7 " +
       (progressWeekOffset === 0 ? "this week" : rangeStart + " \u2013 " + rangeEnd);
     $("progressMacroTitle").textContent = "Protein, carbs and fat \u00B7 " +
@@ -28441,69 +28415,47 @@ functions, live secret keys in Supabase secrets.
     });
   }
 
-  /* ---------------- history: real logged days only, no demo data ---------------- */
+  /* ---------------- history: one week at a time, back 2 years ---------------- */
   function renderHistory(){
-    renderLast7List();
-    /* Previous days is detail for days OLDER than the last 7.
-       Recent days live only in the summary above, where tapping
-       the row opens their meals, so no day appears twice. */
-    var now = new Date();
-    var cutoff = todayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6));
-    var byDay = {};
-    state.meals.forEach(function(m){ if (m.date < cutoff){ (byDay[m.date] = byDay[m.date] || []).push(m); } });
-    var days = Object.keys(byDay).sort().reverse();
-    var box = $("historyList");
+    renderHistoryWeekList();
     $("exportWrap").classList.toggle("hidden", state.meals.length === 0);
-    $("previousDaysHead").classList.toggle("hidden", !days.length);
-    if (!days.length){
-      box.innerHTML = "";
-      return;
-    }
-    box.innerHTML = "";
-    days.slice(0, historyShownDays).forEach(function(d){
-      var list = byDay[d];
-      var t = totals(list);
-      var dateObj = new Date(d + "T12:00:00");
-      var label = historyDayLabel(dateObj);
-      var card = document.createElement("div");
-      card.className = "card day-card";
-      var items = mealsByTime(list, true).map(function(m){
-        var typeHtml = m.type ? '<span class="dm-type">' + esc(m.type) + " \u00B7 </span>" : "";
-        return '<li style="display:block;padding:0;"><button type="button" class="dm-btn" data-edit-meal="' + esc(m.id) + '" title="' + esc(m.name) + '">' +
-          '<span class="dm-name">' + typeHtml + esc(cleanMealName(m.name)) + '</span><span class="dm-kcal">' + fmt(m.kcal) +
-          ' kcal <span class="dm-chev" aria-hidden="true">\u203A</span></span></button></li>';
-      }).join("");
-      card.innerHTML =
-        '<div class="history-day-head"><div style="min-width:0;"><div class="history-day-date">' + esc(label) + '</div>' +
-        '<div class="history-day-meta">' + list.length + (list.length === 1 ? " meal" : " meals") +
-        ' \u00B7 <span class="macro-dot protein" aria-hidden="true"></span>Protein ' + fmt(t.protein) + "g" +
-        ' \u00B7 <span class="macro-dot carbs" aria-hidden="true"></span>Carbs ' + fmt(t.carbs) + "g" +
-        ' \u00B7 <span class="macro-dot fat" aria-hidden="true"></span>Fat ' + fmt(t.fat) + "g</div></div>" +
-        '<div class="history-day-cal"><div class="hd-num">' + fmt(t.kcal) + '</div><div class="hd-unit">cal</div></div></div>' +
-        '<ul class="day-meals">' + items + "</ul>";
-      box.appendChild(card);
-      Array.prototype.forEach.call(card.querySelectorAll("[data-edit-meal]"), function(btn){
-        btn.addEventListener("click", function(){ startEdit(btn.getAttribute("data-edit-meal"), "history"); });
-      });
-    });
-    if (days.length > historyShownDays){
-      var moreWrap = document.createElement("div");
-      moreWrap.className = "btn-stack";
-      moreWrap.innerHTML =
-        '<p class="small-note" style="text-align:center;">Showing ' +
-        historyShownDays + " of " + days.length + " older days.</p>" +
-        '<button type="button" class="ghost-btn" id="historyMoreBtn">Show older days</button>';
-      box.appendChild(moreWrap);
-      $("historyMoreBtn").addEventListener("click", function(){
-        historyShownDays += 60;
-        renderHistory();
-        var again = $("historyMoreBtn");
-        if (again) again.focus({ preventScroll: true });
-      });
-    }
   }
   function wireHistory(){
+    $("historyPrevWeekBtn").addEventListener("click", function(){
+      if (historyWeekOffset > -104){
+        historyWeekOffset -= 1; historyOpenDay = null; renderHistory();
+        if (this.disabled) $("historyNextWeekBtn").focus({ preventScroll: true });
+      }
+    });
+    $("historyNextWeekBtn").addEventListener("click", function(){
+      if (historyWeekOffset < 0){
+        historyWeekOffset += 1; historyOpenDay = null; renderHistory();
+        if (this.disabled) $("historyPrevWeekBtn").focus({ preventScroll: true });
+      }
+    });
+    $("historyWeekRange").addEventListener("click", function(){
+      if (historyWeekOffset < 0){
+        var rangeHadFocus = document.activeElement === this;
+        historyWeekOffset = 0; historyOpenDay = null; renderHistory();
+        if (rangeHadFocus && this.disabled)
+          $("historyPrevWeekBtn").focus({ preventScroll: true });
+      }
+    });
+
     $("exportBtn").addEventListener("click", function(){
+      /* Only the week on screen: the arrows choose what downloads. */
+      var exportWeek = weekDays(historyWeekOffset);
+      var exportMonday = exportWeek.monday;
+      var exportSunday = addDaysKey(exportMonday, 6);
+      var exportLabel = weekNavLabel(historyWeekOffset, exportWeek.days);
+      var exportRange = exportLabel.start + " \u2013 " + exportLabel.end;
+      var weekMeals = state.meals.filter(function(m){
+        return m.date >= exportMonday && m.date <= exportSunday;
+      });
+      if (!weekMeals.length){
+        toast("No meals logged that week. Nothing to download.");
+        return;
+      }
       /* A real Word file (.docx), built here with no library:
          a .docx is a zip of XML parts, stored uncompressed.
          Android then offers Word to open it, instead of the
@@ -28538,7 +28490,7 @@ functions, live secret keys in Supabase secrets.
         "Grams (g)","Portion","What we think is in it",
         "Calories (kcal)","Protein (g)","Carbs (g)","Fat (g)","Fibre (g)","Sugar (g)","Sodium (mg)"];
       var rows = [head];
-      state.meals.slice().sort(function(a, b){
+      weekMeals.slice().sort(function(a, b){
         return String(a.date).localeCompare(String(b.date)) ||
           (mealTimeMinutes(a) - mealTimeMinutes(b)) ||
           ((a.updatedAt || 0) - (b.updatedAt || 0));
@@ -28570,7 +28522,7 @@ functions, live secret keys in Supabase secrets.
         '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
         '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' +
         '<w:p><w:r><w:rPr><w:b/><w:sz w:val="36"/><w:szCs w:val="36"/></w:rPr>' +
-        '<w:t>My meals</w:t></w:r></w:p>' +
+        '<w:t>' + xmlSafe("My meals \u00B7 " + exportRange) + '</w:t></w:r></w:p>' +
         '<w:p><w:r><w:rPr><w:sz w:val="20"/><w:szCs w:val="20"/><w:color w:val="6B6B6B"/></w:rPr>' +
         '<w:t>From EatMyDay. Numbers are estimates. Grams is shown when you typed grams. Portion is Tiny, Small, Regular or Large.</w:t></w:r></w:p>' +
         '<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:tblLayout w:type="autofit"/></w:tblPr>' +
@@ -28639,7 +28591,7 @@ functions, live secret keys in Supabase secrets.
         });
         var a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "my-meals.docx";
+        a.download = "my-meals-" + exportMonday + "-to-" + exportSunday + ".docx";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -28784,6 +28736,8 @@ functions, live secret keys in Supabase secrets.
       setupSel = { gender: null, lifeStage: null, pregnancyStage: null, units: null, activity: null, goal: null };
       profileLifeStageSel = { lifeStage: null, pregnancyStage: null };
       progressWeekOffset = 0;
+      historyWeekOffset = 0;
+      historyOpenDay = null;
       setupGoalWeightKg = null;
       setupGoalSkipped = false;
       setupEditing = false;
