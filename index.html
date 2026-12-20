@@ -20,29 +20,30 @@
 <!-- Security policy for the browser. Inline code/styles are part of this
      single file, so they are allowed; everything else is locked to this
      site plus the exact services the app uses: Supabase (accounts/data),
-     jsDelivr/unpkg (pinned libraries), Google storage + Hugging Face
+     jsDelivr/unpkg (pinned libraries), Cloudflare Turnstile (the
+     sign-up security check), Google storage + Hugging Face
      (photo-recognition models). No objects, no framing of other sites,
      forms cannot post anywhere else. Note: frame-ancestors cannot be
      set from a meta tag and GitHub Pages cannot send custom headers,
      so clickjacking headers would need a custom domain host. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://unpkg.com https://storage.googleapis.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org; worker-src 'self' blob:; child-src 'self' blob:; media-src 'self' blob: data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com https://billing.stripe.com; frame-src 'none'; manifest-src 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://unpkg.com https://storage.googleapis.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://challenges.cloudflare.com; worker-src 'self' blob:; child-src 'self' blob:; media-src 'self' blob: data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com https://billing.stripe.com; frame-src https://challenges.cloudflare.com; manifest-src 'self'" />
 <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAwFBMVEUeHh4hIR8oJyYxLys4Mic4NzVCPDJZSCxIQDRnUi50WzFmUS59YjRIRkRQTkxYVlRSUE5gXltjYF5pZ2NxbWp0cW18eXWHaTaXdTmPbzejfTyBfXilf0Crgz2yiD6FgXy3i0GuhkDHl0PSnkXYo0fssUr7u03iqkn/wlCLiIOQjYiWkoydmZOinpimopysp6GxrKW4s6y9t7DCvbXJw7vTzMTZ08ve2dHNyMDi29Lp4tnw6N7z7OL+9On+/PLv6eDEcpoAAAAESklEQVRYw7WXa3eiMBCGc2lqaxcRuwW0ttjWuqJQUQiKB8f//6+W+yXgpduz+dBgT+bJO5NJMkEAcPj3BoAu24dnCegH0yetAIQ/BfxYwXUuf1+BEOLwO4B4fcIwzL6+qwAgWJuKdMsYkxTDCU4y2gFwXMmU9p/t1XrtWKpMify1h2sBAPsFpeqGb+znwUAZGLbLXZVSs1VGEwAHi7KVv3okqGhUsfyVRJYhXAbAViZL36SxHc7s456avk17PlwCwIbI0UhUMcU47clyq5A1nAfAChm+jOotF4Lk7QLZcA4ANrJ2rLC8JTc35BbfFAziOmgJpwGwRrZbid2oo3W7w7u3ipC1I2hIAFmCgo8XHq6MfokBemeS/CSZBhu7cEJBKA18mpkngMmDpkWA92ocqK+yYzsATBr0a9F77+qaNq4DkBQwFVoBW+ws09kzAeijqw+10f00D2HaGS7m0AKAx55fBDBZejLtjmLAH1zThXcDuU3BFrkqSvMmn/GPNtKHr91PkrmQ8ZUdKiUUADAkXq4gzgCvI/1ViwCkllJcfmoCQmYvKrPEHZ5+Jq10IfswHHoUAeARXxJSGH3MkvaBE7fKSDCfbEAEmBIX7ZGWAobinkBeX20AZPWrslipI3gU209IFFic7MvcQWvREwAQspWKmu01si8nxrmKR4eGgoKAuvVdnM51P5vd58aVbOh5ZCsAfMLzGOJi1ZAy0oZjLXc/ZcR/GSd5JuQucOozUT/qjEejN314X2rH+TJQVwSQCEAEgK693N3quo5FMuUi4MApZ9Udk3S6/qvz0NXHBJcHQtIzTj1BQUB2vYYL+vCl03nT9EpcU0qU9b6gIGTrR2EFELp70V7H+rhTIjNnFJfuxb0gLRfNNOi86PpbRzRH6PmLNfbC78G6FEByFdp8prXkl/OkNFJ5xXzaHKnPZno+Ny7d85klAg4BcR9rtiQDjLMMIpUQ7JIYhvUDRX7a1EMYj49206QZgpUhNY80cMj2rm6P0s2UKqgkEwvoV/NEihbSdEr52fi3eaagyrAsemwBwBfZ9oUQoMl8/l49SZIsCuiy7ViPUuE3F3fD+3w2LS+79MtVWaVYq95MHlovC/kJCken4rQIf2pvuGjTuJnC7FwkwVPFg8jr6TwBFCIIGgRUPXW5Hg4yC/JzCecx+IjvuiKG8r7Xr1WbdcBRkoJaOj18ft5Xfyt7me3hNAACSdqaVQtaO6eMoMcCqFW8Yo107FPPbRxu6eIwx2O9fd2gWaUdVGRsF8ItmXxE/0ZP4YUqLUZsWFRnLoV7jpncYdS5otCMLxmTMot7Czl1BTPZXHNbIsb+qlI3LZYZkS2X853r7Th3LYUwo73aPlHuQ7hRJUKY1OtJjBJJ3RwblXa6FOjUCycaH3iOvVhYjheceXKcffLEj1JI/tRnbQH866Pvvzz7TrTwIiC8NPQE4Iq3+zniNa/3cw3gL7hCVnmoWLgeAAAAAElFTkSuQmCC" />
 <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
 <meta name="description" content="EatMyDay. Take a photo of your meal to get a calorie guess. Add it to your day." />
-<link rel="canonical" href="https://capitalstackhq.github.io/EatMyDay/" />
+<link rel="canonical" href="https://eatmyday.com/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="EatMyDay" />
 <meta property="og:title" content="EatMyDay – Photo Calorie Tracker" />
 <meta property="og:description" content="Take a photo of your meal to get a calorie guess. Add it to your day." />
-<meta property="og:url" content="https://capitalstackhq.github.io/EatMyDay/" />
-<meta property="og:image" content="https://capitalstackhq.github.io/EatMyDay/icon-512.png" />
+<meta property="og:url" content="https://eatmyday.com/" />
+<meta property="og:image" content="https://eatmyday.com/icon-512.png" />
 <meta property="og:image:width" content="512" />
 <meta property="og:image:height" content="512" />
 <meta property="og:image:alt" content="EatMyDay. Simple meals. Protein ideas. Calorie tips." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="EatMyDay – Photo Calorie Tracker" />
 <meta name="twitter:description" content="Take a photo of your meal to get a calorie guess. Add it to your day." />
-<meta name="twitter:image" content="https://capitalstackhq.github.io/EatMyDay/icon-512.png" />
+<meta name="twitter:image" content="https://eatmyday.com/icon-512.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <title>EatMyDay – Photo Calorie Tracker</title>
 <script>
@@ -1149,6 +1150,12 @@ functions, live secret keys in Supabase secrets.
   /* Unsubscribe popup: sits over the page, scrolls if the keyboard is up */
   .unsubscribe-modal{position:fixed;inset:0;height:100dvh;z-index:120;background:rgba(0,0,0,.85);display:flex;align-items:center;align-items:safe center;justify-content:center;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:16px;box-sizing:border-box;transition:none;animation:none}
   body.modal-open,body:has(.unsubscribe-modal:not(.hidden)){overflow:hidden}
+  /* Turnstile security check: floats over everything (popups too),
+     invisible unless Cloudflare asks the person to tap something */
+  .turnstile-wrap{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:1000;width:300px;max-width:calc(100vw - 32px);text-align:center}
+  .turnstile-label{display:none;background:#111111;color:#FFFFFF;font-size:15px;font-weight:700;line-height:1.4;border-radius:14px;padding:10px 14px;margin:0 auto 10px;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+  .turnstile-wrap.needs-tap .turnstile-label{display:block}
+  .turnstile-wrap iframe{border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.25)}
   .unsubscribe-card{background:#FFFFFF;color:#111111;border-radius:20px;padding:24px 20px;width:100%;max-width:480px;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;box-shadow:0 18px 50px rgba(0,0,0,.35);margin:0 auto;flex:0 1 auto;transition:none}
   .delete-modal-card{border:1.5px solid #E5484D}
   .delete-modal-card .small-note{color:#6B6B6B}
@@ -4808,6 +4815,17 @@ functions, live secret keys in Supabase secrets.
   </div>
 </div>
 
+
+<!-- ===== CONFIRM YOUR EMAIL POPUP ===== -->
+<div class="unsubscribe-modal hidden" id="confirmSentModal">
+  <div class="unsubscribe-card" role="dialog" aria-modal="true" aria-labelledby="confirmSentTitle">
+    <h2 id="confirmSentTitle">Nearly done</h2>
+    <p id="confirmSentText"></p>
+    <div class="btn-stack">
+      <button type="button" class="big-btn" id="confirmSentOkBtn">Got it</button>
+    </div>
+  </div>
+</div>
 
 <!-- ===== DELETE ACCOUNT POPUP ===== -->
 <div class="unsubscribe-modal hidden" id="deleteConfirmWrap">
@@ -16285,8 +16303,155 @@ functions, live secret keys in Supabase secrets.
     }
     return supabaseClient;
   }
+  /* ---------------- security check (Cloudflare Turnstile) ----------------
+     Supabase can refuse sign-up, log-in, password-reset and
+     confirmation-resend requests that arrive without a captcha
+     token (Authentication > Attack Protection). Every one of those
+     calls below asks getCaptchaToken() first and passes the token
+     on. Tokens work once, so each call gets a fresh one: the widget
+     is reset and run again every time, and requests queue up so two
+     taps can never share a token. Managed mode with
+     appearance "interaction-only" means normal people see nothing at
+     all; only if Cloudflare wants a tap does the little box float up
+     over the page (over popups too). If the check cannot finish —
+     blocked script, no connection, too slow — the promise rejects
+     and the calling button shows "Security check did not finish.
+     Try again." instead of hanging. The site key is public; the
+     secret key lives only in Supabase. */
+  var TURNSTILE_SITE_KEY = "0x4AAAAAAG5Wt9-O5f7vAmPv";
+  var turnstileScriptPromise = null;
+  var turnstileWidgetId = null;
+  var turnstilePending = null;   /* { resolve, reject, timer } */
+  var turnstileQueue = Promise.resolve();
+  function turnstileWrap(){
+    var wrap = document.getElementById("turnstileWrap");
+    if (!wrap){
+      wrap = document.createElement("div");
+      wrap.id = "turnstileWrap";
+      wrap.className = "turnstile-wrap";
+      var label = document.createElement("p");
+      label.className = "turnstile-label";
+      label.textContent = "Quick security check. Tap the box below.";
+      var box = document.createElement("div");
+      box.id = "turnstileBox";
+      wrap.appendChild(label);
+      wrap.appendChild(box);
+      document.body.appendChild(wrap);
+    }
+    return wrap;
+  }
+  function turnstileSettle(ok, value){
+    var pending = turnstilePending;
+    turnstilePending = null;
+    var wrap = document.getElementById("turnstileWrap");
+    if (wrap) wrap.classList.remove("needs-tap");
+    if (!pending) return;
+    if (pending.timer) clearTimeout(pending.timer);
+    if (ok) pending.resolve(value);
+    else pending.reject(value);
+  }
+  function loadTurnstileScript(){
+    if (window.turnstile) return Promise.resolve();
+    if (turnstileScriptPromise) return turnstileScriptPromise;
+    turnstileScriptPromise = new Promise(function(resolve, reject){
+      var s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      s.async = true;
+      s.onload = function(){
+        if (window.turnstile) resolve();
+        else { turnstileScriptPromise = null; reject(new Error("captcha-load")); }
+      };
+      s.onerror = function(){
+        turnstileScriptPromise = null;
+        if (s.parentNode) s.parentNode.removeChild(s);
+        reject(new Error("captcha-load"));
+      };
+      document.head.appendChild(s);
+    });
+    return turnstileScriptPromise;
+  }
+  function runTurnstileOnce(){
+    return loadTurnstileScript().then(function(){
+      return new Promise(function(resolve, reject){
+        turnstileWrap();
+        turnstilePending = { resolve: resolve, reject: reject, timer: null };
+        /* Normally the check finishes by itself in a second or two.
+           If Cloudflare asks for a tap, the person gets much longer. */
+        function armTimer(ms){
+          if (!turnstilePending) return;
+          if (turnstilePending.timer) clearTimeout(turnstilePending.timer);
+          turnstilePending.timer = setTimeout(function(){
+            try { if (turnstileWidgetId !== null) window.turnstile.reset(turnstileWidgetId); } catch(e){}
+            turnstileSettle(false, new Error("captcha-timeout"));
+          }, ms);
+        }
+        turnstilePending.armTimer = armTimer;
+        armTimer(30000);
+        try {
+          if (turnstileWidgetId === null){
+            turnstileWidgetId = window.turnstile.render("#turnstileBox", {
+              sitekey: TURNSTILE_SITE_KEY,
+              appearance: "interaction-only",
+              execution: "execute",
+              callback: function(token){ turnstileSettle(true, token); },
+              "error-callback": function(){
+                try { window.turnstile.reset(turnstileWidgetId); } catch(e){}
+                turnstileSettle(false, new Error("captcha-error"));
+                return true; /* we show our own plain words */
+              },
+              "expired-callback": function(){
+                turnstileSettle(false, new Error("captcha-expired"));
+              },
+              "before-interactive-callback": function(){
+                turnstileWrap().classList.add("needs-tap");
+                if (turnstilePending && turnstilePending.armTimer)
+                  turnstilePending.armTimer(180000);
+              },
+              "after-interactive-callback": function(){
+                var wrap = document.getElementById("turnstileWrap");
+                if (wrap) wrap.classList.remove("needs-tap");
+              }
+            });
+          } else {
+            window.turnstile.reset(turnstileWidgetId);
+          }
+          window.turnstile.execute(turnstileWidgetId);
+        } catch(e){
+          turnstileSettle(false, new Error("captcha-error"));
+        }
+      });
+    });
+  }
+  /* One fresh token per call, queued so tokens are never shared. */
+  function getCaptchaToken(){
+    var run = turnstileQueue.then(runTurnstileOnce, runTurnstileOnce);
+    turnstileQueue = run.then(function(){}, function(){});
+    return run;
+  }
+  /* "Nearly done" after sign-up: a popup, not a yellow box in the
+     form (Richard's call, 2026-12-20). Same plain words. */
+  function showConfirmSentPopup(email){
+    var modal = $("confirmSentModal");
+    if (!modal) return;
+    $("confirmSentText").textContent =
+      "If that email is new here, we sent a link to " + email +
+      ". Open it and tap the link. Check spam if you cannot find it. " +
+      "Then come back and log in. No email after a minute? " +
+      "Tap Send the link again.";
+    modal.classList.remove("hidden");
+    modalOpened("confirmSentModal");
+    var btn = $("confirmSentOkBtn");
+    if (btn) btn.focus({ preventScroll: true });
+  }
+  function hideConfirmSentPopup(){
+    var modal = $("confirmSentModal");
+    if (!modal || modal.classList.contains("hidden")) return;
+    modal.classList.add("hidden");
+    modalClosed("confirmSentModal");
+  }
   function cloudErrorMessage(err, fallback){
     var msg = err && err.message ? String(err.message) : "";
+    if (/captcha/i.test(msg)) return "Security check did not finish. Try again.";
     if (/invalid login credentials/i.test(msg)) return "That email or password is wrong. Check both and try again.";
     if (/already registered|already exists|user already/i.test(msg)) return "That email already has an account. Tap Log in.";
     if (/email not confirmed/i.test(msg)) return "Check your email first. Tap the link we sent you. Look in spam if you cannot find it. Then log in.";
@@ -16370,6 +16535,8 @@ functions, live secret keys in Supabase secrets.
   }
   function resetEmailErrorMessage(err){
     var msg = err && err.message ? String(err.message) : "";
+    if (/captcha/i.test(msg))
+      return "Security check did not finish. Try again. Nothing was sent.";
     if (/rate|too many|only request|seconds/i.test(msg))
       return "Wait a minute, then try again. A link may already be in your inbox. Check spam too.";
     if (/failed to fetch|network/i.test(msg))
@@ -16400,8 +16567,11 @@ functions, live secret keys in Supabase secrets.
       return onError("Accounts did not load. Check your internet and reload the page. Nothing was sent.");
     btn.disabled = true;
     btn.textContent = "Sending link";
-    getSupabase().auth.resetPasswordForEmail(email, {
-      redirectTo: passwordResetRedirectUrl()
+    getCaptchaToken().then(function(captchaToken){
+      return getSupabase().auth.resetPasswordForEmail(email, {
+        redirectTo: passwordResetRedirectUrl(),
+        captchaToken: captchaToken
+      });
     }).then(function(res){
       if (res && res.error) throw res.error;
       onInfo(successMessage);
@@ -16429,10 +16599,12 @@ functions, live secret keys in Supabase secrets.
       return authError("loginError", "Accounts did not load. Check your internet and reload the page. Nothing was sent.");
     btn.disabled = true;
     btn.textContent = "Sending link";
-    getSupabase().auth.resend({
-      type: "signup",
-      email: email,
-      options: { emailRedirectTo: appPageUrl() + "?eatmyday=confirm" }
+    getCaptchaToken().then(function(captchaToken){
+      return getSupabase().auth.resend({
+        type: "signup",
+        email: email,
+        options: { emailRedirectTo: appPageUrl() + "?eatmyday=confirm", captchaToken: captchaToken }
+      });
     }).then(function(res){
       if (res && res.error) throw res.error;
       authError("loginError", "");
@@ -18670,6 +18842,14 @@ functions, live secret keys in Supabase secrets.
     $("welcomeLoginBtn").addEventListener("click", function(){ showAuth("login"); });
     $("authBackBtn").addEventListener("click", function(){ showWelcome(); });
     $("googleAuthBtn").addEventListener("click", startGoogleSignIn);
+    $("confirmSentOkBtn").addEventListener("click", hideConfirmSentPopup);
+    $("confirmSentModal").addEventListener("click", function(ev){
+      if (ev.target === $("confirmSentModal")) hideConfirmSentPopup();
+    });
+    document.addEventListener("keydown", function(ev){
+      if (ev.key === "Escape" && !$("confirmSentModal").classList.contains("hidden"))
+        hideConfirmSentPopup();
+    });
     $("authSwitchBtn").addEventListener("click", function(){
       /* Carry the typed email over: "That email already has an
          account. Tap Log in." must not land on an empty box.
@@ -18747,13 +18927,16 @@ functions, live secret keys in Supabase secrets.
       if (isCloudMode()){
         /* Cloud account: Supabase Auth + a user_data row, so this same
            account works on every device. */
-        getSupabase().auth.signUp({
-          email: email, password: password,
-          options: {
-            /* Tagged as a confirmation link, so it is never mistaken
-               for a reset link when it lands back here. */
-            emailRedirectTo: appPageUrl() + "?eatmyday=confirm"
-          }
+        getCaptchaToken().then(function(captchaToken){
+          return getSupabase().auth.signUp({
+            email: email, password: password,
+            options: {
+              /* Tagged as a confirmation link, so it is never mistaken
+                 for a reset link when it lands back here. */
+              emailRedirectTo: appPageUrl() + "?eatmyday=confirm",
+              captchaToken: captchaToken
+            }
+          });
         }).then(function(res){
           if (res && res.error) throw res.error;
           var user = res && res.data ? res.data.user : null;
@@ -18770,7 +18953,9 @@ functions, live secret keys in Supabase secrets.
             setAuthMode("login");
             $("lIdentifier").value = email;
             showResendConfirm();
-            return authError("loginInfo", "Nearly done. If that email is new here, we sent a link to " + email + ". Open it and tap the link. Check spam if you cannot find it. Then come back and log in. No email after a minute? Tap Send the link again.");
+            authError("loginInfo", "");
+            showConfirmSentPopup(email);
+            return;
           }
           /* A brand-new account: any pending claim still on this device
              belongs to an earlier (possibly deleted) account with this
@@ -18832,7 +19017,9 @@ functions, live secret keys in Supabase secrets.
       function doneBtn(){ btn.disabled = false; btn.textContent = "Log in"; }
 
       if (isCloudMode()){
-        getSupabase().auth.signInWithPassword({ email: identifier, password: password }).then(function(res){
+        getCaptchaToken().then(function(captchaToken){
+          return getSupabase().auth.signInWithPassword({ email: identifier, password: password, options: { captchaToken: captchaToken } });
+        }).then(function(res){
           if (res && res.error) throw res.error;
           var user = res && res.data ? res.data.user : null;
           if (!user) throw new Error("That email or password is wrong. Check both and try again.");
@@ -19691,8 +19878,13 @@ functions, live secret keys in Supabase secrets.
         /* Verify the current password by signing in again, only then
            allow the new password to be set. */
         var sb = getSupabase();
-        sb.auth.signInWithPassword({ email: currentAccount.email, password: current }).then(function(res){
-          if (res && res.error) throw new Error("current-wrong");
+        getCaptchaToken().then(function(captchaToken){
+          return sb.auth.signInWithPassword({ email: currentAccount.email, password: current, options: { captchaToken: captchaToken } });
+        }).then(function(res){
+          if (res && res.error){
+            if (/captcha/i.test(String(res.error.message || ""))) throw res.error;
+            throw new Error("current-wrong");
+          }
           return sb.auth.updateUser({ password: next });
         }).then(function(res){
           if (res && res.error) throw res.error;
@@ -19986,7 +20178,9 @@ functions, live secret keys in Supabase secrets.
               password, so typing DELETE was the deliberate confirm and
               this step is skipped. */
         var proveIt = noPassword ? Promise.resolve() :
-          sb.auth.signInWithPassword({ email: deletingEmail, password: password }).then(function(res){
+          getCaptchaToken().then(function(captchaToken){
+            return sb.auth.signInWithPassword({ email: deletingEmail, password: password, options: { captchaToken: captchaToken } });
+          }).then(function(res){
             if (res && res.error){
               var msg = String(res.error.message || "");
               if (/invalid login credentials/i.test(msg))
@@ -20124,7 +20318,7 @@ functions, live secret keys in Supabase secrets.
   var modalOpenState = {};
   var MODAL_IDS = ["unsubscribeModal", "deleteConfirmWrap",
     "passwordPromptModal", "goalReachedModal", "macrosModal",
-    "usualsModal"];
+    "usualsModal", "confirmSentModal"];
   function setModalInert(on){
     if (!("inert" in HTMLElement.prototype)) return;
     ["app", "welcomeScreen", "authScreen", "setupScreen",
@@ -21306,6 +21500,8 @@ functions, live secret keys in Supabase secrets.
       hideMacrosMore();
     } else if (id === "usualsModal"){
       hideUsualsPopup();
+    } else if (id === "confirmSentModal"){
+      hideConfirmSentPopup();
     }
   }
   function backModalBlocked(id){
@@ -30207,8 +30403,9 @@ functions, live secret keys in Supabase secrets.
       if (isCloudAccount()){
         /* Prove it is really them: sign in again with the password
            they just typed. A wrong password stops here. */
-        getSupabase().auth.signInWithPassword({ email: accountEmail, password: password })
-          .then(function(res){
+        getCaptchaToken().then(function(captchaToken){
+          return getSupabase().auth.signInWithPassword({ email: accountEmail, password: password, options: { captchaToken: captchaToken } });
+        }).then(function(res){
             if (res && res.error){
               if (/invalid login credentials/i.test(String(res.error.message || "")))
                 throw new Error("unsubscribe-wrong-password");
