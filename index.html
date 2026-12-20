@@ -3543,7 +3543,7 @@ functions, live secret keys in Supabase secrets.
       <p>The free account is yours to keep. Free gives you the Today, Add a meal, Profile and Account pages and <strong>1 saved photo meal a day</strong>. Typed-in meals and barcode scans have no limit. Your usual meals and your streak are free. So is a short weekly report. Progress and History are Pro. So are past days, the full weekly report, the protein coach and the goal date.</p>
 
       <h2>Pro and the free trial</h2>
-      <p>Pro takes the daily limit off photo meals. It opens Progress and History too. The full weekly report, the protein coach on Today, the goal date in Progress and downloading your meals as a file are Pro as well. Pro costs <strong>$4.99/mo</strong> or <strong>$24.99/yr ($2.08/mo)</strong>. These are <strong>launch prices</strong>. They may go up later for new subscribers. If you are already subscribed, your price stays the same while you stay subscribed. There is a <strong>7 day free trial</strong>, once per account and once per device.</p>
+      <p>Pro takes the daily limit off photo meals. It opens Progress and History too, so you can add forgotten meals to past days. The full weekly report, the protein coach on Today, the goal date in Progress and downloading your meals as a file are Pro as well. Pro costs <strong>$4.99/mo</strong> or <strong>$24.99/yr ($2.08/mo)</strong>. These are <strong>launch prices</strong>. They may go up later for new subscribers. If you are already subscribed, your price stays the same while you stay subscribed. There is a <strong>7 day free trial</strong>, once per account and once per device.</p>
       <div class="legal-note"><p>The free trial asks for no card and charges nothing when it ends.</p></div>
       <p>Card payments are taken by Stripe. The price is shown before you buy, and tax is included in it. A paid plan renews on its own until you cancel. Cancelling stops the next payment, and Pro stays on until the end of the time you already paid for. You can unsubscribe inside the app, on the Pro page. Switching from Monthly to Yearly happens straight away, with credit for the unused part of the month. Switching from Yearly to Monthly happens at the end of the paid year.</p>
 
@@ -4060,7 +4060,7 @@ functions, live secret keys in Supabase secrets.
         <p class="photo-allowance" id="photoAllowanceNote">You get 1 free photo meal today. Barcode scans are free forever.</p>
         <div id="photoLockedCard" class="card locked-inline hidden">
           <h2>Free photo meal used today</h2>
-          <p>Pro removes the photo limit and opens Progress, History, the full weekly report, the protein coach and your goal date.</p>
+          <p>Pro removes the photo limit and opens Progress, History, forgotten meals on past days, the full weekly report, the protein coach and your goal date.</p>
           <div class="btn-stack">
             <button type="button" class="big-btn buy-pro-btn" id="photoBuyProBtn">Buy Pro</button>
             <button type="button" class="ghost-btn trial-btn" id="photoTrialBtn">Start 7 day free trial</button>
@@ -4460,7 +4460,7 @@ functions, live secret keys in Supabase secrets.
           <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
         </div>
         <h2 id="lockedHeading">Progress is in Pro</h2>
-        <p id="lockedText">Go back up to 2 years, week by week. See your average, consistency and goal date. Pro also opens the full weekly report, the protein coach on Today and downloading your meals as a file.</p>
+        <p id="lockedText">Go back up to 2 years, week by week. See your average, consistency and goal date. Pro also opens History, where forgotten meals can be added to past days, the full weekly report, the protein coach on Today and downloading your meals as a file.</p>
         <div class="btn-stack">
           <button type="button" class="big-btn buy-pro-btn" id="lockedBuyProBtn">Buy Pro</button>
           <button type="button" class="ghost-btn trial-btn" id="lockedTrialBtn">Start 7 day free trial</button>
@@ -4611,6 +4611,7 @@ functions, live secret keys in Supabase secrets.
         <li><span class="tick">✓</span><span>Photo meals, as many as you want</span></li>
         <li><span class="tick">✓</span><span>Progress page, go back up to 2 years</span></li>
         <li><span class="tick">✓</span><span>History page, go back up to 2 years</span></li>
+        <li><span class="tick">✓</span><span>Add forgotten meals to past days</span></li>
         <li><span class="tick">✓</span><span>Full weekly report every Monday</span></li>
         <li><span class="tick">✓</span><span>Protein coach: what to eat to hit your protein</span></li>
         <li><span class="tick">✓</span><span>Your goal date: when you might hit your goal weight</span></li>
@@ -18130,7 +18131,7 @@ functions, live secret keys in Supabase secrets.
   }
   function showProUpgrade(reason){
     proUpgradeNotice = reason === "photo"
-      ? "You used your free photo meal today. Pro has no photo limit. Progress, History, the full weekly report, the protein coach and your goal date open with it too."
+      ? "You used your free photo meal today. Pro has no photo limit. Progress, History, forgotten meals on past days, the full weekly report, the protein coach and your goal date open with it too."
       : "";
     goTo("pro");
   }
@@ -18147,8 +18148,8 @@ functions, live secret keys in Supabase secrets.
     $("lockedTitle").textContent = isProgress ? "Progress" : "History";
     $("lockedHeading").textContent = (isProgress ? "Progress" : "History") + " is in Pro";
     $("lockedText").textContent = isProgress
-      ? "Go back up to 2 years, week by week. See your average, consistency and goal date. Pro also opens the full weekly report, the protein coach on Today and downloading your meals as a file."
-      : "Go back up to 2 years, week by week, and look at meals from past days. Download my meals as a file if you want. Pro also opens Progress, the full weekly report, the protein coach and your goal date.";
+      ? "Go back up to 2 years, week by week. See your average, consistency and goal date. Pro also opens History, where forgotten meals can be added to past days, the full weekly report, the protein coach on Today and downloading your meals as a file."
+      : "Go back up to 2 years, week by week. Look at meals from past days and add forgotten meals to them. Download my meals as a file if you want. Pro also opens Progress, the full weekly report, the protein coach and your goal date.";
     /* Do not leave the person's progress/history sitting in the page
        behind the paywall; Pro renders it all again when unlocked. */
     ["progressChart", "weightChart", "paceCard", "historyWeekList", "historyWeekRange"].forEach(function(id){
