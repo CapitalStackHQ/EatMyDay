@@ -28895,12 +28895,40 @@ functions, live secret keys in Supabase secrets.
         foodMap[key].times += 1;
       });
     });
+    /* Best day follows the goal, same rules as the chart
+       colours (dayStatus): gaining, over the goal is good and
+       under is the miss; losing, at/under (but not very low,
+       already filtered out) is good and over is the miss;
+       maintaining, closest wins. A wild overshoot still loses
+       to a sensible day. Lower score is better. */
+    var bestGoal = (state.profile && state.profile.goal) || "keep";
+    function bestScore(kcal){
+      var diff = kcal - state.target;
+      if (bestGoal === "gain"){
+        if (diff >= 0) return diff <= 1000 ? diff * 0.2 : 200 + (diff - 1000) * 1.5;
+        return 400 + (-diff) * 2;
+      }
+      if (bestGoal === "lose"){
+        if (diff > 0) return 400 + diff * 2;
+        if (diff >= -400) return (-diff) * 0.2;
+        return 80 + ((-diff) - 400) * 1.5;
+      }
+      return Math.abs(diff);
+    }
     bestPool.forEach(function(d){
       if (!best) best = d;
       else if (state.target > 0){
-        if (Math.abs(d.totals.kcal - state.target) < Math.abs(best.totals.kcal - state.target)) best = d;
+        if (bestScore(d.totals.kcal) < bestScore(best.totals.kcal)) best = d;
       } else if (d.totals.protein > best.totals.protein) best = d;
     });
+    var bestNote = "closest to your goal";
+    if (best && state.target > 0){
+      var bestDiff = best.totals.kcal - state.target;
+      if (bestGoal === "gain" && bestDiff > 0) bestNote = "over your goal, good for gaining";
+      else if (bestGoal === "gain" && bestDiff === 0) bestNote = "right on your goal";
+      else if (bestGoal === "lose" && bestDiff < 0) bestNote = "under your goal";
+      else if (bestGoal === "lose" && bestDiff === 0) bestNote = "right on your goal";
+    }
     var mealRows = ["Breakfast","Lunch","Dinner","Snack","Other"]
       .filter(function(type){ return byMeal[type] > 0; })
       .map(function(type){
@@ -28928,7 +28956,7 @@ functions, live secret keys in Supabase secrets.
       avgCarbs: logged.length ? Math.round(sumCarbs / logged.length) : 0,
       avgFat: logged.length ? Math.round(sumFat / logged.length) : 0,
       byMeal: mealRows, topFoods: topFoods,
-      best: best
+      best: best, bestNote: bestNote
     };
   }
   var weeklyReportText = "";
@@ -29030,7 +29058,7 @@ functions, live secret keys in Supabase secrets.
       stat(fmt(last.avgProtein) + "g", "", "Protein " + proteinNote) +
       stat(last.logged + " of 7", "", "Days logged") +
       (last.best ? stat(bestDay, "",
-        "Best day \u00B7 " + fmt(last.best.totals.kcal) + " cal, closest to your goal") : "");
+        "Best day \u00B7 " + fmt(last.best.totals.kcal) + " cal, " + last.bestNote) : "");
     var detailRows = "";
     if (last.byMeal.length){
       detailRows += '<p class="wr-detail-title">By meal</p>' + last.byMeal.map(function(row){
@@ -29059,7 +29087,7 @@ functions, live secret keys in Supabase secrets.
       "Protein: " + fmt(last.avgProtein) + "g a day" +
         (proteinChange ? ", " + proteinChange : ""),
       "Days logged: " + last.logged + " of 7",
-      last.best ? "Best day: " + bestFull + ", " + fmt(last.best.totals.kcal) + " calories (closest to your goal)" : "",
+      last.best ? "Best day: " + bestFull + ", " + fmt(last.best.totals.kcal) + " calories (" + last.bestNote + ")" : "",
       "Carbs: " + fmt(last.avgCarbs) + "g a day",
       "Fat: " + fmt(last.avgFat) + "g a day",
       last.byMeal.length ? "By meal: " + last.byMeal.map(function(row){
