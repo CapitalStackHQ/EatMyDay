@@ -23,15 +23,21 @@
    or Stripe is ever stored: that is live account/payment data.
 
    Bump the version numbers below whenever this file or the shell
-   list changes. An index.html-only update needs no bump: the
-   network-first fetch above replaces the stored copy on next open.
+   list changes, and bump LIB_CACHE whenever a pinned library
+   version in index.html changes: that drops any bad or stale
+   library copy in one go (a wrong-bytes reply is stored here
+   before the page's integrity hash can reject it, so without a
+   bump it would be served forever). An index.html-only update
+   needs no bump: the network-first fetch above replaces the
+   stored copy on next open.
    skipWaiting + clients.claim mean a new worker never waits behind
    open tabs; the page already running is never reloaded mid-meal,
    it just picks the new copy up on its next open. */
-var SHELL_CACHE = "eatmyday-shell-v1";
-var LIB_CACHE = "eatmyday-libs-v1";
+var SHELL_CACHE = "eatmyday-shell-v2";
+var LIB_CACHE = "eatmyday-libs-v2";
 var SHELL_FILES = [
   "./index.html",
+  "./pro.html",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
@@ -70,13 +76,23 @@ self.addEventListener("activate", function (event) {
 });
 
 function isAppPage(request, url) {
-  /* Only the app page itself, never another page on the site
-     (pro.html is a shell file below): storing any other page
-     under "./index.html" would poison the offline shell. */
+  /* Only the app page itself, at the root of this worker's scope,
+     never another page on the site (pro.html is a shell file
+     below) and never a mistyped folder: storing any other page
+     under "./index.html" would poison the offline shell, and
+     serving the app under a wrong folder breaks its relative
+     manifest, icons and worker address. */
+  var scopePath = "/";
+  try { scopePath = new URL(self.registration.scope).pathname; } catch (e) {}
   return request.method === "GET" &&
     url.origin === self.location.origin &&
-    (url.pathname.endsWith("/") ||
-     url.pathname.endsWith("/index.html"));
+    (url.pathname === scopePath ||
+     url.pathname === scopePath + "index.html");
+}
+function looksLikeApp(text) {
+  return typeof text === "string" &&
+    text.indexOf("EatMyDay") >= 0 &&
+    text.indexOf('id="app"') >= 0;
 }
 function isShellFile(url) {
   if (url.origin !== self.location.origin) return false;
@@ -96,15 +112,41 @@ self.addEventListener("fetch", function (event) {
   try { url = new URL(request.url); } catch (e) { return; }
 
   if (isAppPage(request, url)) {
+    var cachedCopy = caches.match("./index.html");
     var network = fetch(url.href, { cache: "no-cache", credentials: "same-origin" })
       .then(function (res) {
-        if (res && res.ok && !res.redirected) {
-          var copy = res.clone();
-          caches.open(SHELL_CACHE)
-            .then(function (cache) { return cache.put("./index.html", copy); })
-            .catch(function () {});
+        /* A server error, a redirect, or a captive-portal login
+           page answering 200 must not beat the saved app, and
+           must never replace it. Only a reply that really is
+           the app is shown over the copy and stored. With no
+           saved copy, whatever came back is shown as-is. */
+        if (!res || !res.ok || res.redirected) {
+          return cachedCopy.then(function (cached) {
+            return cached || res;
+          });
         }
-        return res;
+        var type = res.headers && res.headers.get
+          ? String(res.headers.get("content-type") || "") : "";
+        if (type && type.indexOf("text/html") < 0) {
+          return cachedCopy.then(function (cached) {
+            return cached || res;
+          });
+        }
+        return res.clone().text().then(function (text) {
+          if (!looksLikeApp(text)) {
+            return cachedCopy.then(function (cached) {
+              return cached || res;
+            });
+          }
+          caches.open(SHELL_CACHE)
+            .then(function (cache) {
+              return cache.put("./index.html", new Response(text, {
+                headers: { "Content-Type": "text/html; charset=utf-8" }
+              }));
+            })
+            .catch(function () {});
+          return res;
+        }).catch(function () { return res; });
       });
     event.waitUntil(network.catch(function () {}));
     event.respondWith(
@@ -129,7 +171,7 @@ self.addEventListener("fetch", function (event) {
     event.respondWith(
       caches.open(SHELL_CACHE).then(function (cache) {
         return cache.match(request).then(function (cached) {
-          var refresh = fetch(request).then(function (res) {
+          var refresh = fetch(request, { cache: "no-cache" }).then(function (res) {
             if (res && res.ok && !res.redirected) cache.put(request, res.clone());
             return res;
           }).catch(function () { return cached; });
