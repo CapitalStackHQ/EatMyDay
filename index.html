@@ -910,6 +910,8 @@ functions, live secret keys in Supabase secrets.
   .hist-row-chev{color:var(--ink-faint);font-size:20px;font-weight:700;line-height:1;text-align:center;transition:transform .2s ease}
   .hist-row[aria-expanded="true"] .hist-row-chev{transform:rotate(90deg)}
   .hist-detail{padding:0 0 8px}
+  button.hist-empty-row{width:100%;background:none;border:none;border-bottom:1px solid var(--line);font:inherit;color:var(--ink);text-align:left;cursor:pointer;min-height:48px;align-items:center}
+  .hist-add-btn{display:block;width:100%;min-height:48px;margin-top:10px;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--card,#fff);color:var(--ink);font-size:16px;font-weight:800;cursor:pointer}
   .hist-detail .day-meals{margin-top:0;border-top:1px solid var(--line)}
   .hist-day{min-width:0}
   .hist-day-name{font-size:17px;font-weight:800;line-height:1.2;white-space:nowrap}
@@ -4018,7 +4020,7 @@ functions, live secret keys in Supabase secrets.
       <button type="button" class="protein-teaser hidden" id="proteinTeaser"></button>
 
       <div class="past-day-bar hidden" id="pastDayBar">
-        <p>You are looking at a past day. Meals cannot be added here.</p>
+        <p>You are looking at a past day. Add a forgotten meal below.</p>
       </div>
 
       <div class="today-actions" id="todayActions">
@@ -4233,6 +4235,11 @@ functions, live secret keys in Supabase secrets.
               <div><label for="bSugar">Sugar per 100g (g)</label><input class="text-input" id="bSugar" type="number" inputmode="decimal" min="0" max="100" placeholder="Enter sugar" /></div>
               <div><label for="bSodium">Sodium per 100g (mg)</label><input class="text-input" id="bSodium" type="number" inputmode="decimal" min="0" max="40000" placeholder="Enter sodium" /></div>
             </div>
+            <div class="form-block hidden" id="barcodeDayBlock" style="margin-top:14px;">
+              <label class="field-label" for="barcodeDate">Day</label>
+              <input class="text-input" id="barcodeDate" type="date" aria-label="Day this meal was eaten" />
+              <p class="field-help" id="barcodeDayHelp">Wrong day? Pick the day you ate it.</p>
+            </div>
             <div class="btn-stack">
               <button type="button" class="big-btn" id="barcodeSaveBtn">Save this meal</button>
             </div>
@@ -4260,7 +4267,7 @@ functions, live secret keys in Supabase secrets.
       <div class="form-block hidden" id="mealDayBlock" style="margin-top:14px;">
         <label class="field-label" for="mealDate">Day</label>
         <input class="text-input" id="mealDate" type="date" aria-label="Day this meal was eaten" />
-        <p class="field-help">Wrong day? Pick the day you ate it.</p>
+        <p class="field-help" id="mealDayHelp">Wrong day? Pick the day you ate it.</p>
       </div>
       <p class="field-help check-name-help">A photo fills the name in for you. Wrong name? Just type over it.</p>
 
@@ -16054,6 +16061,7 @@ functions, live secret keys in Supabase secrets.
   var proUpgradeNotice = "";
   var viewDayKey = null; /* past day shown on the Today page (Pro only); null = today */
   var editingReturn = "today";
+  var editingReturnDay = null; /* past day to return to after editing, Pro only */
   var wipeArmed = false;
 
   /* ---------------- accounts: cloud (Supabase), synced across devices ----------------
@@ -17696,6 +17704,7 @@ functions, live secret keys in Supabase secrets.
     updatePhotoAllowanceUI();
     if (currentAccount && !$("page-account").classList.contains("hidden")) renderAccount();
     if (relockProPagesIfNeeded()) return;
+    syncMealDayField();
     if (document.querySelector("#page-today.active")) renderToday();
   }
   var billingFetchPromise = null;
@@ -21353,6 +21362,8 @@ functions, live secret keys in Supabase secrets.
           closeLegal(true);
           return;
         }
+        var rootReturnDay = ((poppedAdd || poppedAddForm) && hasPro())
+          ? (editingReturnDay || viewDayKey) : null;
         if (poppedAdd || poppedAddForm) resetAddForm();
         if (poppedFirstMeal ||
             !$("firstMealScreen").classList.contains("hidden")){
@@ -21363,7 +21374,8 @@ functions, live secret keys in Supabase secrets.
         } else if (!$("setupScreen").classList.contains("hidden")){
           /* stay on setup */
         } else if (!$("app").classList.contains("hidden")){
-          goTo("today");
+          viewDayKey = rootReturnDay;
+          goTo("today", !!rootReturnDay);
         } else if ($("welcomeScreen").classList.contains("hidden") &&
                    $("recoveryScreen").classList.contains("hidden")){
           showWelcome();
@@ -21487,7 +21499,7 @@ functions, live secret keys in Supabase secrets.
   });
 
   /* ---------------- navigation ---------------- */
-  function goTo(page){
+  function goTo(page, keepViewDay){
     /* Leaving Add a meal for any other page (Today after saving
        or Later) ends the first-meal flow, so a later visit to
        Add a meal has its normal Back to Today. While the flow is
@@ -21510,7 +21522,7 @@ functions, live secret keys in Supabase secrets.
       b.classList.toggle("active", on);
       if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
-    if (page === "today"){ viewDayKey = null; renderToday(); }
+    if (page === "today"){ if (!keepViewDay) viewDayKey = null; renderToday(); }
     if (lockedPage) renderLocked(lockedPage);
     if (page === "progress" && !lockedPage) renderProgress();
     if (page === "history" && !lockedPage) renderHistory();
@@ -21551,6 +21563,9 @@ functions, live secret keys in Supabase secrets.
       var el = $(ids[i]);
       if (el && el.value.trim()) return true;
     }
+    var chosenDay = validDateKey($("mealDate").value);
+    if (chosenDay && chosenDay !== todayKey() &&
+        chosenDay !== viewDayKey) return true;
     var hr = new Date().getHours();
     var usualType = hr < 11 ? "Breakfast" : (hr < 15 ? "Lunch" :
       (hr < 21 ? "Dinner" : "Snack"));
@@ -21632,7 +21647,8 @@ functions, live secret keys in Supabase secrets.
       portion: portion, portionEditedByUser: !!portionEditedByUser,
       manualGrams: manualGrams, recognitionEdited: !!recognitionEdited,
       name: mealDraftField("mealName"), type: mealDraftField("mealType"),
-      mealDate: editingId ? mealDraftField("mealDate") : "",
+      mealDate: mealDraftField("mealDate"),
+      editingReturnDay: editingReturnDay,
       nutrition: { kcal: mealDraftField("nKcal"), protein: mealDraftField("nProtein"),
         carbs: mealDraftField("nCarbs"), fat: mealDraftField("nFat"),
         fiber: mealDraftField("nFiber"), sugar: mealDraftField("nSugar"),
@@ -21723,6 +21739,7 @@ functions, live secret keys in Supabase secrets.
       editingId = draft.mode === "edit" ? draft.editingId : null;
       editingReturn = ["today","history","progress"].indexOf(draft.editingReturn) >= 0
         ? draft.editingReturn : "today";
+      editingReturnDay = validDateKey(draft.editingReturnDay);
       estimateSource = ["photo","manual","barcode","usual","saved"].indexOf(draft.estimateSource) >= 0
         ? draft.estimateSource : null;
       newPhotoTaken = !!draft.newPhotoTaken;
@@ -21848,13 +21865,18 @@ functions, live secret keys in Supabase secrets.
         $("saveMealBtn").textContent = "Save changes";
         $("deleteMealBtn").classList.remove("hidden");
         $("cancelEditBtn").classList.remove("hidden");
-        var draftDay = validDateKey(draft.mealDate);
-        var savedMeal = state.meals.filter(function(x){ return x.id === editingId; })[0];
-        $("mealDate").value = draftDay || (savedMeal ? savedMeal.date : todayKey());
-        $("mealDate").max = todayKey();
-        $("mealDayBlock").classList.remove("hidden");
         syncUsualToggleBtn();
       }
+      /* The chosen day survives refresh for new meals too, not
+         just edits. A past day stays chosen even if Pro ended:
+         Save then says plainly to pick today, nothing is lost. */
+      var draftDay = validDateKey(draft.mealDate);
+      var savedMeal = editingId
+        ? state.meals.filter(function(x){ return x.id === editingId; })[0] : null;
+      $("mealDate").value = draftDay || (savedMeal ? savedMeal.date : todayKey());
+      if (!editingId && draftDay && draftDay < todayKey() && hasPro())
+        viewDayKey = draftDay;
+      syncMealDayField();
       syncPortionBlock();
       syncPortionSelector();
       syncGramsBlock();
@@ -21978,9 +22000,10 @@ functions, live secret keys in Supabase secrets.
     }
     return n || String(name).trim();
   }
-  /* Tapping a past day in the strip shows that day, read-only.
-     Past days are Pro, like History: on Free the tap opens the Pro
-     lock screen instead. Tapping today's date comes back to today. */
+  /* Tapping a past day in the strip shows that day. Past days are
+     Pro, like History: on Free the tap opens the Pro lock screen
+     instead. Tapping today's date comes back to today. On Pro a
+     forgotten meal can be added straight to the day shown. */
   function pickViewDay(key, isToday){
     var restoreDay = refocusAfterRender($("weekStrip"),
       '[data-day-key="' + key + '"]');
@@ -22005,10 +22028,10 @@ functions, live secret keys in Supabase secrets.
     updatePhotoAllowanceUI();
     var now = new Date();
     var tKey = todayKey(now);
-    var stripStartKey = todayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 5));
-    /* Fall back to today if the trial/Pro ended while looking back,
-       or the day shown has slid out of the strip. */
-    if (viewDayKey && (viewDayKey >= tKey || viewDayKey < stripStartKey || !hasPro())) viewDayKey = null;
+    /* Fall back to today if the trial/Pro ended while looking back.
+       Days older than the strip (opened from History) stay shown;
+       the strip simply has nothing selected then. */
+    if (viewDayKey && (viewDayKey >= tKey || !hasPro())) viewDayKey = null;
     var isPast = !!viewDayKey;
     var viewDate = isPast ? new Date(viewDayKey + "T12:00:00") : now;
     $("todayDate").textContent = viewDate.toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long", year:"numeric" });
@@ -22016,8 +22039,10 @@ functions, live secret keys in Supabase secrets.
     $("macrosTitle").textContent = isPast ? "That day's macros" : "Today's macros";
     $("macrosMoreTitle").textContent = isPast ? "That day's macros" : "Today's macros";
     $("mealsTitle").textContent = isPast ? "Food that day" : "Today's food";
-    /* Read-only on a past day: no photo/barcode/manual choices, just a way back. */
-    $("todayActions").classList.toggle("hidden", isPast);
+    /* Adding works on a past day too (Pro): photo, barcode and
+       manual all save to the day shown unless the Day field in
+       the form is changed. */
+    $("todayActions").classList.remove("hidden");
     renderStreak();
     renderInstallCard(isPast);
     renderWeeklyReport(isPast);
@@ -22100,17 +22125,16 @@ functions, live secret keys in Supabase secrets.
     var box = $("todayMeals");
     if (!list.length){
       box.innerHTML = isPast
-        ? '<div class="empty-box">Nothing logged that day. Everything stays at 0.</div>'
+        ? '<div class="empty-box">Nothing logged that day. Add a forgotten meal above.</div>'
         : '<div class="empty-box">No meals yet. Tap Photo meal, Scan barcode or Add manually to start.</div>';
       return;
     }
     box.innerHTML = "";
     mealsByTime(list, true).forEach(function(m){
       var row = document.createElement("div");
-      row.className = "meal-row" + (isPast ? " is-readonly" : "");
-      /* Past-day meals are look-only here; fixing them stays in History. */
-      var btn = document.createElement(isPast ? "div" : "button");
-      if (!isPast) btn.type = "button";
+      row.className = "meal-row";
+      var btn = document.createElement("button");
+      btn.type = "button";
       btn.className = "meal-card";
       var mealPhoto = safePhotoUrl(m.photo);
       var thumb = mealPhoto
@@ -22128,7 +22152,7 @@ functions, live secret keys in Supabase secrets.
         '<span class="meal-side">' +
         '<span class="meal-kcal">' + fmt(m.kcal) + "<small>cal</small></span></span>";
       row.appendChild(btn);
-      if (!isPast){
+      {
         btn.setAttribute("aria-label", "Change " + m.name + ", " + fmt(m.kcal) + " calories");
         btn.addEventListener("click", function(){ startEdit(m.id, "today"); });
         var star = document.createElement("button");
@@ -22185,7 +22209,7 @@ functions, live secret keys in Supabase secrets.
            screen: Back goes back there, so the quick photo is
            still one tap away. Normal visits go to Today. */
         if (firstMealFlowActive) showFirstMealScreen();
-        else goTo("today");
+        else goTo("today", !!(viewDayKey && hasPro()));
       });
     });
     $("lockedTodayBtn").addEventListener("click", function(){ goTo("today"); });
@@ -22280,8 +22304,9 @@ functions, live secret keys in Supabase secrets.
     $("mealName").value = "";
     var hr = new Date().getHours();
     $("mealType").value = hr < 11 ? "Breakfast" : (hr < 15 ? "Lunch" : (hr < 21 ? "Dinner" : "Snack"));
-    $("mealDate").value = "";
-    $("mealDayBlock").classList.add("hidden");
+    editingReturnDay = null;
+    $("mealDate").value = (viewDayKey && hasPro()) ? viewDayKey : todayKey();
+    syncMealDayField();
     $("page-add").classList.remove("no-meal-photo");
     $("photoEmpty").classList.remove("hidden");
     $("photoPreviewWrap").classList.add("hidden");
@@ -22414,6 +22439,57 @@ functions, live secret keys in Supabase secrets.
     setManualFormOpen(true);
     updateSaveState();
   }
+  /* The Day field: Pro can pick any day in the last 2 years (the
+     History limit), prefilled with the day being looked at. Free
+     only ever saves to today, so the field stays hidden unless a
+     past day is already chosen (trial ended, old draft), when it
+     shows so today can be picked instead of losing the meal. */
+  function syncMealDayField(){
+    var input = $("mealDate");
+    if (!input) return;
+    var today = todayKey();
+    if (!validDateKey(input.value))
+      input.value = (viewDayKey && hasPro()) ? viewDayKey : today;
+    input.max = today;
+    input.min = hasPro() ? addDaysKey(today, -728) : today;
+    var show = hasPro() || input.value < today;
+    $("mealDayBlock").classList.toggle("hidden", !show);
+    var help = hasPro()
+      ? "Wrong day? Pick the day you ate it."
+      : "Past days are in Pro. Pick today to save this meal on Free.";
+    $("mealDayHelp").textContent = help;
+    var bInput = $("barcodeDate");
+    if (bInput){
+      bInput.value = input.value;
+      bInput.max = input.max;
+      bInput.min = input.min;
+      $("barcodeDayBlock").classList.toggle("hidden", !show);
+      $("barcodeDayHelp").textContent = help;
+    }
+  }
+  /* The day this meal will save to, or null after a plain message.
+     Never a silent save to the wrong day. */
+  function chosenMealDay(){
+    var day = validDateKey($("mealDate").value);
+    var today = todayKey();
+    function refuse(msg){
+      var err = $("addError");
+      err.textContent = msg;
+      err.classList.remove("hidden");
+      toast(msg);
+      syncMealDayField();
+      $("mealDate").focus();
+      return null;
+    }
+    if (!day || day > today)
+      return refuse("Pick the day you ate it. It cannot be in the future.");
+    if (day < today && !hasPro())
+      return refuse("Past days are in Pro. Pick today to save this meal on Free.");
+    if (day < addDaysKey(today, -728))
+      return refuse("Pick a day in the last 2 years.");
+    $("addError").classList.add("hidden");
+    return day;
+  }
   function startEdit(id, fromPage){
     if (mealDraftPromptBlocks()) return;
     editingReturn = fromPage || "today";
@@ -22422,13 +22498,14 @@ functions, live secret keys in Supabase secrets.
     if (!m) return;
     resetAddForm();
     editingId = id;
+    editingReturnDay = (editingReturn === "today" && m.date < todayKey())
+      ? m.date : null;
     $("addTitle").textContent = "Change this meal";
     $("addSub").textContent = "Fix what looks wrong. Then tap Save changes.";
     $("mealName").value = m.name;
     if (m.type) $("mealType").value = m.type;
     $("mealDate").value = m.date;
-    $("mealDate").max = todayKey();
-    $("mealDayBlock").classList.remove("hidden");
+    syncMealDayField();
     if (m.photo) setPhoto(m.photo);
     else $("page-add").classList.add("no-meal-photo");
     if (Array.isArray(m.recognitionItems) && m.recognitionItems.length){
@@ -25947,9 +26024,13 @@ functions, live secret keys in Supabase secrets.
     });
     $("manualBackBtn").addEventListener("click", function(){
       if (editingId){
+        var editBack = editingReturn;
+        var editBackDay = (editBack === "today" && editingReturnDay && hasPro())
+          ? editingReturnDay : null;
         backClose("screen", "add", function(){
+          viewDayKey = editBackDay;
           resetAddForm();
-          goTo("today");
+          goTo(editBack, !!editBackDay);
         });
         return;
       }
@@ -25964,7 +26045,7 @@ functions, live secret keys in Supabase secrets.
       }
       backClose("screen", "add", function(){
         resetAddForm();
-        goTo("today");
+        goTo("today", !!(viewDayKey && hasPro()));
       });
     });
 
@@ -26022,6 +26103,15 @@ functions, live secret keys in Supabase secrets.
     });
 
     $("mealType").addEventListener("change", updateSaveState);
+    $("mealDate").addEventListener("change", function(){
+      syncMealDayField();
+      scheduleMealDraftSave();
+    });
+    $("barcodeDate").addEventListener("change", function(){
+      $("mealDate").value = this.value;
+      syncMealDayField();
+      scheduleMealDraftSave();
+    });
     $("recognitionChangeBtn").addEventListener("click", function(){
       var alt = $("recognitionAlternativesWrap");
       if (alt && !alt.classList.contains("hidden")) alt.scrollIntoView({ block:"center" });
@@ -26101,16 +26191,21 @@ functions, live secret keys in Supabase secrets.
         toast("Fibre is usually counted in carbs. Check the numbers, then tap Save again if they are right.");
         $("nFiber").focus(); return;
       }
-      var editDay = null;
+      var mealDay = chosenMealDay();
+      if (!mealDay) return;
+      var editDay = editingId ? mealDay : null;
       var dayChanged = false;
       if (editingId){
-        editDay = validDateKey($("mealDate").value);
-        if (!editDay || editDay > todayKey()){
-          toast("Pick the day you ate it. It cannot be in the future");
-          $("mealDate").focus();
+        var dayMeal = state.meals.filter(function(x){ return x.id === editingId; })[0];
+        /* A meal already on a past day is Pro to change at all:
+           moving it to today on Free would dodge that. */
+        if (dayMeal && dayMeal.date < todayKey() && !hasPro()){
+          var pastErr = $("addError");
+          pastErr.textContent = "Past days are in Pro, so this meal cannot be changed on Free.";
+          pastErr.classList.remove("hidden");
+          toast("Past days are in Pro");
           return;
         }
-        var dayMeal = state.meals.filter(function(x){ return x.id === editingId; })[0];
         dayChanged = !!(dayMeal && dayMeal.date !== editDay);
       }
       /* A photo meal is one saved from photo recognition. Editing a
@@ -26187,8 +26282,10 @@ functions, live secret keys in Supabase secrets.
         var meal = {
           id: "m" + now.getTime() + Math.random().toString(36).slice(2, 7),
           updatedAt: now.getTime(),
-          date: todayKey(now),
-          time: now.toLocaleTimeString("en-GB", { hour:"numeric", minute:"2-digit" }),
+          date: mealDay,
+          /* No clock time is invented for a forgotten meal. */
+          time: mealDay === todayKey(now)
+            ? now.toLocaleTimeString("en-GB", { hour:"numeric", minute:"2-digit" }) : "",
           photo: pendingPhoto
         };
         for (var k in data) meal[k] = data[k];
@@ -26207,23 +26304,41 @@ functions, live secret keys in Supabase secrets.
           }
           else toast("Meal saved. The photo was too big to keep");
         } else {
-          toast("Meal saved");
+          toast(mealDay < todayKey()
+            ? "Meal saved to " + historyDayLabel(new Date(mealDay + "T12:00:00"))
+            : "Meal saved");
         }
       }
       var backTo = editingId ? editingReturn : "today";
+      var returnDay = null;
+      if (backTo === "today" && hasPro()){
+        if (mealDay < todayKey()) returnDay = mealDay;
+        else if (editingId && editingReturnDay) returnDay = editingReturnDay;
+      }
+      viewDayKey = returnDay;
       resetAddForm();
-      goTo(backTo);
+      goTo(backTo, !!returnDay);
     });
 
     $("deleteMealBtn").addEventListener("click", function(){
       if (!editingId) return;
       var deleteId = editingId;
       var backTo2 = editingReturn;
+      var delReturnDay = (backTo2 === "today" && editingReturnDay && hasPro())
+        ? editingReturnDay : null;
+      viewDayKey = delReturnDay;
       resetAddForm();
-      goTo(backTo2);
+      goTo(backTo2, !!delReturnDay);
       deleteMealWithUndo(deleteId, refreshMealPages);
     });
-    $("cancelEditBtn").addEventListener("click", function(){ var b = editingReturn; resetAddForm(); goTo(b); });
+    $("cancelEditBtn").addEventListener("click", function(){
+      var b = editingReturn;
+      var cancelDay = (b === "today" && editingReturnDay && hasPro())
+        ? editingReturnDay : null;
+      viewDayKey = cancelDay;
+      resetAddForm();
+      goTo(b, !!cancelDay);
+    });
   }
 
   /* ---------------- usual meals (free) ----------------
@@ -26348,10 +26463,14 @@ functions, live secret keys in Supabase secrets.
     var m = item.meal;
     var now = new Date();
     var hr = now.getHours();
+    /* On a past day (Pro) the usual lands on that day. Free never
+       sees a past day, so this is always today for them. */
+    var targetDay = (viewDayKey && hasPro()) ? viewDayKey : todayKey(now);
     var meal = {
       id: "m" + now.getTime() + Math.random().toString(36).slice(2, 6),
-      date: todayKey(now),
-      time: now.toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit" }),
+      date: targetDay,
+      time: targetDay === todayKey(now)
+        ? now.toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit" }) : "",
       name: m.name,
       /* The type is when it is eaten now, not when the usual was
          first saved: a breakfast usual at 9pm is dinner. */
@@ -26480,7 +26599,8 @@ functions, live secret keys in Supabase secrets.
     row.title = m.name;
     if (!editing)
       row.setAttribute("aria-label", "Add " + m.name + ", " +
-        fmt(m.kcal) + " calories, to today");
+        fmt(m.kcal) + " calories, to " +
+        ((viewDayKey && hasPro()) ? "that day" : "today"));
     var pic = document.createElement("span");
     pic.className = "usual-pic";
     pic.setAttribute("aria-hidden", "true");
@@ -26531,7 +26651,7 @@ functions, live secret keys in Supabase secrets.
     $("usualsModalEditBtn").textContent = usualsManageMode ? "Done" : "Edit";
     $("usualsModalHint").textContent = usualsManageMode
       ? "Tap the \u2212 on a meal to take it off this list. Your saved meals stay."
-      : "Tap one to add it to today.";
+      : ((viewDayKey && hasPro()) ? "Tap one to add it to that day." : "Tap one to add it to today.");
     var box = $("usualsModalList");
     box.innerHTML = "";
     if (!items.length){
@@ -26562,13 +26682,12 @@ functions, live secret keys in Supabase secrets.
   }
   function renderUsuals(isPast){
     var section = $("usualsSection");
-    var items = isPast ? [] : usualItems();
-    section.classList.toggle("hidden", !!isPast);
-    $("page-today").classList.toggle("no-usuals", !!isPast);
-    if (isPast) return;
+    var items = usualItems();
+    section.classList.remove("hidden");
+    $("page-today").classList.remove("no-usuals");
     $("usualsEditBtn").classList.toggle("hidden", !items.length);
     $("usualsHint").textContent = items.length
-      ? "Quick add to today"
+      ? (isPast ? "Quick add to that day" : "Quick add to today")
       : "Star a meal below to keep it here.";
     var box = $("usualsList");
     box.innerHTML = "";
@@ -27378,6 +27497,7 @@ functions, live secret keys in Supabase secrets.
   var barcodeLookupToken = 0;
   var barcodeServingGrams = null;
   function openBarcodePanel(){
+    syncMealDayField();
     $("barcodePanel").classList.remove("hidden");
     $("barcodeError").classList.add("hidden");
     $("barcodePanel").scrollIntoView({ block: "start" });
@@ -27871,6 +27991,8 @@ functions, live secret keys in Supabase secrets.
       function scaled(id){ var v = parseFloat($(id).value); return isNaN(v) ? 0 : Math.round(v * f); }
       name = name.slice(0, 120);
       $("mealName").value = name;
+      if (validDateKey($("barcodeDate").value))
+        $("mealDate").value = $("barcodeDate").value;
       recognitionToken++;
       recognition = null;
       estimateSource = "barcode";
@@ -28058,6 +28180,12 @@ functions, live secret keys in Supabase secrets.
            day. Today and future days are not missed yet. */
         var none = (day.isToday || day.isFuture)
           ? "No meals yet" : "No meals logged";
+        if (!day.isToday && !day.isFuture)
+          return '<div class="hist-day-block"><button type="button" ' +
+            'class="hist-empty-row hist-plain" data-history-open-day="' + day.key +
+            '" aria-label="' + esc(name) + ', no meals logged. Open that day">' +
+            '<span class="he-date">' + esc(name) + '</span>' +
+            '<span class="he-none">' + none + ' \u203A</span></button></div>';
         return '<div class="hist-day-block"><div class="hist-empty-row hist-plain' +
           (day.isFuture ? " hist-future" : "") + '"><span class="he-date">' +
           esc(name) + '</span><span class="he-none">' + none +
@@ -28089,7 +28217,9 @@ functions, live secret keys in Supabase secrets.
             '</span><span class="dm-kcal">' + fmt(m.kcal) +
             ' kcal <span class="dm-chev" aria-hidden="true">\u203A</span></span></button></li>';
         }).join("");
-        detail = '<div class="hist-detail"><ul class="day-meals">' + items + "</ul></div>";
+        detail = '<div class="hist-detail"><ul class="day-meals">' + items + "</ul>" +
+          '<button type="button" class="hist-add-btn" data-history-add-day="' +
+          day.key + '">Add a meal to this day</button></div>';
       }
       var aria = day.isToday
         ? "Today, " + fmt(day.eaten) + " calories. Go to Today"
@@ -28125,6 +28255,21 @@ functions, live secret keys in Supabase secrets.
     });
     Array.prototype.forEach.call(box.querySelectorAll("[data-edit-meal]"), function(btn){
       btn.addEventListener("click", function(){ startEdit(btn.getAttribute("data-edit-meal"), "history"); });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-history-open-day]"), function(btn){
+      btn.addEventListener("click", function(){
+        viewDayKey = btn.getAttribute("data-history-open-day");
+        goTo("today", true);
+      });
+    });
+    Array.prototype.forEach.call(box.querySelectorAll("[data-history-add-day]"), function(btn){
+      btn.addEventListener("click", function(){
+        if (mealDraftPromptBlocks()) return;
+        if (unsavedMealInProgress()){ goTo("add"); return; }
+        viewDayKey = btn.getAttribute("data-history-add-day");
+        resetAddForm();
+        goTo("add");
+      });
     });
   }
 
