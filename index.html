@@ -3154,6 +3154,233 @@ functions, live secret keys in Supabase secrets.
     .first-meal-main h1{font-size:40px}
   }
 
+
+  /* ============================================================
+     2026-12-20 every-page pass (Richard: "fix every single page
+     from top to bottom"). Auth/recovery/setup get the same
+     two-column designed card as Welcome; Profile/Account/Edit/
+     Bug/Legal widen and use columns; Today/Progress/History
+     gaps closed. Everything visual is inside min-width queries
+     (700/1024/1600) plus short-landscape, so portrait phone
+     under 700px keeps exactly the old rules. The only base
+     rules below hide the new side panels on phone and undo
+     the recovery card wrapper there.
+     ============================================================ */
+  .auth-side{display:none}
+  .recovery-card{background:transparent;border:none;box-shadow:none;padding:0;margin:0;border-radius:0}
+  html[data-theme="dark"] .recovery-card{background:transparent;border:none;box-shadow:none}
+  .recovery-main,.auth-main{display:contents}
+
+  /* ---------- tablet: 700px and up ---------- */
+  @media (min-width:700px){
+    /* Auth + recovery: two-column card, brand/visual left,
+       form right. Whole card fits the screen height. */
+    #authScreen,#recoveryScreen{display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;min-height:100dvh}
+    #authScreen .auth-inner,#recoveryScreen .auth-inner{max-width:860px;width:100%;min-height:0;padding:0;margin:0}
+    #authScreen .auth-card,#recoveryScreen .recovery-card{
+      display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+      padding:0;overflow:hidden;margin:0;border-radius:32px}
+    #authScreen .auth-main{display:flex;flex-direction:column;justify-content:center;grid-column:2;padding:26px 40px 22px;min-width:0;box-sizing:border-box}
+    #recoveryScreen .recovery-main{display:flex;flex-direction:column;justify-content:center;padding:30px 40px;min-width:0}
+    #recoveryScreen .recovery-main h1{font-size:30px;margin:0 0 6px}
+    .auth-side{display:flex;flex-direction:column;grid-column:1;grid-row:1/-1;
+      background:var(--accent-bg,#FFF7E6);padding:34px 34px 28px;box-sizing:border-box;min-width:0}
+    html[data-theme="dark"] .auth-side{background:var(--surface-2)}
+    .auth-side .welcome-brand .app-logo{width:44px;height:44px;flex-basis:44px}
+    .auth-side .app-brand{font-size:26px}
+    .auth-side-line{font-size:34px;font-weight:800;line-height:1.12;letter-spacing:-.02em;color:var(--ink);margin:30px 0 0}
+    .auth-side-chips{margin-top:20px;max-width:340px}
+    .auth-side-visual{width:min(300px,100%);margin:auto auto 0;padding-top:24px}
+    #authScreen .auth-form-title{text-align:left;font-size:30px;margin-top:6px}
+    #authScreen .auth-value-line{text-align:left;margin-bottom:16px}
+    #authScreen .auth-switch,#authScreen .auth-legal{text-align:left}
+    #authScreen .auth-field .text-input{min-height:50px}
+    #authScreen .continue-btn,#authScreen .google-auth-btn{min-height:52px}
+    #authScreen .auth-form .form-block{margin-bottom:10px}
+    .auth-divider{margin:11px 0}
+
+    /* Setup: same two-column card, questions right. */
+    #setupScreen{display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+    #setupScreen .setup-inner{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+      max-width:980px;width:100%;min-height:0;margin:0;padding:0;overflow:hidden;
+      background:var(--surface);border:1px solid var(--line);border-radius:32px;
+      box-shadow:0 4px 24px rgba(0,0,0,.05)}
+    #setupScreen .setup-side{grid-row:1/-1}
+    #setupQuestions,#setupResult{grid-column:2;padding:34px 42px 30px;min-width:0;box-sizing:border-box}
+    #setupScreen .setup-kicker{margin-top:26px}
+    #setupScreen .setup-question{font-size:40px}
+    #setupScreen .setup-help{margin-bottom:22px}
+    #setupScreen .setup-footer{padding-top:28px;max-width:none}
+    #setupScreen .life-stage-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    #setupScreen .life-stage-choices .choice{text-align:center;min-height:54px}
+    .setup-result{margin-top:6vh}
+
+    /* Profile: use the width, fields/activity in rows */
+    #page-profile{max-width:1040px}
+    #page-profile .calc-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+    #page-profile .activity-list{grid-template-columns:repeat(5,minmax(0,1fr))}
+    #page-profile .profile-life-stage-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    #page-profile .profile-save-btn{max-width:520px}
+    #page-profile .profile-delete-btn{max-width:520px}
+
+    /* Account / edit profile / bug report: wider, actions two across */
+    #page-account,#page-editprofile,#page-bugreport{max-width:980px;margin:0 auto}
+    #page-account .account-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    #page-account .account-actions>*{margin-top:0}
+    #page-editprofile .account-card{padding:28px 32px}
+    #page-bugreport .account-card{padding:28px 32px}
+
+    /* Legal / FAQ: reading card, not bare column */
+    .legal-inner{max-width:880px;background:var(--surface);border:1px solid var(--line);
+      border-radius:32px;margin:28px auto;padding:36px 48px 44px;box-shadow:0 4px 24px rgba(0,0,0,.05)}
+    #legalScreen{padding:0 20px;box-sizing:border-box}
+
+    /* History: download matches card width */
+    #exportWrap{max-width:none}
+    #exportWrap .big-btn,#exportBtn{width:100%}
+
+    /* Modals: centred, capped, internal scroll */
+    .unsubscribe-modal{padding:28px}
+    .unsubscribe-card{max-width:600px;margin:auto}
+    #usualsModal .unsubscribe-card{max-width:680px}
+    #macrosModal .unsubscribe-card{max-width:560px}
+    .toast{max-width:640px}
+  }
+
+  /* ---------- laptop / desktop: 1024px and up ---------- */
+  @media (min-width:1024px){
+    #authScreen .auth-inner,#recoveryScreen .auth-inner{max-width:1080px}
+    #authScreen .auth-main{padding:30px 52px 26px}
+    .auth-side{padding:42px 44px 34px}
+    .auth-side-line{font-size:42px;margin-top:38px}
+    .auth-side-visual{width:min(360px,100%)}
+    #setupScreen .setup-inner{max-width:1080px}
+    #setupQuestions,#setupResult{padding:40px 52px 36px}
+    #setupScreen .setup-question{font-size:44px}
+
+    /* Today: weekly report details side by side, install compact */
+    .weekly-report .wr-details{columns:2;column-gap:44px}.wr-detail-row,.wr-detail-title{break-inside:avoid}.wr-detail-title{break-after:avoid}
+    .install-card{padding:18px 24px}
+
+    /* Progress: no empty hole under Log weight — macros move up
+       beside the chart, weight + goal share the next row. */
+    #page-progress.active{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+    #page-progress.active{align-items:start}
+    .prog-weekly{grid-column:1;grid-row:2/span 2}
+    .prog-log{grid-column:2;grid-row:2}
+    .prog-macros{grid-column:2;grid-row:3}
+    .prog-chart{grid-column:1;grid-row:4}
+    .prog-weight{grid-column:2;grid-row:4}
+    .prog-predict{grid-column:1;grid-row:5}
+    .prog-legendbar{grid-column:2;grid-row:5}
+
+    /* Add / manual / edit: title and back clear of the top bar,
+       form uses the width in two columns where it helps. */
+    #page-add{padding-top:6px}
+    #manualMealForm .check-name-grid{grid-template-columns:1.4fr 1fr}
+    .barcode-panel,.scan-panel{max-width:980px;margin-left:auto;margin-right:auto}
+
+    /* Locked Progress/History: centred card, no empty bottom */
+    #page-locked{max-width:860px}
+    .locked-card{padding:44px 52px}
+
+    /* Pro: free plan visible beside includes without long scroll */
+    #page-pro .pro-free{margin-top:0}
+  }
+
+  /* ---------- short laptop heights: compact so auth/setup
+     cards fit whole, Terms/Continue included ---------- */
+  @media (min-width:700px) and (max-height:820px){
+    #authScreen,#recoveryScreen,#setupScreen{padding:16px 24px}
+    .auth-side{padding:26px 32px 22px}
+    .auth-side-line{font-size:32px;margin-top:22px}
+    .auth-side-visual{width:min(250px,100%);padding-top:14px}
+    .auth-side-chips{margin-top:14px}
+    #authScreen .auth-main{padding:16px 44px 14px}
+    #authScreen .auth-back{min-height:40px}
+    #authScreen .auth-form-title{font-size:27px;margin-bottom:2px}
+    #authScreen .auth-value-line{margin-bottom:10px;font-size:15px}
+    #authScreen .google-auth-btn,#authScreen .continue-btn{min-height:48px}
+    #authScreen .auth-field .text-input{min-height:46px;padding-top:9px;padding-bottom:9px}
+    #authScreen .auth-form .form-block{margin-bottom:7px}
+    #authScreen .field-label{margin-bottom:4px}
+    #authScreen .field-msg{margin-top:3px}
+    .auth-divider{margin:8px 0}
+    #authScreen .auth-switch{margin-top:6px}
+
+    #setupQuestions,#setupResult{padding:24px 40px 22px}
+    #setupScreen .setup-kicker{margin-top:16px}
+    #setupScreen .setup-question{font-size:36px;margin:6px 0 8px}
+    #setupScreen .setup-help{margin-bottom:16px}
+    #setupScreen .choice{min-height:56px}
+    #setupScreen .text-input{min-height:58px}
+    #setupScreen .setup-footer{padding-top:20px}
+    #setupScreen .life-stage{margin-top:16px}
+    .setup-result{margin-top:2vh}
+  }
+
+  /* ---------- TV / very wide: 1600px and up ---------- */
+  @media (min-width:1600px){
+    #authScreen .auth-inner,#recoveryScreen .auth-inner{max-width:1200px}
+    #setupScreen .setup-inner{max-width:1200px}
+    .auth-side-line{font-size:48px}
+    .auth-side-visual{width:min(420px,100%)}
+    #page-profile{max-width:1180px}
+    #page-account,#page-editprofile,#page-bugreport{max-width:1080px}
+    .legal-inner{max-width:960px}
+    .unsubscribe-card{max-width:660px}
+    #usualsModal .unsubscribe-card{max-width:740px}
+  }
+
+  /* ---------- short landscape: auth/setup scroll gracefully,
+     side panel shrinks, buttons reachable ---------- */
+  @media (min-width:700px) and (max-height:520px) and (orientation:landscape){
+    #authScreen,#recoveryScreen,#setupScreen{align-items:flex-start;padding:12px}
+    .auth-side{padding:18px 24px}
+    .auth-side-line{font-size:26px;margin-top:14px}
+    .auth-side-visual{width:min(180px,100%);padding-top:8px}
+    .auth-side-chips{display:none}
+    #setupQuestions,#setupResult{padding:18px 30px}
+  }
+
+
+  @media (min-width:700px) and (max-width:1023px){
+    .auth-side{padding:28px 26px 24px}
+    .auth-side-line{font-size:29px}
+    .auth-side-chips{max-width:none;gap:6px}
+    .auth-side-chips .onboard-chip{font-size:11.5px;padding:6px 8px;white-space:nowrap}
+    #setupQuestions,#setupResult{padding:28px 32px 26px}
+  }
+  @media (min-width:1024px){
+    #page-account.active{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+    #page-account .account-back,#page-account .page-title,#page-account .account-legal{grid-column:1/-1}
+    #page-account .account-card{grid-column:1}
+    #page-account .account-actions{grid-column:2;margin-top:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    #page-account .support-btn{grid-column:1}
+    #page-account .bug-btn{grid-column:2}
+    #page-account .account-delete{grid-column:1}
+    #page-account .theme-row{grid-column:2;margin-top:0}
+    #page-editprofile.active{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+    #page-editprofile .account-back,#page-editprofile .page-title{grid-column:1/-1}
+    #page-bugreport.active{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+    #page-bugreport .account-back,#page-bugreport .page-title{grid-column:1/-1}
+    #page-bugreport .account-card{grid-column:1/-1}
+    #page-profile .section-head{margin:24px 0 10px}
+    #page-profile .card{padding:22px 26px}
+    #page-profile .profile-target-card{padding:26px 30px}
+  }
+  @media (min-width:700px) and (max-height:820px){
+    #authScreen .auth-main{padding-top:12px;padding-bottom:10px}
+  }
+
+
+  @media (min-width:700px){
+    .auth-side-visual{flex:none}
+    #page-add{padding-top:18px}
+    #page-bugreport .account-card{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-items:start}
+    #page-bugreport .account-card .btn-stack{grid-column:1/-1}
+  }
+
 </style>
 </head>
 <body>
@@ -3215,6 +3442,8 @@ functions, live secret keys in Supabase secrets.
 <div id="authScreen" class="hidden">
   <div class="auth-inner">
     <div class="auth-card">
+      <aside class="auth-side " aria-hidden="true"><div class="welcome-brand"><span class="app-logo"></span><p class="app-brand">EatMy<span>Day</span></p></div><p class="auth-side-line">Snap your meal.<br>Know your calories.</p><div class="onboard-chips auth-side-chips" aria-hidden="true"><span class="onboard-chip">8 questions</span><span class="onboard-chip">Personal target</span><span class="onboard-chip">Made for you</span></div><div class="onboard-visual auth-side-visual"><svg viewBox="0 0 340 250" role="img" aria-label="A bowl of food"><circle cx="170" cy="122" r="104" fill="none" stroke="var(--track)" stroke-width="7"/><path d="M170 18 a104 104 0 1 1 -73 178" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/><ellipse cx="170" cy="196" rx="86" ry="14" fill="var(--surface-3)" opacity=".55"/><path d="M76 118 h188 c-4 52 -42 82 -94 82 s-90 -30 -94 -82z" fill="#26262A"/><ellipse cx="170" cy="118" rx="94" ry="17" fill="#F7F1E7"/><circle cx="118" cy="112" r="17" fill="#7FB069"/><circle cx="142" cy="104" r="15" fill="#5C9466"/><circle cx="104" cy="120" r="11" fill="#E5484D"/><ellipse cx="176" cy="110" rx="30" ry="13" fill="#C97B4A"/><circle cx="222" cy="108" r="15" fill="#A8C686"/><circle cx="206" cy="122" r="8" fill="#E5484D"/><circle cx="160" cy="124" r="7" fill="#F5A300"/></svg><span class="onboard-tag tag-a"><small>Daily target</small><strong>Worked out for you</strong></span><span class="onboard-tag tag-b"><strong><span class="tag-check">&#10003;</span> Personalised</strong><small>for your goal</small></span></div></aside>
+      <div class="auth-main">
       <button type="button" class="setup-back auth-back" id="authBackBtn"><span class="back-arrow" aria-hidden="true">&larr;</span><span>Back</span></button>
       <h2 class="auth-form-title" id="authFormTitle" tabindex="-1">Create an account</h2>
       <p class="auth-value-line" id="authValueLine">Start tracking in under 30 seconds.</p>
@@ -3270,6 +3499,7 @@ functions, live secret keys in Supabase secrets.
 
         <p class="auth-switch"><span id="authSwitchText">Already have an account?</span> <button type="button" id="authSwitchBtn">Log in</button></p>
         <p class="welcome-legal auth-legal">By continuing, you agree to our <a href="?page=terms" id="authTermsBtn">Terms of Service</a> and <a href="?page=privacy" id="authPrivacyBtn">Privacy Policy</a>.</p>
+      </div>
       </div>
     </div>
 
@@ -3448,7 +3678,10 @@ functions, live secret keys in Supabase secrets.
 
 <!-- ================= SET A NEW PASSWORD (from the reset link in the email) ================= -->
 <div id="recoveryScreen" class="hidden">
-  <div class="auth-inner">
+  <div class="auth-inner recovery-inner">
+    <div class="auth-card recovery-card">
+      <aside class="auth-side " aria-hidden="true"><div class="welcome-brand"><span class="app-logo"></span><p class="app-brand">EatMy<span>Day</span></p></div><p class="auth-side-line">Snap your meal.<br>Know your calories.</p><div class="onboard-chips auth-side-chips" aria-hidden="true"><span class="onboard-chip">8 questions</span><span class="onboard-chip">Personal target</span><span class="onboard-chip">Made for you</span></div><div class="onboard-visual auth-side-visual"><svg viewBox="0 0 340 250" role="img" aria-label="A bowl of food"><circle cx="170" cy="122" r="104" fill="none" stroke="var(--track)" stroke-width="7"/><path d="M170 18 a104 104 0 1 1 -73 178" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/><ellipse cx="170" cy="196" rx="86" ry="14" fill="var(--surface-3)" opacity=".55"/><path d="M76 118 h188 c-4 52 -42 82 -94 82 s-90 -30 -94 -82z" fill="#26262A"/><ellipse cx="170" cy="118" rx="94" ry="17" fill="#F7F1E7"/><circle cx="118" cy="112" r="17" fill="#7FB069"/><circle cx="142" cy="104" r="15" fill="#5C9466"/><circle cx="104" cy="120" r="11" fill="#E5484D"/><ellipse cx="176" cy="110" rx="30" ry="13" fill="#C97B4A"/><circle cx="222" cy="108" r="15" fill="#A8C686"/><circle cx="206" cy="122" r="8" fill="#E5484D"/><circle cx="160" cy="124" r="7" fill="#F5A300"/></svg><span class="onboard-tag tag-a"><small>Daily target</small><strong>Worked out for you</strong></span><span class="onboard-tag tag-b"><strong><span class="tag-check">&#10003;</span> Personalised</strong><small>for your goal</small></span></div></aside>
+      <div class="recovery-main">
     <h1>EatMyDay</h1>
     <p class="auth-sub" id="recoverySub">Set a new password. Your account and your meals stay as they are.</p>
     <h2 class="auth-form-title" id="recoveryTitle">Set a new password</h2>
@@ -3483,12 +3716,15 @@ functions, live secret keys in Supabase secrets.
     </form>
 
     <p class="recovery-back"><button type="button" id="recoveryBackBtn">Back to log in</button></p>
+      </div>
+    </div>
   </div>
 </div>
 
 <!-- ================= SETUP: one question at a time ================= -->
 <div id="setupScreen" class="hidden">
   <div class="setup-inner">
+    <aside class="auth-side setup-side" aria-hidden="true"><div class="welcome-brand"><span class="app-logo"></span><p class="app-brand">EatMy<span>Day</span></p></div><p class="auth-side-line">Snap your meal.<br>Know your calories.</p><div class="onboard-chips auth-side-chips" aria-hidden="true"><span class="onboard-chip">8 questions</span><span class="onboard-chip">Personal target</span><span class="onboard-chip">Made for you</span></div><div class="onboard-visual auth-side-visual"><svg viewBox="0 0 340 250" role="img" aria-label="A bowl of food"><circle cx="170" cy="122" r="104" fill="none" stroke="var(--track)" stroke-width="7"/><path d="M170 18 a104 104 0 1 1 -73 178" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/><ellipse cx="170" cy="196" rx="86" ry="14" fill="var(--surface-3)" opacity=".55"/><path d="M76 118 h188 c-4 52 -42 82 -94 82 s-90 -30 -94 -82z" fill="#26262A"/><ellipse cx="170" cy="118" rx="94" ry="17" fill="#F7F1E7"/><circle cx="118" cy="112" r="17" fill="#7FB069"/><circle cx="142" cy="104" r="15" fill="#5C9466"/><circle cx="104" cy="120" r="11" fill="#E5484D"/><ellipse cx="176" cy="110" rx="30" ry="13" fill="#C97B4A"/><circle cx="222" cy="108" r="15" fill="#A8C686"/><circle cx="206" cy="122" r="8" fill="#E5484D"/><circle cx="160" cy="124" r="7" fill="#F5A300"/></svg><span class="onboard-tag tag-a"><small>Daily target</small><strong>Worked out for you</strong></span><span class="onboard-tag tag-b"><strong><span class="tag-check">&#10003;</span> Personalised</strong><small>for your goal</small></span></div></aside>
     <div id="setupQuestions" class="hidden">
       <div class="setup-top">
         <button type="button" class="setup-back" id="setupBackBtn" hidden><span class="back-arrow" aria-hidden="true">&larr;</span><span>Back</span></button>
