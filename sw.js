@@ -33,7 +33,7 @@
    skipWaiting + clients.claim mean a new worker never waits behind
    open tabs; the page already running is never reloaded mid-meal,
    it just picks the new copy up on its next open. */
-var SHELL_CACHE = "eatmyday-shell-v3";
+var SHELL_CACHE = "eatmyday-shell-v4";
 var LIB_CACHE = "eatmyday-libs-v2";
 var SHELL_FILES = [
   "./index.html",
@@ -207,17 +207,77 @@ self.addEventListener("fetch", function (event) {
 
 /* Meal reminders: the server only sends when that meal is not
    logged yet. Tapping opens EatMyDay on Today. */
+/* Notification artwork. The shipped logo is a cream square tile,
+   which Android draws as a plain square, and as the badge (alpha
+   channel only) it became a solid white square. So the worker
+   cuts the round plate out of icon-512.png on a transparent
+   canvas for the icon, and lifts the amber fork out as a white
+   silhouette for the badge. Generated once per worker life;
+   any failure falls back to the plain icon, never to silence. */
+var notifArtwork = null;
+function makeNotifArtwork() {
+  if (notifArtwork) return notifArtwork;
+  notifArtwork = fetch("./icon-512.png")
+    .then(function (res) { return res.blob(); })
+    .then(function (blob) { return createImageBitmap(blob); })
+    .then(function (img) {
+      /* Plate circle in the 512 source: centre ~256,258 r~162. */
+      var icon = new OffscreenCanvas(256, 256);
+      var ictx = icon.getContext("2d");
+      ictx.beginPath();
+      ictx.arc(128, 128, 126, 0, Math.PI * 2);
+      ictx.clip();
+      ictx.drawImage(img, 88, 90, 336, 336, 0, 0, 256, 256);
+      /* Fork in the source: x 230-282, y 146-370. */
+      var badge = new OffscreenCanvas(96, 96);
+      var bctx = badge.getContext("2d");
+      bctx.drawImage(img, 207, 128, 98, 259, 24, 4, 48, 88);
+      var px = bctx.getImageData(0, 0, 96, 96);
+      var d = px.data;
+      for (var i = 0; i < d.length; i += 4) {
+        var amber = d[i] > 140 && d[i + 1] > 80 && d[i + 1] < 200 && d[i + 2] < 120;
+        d[i] = 255; d[i + 1] = 255; d[i + 2] = 255;
+        d[i + 3] = amber ? 255 : 0;
+      }
+      bctx.putImageData(px, 0, 0);
+      return Promise.all([
+        icon.convertToBlob({ type: "image/png" }),
+        badge.convertToBlob({ type: "image/png" })
+      ]);
+    })
+    .then(function (blobs) {
+      return {
+        icon: URL.createObjectURL(blobs[0]),
+        badge: URL.createObjectURL(blobs[1])
+      };
+    })
+    .catch(function () {
+      notifArtwork = null;
+      return { icon: "./icon-192.png", badge: undefined };
+    });
+  return notifArtwork;
+}
+
 self.addEventListener("push", function (event) {
   var data = {};
   try { data = event.data ? event.data.json() : {}; } catch (e) {}
   var title = data.title || "EatMyDay";
+  var options = {
+    body: data.body || "Time to log your meal.",
+    icon: "./icon-192.png",
+    tag: data.tag || "eatmyday-reminder",
+    data: { url: data.url || "./" }
+  };
   event.waitUntil(
-    self.registration.showNotification(title, {
-      body: data.body || "Time to log your meal.",
-      icon: "./icon-192.png",
-      badge: "./icon-192.png",
-      tag: data.tag || "eatmyday-reminder",
-      data: { url: data.url || "./" }
+    makeNotifArtwork().then(function (art) {
+      options.icon = art.icon;
+      if (art.badge) options.badge = art.badge;
+      return self.registration.showNotification(title, options);
+    }).catch(function () {
+      /* Artwork must never eat the reminder itself. */
+      delete options.badge;
+      options.icon = "./icon-192.png";
+      return self.registration.showNotification(title, options);
     })
   );
 });

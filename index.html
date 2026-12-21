@@ -2338,7 +2338,6 @@ functions, live secret keys in Supabase secrets.
   .notif-time input{min-height:48px;padding:8px 10px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:17px;font-weight:800;color-scheme:light}
   html[data-theme="dark"] .notif-time input{color-scheme:dark}
   .notif-times-note{font-size:14px;font-weight:600;line-height:1.4;color:var(--ink-soft)}
-  .notif-test{margin-top:8px;padding:8px 2px;min-height:44px;border:none;background:none;font:inherit;font-size:15px;font-weight:800;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
   html[data-theme="dark"] .notif-switch[aria-checked="true"]{background:#F5A300;border-color:#F5A300}
   html[data-theme="dark"] .notif-switch[aria-checked="true"] .notif-switch-knob{background:#111111;border-color:#111111}
   .support-btn{margin-top:12px;text-decoration:none}
@@ -4839,9 +4838,8 @@ functions, live secret keys in Supabase secrets.
           <div class="notif-time"><label for="notifTimeBreakfast">Breakfast</label><input type="time" id="notifTimeBreakfast" value="10:00"></div>
           <div class="notif-time"><label for="notifTimeLunch">Lunch</label><input type="time" id="notifTimeLunch" value="14:00"></div>
           <div class="notif-time"><label for="notifTimeDinner">Dinner</label><input type="time" id="notifTimeDinner" value="20:00"></div>
-          <p class="notif-times-note">We check at these times, your time. Nothing changes unless you pick a different time.</p>
+          <p class="notif-times-note">We check at these times, your time. Picking a time saves it straight away.</p>
         </div>
-        <button type="button" class="notif-test hidden" id="notifTestBtn">Send a test reminder</button>
       </div>
       <p class="account-legal"><a href="?page=faq" id="accountFaqBtn">FAQ</a> &middot; <a href="?page=terms" id="accountTermsBtn">Terms of Service</a> &middot; <a href="?page=privacy" id="accountPrivacyBtn">Privacy Policy</a></p>
       <p class="account-version" id="appVersionLine"></p>
@@ -20752,8 +20750,6 @@ functions, live secret keys in Supabase secrets.
   function paintReminderSwitch(on){
     var btn = $("notifToggle");
     if (btn) btn.setAttribute("aria-checked", on ? "true" : "false");
-    var test = $("notifTestBtn");
-    if (test) test.classList.toggle("hidden", !on);
   }
   function vapidKeyBytes(){
     var key = String((window.EATMYDAY_SUPABASE_CONFIG || {}).VAPID_PUBLIC_KEY || "");
@@ -20849,7 +20845,13 @@ functions, live secret keys in Supabase secrets.
     });
   }
   function turnRemindersOn(){
+    /* Optimistic: flip the switch the moment it is tapped (when
+       permission is already granted) instead of after the network
+       round trips. Every failure path below paints it back off. */
+    if (remindersSupported() && Notification.permission === "granted")
+      paintReminderSwitch(true);
     if (!isCloudAccount() || !isCloudMode()){
+      paintReminderSwitch(false);
       reminderStatus("Reminders need your cloud account. Log in, then try again.");
       return Promise.resolve();
     }
@@ -20861,6 +20863,7 @@ functions, live secret keys in Supabase secrets.
           : "No problem, reminders stay off. Tap the switch any time to turn them on.");
         return null;
       }
+      paintReminderSwitch(true);
       return navigator.serviceWorker.ready.then(function(reg){
         return reg.pushManager.subscribe({
           userVisibleOnly: true,
@@ -20955,18 +20958,18 @@ functions, live secret keys in Supabase secrets.
       if (reminderBusy || !currentAccount) return;
       if (!remindersSupported()){ refreshReminderCard(); return; }
       reminderBusy = true;
-      $("notifToggle").disabled = true;
       var isOn = $("notifToggle").getAttribute("aria-checked") === "true";
+      /* Flip instantly; the slow subscribe/save/delete happens
+         behind it and rolls the switch back only on failure. */
+      paintReminderSwitch(!isOn);
+      if (isOn) reminderStatus("");
       var job = isOn
         ? removeReminderSubscription().then(function(){
-            paintReminderSwitch(false);
-            reminderStatus("");
             toast("Meal reminders off");
           })
         : turnRemindersOn();
       Promise.resolve(job).catch(function(){}).then(function(){
         reminderBusy = false;
-        $("notifToggle").disabled = false;
       });
     });
     $("notifTimesBtn").addEventListener("click", function(){
@@ -20978,7 +20981,7 @@ functions, live secret keys in Supabase secrets.
     });
     [["notifTimeBreakfast", "breakfast"], ["notifTimeLunch", "lunch"], ["notifTimeDinner", "dinner"]]
     .forEach(function(pair){
-      $(pair[0]).addEventListener("change", function(){
+      var saveTime = function(){
         if (!currentAccount) return;
         var times = reminderTimes();
         times[pair[1]] = cleanReminderTime($(pair[0]).value, REMINDER_TIME_DEFAULTS[pair[1]]);
@@ -20991,6 +20994,7 @@ functions, live secret keys in Supabase secrets.
           reminderStatus("Saved. Reminders will use these times when you turn them on.");
           return;
         }
+        reminderStatus("Saved. We now check at " + reminderTimesWords() + " your time.");
         currentPushSubscription().then(function(sub){
           if (!sub || !isCloudMode()) throw new Error("no-sub");
           return saveReminderRow(sub);
@@ -20999,39 +21003,13 @@ functions, live secret keys in Supabase secrets.
         }).catch(function(){
           reminderStatus("Saved on this phone. We will use these times next time reminders connect.");
         });
-      });
+      };
+      /* Save the moment a time is picked — no button, nothing
+         else to tap. "input" fires while picking on some phones,
+         "change" when the picker closes; both are idempotent. */
+      $(pair[0]).addEventListener("input", saveTime);
+      $(pair[0]).addEventListener("change", saveTime);
     });
-    $("notifTestBtn").addEventListener("click", function(){
-      if (!currentAccount || !isCloudMode()) return;
-      var btn = $("notifTestBtn");
-      btn.disabled = true;
-      btn.textContent = "Sending...";
-      getSupabase().auth.getSession().then(function(res){
-        var session = res && res.data ? res.data.session : null;
-        if (!session || !session.access_token) throw new Error("no-session");
-        return withTimeout(fetch(SUPABASE_URL + "/functions/v1/send-meal-reminders", {
-          method: "POST",
-          headers: {
-            "Authorization": "Bearer " + session.access_token,
-            "apikey": SUPABASE_ANON_KEY,
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({ test: true })
-        }), 20000);
-      }).then(function(r){
-        if (r && r.ok){
-          reminderStatus("Test sent. Close EatMyDay and check it arrives.");
-        } else {
-          reminderStatus("The test could not be sent. Reminders may not be set up yet — try again later.");
-        }
-      }).catch(function(){
-        reminderStatus("The test could not be sent. Check your internet, then try again.");
-      }).then(function(){
-        btn.disabled = false;
-        btn.textContent = "Send a test reminder";
-      });
-    });
-
     $("reminderNotNowBtn").addEventListener("click", markReminderCardDone);
     $("reminderTurnOnBtn").addEventListener("click", function(){
       if (!currentAccount) return;
