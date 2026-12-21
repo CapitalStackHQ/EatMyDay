@@ -55,6 +55,14 @@
   a{color:#111;font-weight:700}
   footer{margin-top:30px;text-align:center;color:#555;font-size:15px}
   footer a{margin:0 10px}
+  .scan-example{display:flex;align-items:center;gap:14px}
+  .scan-photo{flex:0 0 84px;height:84px;border-radius:16px;background:#FFF1D6;display:flex;align-items:center;justify-content:center;font-size:46px}
+  .scan-arrow{flex:0 0 auto;font-size:24px;font-weight:900;color:#888}
+  .scan-result{min-width:0}
+  .scan-name{font-size:20px;font-weight:800;line-height:1.25;margin:0}
+  .scan-nums{font-size:16px;color:#555;margin:3px 0 0}
+  .scan-note{font-size:14.5px;color:#555;margin:12px 0 0}
+  @media (max-width:380px){.scan-photo{flex-basis:68px;height:68px;font-size:38px}.scan-example{gap:10px}}
   @media (max-width:480px){h1{font-size:32px}.price .amount{font-size:28px}}
 
   /* Bigger screens: use the width, phone unchanged. */
@@ -101,7 +109,20 @@
     <p>Tax is included in the price. Pro is bought inside the app, on the Pro page. Card payment is through Stripe.</p>
     <p>These are launch prices. They may go up later for new subscribers. If you are already subscribed, your price stays the same while you stay subscribed.</p>
     <a class="open" href="./">Open EatMyDay</a>
-    <p class="small">The free trial lasts 7 days, once per account and once per device. It asks for no card and charges nothing.</p>
+    <p class="small">No card now. After 7 days nothing is charged — you go back to Free and your meals stay. The trial is once per account and once per device. Paid Pro can be unsubscribed inside the app, on the Pro page.</p>
+  </section>
+
+  <section class="card">
+    <h2>See it work</h2>
+    <div class="scan-example">
+      <div class="scan-photo" aria-hidden="true">🍗</div>
+      <div class="scan-arrow" aria-hidden="true">&rarr;</div>
+      <div class="scan-result">
+        <p class="scan-name">Grilled chicken</p>
+        <p class="scan-nums">About 280 cal &middot; 52g protein &middot; 0g carbs &middot; 7g fat</p>
+      </div>
+    </div>
+    <p class="scan-note">Example only. Every number can be changed before you save.</p>
   </section>
 
   <section class="card">
