@@ -18944,6 +18944,20 @@ functions, live secret keys in Supabase secrets.
     $("welcomeScreen").classList.add("hidden");
     $("legalScreen").classList.add("hidden"); legalOpen = false;
     $("authScreen").classList.remove("hidden");
+    /* Ghost-tap guard: the tap that brought this screen up (Back,
+       Log in, a theme flip re-render) must never fall through
+       onto the Google button underneath it. Google taps count
+       only from 400ms after this screen appears. */
+    authShownAt = Date.now();
+    googleTapAt = 0;
+    var googleWrap = $("googleAuthWrap");
+    if (googleWrap){
+      googleWrap.style.pointerEvents = "none";
+      var shownAt = authShownAt;
+      setTimeout(function(){
+        if (authShownAt === shownAt) googleWrap.style.pointerEvents = "";
+      }, 400);
+    }
     if (!keep) resetAuthForms();
     setAuthMode(mode || "create");
     prepareGoogleButton();
@@ -19161,7 +19175,8 @@ functions, live secret keys in Supabase secrets.
      browser), our own button stays in the same box and signs in
      the old redirect way, so Google sign-in never dead-ends.
      Same if Supabase refuses the token for a setup reason: say
-     so plainly, then open Google the old way. */
+     so plainly and show our own button — only an explicit tap
+     on it opens Google the old way, never a timer. */
   var GOOGLE_CLIENT_ID = "412521757260-b6la4u25lreplthbf5sl6onhf6jhi6ut.apps.googleusercontent.com".trim();
   var gisReady = false;       /* Google's button is rendered and showing */
   var gisInFlight = false;    /* a token is being swapped for a session */
@@ -19172,6 +19187,23 @@ functions, live secret keys in Supabase secrets.
   var gisRenderedKey = "";
   var gisLastWrapWidth = 0;
   var gisWatchersWired = false;
+  var authShownAt = 0;        /* when Sign up / Log in last appeared */
+  var googleTapAt = 0;        /* last explicit tap on our Google button */
+  /* The old redirect way may ONLY start from an explicit tap on
+     our Google button, on the auth screen, at least 400ms after
+     that screen appeared (no ghost tap from the Back / theme tap
+     that revealed it), and within 3s of that tap (no stale timer
+     firing after the person has wandered off into the app).
+     Pure, so the guard is unit-tested as written. */
+  function googleOAuthAllowed(now, authVisible, shownAt, tapAt){
+    return !!(authVisible && tapAt && shownAt &&
+      tapAt - shownAt >= 400 &&
+      now - tapAt >= 0 && now - tapAt < 3000);
+  }
+  function authScreenVisible(){
+    var el = $("authScreen");
+    return !!el && !el.classList.contains("hidden");
+  }
   function googleNonceHash(rawNonce){
     return crypto.subtle.digest("SHA-256", new TextEncoder().encode(rawNonce)).then(function(buf){
       return Array.prototype.map.call(new Uint8Array(buf), function(b){
@@ -19181,7 +19213,8 @@ functions, live secret keys in Supabase secrets.
   }
   /* Setup-type refusals (wrong audience, provider off, nonce or
      issuer mismatch) will fail the same way every time here, so
-     the old redirect way is the fix. Anything else (no
+     our own button (the old redirect way, on tap) is the fix.
+     Anything else (no
      connection, timeout, rate limit) is worth a plain retry. */
   function googleFallbackAction(err){
     var msg = String((err && err.message) || err || "");
@@ -19286,6 +19319,10 @@ functions, live secret keys in Supabase secrets.
     return true;
   }
   function prepareGoogleButton(forceNewNonce){
+    /* Never initialise or render Google's button while the auth
+       screen is hidden (dark-mode flip in Account, resize in the
+       app): rendering is for Sign up / Log in only. */
+    if (!authScreenVisible()) return;
     if (!cloudConfigured || gisInFlight || oauthInFlight) return;
     if (!window.crypto || !crypto.subtle || !crypto.subtle.digest){
       /* No safe nonce here (very old browser): our own button
@@ -19341,6 +19378,10 @@ functions, live secret keys in Supabase secrets.
   }
   function handleGoogleCredential(response){
     if (gisInFlight || oauthInFlight) return;
+    /* A late credential (chooser left open while the person
+       logged in another way, or wandered off) must never hijack
+       the session or bounce them to Google from inside the app. */
+    if (!authScreenVisible() || currentAccount) return;
     var token = response && response.credential ? String(response.credential) : "";
     if (!token){
       authError("oauthError", "Google sign-in did not work. Try again, or use email for now.");
@@ -19393,11 +19434,18 @@ functions, live secret keys in Supabase secrets.
       }
       pendingRememberChoice = null;
       if (googleFallbackAction(err) === "oauth"){
-        try { console.warn("Google button sign-in was refused. Opening Google the old way instead."); } catch(e){}
-        authError("oauthError", "Google sign-in did not work here. Opening Google another way...");
+        /* Never auto-open the old redirect way: a delayed refusal
+           landing after the person has moved on (dark mode, Back,
+           into the app) would throw them at Google's chooser out
+           of nowhere. Show our own button; only their tap starts
+           the redirect. */
+        try { console.warn("Google button sign-in was refused. Showing the old Google button instead."); } catch(e){}
         gisReady = false;
+        gisHashedNonce = "";
+        gisRenderedKey = "";
         syncGoogleButtonUI();
-        setTimeout(function(){ startGoogleSignIn(); }, 900);
+        if (authScreenVisible() && !currentAccount)
+          authError("oauthError", "Google sign-in did not work here. Tap Continue with Google to try another way.");
         return;
       }
       authError("oauthError", cloudErrorMessage(err,
@@ -19416,6 +19464,15 @@ functions, live secret keys in Supabase secrets.
   var oauthInFlight = false;
   function startGoogleSignIn(){
     if (oauthInFlight) return;
+    /* Explicit-tap-only: no timer, render, theme flip, Back
+       navigation or late error may start the redirect. The tap
+       is consumed here so it can never fire twice. */
+    var tapAt = googleTapAt;
+    googleTapAt = 0;
+    if (!googleOAuthAllowed(Date.now(), authScreenVisible(), authShownAt, tapAt)){
+      try { console.warn("Google redirect blocked: no fresh explicit tap on the auth screen."); } catch(e){}
+      return;
+    }
     if (!cloudConfigured)
       return authError("oauthError", "Google sign-in is not ready yet. Use email for now.");
     if (!isCloudMode())
@@ -19473,7 +19530,10 @@ functions, live secret keys in Supabase secrets.
     $("welcomeSignupBtn").addEventListener("click", function(){ showAuth("create"); });
     $("welcomeLoginBtn").addEventListener("click", function(){ showAuth("login"); });
     $("authBackBtn").addEventListener("click", function(){ showWelcome(); });
-    $("googleAuthBtn").addEventListener("click", startGoogleSignIn);
+    $("googleAuthBtn").addEventListener("click", function(){
+      googleTapAt = Date.now();
+      startGoogleSignIn();
+    });
     $("confirmSentOkBtn").addEventListener("click", hideConfirmSentPopup);
     $("confirmSentModal").addEventListener("click", function(ev){
       if (ev.target === $("confirmSentModal")) hideConfirmSentPopup();
