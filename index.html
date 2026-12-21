@@ -1793,14 +1793,24 @@ functions, live secret keys in Supabase secrets.
   .install-steps li{margin-top:4px}
   .install-add{flex:0 0 auto;min-height:52px;padding:12px 22px;background:var(--btn-bg);color:var(--btn-ink);border:2px solid var(--btn-bg);border-radius:14px;font-size:17px;font-weight:800;cursor:pointer}
   .install-add:active{transform:scale(.98)}
-  .reminder-btns{display:flex;gap:10px;flex:0 0 auto}
-  .reminder-notnow{min-height:52px;padding:12px 18px;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;font-size:16px;font-weight:800;cursor:pointer}
-  @media (max-width:430px){.reminder-btns{flex:1 1 100%;order:3}.reminder-btns button{flex:1}}
+  /* Reminder card has no dismiss ×, so it must not keep the
+     install card's extra right padding — that left the button
+     row short on the right. Buttons: own full-width row under
+     the text, two equal halves, at every screen size. */
+  #reminderCard{flex-wrap:wrap;padding-right:16px}
+  .reminder-btns{display:flex;gap:10px;flex:1 1 100%;order:3;width:100%}
+  .reminder-btns button{flex:1 1 0;min-width:0;min-height:52px}
+  .reminder-notnow{padding:12px 18px;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;font-size:16px;font-weight:800;cursor:pointer}
+  @media (max-width:430px){#reminderCard{padding-right:14px}.reminder-btns .install-add{flex:1 1 0;order:initial}}
+  @media (min-width:1024px){#reminderCard{padding-right:24px}}
   .install-dismiss{position:absolute;top:6px;right:6px;width:40px;height:44px;min-height:44px;border:none;background:transparent;color:var(--ink-faint);font-size:24px;font-weight:600;line-height:1;padding:0;cursor:pointer}
   @media (max-width:430px){
-    .install-card{flex-wrap:wrap;gap:11px;padding:14px 42px 14px 14px}
+    .install-card{flex-wrap:wrap;gap:11px;padding:14px}
     .install-card .app-logo{width:42px;height:42px;flex-basis:42px}
     .install-text{flex:1 1 calc(100% - 60px)}
+    /* × sits over the text row only, so the Add button below
+       can span the full card width like the reminder buttons. */
+    #installCard .install-text{padding-right:30px}
     .install-text h2{font-size:17.5px}
     .install-add{flex:1 1 100%;order:3;padding:12px 16px}
   }
@@ -4089,8 +4099,8 @@ functions, live secret keys in Supabase secrets.
           <p>Only if you haven't logged that meal. Nothing otherwise.</p>
         </div>
         <div class="reminder-btns">
-          <button type="button" class="install-add" id="reminderTurnOnBtn">Turn on</button>
           <button type="button" class="reminder-notnow" id="reminderNotNowBtn">Not now</button>
+          <button type="button" class="install-add" id="reminderTurnOnBtn">Turn on</button>
         </div>
       </div>
 
