@@ -16248,9 +16248,10 @@ functions, live secret keys in Supabase secrets.
   /* Version X.Y.Z (Richard, 2026-12-21): X = super big update,
      Y = mild new features (reset Z to 0), Z = tiny changes and
      nightly fix batches. 1.0.0 was the eatmyday.com launch;
-     1.1.0 adds meal reminders + System/Light/Dark theme.
+     1.1.0 adds meal reminders + System/Light/Dark theme;
+     1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.1.0";
+  var APP_VERSION = "1.1.1";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -29394,11 +29395,38 @@ functions, live secret keys in Supabase secrets.
      pick leads a set while the user has one unseen and it roughly
      fits the calories left, ranked by how often and how recently
      they enjoyed it, so ideas do not feel random. One that blows
-     the calories left competes by score like everything else. Then new foods scored by how well they fit
+     the calories left competes by score like everything else.
+     New ideas have a firm floor too (Richard, 2026-12-21, after
+     an 18g-protein milk was suggested for a 134g gap): the portion
+     shown must give at least 25g protein and at least a quarter
+     of its calories from protein, or the food is not suggested.
+     Then new foods scored by how well they fit
      the protein gap and calories left, with easy-to-make foods
      first. Foods shown in the last few days are pushed down so
      the same 3 do not keep coming back day after day. Only the
      user's own account data already in the app is used. */
+  var COACH_MIN_PROTEIN = 25; /* grams, for new-idea portions */
+  var COACH_MIN_PROTEIN_SHARE = 0.25; /* of the portion's calories */
+  function coachPortionQualifies(protein, kcal){
+    return protein >= COACH_MIN_PROTEIN && kcal > 0
+      && protein * 4 >= kcal * COACH_MIN_PROTEIN_SHARE;
+  }
+  function coachMults(food){
+    return food.unit === "egg" ? [2, 3, 4, 5, 6]
+      : food.unit === "scoop" ? [0.5, 1, 1.5, 2]
+      : food.unit === "bar" ? [1, 2]
+      : [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
+  }
+  /* Can any allowed portion of this food clear the floor? Milk
+     (max 17.5g) and lentils (under a quarter protein calories)
+     cannot, so they never enter the new-ideas pool. */
+  function coachFoodQualifies(food){
+    return coachMults(food).some(function(mult){
+      return mult <= food.maxMult + 0.001
+        && coachPortionQualifies(Math.round(food.protein * mult),
+             Math.round(food.kcal * mult));
+    });
+  }
   var PROTEIN_FOODS = [
     { key:"yogurt", name:"Greek yogurt", short:"Greek yogurt", cat:"dairy", grams:200, protein:20, kcal:120, carbs:7, fat:0, fiber:0, sugar:6, sodium:70, maxMult:2, match:"yogurt" },
     { key:"skyr", name:"Skyr", short:"Skyr", cat:"dairy", grams:170, protein:19, kcal:110, carbs:7, fat:0, fiber:0, sugar:5, sodium:60, maxMult:2, match:"skyr" },
@@ -29455,25 +29483,25 @@ functions, live secret keys in Supabase secrets.
   function proteinPortion(food, gap, calLeft, jitter){
     var target = Math.min(gap, 50); /* one top-up, not a whole day of protein */
     var lean = calLeft < 250;
-    var mults = food.unit === "egg" ? [2, 3, 4, 5, 6]
-      : food.unit === "scoop" ? [0.5, 1, 1.5, 2]
-      : food.unit === "bar" ? [1, 2]
-      : [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
     var best = null;
-    mults.forEach(function(mult){
+    coachMults(food).forEach(function(mult){
       if (mult > food.maxMult + 0.001) return;
       var protein = food.protein * mult;
       var kcal = food.kcal * mult;
+      /* Firm floor: no weak new ideas, whatever the score says. */
+      if (!coachPortionQualifies(Math.round(protein), Math.round(kcal)))
+        return;
       var score = Math.abs(protein - target) * 2.2
         + Math.max(0, protein - target) * 1.2
         + (kcal > calLeft ? (kcal - calLeft) * (lean ? 0.8 : 0.35) : 0)
-        - (kcal > 0 ? Math.min(protein * 4 / kcal, 1) * 8 : 0)
+        - (kcal > 0 ? Math.min(protein * 4 / kcal, 1) * 16 : 0)
         + (lean ? kcal * 0.2 : 0)
         + (calLeft <= 0 ? kcal * 0.25 : 0)
         + (mult > 1.5 && food.unit !== "egg" ? (mult - 1.5) * 6 : 0)
         + jitter;
       if (!best || score < best.score) best = { mult: mult, score: score };
     });
+    if (!best) return null; /* no portion clears the floor */
     var m = best.mult;
     function scaled(v){ return Math.round(v * m); }
     return {
@@ -29519,7 +29547,7 @@ functions, live secret keys in Supabase secrets.
       return name.length >= 2 && name.length <= 120 && !!coachNameKey(name)
         && (m.protein || 0) >= 27
         && (m.kcal || 0) > 0 && (m.kcal || 0) <= 900
-        && (m.protein || 0) * 4 >= (m.kcal || 0) * 0.25
+        && (m.protein || 0) * 4 >= (m.kcal || 0) * COACH_MIN_PROTEIN_SHARE
         && !eatenToday[coachNameKey(name)];
     }
     function toFood(m, fromUsual, count, lastDate){
@@ -29629,13 +29657,14 @@ functions, live secret keys in Supabase secrets.
     }).map(function(food){
       var pick = proteinPortion(food, gap, calLeft,
         proteinDayJitter(dayKey + ":" + food.key));
+      if (!pick) return null; /* below the new-idea floor */
       if (eatenList.some(function(n){ return coachMatchInName(food.match, n); }))
         pick.score += 18;
       if (food.niche) pick.score += food.niche; /* familiar foods first */
       pick.score += COACH_EASY[food.key] || 0; /* easy to make first */
       pick.score += coachRecentPenalty(food.key); /* not the same as recent days */
       return pick;
-    });
+    }).filter(function(pick){ return !!pick; });
     var personal = (personalFoods || []).filter(function(food){
       return !(excludedKeys && excludedKeys[food.key]);
     }).map(function(food){
@@ -29792,7 +29821,8 @@ functions, live secret keys in Supabase secrets.
       proteinCoachCycle.setCount = 0;
     }
     proteinCoachCycle.poolSize = PROTEIN_FOODS.filter(function(food){
-      return !personalFoods.some(function(mine){
+      return coachFoodQualifies(food)
+        && !personalFoods.some(function(mine){
         return coachMatchInName(food.match, mine.name)
           || coachNameKey(food.name) === coachNameKey(mine.name);
       });
