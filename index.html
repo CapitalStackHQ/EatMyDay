@@ -19187,9 +19187,9 @@ functions, live secret keys in Supabase secrets.
   }
   /* Google sign-in, main way: our own full-width "Continue with
      Google" button (the old design, same in light and dark).
-     Tapping it asks Google to open its account prompt right here
-     on eatmyday.com (Google Identity Services One Tap), so the
-     prompt says eatmyday.com — the old redirect way sent people
+     Tapping it asks Google to open its account popup right here
+     on eatmyday.com (Google Identity Services code popup), so the
+     popup says eatmyday.com — the old redirect way sent people
      to Supabase first, so Google showed the random supabase.co
      address instead. Google hands back a signed token, Supabase
      swaps it for a normal session (signInWithIdToken), and from
@@ -19197,28 +19197,29 @@ functions, live secret keys in Supabase secrets.
      lands on setup Question 1, known account lands on Today,
      Remember me is honoured, the Google profile picture and the
      one-time add-a-password popup come from loadCloudAccount.
-     A fresh nonce is made for every attempt: Google gets the
-     SHA-256 hash of it, Supabase gets the raw value and checks
-     the hash matches the token, so a copied token cannot be
-     replayed.
-     Google decides whether the prompt may show (browser setting,
-     a cooldown after closing it, no Google account signed in).
-     If it does not open, we say so plainly and the NEXT tap on
+     The popup hands back a one-time code. Our small server
+     function swaps that code with Google (the client secret
+     never reaches the browser) and returns only the signed
+     identity token, which Supabase swaps for a session. A
+     fresh random state value ties each popup answer to the
+     tap that asked for it. (Google's code popup has no nonce
+     setting, so none is sent to Supabase.)
+     If the popup does not open, is closed, or the swap fails,
+     we say so plainly and the NEXT tap on
      the same button signs in the old redirect way — never a
      timer, never automatic, so Back / dark mode / wandering off
      can never throw anyone at Google. Same if Google's code
      cannot load at all, or Supabase refuses the token for a
      setup reason. */
   var GOOGLE_CLIENT_ID = "412521757260-b6la4u25lreplthbf5sl6onhf6jhi6ut.apps.googleusercontent.com".trim();
-  var gisReady = false;       /* Google prompt initialised with a fresh nonce */
+  var gisReady = false;       /* Google code popup ready to open */
   var gisInFlight = false;    /* a token is being swapped for a session */
   var gisScriptPromise = null;
   var gisFailedAt = 0;        /* last time Google's code would not load */
-  var gisRawNonce = "";
-  var gisHashedNonce = "";
-  var gisPromptOpen = false;  /* One Tap prompt asked for, no answer yet */
+  var gisState = "";          /* random state for the open popup */
+  var gisPromptOpen = false;  /* code popup asked for, no answer yet */
   var gisPromptTimer = null;
-  var gisFallbackNextTap = false; /* prompt could not open: next tap = old way */
+  var gisFallbackNextTap = false; /* popup could not open: next tap = old way */
   var authShownAt = 0;        /* when Sign up / Log in last appeared */
   var googleTapAt = 0;        /* last explicit tap on our Google button */
   /* The old redirect way may ONLY start from an explicit tap on
@@ -19235,13 +19236,6 @@ functions, live secret keys in Supabase secrets.
   function authScreenVisible(){
     var el = $("authScreen");
     return !!el && !el.classList.contains("hidden");
-  }
-  function googleNonceHash(rawNonce){
-    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(rawNonce)).then(function(buf){
-      return Array.prototype.map.call(new Uint8Array(buf), function(b){
-        return ("0" + b.toString(16)).slice(-2);
-      }).join("");
-    });
   }
   /* Setup-type refusals (wrong audience, provider off, nonce or
      issuer mismatch) will fail the same way every time here, so
@@ -19264,7 +19258,7 @@ functions, live secret keys in Supabase secrets.
     gisPromptOpen = false;
     if (gisPromptTimer){ clearTimeout(gisPromptTimer); gisPromptTimer = null; }
   }
-  /* The prompt did not open (or Google's code / token setup
+  /* The popup did not open (or Google's code / token setup
      cannot work here): say so plainly and arm the old redirect
      way for the next explicit tap. Never redirect from here. */
   function armGoogleFallback(message){
@@ -19280,7 +19274,7 @@ functions, live secret keys in Supabase secrets.
       authError("oauthError", message);
   }
   function loadGoogleButtonScript(){
-    if (window.google && window.google.accounts && window.google.accounts.id)
+    if (window.google && window.google.accounts && window.google.accounts.oauth2)
       return Promise.resolve(true);
     if (gisScriptPromise) return gisScriptPromise;
     gisScriptPromise = new Promise(function(resolve){
@@ -19299,7 +19293,7 @@ functions, live secret keys in Supabase secrets.
       script.src = "https://accounts.google.com/gsi/client";
       script.async = true;
       script.onload = function(){
-        finish(!!(window.google && window.google.accounts && window.google.accounts.id));
+        finish(!!(window.google && window.google.accounts && window.google.accounts.oauth2));
       };
       script.onerror = function(){ finish(false); };
       document.head.appendChild(script);
@@ -19307,24 +19301,17 @@ functions, live secret keys in Supabase secrets.
     });
     return gisScriptPromise;
   }
-  /* Load Google's code and initialise the prompt with a fresh
-     nonce, ready for a tap. This never opens the prompt by
-     itself — only a tap on our button does that. Resolves true
-     when a tap can ask Google to open the prompt here. */
+  /* Load Google's code so a tap can open the account popup
+     here. This never opens anything by itself — only a tap
+     on our button does that. Resolves true when Google's
+     code popup is available. */
   function prepareGoogleButton(forceNewNonce){
     /* Never initialise Google while the auth screen is hidden
        (dark-mode flip in Account, resize in the app). */
     if (!authScreenVisible()) return Promise.resolve(false);
     if (!cloudConfigured || gisInFlight || oauthInFlight)
       return Promise.resolve(false);
-    if (!window.crypto || !crypto.subtle || !crypto.subtle.digest){
-      /* No safe nonce here (very old browser): the old redirect
-         way stays, on tap. */
-      gisReady = false;
-      syncGoogleButtonUI();
-      return Promise.resolve(false);
-    }
-    if (gisReady && gisHashedNonce && !forceNewNonce)
+    if (gisReady && !forceNewNonce)
       return Promise.resolve(true);
     if (gisFailedAt && Date.now() - gisFailedAt < 60000 && !forceNewNonce){
       syncGoogleButtonUI();
@@ -19336,42 +19323,20 @@ functions, live secret keys in Supabase secrets.
       syncGoogleButtonUI();
     }
     return loadGoogleButtonScript().then(function(ok){
-      if (!ok){ gisReady = false; syncGoogleButtonUI(); return false; }
-      if (gisHashedNonce && !forceNewNonce && gisReady) return true;
-      gisRawNonce = randomHex(32);
-      return googleNonceHash(gisRawNonce).then(function(hashed){
-        gisHashedNonce = hashed;
-        try {
-          window.google.accounts.id.initialize({
-            client_id: GOOGLE_CLIENT_ID,
-            nonce: gisHashedNonce,
-            auto_select: false,
-            cancel_on_tap_outside: true,
-            use_fedcm_for_prompt: true,
-            itp_support: true,
-            callback: handleGoogleCredential
-          });
-        } catch(e){
-          gisReady = false;
-          gisFailedAt = Date.now();
-          try { console.warn("Google sign-in did not start. The old Google sign-in stays as the fallback."); } catch(err){}
-          syncGoogleButtonUI();
-          return false;
-        }
-        gisReady = true;
-        syncGoogleButtonUI();
-        return true;
-      });
+      gisReady = !!ok;
+      syncGoogleButtonUI();
+      return gisReady;
     }).catch(function(){
       gisReady = false;
       syncGoogleButtonUI();
       return false;
     });
   }
-  /* One tap on our button. First tap asks Google to open its
-     account prompt here on eatmyday.com. If Google will not
-     open it, we say so and the next tap uses the old redirect
-     way. Both are explicit taps; nothing opens by itself. */
+  /* One tap on our button. First tap opens Google's account
+     popup here on eatmyday.com. If the popup is blocked,
+     closed, or the code swap fails, we say so plainly and
+     the next tap uses the old redirect way. Both are explicit
+     taps; nothing opens by itself. */
   function handleGoogleButtonTap(){
     googleTapAt = Date.now();
     if (gisInFlight || oauthInFlight || gisPromptOpen) return;
@@ -19402,45 +19367,31 @@ functions, live secret keys in Supabase secrets.
         armGoogleFallback("Google did not open here. Tap Continue with Google again to sign in another way.");
         return;
       }
+      gisState = randomHex(16);
       gisPromptOpen = true;
-      /* With FedCM the browser may send no "prompt shown"
-         moment at all, so a silent prompt and a prompt the
-         person is still reading look the same from here. If
-         nothing has answered in 6 seconds, arm the old way
-         for the next tap and say so — if they then pick an
-         account, the credential clears all of this. This
-         timer never opens anything by itself. */
+      /* If the popup never answers (blocked, or left open and
+         forgotten), arm the old way for the next tap and say
+         so. This timer never opens anything by itself; a late
+         code still clears it and signs in. */
       gisPromptTimer = setTimeout(function(){
         gisPromptTimer = null;
         if (!gisPromptOpen || gisInFlight) return;
         armGoogleFallback("Google did not open here. Tap Continue with Google again to sign in another way.");
-      }, 6000);
+      }, 120000);
       try {
-        window.google.accounts.id.prompt(function(notification){
-          if (!notification) return;
-          var dismissedReason = "";
-          try {
-            if (notification.isDismissedMoment && notification.isDismissedMoment())
-              dismissedReason = notification.getDismissedReason ? notification.getDismissedReason() : "";
-          } catch(e){}
-          if (dismissedReason === "credential_returned"){
-            /* The credential callback does the sign-in. */
-            clearGooglePromptWait();
-            return;
-          }
-          var notDisplayed = false, skipped = false, skippedReason = "";
-          try { notDisplayed = !!(notification.isNotDisplayed && notification.isNotDisplayed()); } catch(e){}
-          try {
-            skipped = !!(notification.isSkippedMoment && notification.isSkippedMoment());
-            if (skipped && notification.getSkippedReason)
-              skippedReason = notification.getSkippedReason() || "";
-          } catch(e){}
-          if (notDisplayed || skipped || dismissedReason){
-            if (skippedReason === "user_cancel" || skippedReason === "tap_outside"){
-              /* They closed it themselves: no error words, but
-                 Google may now cool the prompt down, so the
-                 next tap uses the old way instead of a prompt
-                 that will not show. */
+        var codeClient = window.google.accounts.oauth2.initCodeClient({
+          client_id: GOOGLE_CLIENT_ID,
+          scope: "openid email profile",
+          ux_mode: "popup",
+          state: gisState,
+          callback: handleGoogleCode,
+          error_callback: function(err){
+            /* Popup closed or blocked. Closing it yourself is
+               not an error worth words; either way the next tap
+               uses the old way, never an automatic redirect. */
+            var type = err && err.type ? String(err.type) : "";
+            if (!gisPromptOpen && !gisInFlight) return;
+            if (type === "popup_closed"){
               clearGooglePromptWait();
               gisFallbackNextTap = true;
               btn.disabled = false;
@@ -19450,22 +19401,63 @@ functions, live secret keys in Supabase secrets.
             armGoogleFallback("Google did not open here. Tap Continue with Google again to sign in another way.");
           }
         });
+        codeClient.requestCode();
       } catch(e){
         armGoogleFallback("Google did not open here. Tap Continue with Google again to sign in another way.");
         return;
       }
-      /* The prompt (or Google's own account list) is Google's
-         to show now; our button goes back to rest so closing
-         it never leaves a stuck "Opening Google...". */
+      /* The popup is Google's to show now; our button goes
+         back to rest so closing it never leaves a stuck
+         "Opening Google...". */
       btn.disabled = false;
       btn.querySelector("span").textContent = "Continue with Google";
+    });
+  }
+  /* Google's popup answered with a one-time code. Swap it on
+     our server function (the client secret stays there) for
+     the signed identity token, then sign in as before. Any
+     failure is plain words + next-tap old way, never silent
+     and never an automatic redirect. */
+  function handleGoogleCode(response){
+    var code = response && response.code ? String(response.code) : "";
+    var state = response && response.state ? String(response.state) : "";
+    if (!gisPromptOpen && !gisInFlight) return;
+    if (!authScreenVisible() || currentAccount){ clearGooglePromptWait(); return; }
+    if (!code || !gisState || state !== gisState){
+      armGoogleFallback("Google sign-in did not work here. Tap Continue with Google again to sign in another way.");
+      return;
+    }
+    gisState = "";
+    clearGooglePromptWait();
+    gisInFlight = true;
+    var btn = $("googleAuthBtn");
+    btn.disabled = true;
+    btn.querySelector("span").textContent = "Logging in...";
+    authError("oauthError", "");
+    fetch(SUPABASE_URL + "/functions/v1/google-code-exchange", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: SUPABASE_ANON_KEY },
+      body: JSON.stringify({ code: code })
+    }).then(function(r){
+      return r.json().catch(function(){ return null; }).then(function(data){
+        if (!r.ok || !data || !data.id_token)
+          throw new Error("code exchange failed");
+        return data.id_token;
+      });
+    }).then(function(idToken){
+      gisInFlight = false;
+      handleGoogleCredential({ credential: idToken });
+    }).catch(function(){
+      gisInFlight = false;
+      pendingRememberChoice = null;
+      armGoogleFallback("Google sign-in did not work here. Tap Continue with Google again to sign in another way.");
     });
   }
   function handleGoogleCredential(response){
     clearGooglePromptWait();
     gisFallbackNextTap = false;
     if (gisInFlight || oauthInFlight) return;
-    /* A late credential (chooser left open while the person
+    /* A late credential (popup left open while the person
        logged in another way, or wandered off) must never hijack
        the session or bounce them to Google from inside the app. */
     if (!authScreenVisible() || currentAccount) return;
@@ -19486,10 +19478,9 @@ functions, live secret keys in Supabase secrets.
     btn.disabled = true;
     btn.querySelector("span").textContent = "Logging in...";
     syncGoogleButtonUI();
-    var rawNonce = gisRawNonce;
     var signedInUser = null;
     withTimeout(getSupabase().auth.signInWithIdToken({
-      provider: "google", token: token, nonce: rawNonce
+      provider: "google", token: token
     }), 20000).then(function(res){
       if (res && res.error) throw res.error;
       var user = res && res.data ? res.data.user : null;
@@ -19500,11 +19491,7 @@ functions, live secret keys in Supabase secrets.
       gisInFlight = false;
       btn.disabled = false;
       btn.querySelector("span").textContent = "Continue with Google";
-      /* The used nonce must never sign anyone in again: hide
-         Google's button until a fresh one is made on the next
-         visit to Sign up / Log in. */
       gisReady = false;
-      gisHashedNonce = "";
       routeAfterAuth(false);
     }).catch(function(err){
       gisInFlight = false;
@@ -19527,7 +19514,6 @@ functions, live secret keys in Supabase secrets.
            the redirect. */
         try { console.warn("Google button sign-in was refused. Showing the old Google button instead."); } catch(e){}
         gisReady = false;
-        gisHashedNonce = "";
         armGoogleFallback("Google sign-in did not work here. Tap Continue with Google again to sign in another way.");
         return;
       }
