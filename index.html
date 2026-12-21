@@ -1793,6 +1793,9 @@ functions, live secret keys in Supabase secrets.
   .install-steps li{margin-top:4px}
   .install-add{flex:0 0 auto;min-height:52px;padding:12px 22px;background:var(--btn-bg);color:var(--btn-ink);border:2px solid var(--btn-bg);border-radius:14px;font-size:17px;font-weight:800;cursor:pointer}
   .install-add:active{transform:scale(.98)}
+  .reminder-btns{display:flex;gap:10px;flex:0 0 auto}
+  .reminder-notnow{min-height:52px;padding:12px 18px;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;font-size:16px;font-weight:800;cursor:pointer}
+  @media (max-width:430px){.reminder-btns{flex:1 1 100%;order:3}.reminder-btns button{flex:1}}
   .install-dismiss{position:absolute;top:6px;right:6px;width:40px;height:44px;min-height:44px;border:none;background:transparent;color:var(--ink-faint);font-size:24px;font-weight:600;line-height:1;padding:0;cursor:pointer}
   @media (max-width:430px){
     .install-card{flex-wrap:wrap;gap:11px;padding:14px 42px 14px 14px}
@@ -2187,7 +2190,7 @@ functions, live secret keys in Supabase secrets.
     /* Today: calories and macros on the left, add-meal buttons
        and today's food on the right. */
     #page-today.active{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:30px;align-items:start}
-    #page-today .today-top,#page-today .page-title,#page-today .week-strip,#weeklyReport,#installCard,#mealDraftCard,#pastDayBar{grid-column:1/-1}
+    #page-today .today-top,#page-today .page-title,#page-today .week-strip,#weeklyReport,#installCard,#reminderCard,#mealDraftCard,#pastDayBar{grid-column:1/-1}
     /* Choice/warning cards first, in reading order, each in its own
        row so none can be pushed below the meals: unsaved meal,
        home-screen card, weekly report, past-day bar. A hidden card
@@ -4073,6 +4076,22 @@ functions, live secret keys in Supabase secrets.
         </div>
         <button type="button" class="install-add" id="installAddBtn">Add</button>
         <button type="button" class="install-dismiss" id="installDismissBtn" aria-label="Not now. Do not show this again">&times;</button>
+      </div>
+
+      <!-- Meal reminders: one gentle ask, after the first saved
+           meal and never stacked with the home screen card above.
+           Not now means never again; Account keeps the switch.
+           Filled in by renderReminderCard(). -->
+      <div class="install-card hidden" id="reminderCard">
+        <span class="app-logo" aria-hidden="true"></span>
+        <div class="install-text">
+          <h2>Want meal reminders?</h2>
+          <p>Only if you haven't logged that meal. Nothing otherwise.</p>
+        </div>
+        <div class="reminder-btns">
+          <button type="button" class="install-add" id="reminderTurnOnBtn">Turn on</button>
+          <button type="button" class="reminder-notnow" id="reminderNotNowBtn">Not now</button>
+        </div>
       </div>
 
       <!-- Unsaved meal draft older than a day: plain choice, never
@@ -16151,7 +16170,7 @@ functions, live secret keys in Supabase secrets.
      Each account owns its own data (profile, target, meals, weights, Pro
      flag). `state` always points at the logged-in account's data, so every
      screen below works per account without knowing about accounts. */
-  function blankData(){ return { profile: null, target: 0, meals: [], deletedMeals: [], deletedUsuals: [], deletedWeights: [], weights: [], usuals: [], dismissedUsuals: [], dismissedUsualEvents: [], weeklyReportSeen: null, weeklyFullReportSeen: null, pro: false, proTrialEndsAt: null, proTrialStartedAt: 0, proTrialCancelledAt: 0, proTrialUsed: false, targetManual: false, profileUpdatedAt: 0, billing: "yearly", billingChangedAt: 0, paidBilling: null, setupDraft: null, photoMealUsage: { date: null, count: 0 }, goalCelebratedKg: null, goalCelebratedKgs: [], passwordPromptSeen: false, hasPassword: false, theme: null, themeChangedAt: 0, firstMealPromptSeen: false, firstMealSaved: false, installCardPending: false, installCardDismissed: false, coachRecent: [], profilePictureAt: 0, profilePictureRemoved: false, resetAt: 0, updatedAt: 0 }; }
+  function blankData(){ return { profile: null, target: 0, meals: [], deletedMeals: [], deletedUsuals: [], deletedWeights: [], weights: [], usuals: [], dismissedUsuals: [], dismissedUsualEvents: [], weeklyReportSeen: null, weeklyFullReportSeen: null, pro: false, proTrialEndsAt: null, proTrialStartedAt: 0, proTrialCancelledAt: 0, proTrialUsed: false, targetManual: false, profileUpdatedAt: 0, billing: "yearly", billingChangedAt: 0, paidBilling: null, setupDraft: null, photoMealUsage: { date: null, count: 0 }, goalCelebratedKg: null, goalCelebratedKgs: [], passwordPromptSeen: false, hasPassword: false, theme: null, themeChangedAt: 0, firstMealPromptSeen: false, firstMealSaved: false, installCardPending: false, installCardDismissed: false, reminderCardDismissed: false, coachRecent: [], profilePictureAt: 0, profilePictureRemoved: false, resetAt: 0, updatedAt: 0 }; }
   var state = blankData();
 
   /* ---------------- dark mode ----------------
@@ -17662,6 +17681,7 @@ functions, live secret keys in Supabase secrets.
          home screen card out of the blue. */
       out.firstMealSaved = !!d.firstMealSaved || out.meals.length > 0;
       out.installCardDismissed = !!d.installCardDismissed;
+      out.reminderCardDismissed = !!d.reminderCardDismissed;
       out.installCardPending = !!d.installCardPending && !out.installCardDismissed;
       out.theme = (d.theme === "system" || d.theme === "dark" || d.theme === "light") ? d.theme : null;
       out.themeChangedAt = out.theme ? clampTime(d.themeChangedAt) : 0;
@@ -17997,6 +18017,7 @@ functions, live secret keys in Supabase secrets.
     out.firstMealPromptSeen = !!(cloud.firstMealPromptSeen || local.firstMealPromptSeen);
     out.firstMealSaved = liveSides.some(function(d){ return d.firstMealSaved; }) || out.meals.length > 0;
     out.installCardDismissed = !!(cloud.installCardDismissed || local.installCardDismissed);
+    out.reminderCardDismissed = !!(cloud.reminderCardDismissed || local.reminderCardDismissed);
     out.installCardPending = liveSides.some(function(d){ return d.installCardPending; }) && !out.installCardDismissed;
     /* Profile picture: the last explicit Add/Remove tap wins, by its
        own stamp. Without this, a Google account's removed picture
@@ -20836,6 +20857,48 @@ functions, live secret keys in Supabase secrets.
         btn.textContent = "Send a test reminder";
       });
     });
+
+    /* One gentle ask on Today, after the first saved meal (existing
+       users with meals see it once on their next Today visit). The
+       native permission popup is NEVER fired on page load: browsers
+       punish that and people reflex-tap Don't allow, which blocks
+       reminders for good. This card asks first; only Turn on opens
+       the native popup. Never stacked with the home screen card:
+       if that card showed this session, this one waits for a later
+       visit. Not now (or turning on, whatever happens next) means
+       the card never comes back — the Account switch stays. */
+    var installCardSeenThisSession = false;
+    function markReminderCardDone(){
+      if (currentAccount && !state.reminderCardDismissed){
+        state.reminderCardDismissed = true;
+        save({ touch: false });
+      }
+      var card = $("reminderCard");
+      if (card) card.classList.add("hidden");
+    }
+    function renderReminderCard(isPast){
+      var card = $("reminderCard");
+      if (!card) return;
+      var installCard = $("installCard");
+      var show = !!currentAccount && isCloudAccount() && !isPast &&
+        remindersSupported() &&
+        Notification.permission === "default" &&
+        !state.reminderCardDismissed &&
+        reminderFlagAccount() !== currentAccount.id &&
+        state.meals && state.meals.length > 0 &&
+        !installCardSeenThisSession &&
+        !(installCard && !installCard.classList.contains("hidden"));
+      card.classList.toggle("hidden", !show);
+    }
+    $("reminderNotNowBtn").addEventListener("click", markReminderCardDone);
+    $("reminderTurnOnBtn").addEventListener("click", function(){
+      if (!currentAccount) return;
+      markReminderCardDone();
+      turnRemindersOn().then(function(){
+        if (reminderFlagAccount() !== (currentAccount && currentAccount.id))
+          toast("Reminders aren't on. You can turn them on any time in Account.", null, null, 5000);
+      });
+    });
     $("editProfileBackBtn").addEventListener("click", function(){
       backClose("screen", "editprofile", function(){ goTo("account"); });
     });
@@ -22051,6 +22114,7 @@ functions, live secret keys in Supabase secrets.
       !isStandaloneApp() && !isPast;
     card.classList.toggle("hidden", !show);
     if (!show) return;
+    installCardSeenThisSession = true;
     var manual = !deferredInstallPrompt;
     var steps = $("installSteps");
     steps.classList.toggle("hidden", !manual);
@@ -23827,6 +23891,7 @@ functions, live secret keys in Supabase secrets.
     $("todayActions").classList.remove("hidden");
     renderStreak();
     renderInstallCard(isPast);
+    renderReminderCard(isPast);
     renderWeeklyReport(isPast);
     renderUsuals(isPast);
     $("pastDayBar").classList.toggle("hidden", !isPast);
@@ -31901,6 +31966,7 @@ functions, live secret keys in Supabase secrets.
         passwordPromptSeen: state.passwordPromptSeen,
         firstMealPromptSeen: state.firstMealPromptSeen,
         installCardDismissed: state.installCardDismissed,
+        reminderCardDismissed: state.reminderCardDismissed,
         /* Deleting data must not reset the trial, today's free photo,
            or paid Pro — those are account facts, not meal data. */
         proTrialUsed: state.proTrialUsed,
