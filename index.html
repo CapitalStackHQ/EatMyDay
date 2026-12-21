@@ -4659,7 +4659,7 @@ functions, live secret keys in Supabase secrets.
       <h1 class="page-title" tabindex="-1">Pro</h1>
 
       <p class="pro-notice hidden" id="proNotice" role="status"></p>
-      <div class="pro-banner" id="proBanner">Free plan. 1 photo meal a day. Pro opens Progress, History, forgotten meals, the weekly report, protein coach, your goal date and downloads.</div>
+      <div class="pro-banner hidden" id="proBanner"></div>
 
       <div class="card pro-pricing" style="margin-top:16px;padding:22px 20px;">
         <div class="pro-badges"><span class="trial-badge" id="trialBadge">7 DAYS FREE</span><span class="launch-badge">Launch price</span></div>
@@ -31940,11 +31940,11 @@ functions, live secret keys in Supabase secrets.
       $("billingNote").textContent = "";
     }
     $("billingNote").classList.toggle("hidden", !$("billingNote").textContent);
-    /* The banner is only for Free. Paid, owner and trial users
-       already see the Pro is on button; saying it again up top
-       and again underneath is just noise. A used-up trial on
-       Free keeps its banner, unless the device marker is the
-       only reason, where the disabled button already says so. */
+    /* No banner for plain Free: it only repeated the feature
+       list below. The banner is kept for real status changes:
+       payment problems, dispute, refund, and a trial that
+       ended. Paid, owner and trial users already see the
+       Pro is on button. */
     $("proBanner").textContent = paymentFailedSubscription()
       ? (b && b.status === "incomplete"
         ? "Your payment was not finished, so Pro is off for now."
@@ -31957,11 +31957,9 @@ functions, live secret keys in Supabase secrets.
           ? "Your payment was refunded, so Pro is off."
           : (paid || active)
             ? ""
-            : (state.proTrialUsed
+            : (state.proTrialUsed && !deviceUsed
               ? "Your free trial ended. You are back on Free. 1 photo meal a day."
-              : (deviceUsed
-                ? ""
-                : "Free plan. 1 photo meal a day. Pro opens Progress, History, forgotten meals, the weekly report, protein coach, your goal date and downloads."));
+              : "");
     $("proBanner").classList.toggle("hidden", !$("proBanner").textContent);
     /* One useful line under the buttons, different per state,
        never just repeating that Pro is on. */
