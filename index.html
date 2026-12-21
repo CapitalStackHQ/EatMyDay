@@ -95,6 +95,33 @@
          It can carry hash tokens (success) or an error, and neither is a
          password-reset link, so it must never land on Set a new password. */
       var isOAuth = marker.indexOf("oauth") === 0;
+      /* Supabase's error return from Google can drop our
+         eatmyday=oauth-google tag and land as a bare
+         #error=...&error_code=... hash, which used to be read as
+         an expired email link. startGoogleSignIn stamps this
+         pending flag right before leaving for Google, so a fresh
+         flag + an error hash means "back from Google", whatever
+         the address bar kept. */
+      var oauthPendingAt = 0;
+      try { oauthPendingAt = Number(window.sessionStorage.getItem("eatMyDayOAuthPending.v1") || 0); } catch(e){}
+      var oauthPending = !!oauthPendingAt &&
+        Date.now() - oauthPendingAt >= 0 &&
+        Date.now() - oauthPendingAt < 10 * 60 * 1000;
+      if (oauthPending && (hasError || search.code || hash.access_token)) isOAuth = true;
+      if (isOAuth){
+        try { window.sessionStorage.removeItem("eatMyDayOAuthPending.v1"); } catch(e){}
+      }
+      /* Only an actual email link is a recovery error: explicit
+         recovery marker/type, or Supabase's otp_expired code.
+         Any other bare error (identity_already_exists,
+         server_error, access_denied from a provider...) is a
+         sign-in error for Log in, never the reset-link screen. */
+      var errorCode = String(hash.error_code || search.error_code || "").toLowerCase();
+      var isRecoveryError = hasError && !isConfirm && !isOAuth && (
+        marker === "recovery" || type === "recovery" ||
+        errorCode === "otp_expired"
+      );
+      var isGenericAuthError = hasError && !isConfirm && !isOAuth && !isRecoveryError;
       var isRecovery = !isConfirm && !isOAuth && (
         marker === "recovery" ||
         type === "recovery" ||
@@ -123,7 +150,7 @@
         if (hash.access_token && !search.code){
           try { window.history.replaceState(null, "", window.location.pathname + window.location.hash); } catch(e){}
         }
-      } else if (isRecovery || (hasError && !isConfirm)){
+      } else if (isRecovery || isRecoveryError){
         intent = {
           kind: hasError ? "error" : "recovery",
           accessToken: hash.access_token || "",
@@ -152,7 +179,17 @@
       }
       window.EATMYDAY_RECOVERY_INTENT = intent || null;
       window.EATMYDAY_AUTH_LINK_ERROR =
-        (hasError && isConfirm) ? "That email link did not work. It may have expired. Log in, or make your account again to get a new link." : "";
+        (hasError && isConfirm) ? "That email link did not work. It may have expired. Log in, or make your account again to get a new link."
+        : isGenericAuthError ? "That sign-in did not work. Try again, or use email for now."
+        : "";
+      if (isGenericAuthError){
+        /* Not a reset link: drop any stale reset intent and the
+           error hash, Log in shows the plain message above. */
+        intent = null;
+        window.EATMYDAY_RECOVERY_INTENT = null;
+        try { window.sessionStorage.removeItem(KEY); } catch(e){}
+        try { window.history.replaceState(null, "", window.location.pathname); } catch(e){}
+      }
     } catch(e){
       window.EATMYDAY_RECOVERY_INTENT = null;
       window.EATMYDAY_AUTH_LINK_ERROR = "";
@@ -19499,6 +19536,11 @@ functions, live secret keys in Supabase secrets.
       if (message) authError("oauthError", message);
     }
     function go(){
+      /* Stamp the pending flag first: if Google/Supabase returns
+         an error hash without our eatmyday=oauth-google tag, the
+         early capture still knows this was Google, not an email
+         link, and lands on Log in instead of the reset screen. */
+      try { window.sessionStorage.setItem("eatMyDayOAuthPending.v1", String(Date.now())); } catch(e){}
       getSupabase().auth.signInWithOAuth({
         provider: "google",
         options: { redirectTo: appPageUrl() + "?eatmyday=oauth-google" }
@@ -32679,9 +32721,9 @@ functions, live secret keys in Supabase secrets.
       if (bootMovedOn() || legalOpen) return;
       if (window.EATMYDAY_OAUTH_ERROR){
         /* Back from Google with an error (for example the provider is
-           not switched on yet): say so on Sign up, email still works. */
+           not switched on yet): say so on Log in, email still works. */
         cleanRecoveryUrl();
-        showAuth("create", false, true);
+        showAuth("login", false, true);
         authError("oauthError", window.EATMYDAY_OAUTH_ERROR);
         return;
       }
@@ -32719,7 +32761,7 @@ functions, live secret keys in Supabase secrets.
       if (bootMovedOn()) return; /* already on Sign up / Log in: leave them there */
       if (window.EATMYDAY_OAUTH_CODE || window.EATMYDAY_OAUTH_ERROR){
         cleanRecoveryUrl();
-        showAuth("create", false, true);
+        showAuth("login", false, true);
         authError("oauthError", window.EATMYDAY_OAUTH_ERROR ||
           "Google sign-in did not work. Try again, or use email for now.");
         return;
