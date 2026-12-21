@@ -3758,7 +3758,7 @@ functions, live secret keys in Supabase secrets.
       <p>The app itself is hosted on <strong>GitHub Pages</strong>. <strong>Google</strong> only comes into it around Sign in with Google: Google sign-in code is loaded from Google on the Sign up and Log in screens, so Google can see your device's internet address when those screens open, and your basic profile details if you sign in that way. Card payments go through <strong>Stripe</strong>. Your card details go to Stripe, never to us. We keep whether Pro is paid for, until when, and Stripe's codes for your subscription, so we can run it and cancel it when you ask. A security check by <strong>Cloudflare</strong> helps stop fake accounts: when you log in or sign up, it sees your device's internet address and basic browser details to judge the check. Account emails, like the confirmation and password reset links, are sent for us by <strong>Resend</strong>, which sees the email address they go to. These services only get your data to run EatMyDay. The login code, photo checker and barcode scanner also download their code from public file hosts — <strong>jsDelivr</strong>, <strong>unpkg</strong>, <strong>Google</strong> storage and <strong>Hugging Face</strong>. They only send files to your device. Your photos, meals and account details are never sent to them. Like any website, they can see your device's internet address when a file downloads.</p>
 
       <h2>On your device</h2>
-      <p>The app saves a few things in your browser. Your login, so Remember me works. Your settings, including light or dark mode. That choice is saved to your account too, so it follows you to another device. A copy of the app and your data, so the app still opens offline. If you log out while the connection is slow or offline, that copy can stay on the device until you log in again and it syncs, so no meal is lost. The app tells you when that happens. An unsaved meal draft, on this phone only. A marker that the free trial was used on this device, and a marker that you closed the home-screen card, so neither nags you again. The trial marker holds only when the trial started and ended and a scrambled code for the account that used it. It stays on this device even if you delete your account, so the trial cannot be started again here. Your light or dark choice and the home-screen marker stay on the device too. And the downloaded photo checker — about 90MB — kept so the next photo check is fast and can work offline. None of this is used for ads, or to follow you around the web. Clear your browser data and it all goes. You get logged out too.</p>
+      <p>The app saves a few things in your browser. Your login, so Remember me works. Your settings, including light or dark mode. That choice is saved to your account too, so it follows you to another device. A copy of the app and your data, so the app still opens offline. If you log out while the connection is slow or offline, that copy can stay on the device until you log in again and it syncs, so no meal is lost. The app tells you when that happens. An unsaved meal draft, on this phone only. A marker that the free trial was used on this device, and a marker that you closed the home-screen card, so neither nags you again. The trial marker holds only when the trial started and ended and a scrambled code for the account that used it. It stays on this device even if you delete your account, so the trial cannot be started again here. Your light or dark choice and the home-screen marker stay on the device too. And the downloaded photo checker — about 60MB — kept so the next photo check is fast and can work offline. None of this is used for ads, or to follow you around the web. Clear your browser data and it all goes. You get logged out too.</p>
 
       <h2>What we never do</h2>
       <ul>
@@ -4329,7 +4329,7 @@ functions, live secret keys in Supabase secrets.
           <div class="btn-stack" style="margin-top:10px;">
             <button type="button" class="ghost-btn bug-btn" data-bug-report="add">Wrong guess? Report a bug</button>
           </div>
-          <p class="recognition-privacy">The check happens on your phone. A small copy of the photo is saved with the meal. First photo check downloads about 90 MB. Use Wi-Fi if you can.</p>
+          <p class="recognition-privacy">The check happens on your phone. A small copy of the photo is saved with the meal. First photo check downloads about 60 MB. Use Wi-Fi if you can.</p>
         </div>
         <!-- Camera inputs carry capture="environment" so the camera opens;
              gallery inputs have no capture attribute, so the photo picker
@@ -16456,7 +16456,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.3.2";
+  var APP_VERSION = "1.3.3";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -25688,11 +25688,14 @@ functions, live secret keys in Supabase secrets.
     if (kind === "load" || kind === "timeout"){
       $("recognitionFailureTitle").textContent = kind === "timeout"
         ? "This is taking too long" : "The photo checker did not load";
+      var failAlts = alternatives || [];
       $("recognitionFailureText").textContent =
         "We stopped waiting so you are not stuck. Your photo is still here." +
-        clipDiagText() +
-        " Tap a guess below if it looks right, try again, or type the name and numbers yourself.";
-      renderRecognitionAlternatives(alternatives || [], "Our best guesses",
+        (clipDiagText() || " The bigger checker had not finished downloading yet.") +
+        (failAlts.length
+          ? " Tap a guess below if it looks right, try again, or type the name and numbers yourself."
+          : " Try again, or type the name and numbers yourself.");
+      renderRecognitionAlternatives(failAlts, "Our best guesses",
         "The quick check was not sure. Tap one only if it looks right.");
     } else if (kind === "format"){
       $("recognitionFailureTitle").textContent = "That photo would not open";
@@ -25776,9 +25779,15 @@ functions, live secret keys in Supabase secrets.
     ]).then(function(value){ clearTimeout(timer); return value; },
       function(err){ clearTimeout(timer); throw err; });
   }
+  var recognitionProgressListeners = [];
   function loadRecognitionModels(onProgress){
+    if (onProgress) recognitionProgressListeners.push(onProgress);
     if (recognitionModelsPromise) return recognitionModelsPromise;
-    function progress(text){ if (onProgress) onProgress(text); }
+    function progress(text){
+      recognitionProgressListeners.slice().forEach(function(fn){
+        try { fn(text); } catch(e){}
+      });
+    }
     progress("Downloading the photo checker");
     recognitionModelsPromise = loadClassicScript(
       "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js", "tf",
@@ -25810,8 +25819,10 @@ functions, live secret keys in Supabase secrets.
       };
       if (!models.mobile && !models.coco) throw new Error("The photo checker did not load");
       recognitionModelsReady = true;
+      recognitionProgressListeners = [];
       return models;
     }).catch(function(err){
+      recognitionProgressListeners = [];
       recognitionModelsPromise = null;
       recognitionModelsReady = false;
       throw err;
@@ -30908,8 +30919,15 @@ functions, live secret keys in Supabase secrets.
       });
     });
   }
+  var clipProgressListeners = [];
   function loadClipSession(onProgress){
+    if (onProgress) clipProgressListeners.push(onProgress);
     if (clipSessionPromise) return clipSessionPromise;
+    onProgress = function(text){
+      clipProgressListeners.slice().forEach(function(fn){
+        try { fn(text); } catch(e){}
+      });
+    };
     clipSessionPromise = loadClassicScript(
       "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/ort.wasm.min.js", "ort",
       "https://unpkg.com/onnxruntime-web@1.18.0/dist/ort.wasm.min.js",
@@ -30969,8 +30987,10 @@ functions, live secret keys in Supabase secrets.
       });
     }).then(function(session){
       clipReady = true;
+      clipProgressListeners = [];
       return session;
     }).catch(function(err){
+      clipProgressListeners = [];
       clipSessionPromise = null;
       clipReady = false;
       throw err;
@@ -33036,7 +33056,16 @@ functions, live secret keys in Supabase secrets.
     recognitionEdited = false;
     portionEditedByUser = false;
     countEditedByUser = false;
-    showRecognitionLoading();
+    /* Every attempt gets a fresh 75s deadline: Try again and a
+       restored draft must not inherit the clock of an earlier
+       attempt (that fired "taking too long" after ~5 seconds).
+       Only a fresh pick still decoding (loading just shown) keeps
+       its start, so the timer does not jump back to zero. */
+    var loadingVisible = !$("recognitionLoading").classList.contains("hidden");
+    var freshAttempt = !loadingVisible || !recognitionStartedAt ||
+      (Date.now() - recognitionStartedAt > 20000);
+    showRecognitionLoading(freshAttempt);
+    var attemptStartedAt = recognitionStartedAt;
     /* State and the deadline live OUTSIDE photo decoding now. The
        old watchdog was armed only after decode resolved and was
        cleared at the top of maybeApply() before the outcome was
@@ -33106,6 +33135,14 @@ functions, live secret keys in Supabase secrets.
     }
     function deadlineFire(){
       if (token !== recognitionToken || settled) return;
+      /* Never time out early: if anything fires this before the
+         attempt has really had its 75 seconds, re-arm instead. */
+      var elapsed = Date.now() - attemptStartedAt;
+      if (elapsed < 75000){
+        if (watchdog) clearTimeout(watchdog);
+        watchdog = setTimeout(deadlineFire, 75000 - elapsed);
+        return;
+      }
       /* The bigger checker may keep downloading in the background
          so it is cached for next time; only the waiting ends. A
          late result is ignored (settled), never swapped in. */
@@ -33122,7 +33159,7 @@ functions, live secret keys in Supabase secrets.
       settleWithFailure("timeout");
     }
     recognitionDeadlineHandler = deadlineFire;
-    var remaining = Math.max(0, recognitionStartedAt + 75000 - Date.now());
+    var remaining = Math.max(0, attemptStartedAt + 75000 - Date.now());
     watchdog = setTimeout(deadlineFire, remaining);
     function armSaveExpiry(){
       if (saveExpiry) return;
@@ -33217,7 +33254,7 @@ functions, live secret keys in Supabase secrets.
         /* An exception here used to strand the spinner forever
            (watchdog already cleared). Now it ends plainly with
            whatever guesses exist. */
-        if (tfDone && clipDone) settleWithFailure("timeout");
+        if (tfDone && clipDone) settleWithFailure("load");
         else if (!resultShown)
           setRecognitionStage(clipStageText || "Still looking");
       }
@@ -33246,6 +33283,21 @@ functions, live secret keys in Supabase secrets.
         var cocoPromise = models.coco
           ? settlePromise(withTimeout(models.coco.detect(img, 20, 0.35), 30000))
           : Promise.resolve({ ok:false });
+        /* Publish each half as soon as it lands, so best-guess
+           chips exist even if the other half is still working
+           when the deadline frees the UI. */
+        mobilePromise.then(function(r){
+          if (token !== recognitionToken || settled) return;
+          tfData = { mobileResult:r,
+            cocoResult:(tfData && tfData.cocoResult) || { ok:false } };
+          maybeApply();
+        });
+        cocoPromise.then(function(r){
+          if (token !== recognitionToken || settled) return;
+          tfData = { mobileResult:(tfData && tfData.mobileResult) || { ok:false },
+            cocoResult:r };
+          maybeApply();
+        });
         return Promise.all([mobilePromise, cocoPromise]).then(function(results){
           return { mobileResult:results[0], cocoResult:results[1] };
         });
