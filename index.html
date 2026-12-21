@@ -2331,12 +2331,23 @@ functions, live secret keys in Supabase secrets.
   .notif-switch:focus-visible{outline:3px solid rgba(245,163,0,.55);outline-offset:2px}
   .notif-status{margin-top:10px;font-size:15px;font-weight:700;line-height:1.45;color:var(--ink)}
   .notif-times-btn{margin-top:4px;padding:8px 2px;min-height:44px;border:none;background:none;font:inherit;font-size:15px;font-weight:800;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .notif-times-btn:focus-visible,.notif-time input:focus-visible{outline:3px solid rgba(245,163,0,.55);outline-offset:2px}
+  .notif-times-btn:focus-visible,.notif-time:focus-visible,.time-step:focus-visible,.time-num:focus-visible{outline:3px solid rgba(245,163,0,.55);outline-offset:2px}
   .notif-times{margin-top:6px;display:grid;gap:10px}
-  .notif-time{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px}
-  .notif-time label{font-size:16px;font-weight:800;color:var(--ink)}
-  .notif-time input{min-height:48px;padding:8px 10px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:17px;font-weight:800;color-scheme:light}
-  html[data-theme="dark"] .notif-time input{color-scheme:dark}
+  .notif-time{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:56px;padding:10px 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .notif-time-name{font-size:16px;font-weight:800;color:var(--ink)}
+  .notif-time-value{min-height:48px;display:flex;align-items:center;padding:8px 14px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--ink);font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+  /* Our own time picker: the phone's popup can cut its own
+     buttons off, so this one lives in the app and always fits. */
+  .time-picker-card{text-align:center}
+  .time-picker-cols{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:18px}
+  .time-col{display:grid;gap:10px;min-width:0}
+  .time-col-label{font-size:14px;font-weight:800;color:var(--ink-soft)}
+  .time-step{min-height:56px;width:100%;border:1px solid var(--line-strong);border-radius:14px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:26px;font-weight:800;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .time-step:active{transform:scale(.98)}
+  .time-num{width:100%;min-width:0;min-height:72px;padding:8px 4px;border:2px solid var(--line-strong);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;font-size:40px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;box-sizing:border-box}
+  .time-colon{font-size:40px;font-weight:800;color:var(--ink);padding-top:24px}
+  .time-picker-card .btn-stack{flex-direction:column}
+  .time-picker-card .big-btn,.time-picker-card .ghost-btn{width:100%;border-radius:16px}
   .notif-times-note{font-size:14px;font-weight:600;line-height:1.4;color:var(--ink-soft)}
   html[data-theme="dark"] .notif-switch[aria-checked="true"]{background:#F5A300;border-color:#F5A300}
   html[data-theme="dark"] .notif-switch[aria-checked="true"] .notif-switch-knob{background:#111111;border-color:#111111}
@@ -4835,10 +4846,10 @@ functions, live secret keys in Supabase secrets.
         <p class="notif-status hidden" id="notifStatus" role="status"></p>
         <button type="button" class="notif-times-btn" id="notifTimesBtn" aria-expanded="false" aria-controls="notifTimes">Reminder times</button>
         <div class="notif-times hidden" id="notifTimes">
-          <div class="notif-time"><label for="notifTimeBreakfast">Breakfast</label><input type="time" id="notifTimeBreakfast" value="10:00"></div>
-          <div class="notif-time"><label for="notifTimeLunch">Lunch</label><input type="time" id="notifTimeLunch" value="14:00"></div>
-          <div class="notif-time"><label for="notifTimeDinner">Dinner</label><input type="time" id="notifTimeDinner" value="20:00"></div>
-          <p class="notif-times-note">We check at these times, your time. Picking a time saves it straight away.</p>
+          <button type="button" class="notif-time" id="notifTimeBreakfast" aria-haspopup="dialog" aria-label="Breakfast reminder time, 10:00. Tap to change"><span class="notif-time-name">Breakfast</span><span class="notif-time-value" id="notifTimeBreakfastValue">10:00</span></button>
+          <button type="button" class="notif-time" id="notifTimeLunch" aria-haspopup="dialog" aria-label="Lunch reminder time, 14:00. Tap to change"><span class="notif-time-name">Lunch</span><span class="notif-time-value" id="notifTimeLunchValue">14:00</span></button>
+          <button type="button" class="notif-time" id="notifTimeDinner" aria-haspopup="dialog" aria-label="Dinner reminder time, 20:00. Tap to change"><span class="notif-time-name">Dinner</span><span class="notif-time-value" id="notifTimeDinnerValue">20:00</span></button>
+          <p class="notif-times-note">We check at these times, your time. Tap a time to change it.</p>
         </div>
       </div>
       <p class="account-legal"><a href="?page=faq" id="accountFaqBtn">FAQ</a> &middot; <a href="?page=terms" id="accountTermsBtn">Terms of Service</a> &middot; <a href="?page=privacy" id="accountPrivacyBtn">Privacy Policy</a></p>
@@ -5091,6 +5102,32 @@ functions, live secret keys in Supabase secrets.
     <div class="usuals-modal-list" id="usualsModalList"></div>
     <div class="btn-stack">
       <button type="button" class="big-btn" id="usualsCloseBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REMINDER TIME PICKER POPUP ===== -->
+<div class="unsubscribe-modal hidden" id="timePickerModal">
+  <div class="unsubscribe-card time-picker-card" role="dialog" aria-modal="true" aria-labelledby="timePickerTitle">
+    <h2 id="timePickerTitle">Breakfast time</h2>
+    <div class="time-picker-cols">
+      <div class="time-col">
+        <span class="time-col-label" id="timeHourLabel">Hour</span>
+        <button type="button" class="time-step" id="timeHourUp" aria-label="Hour later">+</button>
+        <input class="time-num" id="timeHourInput" type="text" inputmode="numeric" autocomplete="off" maxlength="2" value="10" aria-labelledby="timeHourLabel">
+        <button type="button" class="time-step" id="timeHourDown" aria-label="Hour earlier">&minus;</button>
+      </div>
+      <span class="time-colon" aria-hidden="true">:</span>
+      <div class="time-col">
+        <span class="time-col-label" id="timeMinuteLabel">Minutes</span>
+        <button type="button" class="time-step" id="timeMinuteUp" aria-label="5 minutes later">+</button>
+        <input class="time-num" id="timeMinuteInput" type="text" inputmode="numeric" autocomplete="off" maxlength="2" value="00" aria-labelledby="timeMinuteLabel">
+        <button type="button" class="time-step" id="timeMinuteDown" aria-label="5 minutes earlier">&minus;</button>
+      </div>
+    </div>
+    <div class="btn-stack">
+      <button type="button" class="big-btn" id="timePickerSaveBtn">Save time</button>
+      <button type="button" class="ghost-btn" id="timePickerCancelBtn">Cancel</button>
     </div>
   </div>
 </div>
@@ -20731,11 +20768,78 @@ functions, live secret keys in Supabase secrets.
   }
   function paintReminderTimes(){
     var times = reminderTimes();
-    var map = { notifTimeBreakfast: times.breakfast, notifTimeLunch: times.lunch, notifTimeDinner: times.dinner };
-    Object.keys(map).forEach(function(id){
-      var el = $(id);
-      if (el && document.activeElement !== el) el.value = map[id];
+    [["notifTimeBreakfast", "Breakfast", times.breakfast],
+     ["notifTimeLunch", "Lunch", times.lunch],
+     ["notifTimeDinner", "Dinner", times.dinner]].forEach(function(row){
+      var btn = $(row[0]), val = $(row[0] + "Value");
+      if (val) val.textContent = row[2];
+      if (btn) btn.setAttribute("aria-label",
+        row[1] + " reminder time, " + row[2] + ". Tap to change");
     });
+  }
+  /* Save one picked reminder time straight away: account state
+     with its stamp (syncs like Theme), plus this phone's
+     subscription row when reminders are on. */
+  function saveReminderTime(meal, value){
+    if (!currentAccount) return;
+    var times = reminderTimes();
+    times[meal] = cleanReminderTime(value, REMINDER_TIME_DEFAULTS[meal]);
+    state.reminderTimes = times;
+    state.reminderTimesChangedAt = Date.now();
+    save({ touch: false });
+    paintReminderTimes();
+    var isOn = $("notifToggle").getAttribute("aria-checked") === "true";
+    if (!isOn){
+      reminderStatus("Saved. Reminders will use these times when you turn them on.");
+      return;
+    }
+    reminderStatus("Saved. We now check at " + reminderTimesWords() + " your time.");
+    currentPushSubscription().then(function(sub){
+      if (!sub || !isCloudMode()) throw new Error("no-sub");
+      return saveReminderRow(sub);
+    }).then(function(){
+      reminderStatus("Saved. We now check at " + reminderTimesWords() + " your time.");
+    }).catch(function(){
+      reminderStatus("Saved on this phone. We will use these times next time reminders connect.");
+    });
+  }
+  /* Our own time picker popup (the phone's own one can cut its
+     Set button off the screen). Steppers wrap around, minutes
+     move in 5s, typing a number works too. Save stores it
+     straight away; Cancel, backdrop, Escape and system Back
+     close it and change nothing. */
+  var timePickerMeal = "breakfast";
+  var timePickerHour = 10, timePickerMinute = 0;
+  function paintTimePicker(){
+    $("timeHourInput").value = (timePickerHour < 10 ? "0" : "") + timePickerHour;
+    $("timeMinuteInput").value = (timePickerMinute < 10 ? "0" : "") + timePickerMinute;
+  }
+  function readTypedTime(){
+    var h = parseInt($("timeHourInput").value, 10);
+    var m = parseInt($("timeMinuteInput").value, 10);
+    if (!isNaN(h)) timePickerHour = ((h % 24) + 24) % 24;
+    if (!isNaN(m)) timePickerMinute = ((m % 60) + 60) % 60;
+    paintTimePicker();
+  }
+  function openTimePicker(meal){
+    if (!currentAccount) return;
+    timePickerMeal = meal;
+    var value = reminderTimes()[meal];
+    timePickerHour = Number(value.slice(0, 2));
+    timePickerMinute = Number(value.slice(3, 5));
+    $("timePickerTitle").textContent =
+      meal.charAt(0).toUpperCase() + meal.slice(1) + " time";
+    paintTimePicker();
+    document.body.classList.add("modal-open");
+    $("timePickerModal").classList.remove("hidden");
+    modalOpened("timePickerModal");
+    $("timePickerSaveBtn").focus({ preventScroll: true });
+  }
+  function closeTimePicker(restore){
+    if ($("timePickerModal").classList.contains("hidden")) return;
+    modalClosed("timePickerModal", restore);
+    $("timePickerModal").classList.add("hidden");
+    document.body.classList.remove("modal-open");
   }
   function reminderTimesWords(){
     var times = reminderTimes();
@@ -20981,34 +21085,41 @@ functions, live secret keys in Supabase secrets.
     });
     [["notifTimeBreakfast", "breakfast"], ["notifTimeLunch", "lunch"], ["notifTimeDinner", "dinner"]]
     .forEach(function(pair){
-      var saveTime = function(){
-        if (!currentAccount) return;
-        var times = reminderTimes();
-        times[pair[1]] = cleanReminderTime($(pair[0]).value, REMINDER_TIME_DEFAULTS[pair[1]]);
-        $(pair[0]).value = times[pair[1]];
-        state.reminderTimes = times;
-        state.reminderTimesChangedAt = Date.now();
-        save({ touch: false });
-        var isOn = $("notifToggle").getAttribute("aria-checked") === "true";
-        if (!isOn){
-          reminderStatus("Saved. Reminders will use these times when you turn them on.");
-          return;
-        }
-        reminderStatus("Saved. We now check at " + reminderTimesWords() + " your time.");
-        currentPushSubscription().then(function(sub){
-          if (!sub || !isCloudMode()) throw new Error("no-sub");
-          return saveReminderRow(sub);
-        }).then(function(){
-          reminderStatus("Saved. We now check at " + reminderTimesWords() + " your time.");
-        }).catch(function(){
-          reminderStatus("Saved on this phone. We will use these times next time reminders connect.");
-        });
-      };
-      /* Save the moment a time is picked — no button, nothing
-         else to tap. "input" fires while picking on some phones,
-         "change" when the picker closes; both are idempotent. */
-      $(pair[0]).addEventListener("input", saveTime);
-      $(pair[0]).addEventListener("change", saveTime);
+      $(pair[0]).addEventListener("click", function(){ openTimePicker(pair[1]); });
+    });
+    $("timeHourUp").addEventListener("click", function(){
+      readTypedTime(); timePickerHour = (timePickerHour + 1) % 24; paintTimePicker();
+    });
+    $("timeHourDown").addEventListener("click", function(){
+      readTypedTime(); timePickerHour = (timePickerHour + 23) % 24; paintTimePicker();
+    });
+    $("timeMinuteUp").addEventListener("click", function(){
+      readTypedTime(); timePickerMinute = (timePickerMinute + 5) % 60; paintTimePicker();
+    });
+    $("timeMinuteDown").addEventListener("click", function(){
+      readTypedTime(); timePickerMinute = (timePickerMinute + 55) % 60; paintTimePicker();
+    });
+    ["timeHourInput", "timeMinuteInput"].forEach(function(id){
+      $(id).addEventListener("input", function(){
+        $(id).value = $(id).value.replace(/[^0-9]/g, "").slice(0, 2);
+      });
+      $(id).addEventListener("change", readTypedTime);
+      $(id).addEventListener("focus", function(){ $(id).select(); });
+    });
+    $("timePickerSaveBtn").addEventListener("click", function(){
+      readTypedTime();
+      var value = (timePickerHour < 10 ? "0" : "") + timePickerHour + ":" +
+        (timePickerMinute < 10 ? "0" : "") + timePickerMinute;
+      closeTimePicker();
+      saveReminderTime(timePickerMeal, value);
+    });
+    $("timePickerCancelBtn").addEventListener("click", function(){ closeTimePicker(); });
+    $("timePickerModal").addEventListener("click", function(ev){
+      if (ev.target === $("timePickerModal")) closeTimePicker();
+    });
+    document.addEventListener("keydown", function(ev){
+      if (ev.key === "Escape" && !$("timePickerModal").classList.contains("hidden"))
+        closeTimePicker();
     });
     $("reminderNotNowBtn").addEventListener("click", markReminderCardDone);
     $("reminderTurnOnBtn").addEventListener("click", function(){
@@ -21853,7 +21964,7 @@ functions, live secret keys in Supabase secrets.
   var modalOpenState = {};
   var MODAL_IDS = ["unsubscribeModal", "deleteConfirmWrap",
     "passwordPromptModal", "goalReachedModal", "macrosModal",
-    "usualsModal", "confirmSentModal"];
+    "usualsModal", "confirmSentModal", "timePickerModal"];
   function setModalInert(on){
     if (!("inert" in HTMLElement.prototype)) return;
     /* The toast too: an Undo bar must not stay tappable over a
@@ -23227,6 +23338,8 @@ functions, live secret keys in Supabase secrets.
       hideUsualsPopup();
     } else if (id === "confirmSentModal"){
       hideConfirmSentPopup();
+    } else if (id === "timePickerModal"){
+      closeTimePicker(false);
     }
   }
   function backModalBlocked(id){
