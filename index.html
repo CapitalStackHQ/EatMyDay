@@ -16456,7 +16456,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.3.4";
+  var APP_VERSION = "1.3.5";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -25074,7 +25074,7 @@ functions, live secret keys in Supabase secrets.
     return item.count === 1 ? p.label : item.count + " " + p.plural;
   }
   function recognitionMealName(){
-    if (!recognition || !recognition.items.length) return "Meal";
+    if (!recognition || !Array.isArray(recognition.items) || !recognition.items.length) return "Meal";
     var names = recognition.items.map(function(item){ return recognitionItemName(item, true); });
     if (names.length <= 2) return names.join(" and ");
     return names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
@@ -25172,7 +25172,7 @@ functions, live secret keys in Supabase secrets.
   function recognitionNutrition(){
     var totals = { kcal:0, protein:0, carbs:0, fat:0, fiber:0, sugar:0, sodium:0 };
     var fields = ["kcal","protein","carbs","fat","fiber","sugar","sodium"];
-    if (!recognition) return totals;
+    if (!recognition || !Array.isArray(recognition.items)) return totals;
     /* Typed total grams replace count x portion entirely, so the
        same food is never counted twice. Single-food results only;
        a spread keeps the camera estimate for every item. */
@@ -25187,7 +25187,8 @@ functions, live secret keys in Supabase secrets.
       }
     }
     recognition.items.forEach(function(item){
-      var values = RECOGNITION_FOODS[item.key].nutrition;
+      var food = RECOGNITION_FOODS[item.key];
+      var values = (food && food.nutrition) || [0,0,0,0,0,0,0];
       var sl2 = sliceInfo(item);
       /* Per-item size when set; old meals without it use the
          meal's global portion exactly as before. */
@@ -25302,7 +25303,7 @@ functions, live secret keys in Supabase secrets.
     return unitInLabel ? p.label : p.label + " \u2014 " + unit;
   }
   function renderRecognition(){
-    if (!recognition) return;
+    if (!recognition || !Array.isArray(recognition.items)) return;
     stopRecognitionTicker();
     $("recognitionPanel").classList.remove("hidden");
     $("recognitionLoading").classList.add("hidden");
@@ -25333,6 +25334,7 @@ functions, live secret keys in Supabase secrets.
 
     $("recognitionItems").innerHTML = recognition.items.map(function(item, i){
       var p = RECOGNITION_FOODS[item.key];
+      if (!p) return "";
       var sl = sliceInfo(item);
       var name = sl && item.sliced
         ? (item.count === 1 ? sl.one : sl.many)
@@ -25569,6 +25571,13 @@ functions, live secret keys in Supabase secrets.
     syncGramsBlock();
   }
   function applyRecognition(result, stillChecking, keepGrams){
+    if (!result || !Array.isArray(result.items) || !result.items.length)
+      throw new Error("recognition result had no items");
+    result.items = result.items.filter(function(it){
+      return it && RECOGNITION_FOODS[it.key];
+    });
+    if (!result.items.length)
+      throw new Error("recognition result had no known foods");
     var firstApply = !recognition;
     /* Grams typed for one food must not silently carry to another,
        unless the person just swapped the guess themselves: the
@@ -25744,8 +25753,12 @@ functions, live secret keys in Supabase secrets.
       $("recognitionPanel").scrollIntoView({ block:"start" });
     }, 50);
   }
-  function loadClassicScript(src, globalName, fallbackSrc, integrity){
-    if (window[globalName]) return Promise.resolve(window[globalName]);
+  function loadClassicScript(src, globalName, fallbackSrc, integrity, validate){
+    function usable(){
+      try { return !!(window[globalName] && (!validate || validate(window[globalName]))); }
+      catch(e){ return false; }
+    }
+    if (usable()) return Promise.resolve(window[globalName]);
     if (recognitionScriptPromises[src]) return recognitionScriptPromises[src];
     function attempt(url){
       return new Promise(function(resolve, reject){
@@ -25764,8 +25777,14 @@ functions, live secret keys in Supabase secrets.
           if (done) return;
           done = true;
           clearTimeout(timer);
-          if (window[globalName]) resolve(window[globalName]);
-          else reject(new Error(globalName + " did not load"));
+          /* A script can "load" yet leave a half-built global
+             behind (runtime error part-way through the bundle,
+             truncated/poisoned cached copy): window.tf existed
+             on Richard's phone but tf.loadLayersModel did not.
+             Existence is not enough; the parts we call must be
+             there, or this attempt counts as failed. */
+          if (usable()) resolve(window[globalName]);
+          else reject(new Error(globalName + " loaded incomplete"));
         };
         script.onerror = function(){
           if (done) return;
@@ -25776,10 +25795,18 @@ functions, live secret keys in Supabase secrets.
         document.head.appendChild(script);
       });
     }
-    recognitionScriptPromises[src] = attempt(src).catch(function(err){
-      if (!fallbackSrc) throw err;
-      return attempt(fallbackSrc);
-    }).catch(function(err){
+    function bust(url){
+      return url + (url.indexOf("?") === -1 ? "?" : "&") + "eatmyday-retry=1";
+    }
+    /* Primary, mirror, then cache-busted primary: the query makes
+       a new service-worker library-cache key, so a poisoned or
+       truncated stored copy cannot be served again. The integrity
+       hash still checks the bytes that actually run. */
+    var chain = attempt(src);
+    if (fallbackSrc) chain = chain.catch(function(){ return attempt(fallbackSrc); });
+    chain = chain.catch(function(){ return attempt(bust(src)); });
+    if (fallbackSrc) chain = chain.catch(function(){ return attempt(bust(fallbackSrc)); });
+    recognitionScriptPromises[src] = chain.catch(function(err){
       delete recognitionScriptPromises[src];
       throw err;
     });
@@ -25812,25 +25839,42 @@ functions, live secret keys in Supabase secrets.
     recognitionModelsPromise = loadClassicScript(
       "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js", "tf",
       "https://unpkg.com/@tensorflow/tfjs@4.22.0/dist/tf.min.js",
-      "sha384-vE8hbVJ4lezako5rlvE7bY0BVzWlFhZncPlckrqNwcUQpVtgbENTgZ8TBbnPjZre"
+      "sha384-vE8hbVJ4lezako5rlvE7bY0BVzWlFhZncPlckrqNwcUQpVtgbENTgZ8TBbnPjZre",
+      function(tf){
+        return typeof tf.loadLayersModel === "function" &&
+          typeof tf.tidy === "function" &&
+          !!(tf.browser && typeof tf.browser.fromPixels === "function");
+      }
     ).then(function(){
       return loadClassicScript(
         "https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js", "cocoSsd",
         "https://unpkg.com/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js",
-        "sha384-7qLdgfEQyO9ZQi9ArRHigK+IBto4XPk468jAqc+fnsXaZIcMAhQeLwzggRK7aESl"
+        "sha384-7qLdgfEQyO9ZQi9ArRHigK+IBto4XPk468jAqc+fnsXaZIcMAhQeLwzggRK7aESl",
+        function(cocoSsd){ return typeof cocoSsd.load === "function"; }
       );
     }).then(function(){
       var ready = window.tf && window.tf.ready ? window.tf.ready() : Promise.resolve();
       return ready.then(function(){
-        return Promise.all([
-          settlePromise(withTimeout(window.tf.loadLayersModel(
+        /* Each half starts inside its own promise: evaluating
+           window.tf.loadLayersModel(...) as an argument used to
+           throw synchronously before Promise.all was even built,
+           so the COCO half never started and the whole quick
+           checker died from one missing function. */
+        var mobilePromise = settlePromise(withTimeout(Promise.resolve().then(function(){
+          if (!window.tf || typeof window.tf.loadLayersModel !== "function")
+            throw new Error("tf.loadLayersModel missing");
+          return window.tf.loadLayersModel(
             "https://storage.googleapis.com/tfjs-models/tfjs/mobilenet_v1_1.0_224/model.json",
             { onProgress: function(fraction){
                 progress("Downloading the photo checker " + Math.round(fraction * 100) + "%");
-              } }
-          ), 45000)),
-          settlePromise(withTimeout(window.cocoSsd.load({ base:"lite_mobilenet_v2" }), 45000))
-        ]);
+              } });
+        }), 45000));
+        var cocoPromise = settlePromise(withTimeout(Promise.resolve().then(function(){
+          if (!window.cocoSsd || typeof window.cocoSsd.load !== "function")
+            throw new Error("cocoSsd.load missing");
+          return window.cocoSsd.load({ base:"lite_mobilenet_v2" });
+        }), 45000));
+        return Promise.all([mobilePromise, cocoPromise]);
       });
     }).then(function(results){
       var models = {
@@ -30955,7 +30999,12 @@ functions, live secret keys in Supabase secrets.
     clipSessionPromise = loadClassicScript(
       "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/ort.wasm.min.js", "ort",
       "https://unpkg.com/onnxruntime-web@1.18.0/dist/ort.wasm.min.js",
-      "sha384-SgeB7YRZLYVIvNteTHalidIdVwoxCxFIEnAbq/xbds9+tUeuA7rCxn0j5AwZFUSW"
+      "sha384-SgeB7YRZLYVIvNteTHalidIdVwoxCxFIEnAbq/xbds9+tUeuA7rCxn0j5AwZFUSW",
+      function(ort){
+        return !!(ort.InferenceSession &&
+          typeof ort.InferenceSession.create === "function" &&
+          typeof ort.Tensor === "function");
+      }
     ).then(function(){
       /* Absolute https wasm path: works the same on GitHub Pages,
          Netlify, or any static https site. No cross-origin isolation
@@ -31528,6 +31577,12 @@ functions, live secret keys in Supabase secrets.
   function buildEnsembleOutcome(clip, mobileCandidates, cocoGroups, photoContext){
     mobileCandidates = mobileCandidates || [];
     cocoGroups = cocoGroups || [];
+    clip = clip || {};
+    clip.categories = clip.categories || {};
+    clip.ingredients = clip.ingredients || {};
+    clip.counts = clip.counts || {};
+    clip.portion = clip.portion || {};
+    clip.tileCategories = clip.tileCategories || [];
     var scores = {};
     Object.keys(clip.categories).forEach(function(key){ scores[key] = clip.categories[key]; });
     function add(keys, amount){
@@ -32834,6 +32889,7 @@ functions, live secret keys in Supabase secrets.
       .sort(function(a, b){ return b.score - a.score; });
     var top = ranked[0], second = ranked[1];
     var context = { cocoGroups: cocoGroups, clipScores: scores };
+    if (!top) return { failure: "none", alternatives: [], context: context };
 
     function alternativesFrom(list){
       return list.map(function(entry){
@@ -33109,6 +33165,7 @@ functions, live secret keys in Supabase secrets.
        and every apply path is exception-proofed. */
     var tfDone = false, clipDone = false;
     var tfData = null, clipData = null, clipMainData = null, resultShown = false;
+    var lastOutcomeChips = [];
     var saveExpiry = null, watchdog = null, settled = false;
     var clipStageText = "";
     function clearTimers(){
@@ -33124,6 +33181,7 @@ functions, live secret keys in Supabase secrets.
       return tfData && tfData.cocoResult.ok ? groupCocoFoodDetections(tfData.cocoResult.value) : [];
     }
     function bestGuessChips(){
+      if (lastOutcomeChips.length) return lastOutcomeChips.slice(0, 3);
       var chips = [];
       try {
         if (clipMainData || clipData){
@@ -33228,8 +33286,52 @@ functions, live secret keys in Supabase secrets.
       try {
         var bothDone = tfDone && clipDone;
         var outcome = null;
-        if (clipData || clipMainData) outcome = buildEnsembleOutcome(clipData || clipMainData, mobileCandidates(), cocoGroups(), photoContext());
-        else if (tfWorked()) outcome = buildRecognitionOutcome(mobileCandidates(), cocoGroups(), photoContext());
+        try {
+          if (clipData || clipMainData) outcome = buildEnsembleOutcome(clipData || clipMainData, mobileCandidates(), cocoGroups(), photoContext());
+          else if (tfWorked()) outcome = buildRecognitionOutcome(mobileCandidates(), cocoGroups(), photoContext());
+        } catch(buildErr){
+          recognitionDiag.apply = diagErrorText(buildErr);
+          /* The bigger checker answered but building the full
+             ensemble outcome threw. Its top food alone is still a
+             usable, honest guess: never let a result-step bug
+             throw away a finished CLIP check (that is exactly how
+             a dead quick checker plus a working bigger checker
+             still ended in total failure). */
+          var clipCats = (clipData || clipMainData || {}).categories || {};
+          var clipTopKey = Object.keys(clipCats)
+            .filter(function(k){ return k !== "notFood" && RECOGNITION_FOODS[k]; })
+            .sort(function(a, b){ return clipCats[b] - clipCats[a]; })[0];
+          if (!clipTopKey) throw buildErr;
+          outcome = {
+            result: {
+              items: [{ key: clipTopKey, count: 1, confidence: null, counted: false }],
+              portion: 1,
+              confidence: null,
+              confidenceLabel: "Best guess. Check it before you save.",
+              countKnown: false,
+              countApprox: false,
+              alternatives: Object.keys(clipCats)
+                .filter(function(k){
+                  return k !== "notFood" && k !== clipTopKey && RECOGNITION_FOODS[k];
+                })
+                .sort(function(a, b){ return clipCats[b] - clipCats[a]; })
+                .slice(0, 3)
+                .map(function(k){
+                  return { key: k, count: 1, confidence: null, counted: false };
+                })
+            },
+            context: { cocoGroups: cocoGroups(), clipScores: clipCats }
+          };
+        }
+        if (outcome && outcome.result){
+          lastOutcomeChips = (outcome.result.items || []).slice(0, 1).map(function(item){
+            return { key:item.key, count:item.count || 1,
+              confidence:item.confidence, counted:!!item.counted,
+              approx:!!outcome.result.countApprox, sliced:!!item.sliced };
+          }).concat(outcome.result.alternatives || []);
+        } else if (outcome && outcome.alternatives){
+          lastOutcomeChips = outcome.alternatives;
+        }
         if (outcome && outcome.result){
           lastRecognitionContext = outcome.context;
           var typedName = $("mealName").value.trim();
