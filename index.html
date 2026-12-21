@@ -895,7 +895,6 @@ functions, live secret keys in Supabase secrets.
   .price-card .pc-price{font-size:clamp(30px,9vw,40px);font-weight:800;line-height:1.15;overflow-wrap:anywhere}
   .price-card .pc-per{font-size:15px;color:var(--ink-soft)}
   .price-card .pc-save{font-size:15px;font-weight:800;margin-top:4px}
-  .trial-badge{display:inline-block;background:var(--btn-bg);color:var(--btn-ink);padding:6px 14px;border-radius:999px;font-weight:800;font-size:14px;letter-spacing:.05em}
   .bottom-nav-inner{grid-template-columns:repeat(5,1fr);max-width:560px}
   .nav-btn{border-radius:16px;margin:6px 2px;min-height:64px}
   .nav-btn.active{background:var(--surface-2)}
@@ -1004,7 +1003,7 @@ functions, live secret keys in Supabase secrets.
   .weekly-card{background:#111111;border-color:#111111;color:#FFFFFF}
   .weekly-label{color:#FBBF24;opacity:1}
   .weekly-num{font-size:clamp(40px,12vw,52px)}
-    .plan-badge,.trial-badge{background:#111111;color:#FFFFFF}
+    .plan-badge{background:#111111;color:#FFFFFF}
   .pro-banner{background:#111111;color:#FFFFFF}
   .feature-list .tick{color:#111111}
   .today-action{background:#FFFFFF;border-color:#E7E7E7;color:#111111}
@@ -1555,7 +1554,7 @@ functions, live secret keys in Supabase secrets.
   .macro-box.carbs .mb-name{color:#B45309}
   .macro-box.fat .mb-name{color:#7C5CFC}
   .macro-box .mb-val{color:#111111}
-  .plan-badge,.trial-badge{background:#111111;color:#FFFFFF}
+  .plan-badge{background:#111111;color:#FFFFFF}
   .pro-banner{background:#111111;color:#FFFFFF}
   .feature-list .tick{color:#B45309}
   .price-card{border:1.5px solid #E7E7E7;background:#FFFFFF;border-radius:18px}
@@ -1602,7 +1601,6 @@ functions, live secret keys in Supabase secrets.
   /* subscribed/trial: plan cards locked, current plan stays highlighted, other one faded */
   .price-card:disabled{color:#111111;-webkit-text-fill-color:#111111;cursor:default}
   .price-card.is-locked-other{opacity:.45}
-  .trial-badge.hidden + .pricing-grid{margin-top:0}
 
   /* Pro pricing stacked: Yearly first, wide rows, radio check */
   #page-pro .pricing-grid{display:flex;flex-direction:column;gap:12px;margin-top:18px}
@@ -2457,8 +2455,7 @@ functions, live secret keys in Supabase secrets.
   html[data-theme="dark"] .today-action.primary svg{color:var(--btn-ink)}
   html[data-theme="dark"] .today-action.primary .today-action-sub{color:#B45309}
   html[data-theme="dark"] .toast-action{color:#B45309}
-  html[data-theme="dark"] .plan-badge,
-  html[data-theme="dark"] .trial-badge{background:var(--accent);color:#111111}
+  html[data-theme="dark"] .plan-badge{background:var(--accent);color:#111111}
   html[data-theme="dark"] .pro-banner,
   html[data-theme="dark"] .weekly-card,
   html[data-theme="dark"] .weekly-report{background:var(--surface-2);color:var(--ink);border-color:var(--line)}
@@ -4662,7 +4659,7 @@ functions, live secret keys in Supabase secrets.
       <div class="pro-banner hidden" id="proBanner"></div>
 
       <div class="card pro-pricing" style="margin-top:16px;padding:22px 20px;">
-        <div class="pro-badges"><span class="trial-badge" id="trialBadge">7 DAYS FREE</span><span class="launch-badge">Launch price</span></div>
+        <div class="pro-badges"><span class="launch-badge">Launch price</span></div>
         <div class="pricing-grid" role="group" aria-label="Billing period">
           <button type="button" class="price-card" id="pillYearly" aria-pressed="true">
             <span class="pc-best">BEST VALUE</span>
@@ -31901,11 +31898,6 @@ functions, live secret keys in Supabase secrets.
       el.setAttribute("aria-disabled", planLocked ? "true" : "false");
       el.classList.toggle("is-locked-other", planLocked && !pair[1]);
     });
-    /* The 7 DAYS FREE badge is only for people who can still start
-       the trial. It goes once the trial starts, stays gone after it
-       ends or was used on this device, and after buying Pro. */
-    var trialAvailable = !paid && !active && !liveSub && !state.proTrialUsed && !deviceUsed;
-    $("trialBadge").classList.toggle("hidden", !trialAvailable);
     var endText = proEndDateText();
     var planName = yearly ? "Yearly" : "Monthly";
     var owner = !!(b && b.isOwner);
