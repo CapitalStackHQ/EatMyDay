@@ -16456,7 +16456,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.3.5";
+  var APP_VERSION = "1.3.6";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -24096,7 +24096,8 @@ functions, live secret keys in Supabase secrets.
               ? rec.plateChips.filter(function(k){ return RECOGNITION_FOODS[k]; }).slice(0, 2) : [],
             portion: isFinite(Number(rec.portion)) ? Number(rec.portion) : portion,
             saved: !!rec.saved, stillChecking: false,
-            generatedName: cleanText(rec.generatedName, 120) || null
+            generatedName: cleanText(rec.generatedName, 120) ||
+              generatedNameForItems(items)
           };
           renderRecognition();
         }
@@ -24157,7 +24158,9 @@ functions, live secret keys in Supabase secrets.
       }
       /* Exact name and numbers last, so nothing recalculates over
          what the person had typed before the refresh. */
-      $("mealName").value = cleanText(draft.name, 120);
+      $("mealName").value = healedSavedMealName({
+        name: cleanText(draft.name, 120),
+        recognitionItems: recognition ? recognition.items : [] });
       mealTypePickedByUser = typeof draft.typePicked === "boolean"
         ? draft.typePicked &&
           ["Breakfast","Lunch","Dinner","Snack"].indexOf(draft.type) >= 0
@@ -24498,7 +24501,7 @@ functions, live secret keys in Supabase secrets.
         ? '<img src="' + esc(mealPhoto) + '" alt="" />'
         : '<span class="meal-thumb-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg></span>';
       btn.innerHTML = thumb +
-        '<span class="meal-info"><span class="meal-name" title="' + esc(m.name) + '">' + esc(cleanMealName(m.name)) + '</span>' +
+        '<span class="meal-info"><span class="meal-name" title="' + esc(healedSavedMealName(m)) + '">' + esc(cleanMealName(healedSavedMealName(m))) + '</span>' +
         ((m.type || m.time)
           ? '<span class="meal-meta">' + esc((m.type ? m.type + " \u00B7 " : "") + (m.time || "")) + "</span>"
           : "") +
@@ -24510,7 +24513,7 @@ functions, live secret keys in Supabase secrets.
         '<span class="meal-kcal">' + fmt(m.kcal) + "<small>cal</small></span></span>";
       row.appendChild(btn);
       {
-        btn.setAttribute("aria-label", "Change " + m.name + ", " + fmt(m.kcal) + " calories");
+        btn.setAttribute("aria-label", "Change " + healedSavedMealName(m) + ", " + fmt(m.kcal) + " calories");
         btn.addEventListener("click", function(){ startEdit(m.id, "today"); });
         var star = document.createElement("button");
         star.type = "button";
@@ -24519,7 +24522,7 @@ functions, live secret keys in Supabase secrets.
         star.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"></path></svg>';
         star.setAttribute("data-meal-id", m.id);
         star.setAttribute("aria-pressed", isUsual ? "true" : "false");
-        star.setAttribute("aria-label", (isUsual ? "Remove " : "Save ") + m.name + (isUsual ? " from your usuals" : " as a usual meal"));
+        star.setAttribute("aria-label", (isUsual ? "Remove " : "Save ") + healedSavedMealName(m) + (isUsual ? " from your usuals" : " as a usual meal"));
         star.addEventListener("click", function(){ toggleUsualForMeal(m); });
         row.appendChild(star);
         var del = document.createElement("button");
@@ -24527,7 +24530,7 @@ functions, live secret keys in Supabase secrets.
         del.className = "meal-delete";
         del.setAttribute("data-meal-id", m.id);
         del.textContent = "\u00D7";
-        del.setAttribute("aria-label", "Delete " + m.name);
+        del.setAttribute("aria-label", "Delete " + healedSavedMealName(m));
         del.addEventListener("click", function(){
           deleteMealWithUndo(m.id, renderToday);
         });
@@ -24926,7 +24929,8 @@ functions, live secret keys in Supabase secrets.
       ? m.date : null;
     $("addTitle").textContent = "Change this meal";
     $("addSub").textContent = "Fix what looks wrong. Then tap Save changes.";
-    $("mealName").value = m.name;
+    var editName = healedSavedMealName(m);
+    $("mealName").value = editName;
     mealTypePickedByUser = !!m.type;
     $("mealType").value = m.type || "";
     $("mealDate").value = m.date;
@@ -24964,7 +24968,11 @@ functions, live secret keys in Supabase secrets.
           }, {}),
           addedIngredients:Array.isArray(m.addedIngredients) ? m.addedIngredients.slice() : [],
           portion:m.portion || 1,
-          saved:true
+          saved:true,
+          /* Without this, a count tap in the edit could not tell
+             the generated name from a typed one, so the name
+             stayed at the old count while numbers moved. */
+          generatedName:generatedNameForItems(savedItems)
         };
         if (m.portion){
           portion = m.portion;
@@ -24976,7 +24984,7 @@ functions, live secret keys in Supabase secrets.
     if (recognition && recognition.items.length === 1 && m.grams){
       manualGrams = m.grams;
     }
-    fillEstimate(m.name, m, recognition
+    fillEstimate(editName, m, recognition
       ? (manualGrams
           ? "These are the saved numbers, from " + manualGrams + "g total. Clear grams to go back to the camera guess."
           : "These are the saved numbers. Change the count and they update. Or tap a number and type your own.")
@@ -25073,11 +25081,58 @@ functions, live secret keys in Supabase secrets.
       return item.count === 1 ? sl.one : item.count + " " + sl.many.toLowerCase();
     return item.count === 1 ? p.label : item.count + " " + p.plural;
   }
-  function recognitionMealName(){
-    if (!recognition || !Array.isArray(recognition.items) || !recognition.items.length) return "Meal";
-    var names = recognition.items.map(function(item){ return recognitionItemName(item, true); });
+  function generatedNameForItems(items){
+    var valid = (Array.isArray(items) ? items : []).filter(function(item){
+      return item && RECOGNITION_FOODS[item.key];
+    });
+    if (!valid.length) return "Meal";
+    var names = valid.map(function(item){ return recognitionItemName(item, true); });
     if (names.length <= 2) return names.join(" and ");
     return names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+  }
+  function recognitionMealName(){
+    if (!recognition || !Array.isArray(recognition.items) || !recognition.items.length) return "Meal";
+    return generatedNameForItems(recognition.items);
+  }
+  /* A generated name can go stale when the count changes on a
+     path that lost track of the name we generated (restored
+     draft, saved-meal edit): "2 slices of plain bread" saved
+     with count 3 and 3-slice numbers. Recognise that shape —
+     same generated wording, only the count digits differ — so
+     it can follow the count again. A name the person typed
+     themselves does not match and always wins. */
+  function nameLooksGeneratedFor(name, items){
+    var valid = (Array.isArray(items) ? items : []).filter(function(item){
+      return item && RECOGNITION_FOODS[item.key];
+    });
+    var n = String(name == null ? "" : name).replace(/\s+/g, " ").trim().toLowerCase();
+    if (!n || !valid.length) return false;
+    function stripCounts(text){
+      return text.toLowerCase().replace(/\d+/g, "#").replace(/\s+/g, " ").trim();
+    }
+    if (stripCounts(n) === stripCounts(generatedNameForItems(valid))) return true;
+    if (valid.length === 1){
+      var item = valid[0], food = RECOGNITION_FOODS[item.key], sl = sliceInfo(item);
+      var forms = [food.label, food.plural];
+      if (sl) forms.push(sl.one, sl.many);
+      return forms.some(function(form){
+        var f = String(form).toLowerCase();
+        return n === f || n === item.count + " " + f ||
+          /^\d+\s+/.test(n) && n.replace(/^\d+\s+/, "") === f;
+      });
+    }
+    return false;
+  }
+  /* Display/save self-heal for a saved meal or usual whose name
+     is a stale generated name: show the name its saved count
+     actually describes, numbers untouched. */
+  function healedSavedMealName(record){
+    if (!record) return "Meal";
+    var name = String(record.name || "Meal");
+    if (Array.isArray(record.recognitionItems) && record.recognitionItems.length &&
+        nameLooksGeneratedFor(name, record.recognitionItems))
+      return generatedNameForItems(record.recognitionItems);
+    return name;
   }
   function recognitionIngredients(){
     var seen = {}, out = [];
@@ -25446,7 +25501,8 @@ functions, live secret keys in Supabase secrets.
     if (!recognition) return;
     var generatedName = recognitionMealName();
     var currentName = $("mealName").value.trim();
-    if (!currentName || currentName === recognition.generatedName){
+    if (!currentName || currentName === recognition.generatedName ||
+        nameLooksGeneratedFor(currentName, recognition.items)){
       $("mealName").value = generatedName;
     }
     recognition.generatedName = generatedName;
@@ -34156,6 +34212,8 @@ functions, live secret keys in Supabase secrets.
     }
     $("saveMealBtn").addEventListener("click", function(){
       var name = $("mealName").value.trim();
+      if (recognition && nameLooksGeneratedFor(name, recognition.items))
+        name = recognitionMealName();
       if (recognition && recognition.stillChecking){ toast("Still checking this photo. Wait a moment, then Save"); return; }
       if (!name){ toast("Type the meal name first, then tap Save"); $("mealName").focus(); return; }
       /* The grams box saves as typed, like every other number box:
@@ -34454,7 +34512,7 @@ functions, live secret keys in Supabase secrets.
   function usualFromMeal(m){
     return {
       id: "u" + Date.now() + Math.random().toString(36).slice(2, 7),
-      name: String(m.name || "Meal").slice(0, 120),
+      name: healedSavedMealName(m).slice(0, 120),
       type: m.type || "",
       kcal: m.kcal || 0, protein: m.protein || 0, carbs: m.carbs || 0,
       fat: m.fat || 0, fiber: m.fiber || 0, sugar: m.sugar || 0,
@@ -34490,7 +34548,7 @@ functions, live secret keys in Supabase secrets.
      count/portion/grams and the saved guess. Used when a linked
      usual is re-starred and when its meal is edited. */
   function syncUsualFromMeal(u, m){
-    u.name = String(m.name || "Meal").slice(0, 120);
+    u.name = healedSavedMealName(m).slice(0, 120);
     u.type = m.type || u.type || "";
     u.kcal = m.kcal || 0; u.protein = m.protein || 0;
     u.carbs = m.carbs || 0; u.fat = m.fat || 0;
@@ -34639,7 +34697,7 @@ functions, live secret keys in Supabase secrets.
       date: targetDay,
       time: targetDay === todayKey(now)
         ? now.toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit" }) : "",
-      name: m.name,
+      name: healedSavedMealName(m),
       /* Today: the type is when it is eaten now, not when the
          usual was first saved — a breakfast usual at 9pm is
          dinner. A past day is a forgotten meal: the clock now
@@ -34838,10 +34896,10 @@ functions, live secret keys in Supabase secrets.
     var row = document.createElement(editing ? "div" : "button");
     if (!editing) row.type = "button";
     row.className = "usual-row";
-    row.title = m.name;
+    row.title = healedSavedMealName(m);
     row.setAttribute("data-usual-key", usualKeyFor(m));
     if (!editing)
-      row.setAttribute("aria-label", "Add " + m.name + ", " +
+      row.setAttribute("aria-label", "Add " + healedSavedMealName(m) + ", " +
         fmt(m.kcal) + " calories, " + fmt(m.protein) + "g protein, to " +
         ((viewDayKey && hasPro()) ? "that day" : "today"));
     var pic = document.createElement("span");
@@ -34858,7 +34916,7 @@ functions, live secret keys in Supabase secrets.
     }
     var name = document.createElement("span");
     name.className = "usual-name";
-    name.textContent = m.name;
+    name.textContent = healedSavedMealName(m);
     var cal = document.createElement("span");
     cal.className = "usual-cal";
     cal.textContent = fmt(m.kcal) + " cal";
@@ -34875,7 +34933,7 @@ functions, live secret keys in Supabase secrets.
       remove.className = "usual-remove";
       remove.textContent = "\u2212";
       remove.setAttribute("data-usual-key", usualKeyFor(m));
-      remove.setAttribute("aria-label", "Remove " + m.name + ", " +
+      remove.setAttribute("aria-label", "Remove " + healedSavedMealName(m) + ", " +
         fmt(m.kcal) + " calories, " + fmt(m.protein) + "g protein, from your usuals");
       remove.addEventListener("click", function(ev){
         ev.stopPropagation();
@@ -35637,7 +35695,7 @@ functions, live secret keys in Supabase secrets.
       d.list.forEach(function(m){
         var type = ["Breakfast","Lunch","Dinner","Snack"].indexOf(m.type) >= 0 ? m.type : "Other";
         byMeal[type] = (byMeal[type] || 0) + (m.kcal || 0);
-        var name = cleanMealName(m.name) || "Meal";
+        var name = cleanMealName(healedSavedMealName(m)) || "Meal";
         var key = name.toLowerCase().replace(/\s+/g, " ").trim();
         if (!foodMap[key]) foodMap[key] = { name: name, kcal: 0, times: 0 };
         foodMap[key].kcal += m.kcal || 0;
@@ -36691,7 +36749,7 @@ functions, live secret keys in Supabase secrets.
           var meta = [m.type, m.time].filter(Boolean).join(" \u00B7 ");
           var typeHtml = meta ? '<span class="dm-type">' + esc(meta) + " \u00B7 </span>" : "";
           return '<li style="display:block;padding:0;"><button type="button" class="dm-btn" data-edit-meal="' + esc(m.id) +
-            '" title="' + esc(m.name) + '"><span class="dm-name">' + typeHtml + esc(cleanMealName(m.name)) +
+            '" title="' + esc(healedSavedMealName(m)) + '"><span class="dm-name">' + typeHtml + esc(cleanMealName(healedSavedMealName(m))) +
             '<span class="dm-type" style="display:block">' + fmt(m.protein) + 'g protein</span>' +
             '</span><span class="dm-kcal">' + fmt(m.kcal) +
             ' cal <span class="dm-chev" aria-hidden="true">\u203A</span></span></button></li>';
