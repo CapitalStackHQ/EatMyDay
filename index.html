@@ -1309,15 +1309,6 @@ functions, live secret keys in Supabase secrets.
   .google-auth-btn svg{width:24px;height:24px;flex:0 0 24px}
   .google-auth-btn:active{transform:scale(.98)}
   .google-auth-btn:disabled{opacity:.55}
-  /* Google's own button (loaded from Google) sits in the exact
-     same box as our button, so swapping one for the other never
-     moves the card. Google's button is 40px tall at its biggest;
-     it is scaled up to fill the box height instead of shrinking
-     the design. If Google's code cannot load, our button stays
-     and still signs in the old way. */
-  #googleGisBtn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
-  #googleGisBtn.hidden{display:none}
-  #googleGisInner{transform-origin:center center;line-height:0}
   #authScreen .auth-switch{margin-top:14px;font-size:15.5px}
   #authScreen .auth-switch button{font-size:15.5px;text-decoration:none;padding:10px 4px;min-height:44px}
   #authScreen .auth-back{align-self:flex-start;margin:-6px 0 2px -4px}
@@ -1342,7 +1333,7 @@ functions, live secret keys in Supabase secrets.
   .welcome-btn.secondary{background:#FFFFFF;border-color:#E7E7E7;color:#111111}
   .welcome-btn:active{transform:scale(.99)}
   .welcome-btn:focus-visible{outline:3px solid rgba(17,17,17,.45);outline-offset:2px}
-  .welcome-legal{font-size:13px;color:#6B6B6B;line-height:1.55;margin-top:20px}
+  .welcome-legal{font-size:13px;color:#6B6B6B;line-height:1.55;margin-top:20px;text-wrap:balance}
   .welcome-legal a{color:#6B6B6B;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:6px 2px;white-space:nowrap}
   .welcome-legal a:focus-visible{outline:3px solid rgba(17,17,17,.45);outline-offset:1px;border-radius:6px}
   .welcome-note{background:#FFF7E6;border:1.5px solid #F5A300;border-radius:14px;padding:13px 16px;margin-top:22px;font-size:16px;font-weight:600;line-height:1.45;color:#111111;text-align:center}
@@ -3538,7 +3529,7 @@ functions, live secret keys in Supabase secrets.
       <button type="button" class="welcome-btn primary" id="welcomeSignupBtn">Sign up</button>
       <button type="button" class="welcome-btn secondary" id="welcomeLoginBtn">Log in</button>
     </div>
-    <p class="welcome-legal">By continuing, you agree to our <a href="?page=terms" id="welcomeTermsBtn">Terms of Service</a> and <a href="?page=privacy" id="welcomePrivacyBtn">Privacy Policy</a>.</p>
+    <p class="welcome-legal">By continuing, you agree to our <a href="?page=terms" id="welcomeTermsBtn">Terms</a> and <a href="?page=privacy" id="welcomePrivacyBtn">Privacy Policy</a>.</p>
   </div>
 </div>
 
@@ -3552,7 +3543,7 @@ functions, live secret keys in Supabase secrets.
       <h2 class="auth-form-title" id="authFormTitle" tabindex="-1">Create an account</h2>
       <p class="auth-value-line" id="authValueLine">Start tracking in under 30 seconds.</p>
       <div class="auth-social">
-        <div class="google-auth-wrap" id="googleAuthWrap"><button type="button" class="google-auth-btn" id="googleAuthBtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"></path><path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"></path><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"></path><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571.001-.001.002-.001.003-.002l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"></path></svg><span>Continue with Google</span></button><div id="googleGisBtn" class="hidden"><div id="googleGisInner"></div></div></div>
+        <div class="google-auth-wrap" id="googleAuthWrap"><button type="button" class="google-auth-btn" id="googleAuthBtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"></path><path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"></path><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"></path><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571.001-.001.002-.001.003-.002l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"></path></svg><span>Continue with Google</span></button></div>
         <p class="error-text hidden" id="oauthError" role="alert"></p>
         <div class="auth-divider" aria-hidden="true"><span>Or</span></div>
       </div>
@@ -3602,7 +3593,7 @@ functions, live secret keys in Supabase secrets.
       </form>
 
         <p class="auth-switch"><span id="authSwitchText">Already have an account?</span> <button type="button" id="authSwitchBtn">Log in</button></p>
-        <p class="welcome-legal auth-legal">By continuing, you agree to our <a href="?page=terms" id="authTermsBtn">Terms of Service</a> and <a href="?page=privacy" id="authPrivacyBtn">Privacy Policy</a>.</p>
+        <p class="welcome-legal auth-legal">By continuing, you agree to our <a href="?page=terms" id="authTermsBtn">Terms</a> and <a href="?page=privacy" id="authPrivacyBtn">Privacy Policy</a>.</p>
       </div>
       </div>
     </div>
@@ -3710,7 +3701,7 @@ functions, live secret keys in Supabase secrets.
 
       <h2>Where your data lives</h2>
       <p>Your account and saved data live with <strong>Supabase</strong>. Log in on another phone or computer and everything comes back. When you scan a barcode, only the barcode number is sent to <strong>Open Food Facts</strong>, a public product database, to look the product up. No account details go with it.</p>
-      <p>The app itself is hosted on <strong>GitHub Pages</strong>. <strong>Google</strong> only comes into it around Sign in with Google: the Google button on the Sign up and Log in screens is loaded from Google, so Google can see your device's internet address when those screens open, and your basic profile details if you sign in that way. Card payments go through <strong>Stripe</strong>. Your card details go to Stripe, never to us. We keep whether Pro is paid for, until when, and Stripe's codes for your subscription, so we can run it and cancel it when you ask. A security check by <strong>Cloudflare</strong> helps stop fake accounts: when you log in or sign up, it sees your device's internet address and basic browser details to judge the check. Account emails, like the confirmation and password reset links, are sent for us by <strong>Resend</strong>, which sees the email address they go to. These services only get your data to run EatMyDay. The login code, photo checker and barcode scanner also download their code from public file hosts — <strong>jsDelivr</strong>, <strong>unpkg</strong>, <strong>Google</strong> storage and <strong>Hugging Face</strong>. They only send files to your device. Your photos, meals and account details are never sent to them. Like any website, they can see your device's internet address when a file downloads.</p>
+      <p>The app itself is hosted on <strong>GitHub Pages</strong>. <strong>Google</strong> only comes into it around Sign in with Google: Google sign-in code is loaded from Google on the Sign up and Log in screens, so Google can see your device's internet address when those screens open, and your basic profile details if you sign in that way. Card payments go through <strong>Stripe</strong>. Your card details go to Stripe, never to us. We keep whether Pro is paid for, until when, and Stripe's codes for your subscription, so we can run it and cancel it when you ask. A security check by <strong>Cloudflare</strong> helps stop fake accounts: when you log in or sign up, it sees your device's internet address and basic browser details to judge the check. Account emails, like the confirmation and password reset links, are sent for us by <strong>Resend</strong>, which sees the email address they go to. These services only get your data to run EatMyDay. The login code, photo checker and barcode scanner also download their code from public file hosts — <strong>jsDelivr</strong>, <strong>unpkg</strong>, <strong>Google</strong> storage and <strong>Hugging Face</strong>. They only send files to your device. Your photos, meals and account details are never sent to them. Like any website, they can see your device's internet address when a file downloads.</p>
 
       <h2>On your device</h2>
       <p>The app saves a few things in your browser. Your login, so Remember me works. Your settings, including light or dark mode. That choice is saved to your account too, so it follows you to another device. A copy of the app and your data, so the app still opens offline. If you log out while the connection is slow or offline, that copy can stay on the device until you log in again and it syncs, so no meal is lost. The app tells you when that happens. An unsaved meal draft, on this phone only. A marker that the free trial was used on this device, and a marker that you closed the home-screen card, so neither nags you again. The trial marker holds only when the trial started and ended and a scrambled code for the account that used it. It stays on this device even if you delete your account, so the trial cannot be started again here. Your light or dark choice and the home-screen marker stay on the device too. And the downloaded photo checker — about 90MB — kept so the next photo check is fast and can work offline. None of this is used for ads, or to follow you around the web. Clear your browser data and it all goes. You get logged out too.</p>
@@ -18937,6 +18928,8 @@ functions, live secret keys in Supabase secrets.
        a stuck flag would make the button dead until a refresh. */
     oauthInFlight = false;
     gisInFlight = false;
+    clearGooglePromptWait();
+    gisFallbackNextTap = false;
     syncGoogleButtonUI();
     Array.prototype.forEach.call(document.querySelectorAll("#authScreen [data-pw-toggle]"), function(btn){
       setPasswordVisible(btn, false);
@@ -19192,38 +19185,40 @@ functions, live secret keys in Supabase secrets.
     maybeHandleCheckoutReturn();
     maybeHandlePortalReturn();
   }
-  /* Google sign-in, main way: Google's own button on this page
-     (Google Identity Services). Tapping it opens Google's account
-     chooser right here, and the chooser says eatmyday.com — the
-     old way sent people to Supabase first, so Google showed the
-     random supabase.co address instead. Google hands back a
-     signed token, Supabase swaps it for a normal session
-     (signInWithIdToken), and from there everything is exactly as
-     before: new Google account lands on setup Question 1, known
-     account lands on Today, Remember me is honoured, the Google
-     profile picture and the one-time add-a-password popup come
-     from loadCloudAccount as always.
+  /* Google sign-in, main way: our own full-width "Continue with
+     Google" button (the old design, same in light and dark).
+     Tapping it asks Google to open its account prompt right here
+     on eatmyday.com (Google Identity Services One Tap), so the
+     prompt says eatmyday.com — the old redirect way sent people
+     to Supabase first, so Google showed the random supabase.co
+     address instead. Google hands back a signed token, Supabase
+     swaps it for a normal session (signInWithIdToken), and from
+     there everything is exactly as before: new Google account
+     lands on setup Question 1, known account lands on Today,
+     Remember me is honoured, the Google profile picture and the
+     one-time add-a-password popup come from loadCloudAccount.
      A fresh nonce is made for every attempt: Google gets the
      SHA-256 hash of it, Supabase gets the raw value and checks
      the hash matches the token, so a copied token cannot be
-     replayed. Closing the chooser does nothing at all — no
-     error, the button just sits there ready again.
-     If Google's button code cannot load (blocked, offline, old
-     browser), our own button stays in the same box and signs in
-     the old redirect way, so Google sign-in never dead-ends.
-     Same if Supabase refuses the token for a setup reason: say
-     so plainly and show our own button — only an explicit tap
-     on it opens Google the old way, never a timer. */
+     replayed.
+     Google decides whether the prompt may show (browser setting,
+     a cooldown after closing it, no Google account signed in).
+     If it does not open, we say so plainly and the NEXT tap on
+     the same button signs in the old redirect way — never a
+     timer, never automatic, so Back / dark mode / wandering off
+     can never throw anyone at Google. Same if Google's code
+     cannot load at all, or Supabase refuses the token for a
+     setup reason. */
   var GOOGLE_CLIENT_ID = "412521757260-b6la4u25lreplthbf5sl6onhf6jhi6ut.apps.googleusercontent.com".trim();
-  var gisReady = false;       /* Google's button is rendered and showing */
+  var gisReady = false;       /* Google prompt initialised with a fresh nonce */
   var gisInFlight = false;    /* a token is being swapped for a session */
   var gisScriptPromise = null;
   var gisFailedAt = 0;        /* last time Google's code would not load */
   var gisRawNonce = "";
   var gisHashedNonce = "";
-  var gisRenderedKey = "";
-  var gisLastWrapWidth = 0;
-  var gisWatchersWired = false;
+  var gisPromptOpen = false;  /* One Tap prompt asked for, no answer yet */
+  var gisPromptTimer = null;
+  var gisFallbackNextTap = false; /* prompt could not open: next tap = old way */
   var authShownAt = 0;        /* when Sign up / Log in last appeared */
   var googleTapAt = 0;        /* last explicit tap on our Google button */
   /* The old redirect way may ONLY start from an explicit tap on
@@ -19250,22 +19245,39 @@ functions, live secret keys in Supabase secrets.
   }
   /* Setup-type refusals (wrong audience, provider off, nonce or
      issuer mismatch) will fail the same way every time here, so
-     our own button (the old redirect way, on tap) is the fix.
-     Anything else (no
-     connection, timeout, rate limit) is worth a plain retry. */
+     the old redirect way (on the next tap) is the fix. Anything
+     else (no connection, timeout, rate limit) is a plain retry. */
   function googleFallbackAction(err){
     var msg = String((err && err.message) || err || "");
     if (/audience|client.?id|provider|not enabled|unsupported|nonce|issuer|unacceptable|bad.?jwt|invalid.*token|token.*invalid|validation/i.test(msg))
       return "oauth";
     return "retry";
   }
+  /* Our button is the only Google button now, in every state:
+     it never swaps for Google's own rendered button, so the
+     card never jumps and dark mode looks like the old design. */
   function syncGoogleButtonUI(){
-    var gisBox = $("googleGisBtn");
     var ownBtn = $("googleAuthBtn");
-    if (!gisBox || !ownBtn) return;
-    var showGis = gisReady && !gisInFlight && !oauthInFlight;
-    gisBox.classList.toggle("hidden", !showGis);
-    ownBtn.classList.toggle("hidden", showGis);
+    if (ownBtn) ownBtn.classList.remove("hidden");
+  }
+  function clearGooglePromptWait(){
+    gisPromptOpen = false;
+    if (gisPromptTimer){ clearTimeout(gisPromptTimer); gisPromptTimer = null; }
+  }
+  /* The prompt did not open (or Google's code / token setup
+     cannot work here): say so plainly and arm the old redirect
+     way for the next explicit tap. Never redirect from here. */
+  function armGoogleFallback(message){
+    clearGooglePromptWait();
+    gisFallbackNextTap = true;
+    var btn = $("googleAuthBtn");
+    if (btn){
+      btn.disabled = false;
+      btn.querySelector("span").textContent = "Continue with Google";
+    }
+    syncGoogleButtonUI();
+    if (message && authScreenVisible() && !currentAccount)
+      authError("oauthError", message);
   }
   function loadGoogleButtonScript(){
     if (window.google && window.google.accounts && window.google.accounts.id)
@@ -19279,7 +19291,7 @@ functions, live secret keys in Supabase secrets.
         if (!ok){
           gisFailedAt = Date.now();
           gisScriptPromise = null;
-          try { console.warn("Google button did not load. Using the old Google sign-in instead."); } catch(e){}
+          try { console.warn("Google sign-in code did not load. The old Google sign-in stays as the fallback."); } catch(e){}
         }
         resolve(ok);
       }
@@ -19295,125 +19307,163 @@ functions, live secret keys in Supabase secrets.
     });
     return gisScriptPromise;
   }
-  function renderGoogleButton(){
-    var wrap = $("googleAuthWrap");
-    var inner = $("googleGisInner");
-    if (!wrap || !inner || !window.google || !window.google.accounts) return false;
-    var wrapWidth = wrap.clientWidth;
-    var wrapHeight = wrap.clientHeight || 58;
-    if (!wrapWidth) return false; /* auth screen not on show yet */
-    /* Google's biggest button is 40px tall and at most 400px
-       wide, at least about 200px. Scale it up to the height of
-       the box our button had, so the card never jumps and the
-       tap target stays big on a phone. */
-    var scale = Math.min(wrapHeight / 40, wrapWidth / 200);
-    if (scale < 1) scale = 1;
-    var width = Math.round(Math.min(400, wrapWidth / scale));
-    var dark = document.documentElement.getAttribute("data-theme") === "dark";
-    var key = (dark ? "dark" : "light") + "|" + width + "|" + scale.toFixed(3) + "|" + gisHashedNonce;
-    if (key === gisRenderedKey && gisReady){ syncGoogleButtonUI(); return true; }
-    try {
-      window.google.accounts.id.initialize({
-        client_id: GOOGLE_CLIENT_ID,
-        nonce: gisHashedNonce,
-        ux_mode: "popup",
-        auto_select: false,
-        cancel_on_tap_outside: true,
-        use_fedcm_for_prompt: true,
-        use_fedcm_for_button: true,
-        callback: handleGoogleCredential
-      });
-      inner.innerHTML = "";
-      inner.style.transform = "scale(" + scale + ")";
-      window.google.accounts.id.renderButton(inner, {
-        type: "standard",
-        theme: dark ? "filled_black" : "outline",
-        size: "large",
-        text: "continue_with",
-        shape: "rectangular",
-        logo_alignment: "center",
-        width: width,
-        locale: "en",
-        click_listener: function(){
-          /* Remember me is read at tap time, exactly like the
-             old button: Log in honours the tick, Create account
-             always remembers the new session. */
-          setRememberChoice(authMode === "login" ? $("rememberMe").checked : true);
-          authError("oauthError", "");
-        }
-      });
-    } catch(e){
-      gisReady = false;
-      gisFailedAt = Date.now();
-      try { console.warn("Google button did not load. Using the old Google sign-in instead."); } catch(err){}
-      syncGoogleButtonUI();
-      return false;
-    }
-    gisRenderedKey = key;
-    gisLastWrapWidth = wrapWidth;
-    gisReady = true;
-    syncGoogleButtonUI();
-    return true;
-  }
+  /* Load Google's code and initialise the prompt with a fresh
+     nonce, ready for a tap. This never opens the prompt by
+     itself — only a tap on our button does that. Resolves true
+     when a tap can ask Google to open the prompt here. */
   function prepareGoogleButton(forceNewNonce){
-    /* Never initialise or render Google's button while the auth
-       screen is hidden (dark-mode flip in Account, resize in the
-       app): rendering is for Sign up / Log in only. */
-    if (!authScreenVisible()) return;
-    if (!cloudConfigured || gisInFlight || oauthInFlight) return;
+    /* Never initialise Google while the auth screen is hidden
+       (dark-mode flip in Account, resize in the app). */
+    if (!authScreenVisible()) return Promise.resolve(false);
+    if (!cloudConfigured || gisInFlight || oauthInFlight)
+      return Promise.resolve(false);
     if (!window.crypto || !crypto.subtle || !crypto.subtle.digest){
-      /* No safe nonce here (very old browser): our own button
-         and the old redirect way stay. */
+      /* No safe nonce here (very old browser): the old redirect
+         way stays, on tap. */
       gisReady = false;
       syncGoogleButtonUI();
-      return;
+      return Promise.resolve(false);
     }
+    if (gisReady && gisHashedNonce && !forceNewNonce)
+      return Promise.resolve(true);
     if (gisFailedAt && Date.now() - gisFailedAt < 60000 && !forceNewNonce){
       syncGoogleButtonUI();
-      return;
+      return Promise.resolve(false);
     }
-    if (forceNewNonce){ gisReady = false; syncGoogleButtonUI(); }
-    wireGoogleButtonWatchers();
-    loadGoogleButtonScript().then(function(ok){
-      if (!ok){ gisReady = false; syncGoogleButtonUI(); return; }
-      if (gisHashedNonce && !forceNewNonce){
-        /* Same attempt, maybe a new size or theme: re-render. */
-        window.requestAnimationFrame(renderGoogleButton);
-        return;
-      }
+    if (forceNewNonce){
+      gisReady = false;
+      gisFallbackNextTap = false;
+      syncGoogleButtonUI();
+    }
+    return loadGoogleButtonScript().then(function(ok){
+      if (!ok){ gisReady = false; syncGoogleButtonUI(); return false; }
+      if (gisHashedNonce && !forceNewNonce && gisReady) return true;
       gisRawNonce = randomHex(32);
       return googleNonceHash(gisRawNonce).then(function(hashed){
         gisHashedNonce = hashed;
-        gisRenderedKey = "";
-        window.requestAnimationFrame(renderGoogleButton);
+        try {
+          window.google.accounts.id.initialize({
+            client_id: GOOGLE_CLIENT_ID,
+            nonce: gisHashedNonce,
+            auto_select: false,
+            cancel_on_tap_outside: true,
+            use_fedcm_for_prompt: true,
+            itp_support: true,
+            callback: handleGoogleCredential
+          });
+        } catch(e){
+          gisReady = false;
+          gisFailedAt = Date.now();
+          try { console.warn("Google sign-in did not start. The old Google sign-in stays as the fallback."); } catch(err){}
+          syncGoogleButtonUI();
+          return false;
+        }
+        gisReady = true;
+        syncGoogleButtonUI();
+        return true;
       });
     }).catch(function(){
       gisReady = false;
       syncGoogleButtonUI();
+      return false;
     });
   }
-  function wireGoogleButtonWatchers(){
-    if (gisWatchersWired) return;
-    gisWatchersWired = true;
-    var resizeTimer = null;
-    window.addEventListener("resize", function(){
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function(){
-        if ($("authScreen").classList.contains("hidden")) return;
-        var wrap = $("googleAuthWrap");
-        if (wrap && Math.abs(wrap.clientWidth - gisLastWrapWidth) > 10)
-          prepareGoogleButton();
-      }, 200);
+  /* One tap on our button. First tap asks Google to open its
+     account prompt here on eatmyday.com. If Google will not
+     open it, we say so and the next tap uses the old redirect
+     way. Both are explicit taps; nothing opens by itself. */
+  function handleGoogleButtonTap(){
+    googleTapAt = Date.now();
+    if (gisInFlight || oauthInFlight || gisPromptOpen) return;
+    if (gisFallbackNextTap){
+      gisFallbackNextTap = false;
+      startGoogleSignIn();
+      return;
+    }
+    if (!cloudConfigured)
+      return authError("oauthError", "Google sign-in is not ready yet. Use email for now.");
+    if (!isCloudMode())
+      return authError("oauthError", "Accounts did not load. Check your internet and reload the page.");
+    /* Remember me is read at tap time, exactly like the old
+       button: Log in honours the tick, Create account always
+       remembers the new session. */
+    setRememberChoice(authMode === "login" ? $("rememberMe").checked : true);
+    authError("oauthError", "");
+    var btn = $("googleAuthBtn");
+    btn.disabled = true;
+    btn.querySelector("span").textContent = "Opening Google...";
+    prepareGoogleButton().then(function(ready){
+      if (!authScreenVisible() || currentAccount){
+        btn.disabled = false;
+        btn.querySelector("span").textContent = "Continue with Google";
+        return;
+      }
+      if (!ready){
+        armGoogleFallback("Google did not open here. Tap Continue with Google again to sign in another way.");
+        return;
+      }
+      gisPromptOpen = true;
+      /* With FedCM the browser may send no "prompt shown"
+         moment at all, so a silent prompt and a prompt the
+         person is still reading look the same from here. If
+         nothing has answered in 6 seconds, arm the old way
+         for the next tap and say so — if they then pick an
+         account, the credential clears all of this. This
+         timer never opens anything by itself. */
+      gisPromptTimer = setTimeout(function(){
+        gisPromptTimer = null;
+        if (!gisPromptOpen || gisInFlight) return;
+        armGoogleFallback("Google did not open here. Tap Continue with Google again to sign in another way.");
+      }, 6000);
+      try {
+        window.google.accounts.id.prompt(function(notification){
+          if (!notification) return;
+          var dismissedReason = "";
+          try {
+            if (notification.isDismissedMoment && notification.isDismissedMoment())
+              dismissedReason = notification.getDismissedReason ? notification.getDismissedReason() : "";
+          } catch(e){}
+          if (dismissedReason === "credential_returned"){
+            /* The credential callback does the sign-in. */
+            clearGooglePromptWait();
+            return;
+          }
+          var notDisplayed = false, skipped = false, skippedReason = "";
+          try { notDisplayed = !!(notification.isNotDisplayed && notification.isNotDisplayed()); } catch(e){}
+          try {
+            skipped = !!(notification.isSkippedMoment && notification.isSkippedMoment());
+            if (skipped && notification.getSkippedReason)
+              skippedReason = notification.getSkippedReason() || "";
+          } catch(e){}
+          if (notDisplayed || skipped || dismissedReason){
+            if (skippedReason === "user_cancel" || skippedReason === "tap_outside"){
+              /* They closed it themselves: no error words, but
+                 Google may now cool the prompt down, so the
+                 next tap uses the old way instead of a prompt
+                 that will not show. */
+              clearGooglePromptWait();
+              gisFallbackNextTap = true;
+              btn.disabled = false;
+              btn.querySelector("span").textContent = "Continue with Google";
+              return;
+            }
+            armGoogleFallback("Google did not open here. Tap Continue with Google again to sign in another way.");
+          }
+        });
+      } catch(e){
+        armGoogleFallback("Google did not open here. Tap Continue with Google again to sign in another way.");
+        return;
+      }
+      /* The prompt (or Google's own account list) is Google's
+         to show now; our button goes back to rest so closing
+         it never leaves a stuck "Opening Google...". */
+      btn.disabled = false;
+      btn.querySelector("span").textContent = "Continue with Google";
     });
-    /* Light/dark flip re-renders Google's button in its matching
-       theme (outline on light, filled black on dark). */
-    try {
-      new MutationObserver(function(){
-        if (!$("authScreen").classList.contains("hidden")) prepareGoogleButton();
-      }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    } catch(e){}
   }
   function handleGoogleCredential(response){
+    clearGooglePromptWait();
+    gisFallbackNextTap = false;
     if (gisInFlight || oauthInFlight) return;
     /* A late credential (chooser left open while the person
        logged in another way, or wandered off) must never hijack
@@ -19455,7 +19505,6 @@ functions, live secret keys in Supabase secrets.
          visit to Sign up / Log in. */
       gisReady = false;
       gisHashedNonce = "";
-      gisRenderedKey = "";
       routeAfterAuth(false);
     }).catch(function(err){
       gisInFlight = false;
@@ -19479,10 +19528,7 @@ functions, live secret keys in Supabase secrets.
         try { console.warn("Google button sign-in was refused. Showing the old Google button instead."); } catch(e){}
         gisReady = false;
         gisHashedNonce = "";
-        gisRenderedKey = "";
-        syncGoogleButtonUI();
-        if (authScreenVisible() && !currentAccount)
-          authError("oauthError", "Google sign-in did not work here. Tap Continue with Google to try another way.");
+        armGoogleFallback("Google sign-in did not work here. Tap Continue with Google again to sign in another way.");
         return;
       }
       authError("oauthError", cloudErrorMessage(err,
@@ -19572,10 +19618,7 @@ functions, live secret keys in Supabase secrets.
     $("welcomeSignupBtn").addEventListener("click", function(){ showAuth("create"); });
     $("welcomeLoginBtn").addEventListener("click", function(){ showAuth("login"); });
     $("authBackBtn").addEventListener("click", function(){ showWelcome(); });
-    $("googleAuthBtn").addEventListener("click", function(){
-      googleTapAt = Date.now();
-      startGoogleSignIn();
-    });
+    $("googleAuthBtn").addEventListener("click", handleGoogleButtonTap);
     $("confirmSentOkBtn").addEventListener("click", hideConfirmSentPopup);
     $("confirmSentModal").addEventListener("click", function(ev){
       if (ev.target === $("confirmSentModal")) hideConfirmSentPopup();
@@ -32559,6 +32602,8 @@ functions, live secret keys in Supabase secrets.
     /* Auth: Google, Log in, Create account, forgot-password. */
     oauthInFlight = false;
     gisInFlight = false;
+    clearGooglePromptWait();
+    gisFallbackNextTap = false;
     var googleBtn = $("googleAuthBtn");
     if (googleBtn){
       googleBtn.disabled = false;
