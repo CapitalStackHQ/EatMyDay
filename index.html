@@ -16245,7 +16245,12 @@ functions, live secret keys in Supabase secrets.
      a stale copy look newer for profile/target), so without its own
      stamp the merge-before-sync saw a tie, let the cloud copy win,
      and a light choice was overwritten by the old dark one. */
-  var APP_VERSION = "2026.12.21";
+  /* Version X.Y.Z (Richard, 2026-12-21): X = super big update,
+     Y = mild new features (reset Z to 0), Z = tiny changes and
+     nightly fix batches. 1.0.0 was the eatmyday.com launch;
+     1.1.0 adds meal reminders + System/Light/Dark theme.
+     Bump this one constant; Account line and bug reports use it. */
+  var APP_VERSION = "1.1.0";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
