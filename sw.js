@@ -217,8 +217,14 @@ self.addEventListener("fetch", function (event) {
 var notifArtwork = null;
 function makeNotifArtwork() {
   if (notifArtwork) return notifArtwork;
-  notifArtwork = fetch("./icon-512.png")
-    .then(function (res) { return res.blob(); })
+  /* The shell cache already holds the icon: read it from there
+     first instead of the network, so a stalled connection can
+     never eat the reminder. Network is only the fallback. */
+  notifArtwork = caches.match("./icon-512.png")
+    .then(function (cached) {
+      if (cached) return cached.blob();
+      return fetch("./icon-512.png").then(function (res) { return res.blob(); });
+    })
     .then(function (blob) { return createImageBitmap(blob); })
     .then(function (img) {
       /* Plate circle in the 512 source: centre ~256,258 r~162. */
@@ -268,8 +274,19 @@ self.addEventListener("push", function (event) {
     tag: data.tag || "eatmyday-reminder",
     data: { url: data.url || "./" }
   };
+  /* Artwork gets 2 seconds at most: a hung icon fetch or decode
+     falls back to the plain icon and the reminder still shows.
+     The artwork promise keeps running for the next reminder. */
+  var artworkOrPlain = Promise.race([
+    makeNotifArtwork(),
+    new Promise(function (resolve) {
+      setTimeout(function () {
+        resolve({ icon: "./icon-192.png", badge: undefined });
+      }, 2000);
+    })
+  ]);
   event.waitUntil(
-    makeNotifArtwork().then(function (art) {
+    artworkOrPlain.then(function (art) {
       options.icon = art.icon;
       if (art.badge) options.badge = art.badge;
       return self.registration.showNotification(title, options);
