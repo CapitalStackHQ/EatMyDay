@@ -55,14 +55,16 @@
   a{color:#111;font-weight:700}
   footer{margin-top:30px;text-align:center;color:#555;font-size:15px}
   footer a{margin:0 10px}
-  .scan-example{display:flex;align-items:center;gap:14px}
-  .scan-photo{flex:0 0 84px;height:84px;border-radius:16px;background:#FFF1D6;display:flex;align-items:center;justify-content:center;font-size:46px}
-  .scan-arrow{flex:0 0 auto;font-size:24px;font-weight:900;color:#888}
-  .scan-result{min-width:0}
-  .scan-name{font-size:20px;font-weight:800;line-height:1.25;margin:0}
-  .scan-nums{font-size:16px;color:#555;margin:3px 0 0}
-  .scan-note{font-size:14.5px;color:#555;margin:12px 0 0}
-  @media (max-width:380px){.scan-photo{flex-basis:68px;height:68px;font-size:38px}.scan-example{gap:10px}}
+  .pro-example-label{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:#E5484D;text-transform:uppercase;margin:0}
+  .pro-example-title{font-size:23px;font-weight:800;line-height:1.2;margin:6px 0 0}
+  .pro-example-sub{font-size:16px;color:#555;margin:6px 0 0;line-height:1.45}
+  .pro-example-list{display:flex;flex-direction:column;gap:10px;margin-top:15px}
+  .pro-example-item{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;background:#FAFAF9;border:1px solid #E7E7E7;border-radius:16px}
+  .pro-example-text{flex:1;min-width:0}
+  .pro-example-name{display:block;font-size:17px;font-weight:800;line-height:1.25}
+  .pro-example-meta{display:block;font-size:14.5px;font-weight:600;color:#555;margin-top:2px}
+  .pro-example-add{flex:0 0 auto;background:#111;color:#fff;border-radius:12px;padding:9px 14px;font-size:15px;font-weight:800}
+  .pro-example-note{font-size:14.5px;color:#555;margin:12px 0 0;line-height:1.45}
   @media (max-width:480px){h1{font-size:32px}.price .amount{font-size:28px}}
 
   /* Bigger screens: use the width, phone unchanged. */
@@ -95,7 +97,7 @@
   <p class="lead">Snap a photo of your meal. Know your calories. Pro takes the daily limit off photo meals and opens the rest of the app.</p>
 
   <section class="card">
-    <div class="badges"><span class="badge">7 DAYS FREE</span><span class="badge light">Launch price</span></div>
+    <div class="badges"><span class="badge light">Launch price</span></div>
     <div class="prices">
       <div class="price yearly">
         <span class="best">BEST VALUE</span>
@@ -106,23 +108,21 @@
         <div class="main"><div class="name">Monthly</div><div class="amount">$4.99<small>/mo</small></div></div>
       </div>
     </div>
-    <p>Tax is included in the price. Pro is bought inside the app, on the Pro page. Card payment is through Stripe.</p>
-    <p>These are launch prices. They may go up later for new subscribers. If you are already subscribed, your price stays the same while you stay subscribed.</p>
+    <p>Tax included, card payment by Stripe in the app. Launch prices may rise for new subscribers; yours stays while subscribed.</p>
     <a class="open" href="./">Open EatMyDay</a>
-    <p class="small">No card now. After 7 days nothing is charged — you go back to Free and your meals stay. The trial is once per account and once per device. Paid Pro can be unsubscribed inside the app, on the Pro page.</p>
+    <p class="small">No card for the trial. After 7 days nothing is charged — back to Free, meals stay. Once per account and device.</p>
   </section>
 
   <section class="card">
-    <h2>See it work</h2>
-    <div class="scan-example">
-      <div class="scan-photo" aria-hidden="true">🍗</div>
-      <div class="scan-arrow" aria-hidden="true">&rarr;</div>
-      <div class="scan-result">
-        <p class="scan-name">Grilled chicken</p>
-        <p class="scan-nums">About 280 cal &middot; 52g protein &middot; 0g carbs &middot; 7g fat</p>
-      </div>
-    </div>
-    <p class="scan-note">Example only. Every number can be changed before you save.</p>
+    <h2>Pro at work</h2>
+        <p class="pro-example-label">Protein coach</p>
+        <p class="pro-example-title">64g protein to go today</p>
+        <p class="pro-example-sub">These get you closer and fit your 520 calories left. Tap one to add it to today.</p>
+        <div class="pro-example-list" aria-hidden="true">
+          <div class="pro-example-item"><span class="pro-example-text"><span class="pro-example-name">Tuna in water (180g)</span><span class="pro-example-meta">45g protein &middot; 218 cal</span></span><span class="pro-example-add">+ Add</span></div>
+          <div class="pro-example-item"><span class="pro-example-text"><span class="pro-example-name">Quark (400g)</span><span class="pro-example-meta">48g protein &middot; 280 cal</span></span><span class="pro-example-add">+ Add</span></div>
+        </div>
+        <p class="pro-example-note">Example from Pro. Free shows your protein gap; Pro suggests what to eat to close it.</p>
   </section>
 
   <section class="card">

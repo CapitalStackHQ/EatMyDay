@@ -831,14 +831,16 @@ functions, live secret keys in Supabase secrets.
   .feature-list li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:17px;align-items:flex-start}
   .feature-list li:last-child{border-bottom:none}
   .feature-list .tick{font-weight:900;flex:0 0 auto}
-  .scan-example{display:flex;align-items:center;gap:14px}
-  .scan-photo{flex:0 0 84px;height:84px;border-radius:16px;background:var(--surface-3);display:flex;align-items:center;justify-content:center;font-size:46px}
-  .scan-arrow{flex:0 0 auto;font-size:24px;font-weight:900;color:var(--ink-faint)}
-  .scan-result{min-width:0}
-  .scan-result .scan-name{font-size:20px;font-weight:800;line-height:1.25}
-  .scan-result .scan-nums{font-size:16px;color:var(--ink-soft);margin-top:3px}
-  .scan-note{font-size:15px;color:var(--ink-faint);margin-top:12px}
-  @media (max-width:380px){.scan-photo{flex-basis:68px;height:68px;font-size:38px}.scan-example{gap:10px}}
+  .pro-example-label{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:#E5484D;text-transform:uppercase;margin:0}
+  .pro-example-title{font-size:23px;font-weight:800;line-height:1.2;margin:6px 0 0}
+  .pro-example-sub{font-size:16px;color:var(--ink-soft);margin:6px 0 0;line-height:1.45}
+  .pro-example-list{display:flex;flex-direction:column;gap:10px;margin-top:15px}
+  .pro-example-item{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:16px}
+  .pro-example-text{flex:1;min-width:0}
+  .pro-example-name{display:block;font-size:17px;font-weight:800;line-height:1.25}
+  .pro-example-meta{display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin-top:2px}
+  .pro-example-add{flex:0 0 auto;background:var(--btn-bg);color:var(--btn-ink);border-radius:12px;padding:9px 14px;font-size:15px;font-weight:800}
+  .pro-example-note{font-size:14.5px;color:var(--ink-faint);margin:12px 0 0;line-height:1.45}
   .day-meals button.dm-btn{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;background:none;border:none;padding:10px 0;font-size:17px;text-align:left;color:var(--ink);cursor:pointer}
   .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .calc-grid .full{grid-column:1/-1}
@@ -4785,22 +4787,20 @@ functions, live secret keys in Supabase secrets.
           <button type="button" class="ghost-btn hidden" id="changePlanBtn">Change plan</button>
           <button type="button" class="ghost-btn hidden" id="cancelTrialBtn">Unsubscribe</button>
         </div>
-        <p class="field-help" id="trialNote">No card now. After 7 days nothing is charged — you go back to Free and your meals stay. Paid Pro can be unsubscribed on this page.</p>
+        <p class="field-help" id="trialNote">No card for the trial. After 7 days nothing is charged — back to Free, meals stay.</p>
         <p class="small-note" id="proStatus" style="margin-top:14px;">You are on Free. 1 photo meal a day.</p>
-        <p class="field-help" id="proPaymentsNote">Card payment is through Stripe. Tax is included in the price.</p>
       </div>
 
-      <h2 class="section-head">See it work</h2>
+      <h2 class="section-head">Pro at work</h2>
       <div class="card">
-        <div class="scan-example">
-          <div class="scan-photo" aria-hidden="true">🍗</div>
-          <div class="scan-arrow" aria-hidden="true">&rarr;</div>
-          <div class="scan-result">
-            <p class="scan-name">Grilled chicken</p>
-            <p class="scan-nums">About 280 cal &middot; 52g protein &middot; 0g carbs &middot; 7g fat</p>
-          </div>
+        <p class="pro-example-label">Protein coach</p>
+        <p class="pro-example-title">64g protein to go today</p>
+        <p class="pro-example-sub">These get you closer and fit your 520 calories left. Tap one to add it to today.</p>
+        <div class="pro-example-list" aria-hidden="true">
+          <div class="pro-example-item"><span class="pro-example-text"><span class="pro-example-name">Tuna in water (180g)</span><span class="pro-example-meta">45g protein &middot; 218 cal</span></span><span class="pro-example-add">+ Add</span></div>
+          <div class="pro-example-item"><span class="pro-example-text"><span class="pro-example-name">Quark (400g)</span><span class="pro-example-meta">48g protein &middot; 280 cal</span></span><span class="pro-example-add">+ Add</span></div>
         </div>
-        <p class="scan-note">Example only. Every number can be changed before you save.</p>
+        <p class="pro-example-note">Example from Pro. Free shows your protein gap; Pro suggests what to eat to close it.</p>
       </div>
 
       <h2 class="section-head pro-includes-head">Pro includes</h2>
@@ -16478,7 +16478,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.3.7";
+  var APP_VERSION = "1.3.8";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -38548,7 +38548,7 @@ functions, live secret keys in Supabase secrets.
     } else if (b && b.status === "refunded"){
       $("proStatus").textContent = "You can buy Pro again any time. Your account and meals stay.";
     } else {
-      $("proStatus").textContent = "Cancel any time in the app. If you cancel, Pro stays on until your paid time runs out.";
+      $("proStatus").textContent = "Cancel any time here — Pro runs to the end of paid time. Card payment by Stripe, tax included.";
     }
     $("proStatus").classList.toggle("hidden", !$("proStatus").textContent);
     var notice = $("proNotice");
@@ -38565,8 +38565,6 @@ functions, live secret keys in Supabase secrets.
     $("cancelTrialBtn").classList.toggle("hidden",
       owner || !(hasPro() || liveSub) ||
       (!!b && b.cancelAtPeriodEnd && !active));
-    /* No payment note for an owner: there is no payment. */
-    $("proPaymentsNote").classList.toggle("hidden", owner);
     $("trialNote").classList.toggle("hidden", owner || paid || active || !!state.proTrialUsed || deviceTrialBlocksTrial());
   }
   /* Buy Pro away from the Pro page first shows the plans and
