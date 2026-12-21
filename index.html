@@ -4386,7 +4386,7 @@ functions, live secret keys in Supabase secrets.
             </div>
             <p class="field-help" id="barcodeAmountHelp">Check the packet if you can. Guessing is fine too. A slice of bread is about 40g. An apple is about 180g.</p>
 
-            <span class="field-label" style="margin-top:18px;">Nutrition per 100g <span style="font-weight:500; color:var(--ink-soft);">(from the database or the label)</span></span>
+            <span class="field-label" style="margin-top:18px;">Nutrition per 100g <span style="font-weight:500; color:var(--ink-soft);">(from the database or the label, fibre separate from carbs)</span></span>
             <div class="nutri-edit-grid" style="margin-top:8px;">
               <div><label for="bKcal">Calories per 100g *</label><input class="text-input" id="bKcal" type="number" inputmode="decimal" min="0" placeholder="Enter calories" max="1000" /></div>
               <div><label for="bProtein">Protein per 100g (g)</label><input class="text-input" id="bProtein" type="number" inputmode="decimal" min="0" max="100" placeholder="Enter protein" /></div>
@@ -5303,7 +5303,7 @@ functions, live secret keys in Supabase secrets.
     macAndCheese:   { label:"Macaroni and cheese", plural:"macaroni and cheese portions", countLabel:"Macaroni and cheese portion", countPlural:"Macaroni and cheese portions", ingredients:["pasta","cheese","milk","butter"], nutrition:[560,20,62,26,3,8,820] },
     riceDish:       { label:"Rice dish", plural:"rice portions", countLabel:"Rice portion", countPlural:"Rice portions", ingredients:["rice","vegetables","oil"], possible:["egg","meat"], nutrition:[580,14,82,18,3,4,700] },
     curry:          { label:"Curry with rice", plural:"curry portions", countLabel:"Curry portion", countPlural:"Curry portions", ingredients:["curry sauce","rice"], possible:["meat","vegetables","coconut milk"], nutrition:[640,28,62,30,7,8,980] },
-    salad:          { label:"Salad", plural:"salad portions", countLabel:"Salad portion", countPlural:"Salad portions", ingredients:["lettuce","vegetables","dressing"], possible:["cheese","egg","chicken"], nutrition:[280,10,16,18,5,7,420] },
+    salad:          { label:"Salad", plural:"salad portions", countLabel:"Salad portion", countPlural:"Salad portions", ingredients:["lettuce","vegetables","dressing"], possible:["cheese","egg","chicken"], nutrition:[190,8,14,12,5,7,350] },
     soup:           { label:"Soup", plural:"bowls of soup", countLabel:"Bowl of soup", countPlural:"Bowls of soup", ingredients:["stock","vegetables"], possible:["meat","cream","bread"], nutrition:[280,12,32,10,5,6,1100] },
     fries:          { label:"Fries", plural:"fries portions", countLabel:"Fries portion", countPlural:"Fries portions", ingredients:["potato","oil","salt"], nutrition:[420,5,52,20,5,0,380] },
     friedChicken:   { label:"Fried chicken", plural:"fried chicken portions", countLabel:"Fried chicken portion", countPlural:"Fried chicken portions", ingredients:["chicken","flour coating","oil","spices"], nutrition:[620,38,24,40,2,1,1050] },
@@ -5311,12 +5311,12 @@ functions, live secret keys in Supabase secrets.
     fishDish:       { label:"Fish", plural:"fish portions", countLabel:"Fish portion", countPlural:"Fish portions", ingredients:["fish"], possible:["vegetables","lemon"], nutrition:[450,40,8,26,1,0,460] },
     sushi:          { label:"Sushi", plural:"sushi portions", countLabel:"Sushi portion", countPlural:"Sushi portions", ingredients:["rice","fish","seaweed"], possible:["avocado","soy sauce"], nutrition:[480,18,72,10,4,12,900] },
     cookies:        { label:"Cookie", plural:"cookies", countLabel:"Cookie", countPlural:"Cookies", ingredients:["flour","sugar","butter","eggs"], possible:["chocolate chips"], nutrition:[145,2,19,7,1,12,100] },
-    cerealBowl:     { label:"Cereal / porridge", plural:"bowls of cereal / porridge", countLabel:"Bowl of cereal / porridge", countPlural:"Bowls of cereal / porridge", ingredients:["cereal or oats","milk"], possible:["fruit","sugar"], nutrition:[300,10,54,6,8,12,150] },
+    cerealBowl:     { label:"Cereal with milk", plural:"bowls of cereal with milk", countLabel:"Bowl of cereal with milk", countPlural:"Bowls of cereal with milk", ingredients:["cereal","milk"], possible:["fruit","sugar"], nutrition:[300,10,54,6,8,12,150] },
     fruit:          { label:"Fruit", plural:"pieces of fruit", countLabel:"Piece of fruit", countPlural:"Pieces of fruit", ingredients:["fruit"], nutrition:[100, 1, 25, 0, 4, 18, 2] },
     vegetables:     { label:"Vegetables", plural:"vegetable portions", countLabel:"Vegetable portion", countPlural:"Vegetable portions", ingredients:["vegetables"], possible:["oil or butter"], nutrition:[110, 5, 18, 3, 6, 7, 150] },
     fullBreakfast:  { label:"Cooked breakfast", plural:"cooked breakfasts", countLabel:"Cooked breakfast", countPlural:"Cooked breakfasts", ingredients:["eggs","bacon","sausages","beans","toast"], possible:["mushrooms","tomato"], nutrition:[800,38,52,48,8,10,1800] },
     cheeseAlone:    { label:"Cheese", plural:"cheese portions", countLabel:"60 g cheese portion", countPlural:"60 g cheese portions", ingredients:["cheese"], nutrition:[220,13,1,18,0,0,360] },
-    yogurt:         { label:"Yogurt", plural:"yogurt portions", countLabel:"Yogurt portion", countPlural:"Yogurt portions", ingredients:["yogurt"], possible:["fruit","honey"], nutrition:[160, 12, 18, 5, 0, 14, 90] },
+    yogurt:         { label:"Yogurt", plural:"yogurt portions", countLabel:"Yogurt portion", countPlural:"Yogurt portions", ingredients:["yogurt"], possible:["fruit","honey"], nutrition:[120, 10, 9, 5, 0, 8, 70] },
     /* Sides and drinks that turn up next to a main dish. A photo with
        lots of different foods on the table gets every one of these it
        can find added to the list, not just the main dish. */
@@ -5353,7 +5353,7 @@ functions, live secret keys in Supabase secrets.
     springRolls: { label:"Spring rolls", plural:"spring roll portions", countLabel:"Spring rolls portion", countPlural:"Spring rolls portions", ingredients:["rice paper or pastry", "vegetables", "oil"], nutrition:[360, 8, 42, 17, 4, 6, 780] },
     taco: { label:"Taco", plural:"tacos", countLabel:"Taco", countPlural:"Tacos", ingredients:["tortilla", "meat", "lettuce", "tomato", "cheese"], nutrition:[420, 20, 36, 20, 5, 4, 760] },
     quesadilla: { label:"Quesadilla", plural:"quesadillas", countLabel:"Quesadilla", countPlural:"Quesadillas", ingredients:["tortilla", "cheese"], possible:["chicken", "peppers"], nutrition:[560, 24, 46, 30, 4, 4, 980] },
-    kebabWrap: { label:"Kebab wrap / doner", plural:"kebab wraps", countLabel:"Kebab wrap", countPlural:"Kebab wraps", ingredients:["flatbread", "sliced kebab meat", "salad", "sauce", "fries"], nutrition:[780, 36, 72, 36, 6, 8, 1450] },
+    kebabWrap: { label:"Kebab wrap", plural:"kebab wraps", countLabel:"Kebab wrap", countPlural:"Kebab wraps", ingredients:["flatbread", "sliced kebab meat", "salad", "sauce", "fries"], nutrition:[780, 36, 72, 36, 6, 8, 1450] },
     banitsa: { label:"Banitsa", plural:"banitsa portions", countLabel:"Banitsa portion", countPlural:"Banitsa portions", ingredients:["filo pastry", "white cheese", "eggs", "yogurt", "oil"], nutrition:[520, 16, 52, 27, 2, 3, 820] },
     moussaka: { label:"Moussaka", plural:"moussaka portions", countLabel:"Moussaka portion", countPlural:"Moussaka portions", ingredients:["potatoes", "minced meat", "tomato", "yogurt topping", "eggs"], nutrition:[620, 32, 44, 34, 5, 9, 920] },
     shopskaSalad: { label:"Shopska salad", plural:"shopska salad portions", countLabel:"Shopska salad portion", countPlural:"Shopska salad portions", ingredients:["tomatoes", "cucumber", "peppers", "onion", "white cheese"], nutrition:[260, 9, 16, 18, 4, 10, 720] },
@@ -5375,7 +5375,7 @@ functions, live secret keys in Supabase secrets.
     boiledEggs: { label:"Boiled eggs", plural:"boiled eggs portions", countLabel:"Boiled eggs portion", countPlural:"Boiled eggs portions", ingredients:["egg"], possible:["salt", "toast", "butter"], nutrition:[140, 12, 1, 10, 0, 1, 140] },
     poachedEggs: { label:"Poached eggs", plural:"poached eggs portions", countLabel:"Poached eggs portion", countPlural:"Poached eggs portions", ingredients:["egg"], possible:["toast", "avocado", "hollandaise sauce", "spinach"], nutrition:[145, 12, 1, 10, 0, 1, 150] },
     eggsBenedict: { label:"Eggs Benedict", plural:"eggs Benedict", countLabel:"serving", countPlural:"servings", ingredients:["egg", "English muffin", "ham", "hollandaise sauce"], possible:["spinach", "smoked salmon", "chives"], nutrition:[550, 22, 28, 38, 2, 4, 950] },
-    bacon: { label:"Bacon", plural:"bacon", countLabel:"Bacon portion", countPlural:"Bacon portions", ingredients:["pork", "salt"], possible:["egg", "toast"], nutrition:[180, 12, 0, 14, 0, 0, 900] },
+    bacon: { label:"Bacon", plural:"bacon", countLabel:"Bacon portion", countPlural:"Bacon portions", ingredients:["pork", "salt"], possible:["egg", "toast"], nutrition:[290, 21, 0, 23, 0, 0, 1200] },
     ham: { label:"Ham", plural:"ham", countLabel:"Ham portion", countPlural:"Ham portions", ingredients:["pork", "salt"], possible:["cheese", "bread", "egg"], nutrition:[120, 18, 2, 4, 0, 2, 900] },
     cheesePlate: { label:"Cheese plate", plural:"cheese plates", countLabel:"plate", countPlural:"plates", ingredients:["cheese"], possible:["crackers", "grapes", "nuts", "honey", "bread"], nutrition:[350, 20, 5, 28, 0, 1, 700] },
     fruitSalad: { label:"Fruit salad", plural:"fruit salads", countLabel:"bowl", countPlural:"bowls", ingredients:["mixed fruit"], possible:["mint", "yogurt", "honey", "orange juice"], nutrition:[180, 2, 45, 1, 6, 34, 10] },
@@ -5409,7 +5409,7 @@ functions, live secret keys in Supabase secrets.
     breadRolls: { label:"Bread rolls", plural:"bread rolls", countLabel:"roll", countPlural:"rolls", ingredients:["wheat flour", "yeast"], possible:["butter", "seeds", "cheese", "ham"], nutrition:[155, 5, 28, 2, 2, 3, 260] },
     grilledChicken: { label:"Grilled chicken", plural:"grilled chicken", countLabel:"portion", countPlural:"portions", ingredients:["chicken breast"], possible:["herbs", "lemon", "salad", "rice", "sauce"], nutrition:[280, 52, 0, 7, 0, 0, 220] },
     roastChicken: { label:"Roast chicken", plural:"roast chicken", countLabel:"portion", countPlural:"portions", ingredients:["chicken", "skin", "herbs"], possible:["potatoes", "gravy", "vegetables", "stuffing"], nutrition:[420, 45, 0, 25, 0, 0, 350] },
-    porkChops: { label:"Pork chops", plural:"pork chops", countLabel:"chop", countPlural:"chops", ingredients:["pork"], possible:["apple sauce", "potatoes", "vegetables", "herbs"], nutrition:[320, 38, 0, 18, 0, 0, 180] },
+    porkChops: { label:"Pork chops", plural:"pork chops", countLabel:"chop", countPlural:"chops", ingredients:["pork"], possible:["apple sauce", "potatoes", "vegetables", "herbs"], nutrition:[380, 50, 0, 19, 0, 0, 180] },
     ribs: { label:"Ribs", plural:"servings", countLabel:"serving", countPlural:"servings", ingredients:["pork ribs", "barbecue sauce"], possible:["coleslaw", "fries", "corn"], nutrition:[750, 45, 18, 55, 0, 14, 900] },
     tofuDish: { label:"Tofu dish", plural:"tofu dishes", countLabel:"bowl", countPlural:"bowls", ingredients:["tofu", "vegetables", "soy sauce", "rice"], possible:["noodles", "peanuts", "sesame seeds", "chilli"], nutrition:[350, 20, 22, 20, 6, 8, 700] },
     lasagna: { label:"Lasagna", plural:"lasagna portions", countLabel:"Lasagna portion", countPlural:"Lasagna portions", ingredients:["pasta sheets", "minced meat", "tomato sauce", "bechamel sauce", "cheese", "onion"], possible:["spinach", "mushrooms", "carrot", "herbs"], nutrition:[650, 32, 58, 30, 5, 9, 950] },
@@ -5430,7 +5430,7 @@ functions, live secret keys in Supabase secrets.
     chiliConCarne: { label:"Chili con carne", plural:"chili con carne portions", countLabel:"Chili con carne portion", countPlural:"Chili con carne portions", ingredients:["minced beef", "kidney beans", "tomato", "onion", "peppers", "chilli spices"], possible:["rice", "sour cream", "cheese", "avocado", "tortilla chips"], nutrition:[550, 34, 48, 24, 14, 11, 1100] },
     shepherdsPie: { label:"Shepherd's pie", plural:"shepherd's pie portions", countLabel:"Shepherd's pie portion", countPlural:"Shepherd's pie portions", ingredients:["minced lamb or beef", "potato mash", "onion", "carrot", "peas", "gravy"], possible:["cheese", "celery", "herbs", "butter"], nutrition:[620, 32, 52, 30, 7, 10, 950] },
     fishAndChips: { label:"Fish and chips", plural:"fish and chips portions", countLabel:"Fish and chips portion", countPlural:"Fish and chips portions", ingredients:["white fish", "batter", "potato chips", "oil", "salt"], possible:["lemon", "tartar sauce", "peas", "vinegar"], nutrition:[850, 36, 82, 42, 7, 3, 1000] },
-    salmon: { label:"Salmon fillet", plural:"salmon fillets", countLabel:"Salmon fillet", countPlural:"Salmon fillets", ingredients:["salmon"], possible:["lemon", "herbs", "butter", "garlic", "vegetables", "rice"], nutrition:[420, 42, 0, 27, 0, 0, 350] },
+    salmon: { label:"Salmon fillet", plural:"salmon fillets", countLabel:"Salmon fillet", countPlural:"Salmon fillets", ingredients:["salmon"], possible:["lemon", "herbs", "butter", "garlic", "vegetables", "rice"], nutrition:[420, 50, 0, 24, 0, 0, 350] },
     tunaSteak: { label:"Tuna steak", plural:"tuna steaks", countLabel:"Tuna steak", countPlural:"Tuna steaks", ingredients:["tuna"], possible:["sesame seeds", "soy sauce", "lemon", "salad", "vegetables"], nutrition:[350, 52, 0, 14, 0, 0, 320] },
     shrimp: { label:"Shrimp", plural:"shrimp portions", countLabel:"Shrimp portion", countPlural:"Shrimp portions", ingredients:["shrimp", "garlic", "oil or butter"], possible:["lemon", "chilli", "parsley", "breadcrumbs", "sauce"], nutrition:[220, 32, 4, 8, 0, 1, 650] },
     calamari: { label:"Calamari", plural:"calamari portions", countLabel:"Calamari portion", countPlural:"Calamari portions", ingredients:["squid rings", "flour or breadcrumbs", "oil", "salt"], possible:["lemon", "tartar sauce", "garlic sauce", "parsley"], nutrition:[420, 22, 32, 22, 2, 2, 800] },
@@ -5489,7 +5489,7 @@ functions, live secret keys in Supabase secrets.
     peas: { label:"Peas", plural:"portions of peas", countLabel:"Portion of peas", countPlural:"Portions of peas", ingredients:["peas"], possible:["butter"], nutrition:[120, 8, 21, 1, 7, 8, 5] },
     beans: { label:"Beans", plural:"portions of beans", countLabel:"Portion of beans", countPlural:"Portions of beans", ingredients:["beans"], possible:["tomato sauce"], nutrition:[200, 13, 36, 1, 11, 1, 5] },
     lentils: { label:"Lentils", plural:"portions of lentils", countLabel:"Portion of lentils", countPlural:"Portions of lentils", ingredients:["lentils"], possible:["onion", "spices"], nutrition:[210, 14, 36, 1, 11, 2, 10] },
-    chickpeas: { label:"Chickpeas", plural:"portions of chickpeas", countLabel:"Portion of chickpeas", countPlural:"Portions of chickpeas", ingredients:["chickpeas"], possible:["spices", "oil"], nutrition:[210, 11, 35, 4, 10, 7, 15] },
+    chickpeas: { label:"Chickpeas", plural:"portions of chickpeas", countLabel:"Portion of chickpeas", countPlural:"Portions of chickpeas", ingredients:["chickpeas"], possible:["spices", "oil"], nutrition:[295, 16, 49, 5, 14, 8, 15] },
     mixedNuts: { label:"Mixed nuts", plural:"portions of mixed nuts", countLabel:"Portion of mixed nuts", countPlural:"Portions of mixed nuts", ingredients:["mixed nuts"], possible:["salt", "raisins"], nutrition:[180, 6, 6, 16, 2, 1, 80] },
     almonds: { label:"Almonds", plural:"portions of almonds", countLabel:"Portion of almonds", countPlural:"Portions of almonds", ingredients:["almonds"], possible:["salt"], nutrition:[170, 6, 6, 15, 4, 1, 0] },
     walnuts: { label:"Walnuts", plural:"portions of walnuts", countLabel:"Portion of walnuts", countPlural:"Portions of walnuts", ingredients:["walnuts"], nutrition:[185, 4, 4, 18, 2, 1, 0] },
@@ -5634,7 +5634,7 @@ functions, live secret keys in Supabase secrets.
     paneerTikka: { label:"Paneer tikka", plural:"paneer tikka", countLabel:"Paneer tikka serving", countPlural:"Paneer tikka servings", ingredients:["paneer cheese cubes", "bell peppers", "onion", "yogurt marinade", "spices"], possible:["mint chutney", "lemon"], nutrition:[380, 22, 14, 26, 3, 6, 800] },
     biscuitsAndGravy: { label:"Biscuits and gravy", plural:"biscuits and gravy", countLabel:"biscuit with gravy", countPlural:"biscuits with gravy", ingredients:["biscuit", "sausage gravy", "milk", "flour", "pork sausage"], possible:["black pepper", "egg", "bacon"], defaultCount:2, nutrition:[280, 6, 23, 18, 1, 2, 550] },
     pulledPork: { label:"Pulled pork", plural:"pulled pork", countLabel:"portion of pulled pork", countPlural:"portions of pulled pork", ingredients:["pork shoulder", "barbecue sauce", "spice rub"], possible:["coleslaw", "pickles", "bun"], nutrition:[330, 26, 12, 19, 1, 10, 650] },
-    brisket: { label:"Brisket", plural:"brisket", countLabel:"slice of brisket", countPlural:"slices of brisket", ingredients:["beef brisket", "salt", "black pepper", "smoke rub"], possible:["barbecue sauce", "pickles", "white bread"], nutrition:[190, 19, 0, 12, 0, 0, 230] },
+    brisket: { label:"Brisket", plural:"brisket", countLabel:"slice of brisket", countPlural:"slices of brisket", ingredients:["beef brisket", "salt", "black pepper", "smoke rub"], possible:["barbecue sauce", "pickles", "white bread"], nutrition:[320, 35, 0, 19, 0, 0, 350] },
     cornbread: { label:"Cornbread", plural:"cornbread", countLabel:"slice of cornbread", countPlural:"slices of cornbread", ingredients:["cornmeal", "flour", "egg", "milk", "butter", "sugar"], possible:["honey", "butter", "jalapeno", "cheese"], nutrition:[200, 4, 32, 7, 2, 10, 320] },
     clamChowder: { label:"Clam chowder", plural:"clam chowder", countLabel:"bowl of clam chowder", countPlural:"bowls of clam chowder", ingredients:["clams", "potato", "cream", "onion", "celery", "bacon"], possible:["oyster crackers", "parsley", "bread bowl"], nutrition:[350, 14, 30, 20, 3, 6, 900] },
     lobsterRoll: { label:"Lobster roll", plural:"lobster rolls", countLabel:"lobster roll", countPlural:"lobster rolls", ingredients:["lobster meat", "split-top bun", "mayonnaise", "celery", "lemon", "lettuce"], possible:["butter", "chives", "fries"], nutrition:[450, 24, 38, 22, 2, 5, 800] },
@@ -5674,7 +5674,7 @@ functions, live secret keys in Supabase secrets.
     kiwi: { label:"Kiwi", plural:"kiwis", countLabel:"kiwi", countPlural:"kiwis", ingredients:["kiwi"], nutrition:[45, 1, 11, 0, 2, 7, 2] },
     mango: { label:"Mango", plural:"mangoes", countLabel:"mango", countPlural:"mangoes", ingredients:["mango"], nutrition:[200, 3, 50, 1, 5, 46, 2] },
     papaya: { label:"Papaya", plural:"half papayas", countLabel:"half papaya", countPlural:"half papayas", ingredients:["papaya"], nutrition:[90, 1, 22, 0, 4, 16, 15] },
-    coconut: { label:"Coconut", plural:"half coconuts", countLabel:"half coconut", countPlural:"half coconuts", ingredients:["coconut flesh"], nutrition:[280, 3, 12, 26, 7, 5, 30] },
+    coconut: { label:"Coconut", plural:"half coconuts", countLabel:"half coconut", countPlural:"half coconuts", ingredients:["coconut flesh"], nutrition:[530, 5, 23, 50, 14, 9, 30] },
     dates: { label:"Date", plural:"dates", countLabel:"date", countPlural:"dates", ingredients:["dates"], defaultCount:3, nutrition:[28, 0, 7, 0, 1, 6, 0] },
     raisins: { label:"Raisins", plural:"handfuls of raisins", countLabel:"handful of raisins", countPlural:"handfuls of raisins", ingredients:["raisins"], nutrition:[130, 1, 34, 0, 2, 25, 5] },
     cashews: { label:"Cashews", plural:"handfuls of cashews", countLabel:"handful of cashews", countPlural:"handfuls of cashews", ingredients:["cashews"], nutrition:[170, 5, 9, 14, 1, 2, 5] },
@@ -5684,9 +5684,9 @@ functions, live secret keys in Supabase secrets.
     olives: { label:"Olives", plural:"handfuls of olives", countLabel:"handful of olives", countPlural:"handfuls of olives", ingredients:["olives", "olive oil", "herbs"], nutrition:[80, 0, 3, 8, 2, 0, 450] },
     pickles: { label:"Pickles", plural:"pickles", countLabel:"pickle spear", countPlural:"pickle spears", ingredients:["cucumber", "vinegar", "dill", "salt"], nutrition:[10, 0, 2, 0, 1, 1, 350] },
     sauerkraut: { label:"Sauerkraut", plural:"sauerkraut", countLabel:"portion of sauerkraut", countPlural:"portions of sauerkraut", ingredients:["cabbage", "salt"], nutrition:[25, 1, 5, 0, 3, 2, 700] },
-    tempeh: { label:"Tempeh", plural:"tempeh", countLabel:"portion of tempeh", countPlural:"portions of tempeh", ingredients:["fermented soybeans"], possible:["soy sauce", "marinade", "vegetables"], nutrition:[200, 20, 8, 11, 5, 0, 15] },
-    seitan: { label:"Seitan", plural:"seitan", countLabel:"portion of seitan", countPlural:"portions of seitan", ingredients:["wheat gluten", "soy sauce", "spices"], possible:["barbecue sauce", "vegetables"], nutrition:[170, 25, 6, 4, 1, 1, 600] },
-    edamame: { label:"Edamame", plural:"edamame", countLabel:"bowl of edamame", countPlural:"bowls of edamame", ingredients:["soybeans in pods", "salt"], nutrition:[190, 17, 14, 8, 8, 3, 300] },
+    tempeh: { label:"Tempeh", plural:"tempeh", countLabel:"portion of tempeh", countPlural:"portions of tempeh", ingredients:["fermented soybeans"], possible:["soy sauce", "marinade", "vegetables"], nutrition:[290, 29, 14, 16, 8, 0, 15] },
+    seitan: { label:"Seitan", plural:"seitan", countLabel:"portion of seitan", countPlural:"portions of seitan", ingredients:["wheat gluten", "soy sauce", "spices"], possible:["barbecue sauce", "vegetables"], nutrition:[215, 37, 8, 5, 1, 1, 600] },
+    edamame: { label:"Edamame", plural:"edamame", countLabel:"bowl of edamame", countPlural:"bowls of edamame", ingredients:["soybeans in pods", "salt"], nutrition:[95, 9, 7, 4, 4, 2, 300] },
     sweetPotato: { label:"Sweet potato", plural:"sweet potatoes", countLabel:"sweet potato", countPlural:"sweet potatoes", ingredients:["sweet potato"], possible:["butter", "cinnamon"], nutrition:[160, 3, 37, 0, 5, 9, 85] },
     eggplant: { label:"Eggplant", plural:"eggplants", countLabel:"eggplant", countPlural:"eggplants", ingredients:["eggplant"], possible:["olive oil", "garlic", "tahini"], nutrition:[80, 3, 19, 0, 8, 9, 5] },
     asparagus: { label:"Asparagus", plural:"asparagus", countLabel:"portion of asparagus", countPlural:"portions of asparagus", ingredients:["asparagus"], possible:["lemon", "butter", "parmesan"], nutrition:[40, 4, 7, 0, 4, 4, 5] },
@@ -5727,7 +5727,7 @@ functions, live secret keys in Supabase secrets.
     pumpkinSoup: { label:"Pumpkin soup", plural:"bowls of pumpkin soup", countLabel:"Bowl of pumpkin soup", countPlural:"Bowls of pumpkin soup", ingredients:["pumpkin", "onions", "cream", "vegetable stock", "nutmeg"], nutrition:[260, 5, 30, 13, 5, 13, 620] },
     meatballSoup: { label:"Meatball soup (supa topcheta)", plural:"bowls of meatball soup", countLabel:"Bowl of meatball soup", countPlural:"Bowls of meatball soup", ingredients:["minced meat meatballs", "rice", "carrots", "potatoes", "yogurt", "egg", "herbs"], nutrition:[420, 24, 38, 18, 4, 6, 780] },
     sardines: { label:"Sardines", plural:"sardine portions", countLabel:"Sardine portion", countPlural:"Sardine portions", ingredients:["sardines", "olive oil", "lemon"], nutrition:[320, 34, 0, 19, 0, 0, 520] },
-    mussels: { label:"Mussels", plural:"mussel portions", countLabel:"Mussel portion", countPlural:"Mussel portions", ingredients:["mussels", "white wine", "garlic", "parsley", "butter"], nutrition:[380, 32, 14, 20, 1, 3, 980] },
+    mussels: { label:"Mussels", plural:"mussel portions", countLabel:"Mussel portion", countPlural:"Mussel portions", ingredients:["mussels", "white wine", "garlic", "parsley", "butter"], nutrition:[220, 18, 8, 12, 1, 2, 980] },
     oysters: { label:"Oysters", plural:"oyster portions", countLabel:"Oyster portion", countPlural:"Oyster portions", ingredients:["oysters", "lemon", "mignonette sauce"], nutrition:[120, 12, 6, 4, 0, 0, 420] },
     halloumi: { label:"Grilled halloumi", plural:"halloumi portions", countLabel:"Halloumi portion", countPlural:"Halloumi portions", ingredients:["halloumi cheese", "olive oil", "lemon", "mint"], nutrition:[360, 22, 3, 28, 0, 2, 1250] },
     burrata: { label:"Burrata", plural:"burrata portions", countLabel:"Burrata portion", countPlural:"Burrata portions", ingredients:["burrata cheese", "tomatoes", "basil", "olive oil"], nutrition:[340, 14, 6, 29, 1, 4, 380] },
@@ -5834,7 +5834,7 @@ functions, live secret keys in Supabase secrets.
     guacamole:100, consomme:300, hotPot:600, trifle:180, iceCream:140, iceLolly:80, breadLoaf:40, bagel:105,
     pretzel:140, cheeseburger:280, hotDog:180, mashedPotato:200, cabbage:200, broccoli:200, cauliflower:200, zucchini:200,
     spaghettiSquash:250, acornSquash:250, butternutSquash:200, cucumber:200, artichoke:120, bellPepper:150, cardoon:200, mushroom:150,
-    apple:180, strawberry:150, orange:160, lemon:60, fig:50, pineapple:165, banana:120, jackfruit:200,
+    apple:180, strawberry:150, orange:130, lemon:60, fig:50, pineapple:165, banana:120, jackfruit:200,
     custardApple:250, pomegranate:180, carbonara:380, chocolateSauce:30, meatLoaf:250, pizza:220, potPie:300, burrito:320,
     redWine:150, espresso:60, eggnog:250, sandwich:220, donut:60, cake:110, carrot:70, eggCheeseToast:90,
     cheeseOnToast:80, eggOnToast:85, butteredToast:50, plainBreadSlice:40, garlicBread:60, pizzaToast:90, bruschetta:70, avocadoToast:110,
@@ -16355,7 +16355,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.2.0";
+  var APP_VERSION = "1.2.1";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -16455,6 +16455,7 @@ functions, live secret keys in Supabase secrets.
   var setupGoalSkipped = false;   /* true only when "Skip for now" was tapped */
   var pendingTarget = 0;
   var pendingPhoto = null;   /* data URL, in memory until saved */
+  var photoRemovedByUser = false; /* true only on an explicit Remove-photo tap in this edit */
   var handlePhotoFileRef = null; /* set by wireAdd; the first-meal screen feeds its photo through the same path */
   var firstMealFlowActive = false; /* true from the snap-your-first-meal screen until Later or a saved meal; while true the header and tabs stay hidden (body.first-meal-open, synced in goTo) so the flow cannot be lost by tapping a tab, and Back on Add a meal returns to that screen, not Today */
   var portion = 1;
@@ -23067,7 +23068,7 @@ functions, live secret keys in Supabase secrets.
           var typed = parseFloat($("fWeight").value);
           if (!isNaN(typed) && typed > 0)
             $("fWeight").value = nextUnits === "imperial"
-              ? Math.round(typed * 2.20462)
+              ? Math.round(typed * 2.20462 * 10) / 10
               : Math.round(typed / 2.20462 * 10) / 10;
         }
         setupSel.units = nextUnits;
@@ -24499,6 +24500,7 @@ functions, live secret keys in Supabase secrets.
     if (keepDraft) mealDraftHold = true;
     editingId = null;
     editingStartedLegit = false;
+    photoRemovedByUser = false;
     newPhotoTaken = false;
     freshPhotoRecognition = false;
     pendingPhoto = null;
@@ -24889,10 +24891,8 @@ functions, live secret keys in Supabase secrets.
         seen[key] = true; out.push(ingredient);
       }
     });
-    recognitionPossibleIngredients().forEach(function(ingredient){
-      if (!seen[ingredient.toLowerCase()])
-        out.push(ingredient + " (possible)");
-    });
+    /* "Possible" ingredients stay on screen as a question only.
+       Saving them would record a guess as a fact. */
     return out;
   }
   function recognitionPossibleIngredients(){
@@ -32226,7 +32226,7 @@ functions, live secret keys in Supabase secrets.
       kiwi:"fruit", mango:"fruit", papaya:"fruit", coconut:"fruit", dates:"fruit", raisins:"fruit",
       cashews:"nuts", pistachios:"nuts", hazelnuts:"nuts", mixedSeeds:"nuts",
       sweetPotato:"potato",
-      breadLoaf:"pastry", cabbage:"side", spaghettiSquash:"side", acornSquash:"side", butternutSquash:"side", artichoke:"side", cardoon:"side", jackfruit:"fruit", custardApple:"fruit", chocolateSauce:"dip",
+      breadLoaf:"toast", cabbage:"side", spaghettiSquash:"side", acornSquash:"side", butternutSquash:"side", artichoke:"side", cardoon:"side", jackfruit:"fruit", custardApple:"fruit", chocolateSauce:"dip",
       whiteWine:"alcohol", champagne:"alcohol", icedTea:"drink", turkishCoffee:"drink", greekSalad:"salad", snezhanka:"salad", olivierSalad:"salad", kyopoolu:"dip", plov:"pastaRice", spanakopita:"pastry", khachapuri:"pastry", khinkali:"dumplings", sausageRoll:"pastry", frittata:"eggs", spaghettiMeatballs:"pastaRice", tunaSandwich:"sandwich", donerKebab:"sandwich", nasiLemak:"pastaRice", donburi:"pastaRice", yakisoba:"pastaRice", scallionPancakes:"pastry", chickenAdobo:"meat", minestrone:"soup", frenchOnionSoup:"soup", pumpkinSoup:"soup", meatballSoup:"soup", sardines:"seafood", mussels:"seafood", oysters:"seafood", halloumi:"side", burrata:"side", salamiSlices:"meat", porridge:"breakfastBowl", focaccia:"pastry", scones:"pastry", kozunak:"sweetBaked", carrotCake:"sweetBaked", fruitTart:"sweetBaked", ricePudding:"dairySweet", kunafa:"sweetBaked", halva:"sweetBaked", turkishDelight:"sweetBaked", trilece:"sweetBaked", flan:"dairySweet", cherries:"fruit", plum:"fruit", raspberries:"fruit", dragonFruit:"fruit", grapefruit:"fruit", brusselsSprouts:"side", taterTots:"friedSides",
       breakfastSandwich:"sandwich", loxBagel:"sandwich", deviledEggs:"eggs", cottageCheese:"bowl", simitGevrek:"pastry", kifla:"pastry", popara:"breakfastBowl", panagyurskiEggs:"eggs", menemen:"eggs", cobbSalad:"salad", quinoaSalad:"salad", ovcharskaSalad:"salad", charcuterieBoard:"side", hummusBowl:"dip", lyutenitsaAjvar:"dip", roastedPeppers:"side", polentaKachamak:"side", riceCakes:"snack", trailMix:"nuts", beefJerky:"snack", sunflowerSeeds:"nuts", waferBiscuits:"snack", chushkiByurek:"friedSides", ruloStefani:"meat", pastitsio:"pastaRice", porkShank:"meat", lambChops:"meat", grilledWholeFish:"seafood", grilledOctopus:"seafood", fishFingers:"seafood", chickenKiev:"meat", langos:"pastry", syrniki:"sweetBaked", koreanFriedChicken:"meat", jjajangmyeon:"bowl", beefNoodleSoup:"soup", tomKhaGai:"soup", paratha:"toast", tandooriChicken:"meat", birriaTacos:"sandwich", jollofRice:"pastaRice", injeraPlatter:"bowl", koshari:"bowl", passionFruit:"fruit", pavlova:"dairySweet", pastelDeNata:"pastry", spiritsShot:"alcohol", aperolSpritz:"alcohol", blendedIcedCoffee:"drink"
     };
@@ -32277,7 +32277,10 @@ functions, live secret keys in Supabase secrets.
     var familyMargin = familyRival ? rawTopScore - familyRival.score : margin;
 
     var mobileTopConf = mobileCandidates.length ? mobileCandidates[0].confidence : 0;
-    var hasCocoFood = cocoGroups.length > 0;
+    var hasCocoFood = cocoGroups.some(function(group){
+      return group.key === top.key ||
+        (FOOD_FAMILY[group.key] || group.key) === (FOOD_FAMILY[top.key] || top.key);
+    });
     if (scores.notFood > top.score + 0.01 && mobileTopConf < 0.2 && !hasCocoFood){
       return { failure: "none", alternatives: [], context: context };
     }
@@ -32335,7 +32338,7 @@ functions, live secret keys in Supabase secrets.
         if (!bestTile[key]) return false;
         /* Small things (a drink, sauce pots) never score as high as
            a main dish in their tile, so their bar is lower. */
-        var bar = key === "soda" ? 0.10 : (key === "dippingSauce" ? 0.17 : 0.185);
+        var bar = key === "soda" ? 0.14 : (key === "dippingSauce" ? 0.17 : 0.185);
         return bestTile[key].score >= bar;
       });
       function dropIfPresent(drop, keep){
@@ -32354,6 +32357,17 @@ functions, live secret keys in Supabase secrets.
         });
         if (!lookAlikeFound) found.push(top.key);
       }
+      /* One entry per food family (strongest wins) and a hard cap:
+         tile bars alone pass on single dishes, so a false spread
+         must never become a 15-item multi-thousand-kcal meal. */
+      found.sort(function(a, b){ return bestTile[b].score - bestTile[a].score; });
+      var seenFamily = {};
+      found = found.filter(function(key){
+        var fam = FOOD_FAMILY[key] || key;
+        if (seenFamily[fam]) return false;
+        seenFamily[fam] = true;
+        return true;
+      }).slice(0, 8);
       var distinctTiles = {};
       found.forEach(function(key){ distinctTiles[bestTile[key].tile] = true; });
       if (found.length >= 4 && Object.keys(distinctTiles).length >= 3){
@@ -32607,6 +32621,7 @@ functions, live secret keys in Supabase secrets.
     });
     $("photoRemoveBtn").addEventListener("click", function(){
       newPhotoTaken = false;
+      photoRemovedByUser = true;
       if (editingId){
         /* Editing a saved meal: take the picture off, nothing else.
            The name, numbers and guess the person is fixing stay. */
@@ -33114,6 +33129,7 @@ functions, live secret keys in Supabase secrets.
     });
 
     var sugarHintKey = "";
+    var fiberHintKey = "";
     function nutritionBoxError(){
       var boxes = [
         ["nKcal","Calories",20000],["nProtein","Protein",2000],
@@ -33170,8 +33186,8 @@ functions, live secret keys in Supabase secrets.
         $("nSugar").focus(); return;
       }
       var fiberKey = "f" + fiberNow + "/" + carbsNow;
-      if (fiberNow > carbsNow && sugarHintKey !== fiberKey){
-        sugarHintKey = fiberKey;
+      if (fiberNow > carbsNow && fiberHintKey !== fiberKey){
+        fiberHintKey = fiberKey;
         toast("Fibre is usually counted in carbs. Check the numbers, then tap Save again if they are right.");
         $("nFiber").focus(); return;
       }
@@ -33290,9 +33306,15 @@ functions, live secret keys in Supabase secrets.
             /* Strictly newer than the old stamp, so a same-millisecond
                edit (photo removal, day move) still wins the merge. */
             var editAt = Math.max(Date.now(), (m.updatedAt || 0) + 1);
-            if (!pendingPhoto && m.photo) m.photoRemovedAt = editAt;
+            /* Only an explicit Remove tap deletes the photo. A slim
+               storage-full cache can reload a meal with photo:null;
+               stamping removal then would permanently delete the
+               cloud photo on a typo fix. Without the explicit tap,
+               keep whatever photo the meal already has (possibly
+               null locally; merge reattaches the cloud copy). */
+            if (!pendingPhoto && photoRemovedByUser) m.photoRemovedAt = editAt;
             else if (pendingPhoto) m.photoRemovedAt = 0;
-            m.photo = pendingPhoto;
+            if (pendingPhoto || photoRemovedByUser) m.photo = pendingPhoto;
             m.updatedAt = editAt;
           }
         });
@@ -33312,7 +33334,7 @@ functions, live secret keys in Supabase secrets.
             state.usuals = state.usuals.filter(function(u){ return u !== preEditUsual; });
             recordDeletedUsual(preEditUsual.id);
           } else {
-            syncUsualFromMeal(preEditUsual, Object.assign({}, data, { photo: pendingPhoto }));
+            syncUsualFromMeal(preEditUsual, Object.assign({}, data, { photo: (pendingPhoto || photoRemovedByUser) ? pendingPhoto : preEditUsual.photo }));
           }
         }
         if (!save()) toast("Saved. Storage is full, so the photo might not stay");
@@ -33753,6 +33775,11 @@ functions, live secret keys in Supabase secrets.
   function usualEmoji(name){
     var n = " " + String(name || "").toLowerCase() + " ";
     var rules = [
+      [/chocolate chips|choc chips/, "\uD83C\uDF6B"],
+      [/soda bread/, "\uD83C\uDF5E"],
+      [/ice cream|сладолед/, "\uD83C\uDF68"],
+      [/juice|сок/, "\uD83E\uDDC3"],
+      [/banana bread/, "\uD83C\uDF5E"],
       [/eggplant|aubergine/, "\uD83C\uDF46"],
       [/pineapple/, "\uD83C\uDF4D"],
       [/watermelon/, "\uD83C\uDF49"],
@@ -33794,7 +33821,6 @@ functions, live secret keys in Supabase secrets.
       [/cherries|cherry|череш/, "\uD83C\uDF52"],
       [/plum|слив/, "\uD83C\uDF51"],
       [/sardine|mussel|oyster|сардин|миди|стрид/, "\uD83E\uDDAA"],
-      [/porridge|oatmeal|овесена/, "\uD83E\uDD63"],
       [/protein|протеин/, "\uD83E\uDD64"]
     ];
     /* Match at the start of a word, so "eggplant" is not an egg,
@@ -35034,6 +35060,10 @@ functions, live secret keys in Supabase secrets.
       var salt = offNum(n, "salt_100g");
       if (salt != null) sodium = salt * 400; /* salt g -> sodium mg */
     }
+    /* Boxes stay exactly as the packet/database shows them: EU
+       carbs EXCLUDE fibre. The app counts total carbs including
+       fibre (catalogue, targets, history), so the conversion
+       happens once at barcode save, not here. */
     var per100 = {
       kcal: kcal,
       protein: offNum(n, "proteins_100g"),
@@ -35050,8 +35080,10 @@ functions, live secret keys in Supabase secrets.
     }
     var servingGrams = Number(p.serving_quantity);
     if (!isFinite(servingGrams) || servingGrams < 1 || servingGrams > 5000){
-      var m = String(p.serving_size || "").match(/(\d+(?:[.,]\d+)?)\s*(g|ml)\b/i);
+      var m = String(p.serving_size || "").match(/(\d+(?:[.,]\d+)?)\s*(g|ml|fl\s*oz|oz)\b/i);
       servingGrams = m ? parseFloat(m[1].replace(",", ".")) : null;
+      if (servingGrams != null && m && /oz/i.test(m[2]))
+        servingGrams = servingGrams * (/fl/i.test(m[2]) ? 29.57 : 28.35);
       if (servingGrams != null && (servingGrams < 1 || servingGrams > 5000)) servingGrams = null;
     }
     return {
@@ -35420,7 +35452,12 @@ functions, live secret keys in Supabase secrets.
       syncPortionBlock();
       fillEstimate(name, {
         kcal: Math.round(kcal100 * f),
-        protein: scaled("bProtein"), carbs: scaled("bCarbs"), fat: scaled("bFat"),
+        protein: scaled("bProtein"),
+        /* EU label carbs exclude fibre; saved meals count total
+           carbs including fibre, like the photo catalogue. */
+        carbs: Math.round(((parseFloat($("bCarbs").value) || 0) +
+          (parseFloat($("bFiber").value) || 0)) * f),
+        fat: scaled("bFat"),
         fiber: scaled("bFiber"), sugar: scaled("bSugar"), sodium: scaled("bSodium")
       });
       this.disabled = true; /* one tap, one meal */
@@ -37075,9 +37112,9 @@ functions, live secret keys in Supabase secrets.
           var in2 = Math.round((totalIn - ft2 * 12) * 10) / 10;
           if (in2 >= 12){ ft2 += 1; in2 = 0; }
           $("editFeet").value = ft2; $("editInches").value = in2; }
-        if (!isNaN(kg)) $("editWeightLbs").value = Math.round(kg * 2.20462);
+        if (!isNaN(kg)) $("editWeightLbs").value = Math.round(kg * 2.20462 * 10) / 10;
         var goalKg = parseFloat($("editGoalWeightKg").value);
-        $("editGoalWeightLbs").value = isNaN(goalKg) ? "" : Math.round(goalKg * 2.20462);
+        $("editGoalWeightLbs").value = isNaN(goalKg) ? "" : Math.round(goalKg * 2.20462 * 10) / 10;
       } else {
         var ft = parseFloat($("editFeet").value), inch = parseFloat($("editInches").value) || 0, lbs = parseFloat($("editWeightLbs").value);
         if (!isNaN(ft)) $("editHeightCm").value = Math.round((Math.floor(ft) * 12 + inch) * 2.54 * 10) / 10;
@@ -37113,9 +37150,9 @@ functions, live secret keys in Supabase secrets.
     if (inch >= 12){ ft += 1; inch = 0; }
     $("editFeet").value = ft;
     $("editInches").value = inch;
-    $("editWeightLbs").value = Math.round(p.weight * 2.20462);
+    $("editWeightLbs").value = Math.round(p.weight * 2.20462 * 10) / 10;
     $("editGoalWeightKg").value = p.goalWeightKg || "";
-    $("editGoalWeightLbs").value = p.goalWeightKg ? Math.round(p.goalWeightKg * 2.20462) : "";
+    $("editGoalWeightLbs").value = p.goalWeightKg ? Math.round(p.goalWeightKg * 2.20462 * 10) / 10 : "";
     toggleCalcUnits(false);
     syncProfileChoices();
     profileEditBaseline = profileInputsSnapshot();
