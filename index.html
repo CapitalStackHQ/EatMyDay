@@ -2330,6 +2330,14 @@ functions, live secret keys in Supabase secrets.
   .notif-switch:disabled{opacity:.55}
   .notif-switch:focus-visible{outline:3px solid rgba(245,163,0,.55);outline-offset:2px}
   .notif-status{margin-top:10px;font-size:15px;font-weight:700;line-height:1.45;color:var(--ink)}
+  .notif-times-btn{margin-top:4px;padding:8px 2px;min-height:44px;border:none;background:none;font:inherit;font-size:15px;font-weight:800;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .notif-times-btn:focus-visible,.notif-time input:focus-visible{outline:3px solid rgba(245,163,0,.55);outline-offset:2px}
+  .notif-times{margin-top:6px;display:grid;gap:10px}
+  .notif-time{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px}
+  .notif-time label{font-size:16px;font-weight:800;color:var(--ink)}
+  .notif-time input{min-height:48px;padding:8px 10px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:17px;font-weight:800;color-scheme:light}
+  html[data-theme="dark"] .notif-time input{color-scheme:dark}
+  .notif-times-note{font-size:14px;font-weight:600;line-height:1.4;color:var(--ink-soft)}
   .notif-test{margin-top:8px;padding:8px 2px;min-height:44px;border:none;background:none;font:inherit;font-size:15px;font-weight:800;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
   html[data-theme="dark"] .notif-switch[aria-checked="true"]{background:#F5A300;border-color:#F5A300}
   html[data-theme="dark"] .notif-switch[aria-checked="true"] .notif-switch-knob{background:#111111;border-color:#111111}
@@ -4826,6 +4834,13 @@ functions, live secret keys in Supabase secrets.
           <button type="button" class="notif-switch" id="notifToggle" role="switch" aria-checked="false" aria-labelledby="notifLabel"><span class="notif-switch-knob" aria-hidden="true"></span></button>
         </div>
         <p class="notif-status hidden" id="notifStatus" role="status"></p>
+        <button type="button" class="notif-times-btn" id="notifTimesBtn" aria-expanded="false" aria-controls="notifTimes">Reminder times</button>
+        <div class="notif-times hidden" id="notifTimes">
+          <div class="notif-time"><label for="notifTimeBreakfast">Breakfast</label><input type="time" id="notifTimeBreakfast" value="10:00"></div>
+          <div class="notif-time"><label for="notifTimeLunch">Lunch</label><input type="time" id="notifTimeLunch" value="14:00"></div>
+          <div class="notif-time"><label for="notifTimeDinner">Dinner</label><input type="time" id="notifTimeDinner" value="20:00"></div>
+          <p class="notif-times-note">We check at these times, your time. Nothing changes unless you pick a different time.</p>
+        </div>
         <button type="button" class="notif-test hidden" id="notifTestBtn">Send a test reminder</button>
       </div>
       <p class="account-legal"><a href="?page=faq" id="accountFaqBtn">FAQ</a> &middot; <a href="?page=terms" id="accountTermsBtn">Terms of Service</a> &middot; <a href="?page=privacy" id="accountPrivacyBtn">Privacy Policy</a></p>
@@ -16181,7 +16196,7 @@ functions, live secret keys in Supabase secrets.
      Each account owns its own data (profile, target, meals, weights, Pro
      flag). `state` always points at the logged-in account's data, so every
      screen below works per account without knowing about accounts. */
-  function blankData(){ return { profile: null, target: 0, meals: [], deletedMeals: [], deletedUsuals: [], deletedWeights: [], weights: [], usuals: [], dismissedUsuals: [], dismissedUsualEvents: [], weeklyReportSeen: null, weeklyFullReportSeen: null, pro: false, proTrialEndsAt: null, proTrialStartedAt: 0, proTrialCancelledAt: 0, proTrialUsed: false, targetManual: false, profileUpdatedAt: 0, billing: "yearly", billingChangedAt: 0, paidBilling: null, setupDraft: null, photoMealUsage: { date: null, count: 0 }, goalCelebratedKg: null, goalCelebratedKgs: [], passwordPromptSeen: false, hasPassword: false, theme: null, themeChangedAt: 0, firstMealPromptSeen: false, firstMealSaved: false, installCardPending: false, installCardDismissed: false, reminderCardDismissed: false, coachRecent: [], profilePictureAt: 0, profilePictureRemoved: false, resetAt: 0, updatedAt: 0 }; }
+  function blankData(){ return { profile: null, target: 0, meals: [], deletedMeals: [], deletedUsuals: [], deletedWeights: [], weights: [], usuals: [], dismissedUsuals: [], dismissedUsualEvents: [], weeklyReportSeen: null, weeklyFullReportSeen: null, pro: false, proTrialEndsAt: null, proTrialStartedAt: 0, proTrialCancelledAt: 0, proTrialUsed: false, targetManual: false, profileUpdatedAt: 0, billing: "yearly", billingChangedAt: 0, paidBilling: null, setupDraft: null, photoMealUsage: { date: null, count: 0 }, goalCelebratedKg: null, goalCelebratedKgs: [], passwordPromptSeen: false, hasPassword: false, theme: null, themeChangedAt: 0, firstMealPromptSeen: false, firstMealSaved: false, installCardPending: false, installCardDismissed: false, reminderCardDismissed: false, reminderTimes: null, reminderTimesChangedAt: 0, coachRecent: [], profilePictureAt: 0, profilePictureRemoved: false, resetAt: 0, updatedAt: 0 }; }
   var state = blankData();
 
   /* ---------------- dark mode ----------------
@@ -16201,6 +16216,29 @@ functions, live secret keys in Supabase secrets.
      System existed is already "dark" or "light" and stays exactly
      that; no saved choice means Light, the white default. Only a
      tap on System ever stores "system". */
+  var REMINDER_TIME_DEFAULTS = { breakfast: "10:00", lunch: "14:00", dinner: "20:00" };
+  function cleanReminderTime(v, fallback){
+    var m = /^(\d{1,2}):(\d{2})/.exec(String(v || ""));
+    if (!m) return fallback;
+    var h = Number(m[1]), min = Number(m[2]);
+    if (h > 23 || min > 59) return fallback;
+    return (h < 10 ? "0" : "") + h + ":" + m[2];
+  }
+  function cleanReminderTimes(v){
+    if (!v || typeof v !== "object") return null;
+    return {
+      breakfast: cleanReminderTime(v.breakfast, REMINDER_TIME_DEFAULTS.breakfast),
+      lunch: cleanReminderTime(v.lunch, REMINDER_TIME_DEFAULTS.lunch),
+      dinner: cleanReminderTime(v.dinner, REMINDER_TIME_DEFAULTS.dinner)
+    };
+  }
+  function reminderTimes(){
+    return cleanReminderTimes(state && state.reminderTimes) || {
+      breakfast: REMINDER_TIME_DEFAULTS.breakfast,
+      lunch: REMINDER_TIME_DEFAULTS.lunch,
+      dinner: REMINDER_TIME_DEFAULTS.dinner
+    };
+  }
   function cleanThemeChoice(v){
     return (v === "system" || v === "dark" || v === "light") ? v : "light";
   }
@@ -17715,6 +17753,8 @@ functions, live secret keys in Supabase secrets.
       out.firstMealSaved = !!d.firstMealSaved || out.meals.length > 0;
       out.installCardDismissed = !!d.installCardDismissed;
       out.reminderCardDismissed = !!d.reminderCardDismissed;
+      out.reminderTimes = cleanReminderTimes(d.reminderTimes);
+      out.reminderTimesChangedAt = out.reminderTimes ? clampTime(d.reminderTimesChangedAt) : 0;
       out.installCardPending = !!d.installCardPending && !out.installCardDismissed;
       out.theme = (d.theme === "system" || d.theme === "dark" || d.theme === "light") ? d.theme : null;
       out.themeChangedAt = out.theme ? clampTime(d.themeChangedAt) : 0;
@@ -18027,6 +18067,19 @@ functions, live secret keys in Supabase secrets.
     if (themePick && ((themePick.themeChangedAt || 0) > 0 || !out.theme)){
       out.theme = themePick.theme;
       out.themeChangedAt = themePick.themeChangedAt || 0;
+    }
+    /* Reminder times: last explicit pick wins by its own stamp,
+       same rule as Theme. No pick on either side = defaults. */
+    var timesPick = null;
+    [[cloud, cloudPre], [local, localPre]].forEach(function(pair){
+      var d = pair[0];
+      if (!d.reminderTimes || pair[1]) return;
+      if (!timesPick || (d.reminderTimesChangedAt || 0) > (timesPick.reminderTimesChangedAt || 0))
+        timesPick = d;
+    });
+    if (timesPick && ((timesPick.reminderTimesChangedAt || 0) > 0 || !out.reminderTimes)){
+      out.reminderTimes = timesPick.reminderTimes;
+      out.reminderTimesChangedAt = timesPick.reminderTimesChangedAt || 0;
     }
     /* Monthly/Yearly pick: the last explicit tap wins, by its own
        billingChangedAt stamp — not by updatedAt, which adding a
@@ -20678,6 +20731,24 @@ functions, live secret keys in Supabase secrets.
     el.textContent = msg || "";
     el.classList.toggle("hidden", !msg);
   }
+  function paintReminderTimes(){
+    var times = reminderTimes();
+    var map = { notifTimeBreakfast: times.breakfast, notifTimeLunch: times.lunch, notifTimeDinner: times.dinner };
+    Object.keys(map).forEach(function(id){
+      var el = $(id);
+      if (el && document.activeElement !== el) el.value = map[id];
+    });
+  }
+  function reminderTimesWords(){
+    var times = reminderTimes();
+    function word(v){
+      var h = Number(v.slice(0, 2)), m = v.slice(3, 5);
+      var suffix = h < 12 ? "am" : "pm";
+      var h12 = h % 12 === 0 ? 12 : h % 12;
+      return h12 + (m === "00" ? "" : ":" + m) + suffix;
+    }
+    return word(times.breakfast) + ", " + word(times.lunch) + " and " + word(times.dinner);
+  }
   function paintReminderSwitch(on){
     var btn = $("notifToggle");
     if (btn) btn.setAttribute("aria-checked", on ? "true" : "false");
@@ -20717,6 +20788,9 @@ functions, live secret keys in Supabase secrets.
       p256dh: keys.p256dh,
       auth: keys.auth,
       timezone: reminderTimezone(),
+      breakfast_time: reminderTimes().breakfast,
+      lunch_time: reminderTimes().lunch,
+      dinner_time: reminderTimes().dinner,
       enabled: true,
       updated_at: new Date().toISOString()
     }, { onConflict: "user_id,endpoint" }).then(function(res){
@@ -20744,6 +20818,7 @@ functions, live secret keys in Supabase secrets.
     }).catch(function(){ return true; });
   }
   function refreshReminderCard(){
+    paintReminderTimes();
     var btn = $("notifToggle");
     if (!btn || !currentAccount) return;
     if (!remindersSupported()){
@@ -20797,7 +20872,7 @@ functions, live secret keys in Supabase secrets.
       return saveReminderRow(sub).then(function(){
         setReminderFlag(currentAccount.id);
         paintReminderSwitch(true);
-        reminderStatus("On. We check at 10am, 2pm and 8pm your time, and only remind you about a meal you haven't logged.");
+        reminderStatus("On. We check at " + reminderTimesWords() + " your time, and only remind you about a meal you haven't logged.");
         toast("Meal reminders on");
       }).catch(function(){
         /* Server side not set up yet (or offline): undo the
@@ -20892,6 +20967,38 @@ functions, live secret keys in Supabase secrets.
       Promise.resolve(job).catch(function(){}).then(function(){
         reminderBusy = false;
         $("notifToggle").disabled = false;
+      });
+    });
+    $("notifTimesBtn").addEventListener("click", function(){
+      var panel = $("notifTimes");
+      var open = panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !open);
+      $("notifTimesBtn").setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) paintReminderTimes();
+    });
+    [["notifTimeBreakfast", "breakfast"], ["notifTimeLunch", "lunch"], ["notifTimeDinner", "dinner"]]
+    .forEach(function(pair){
+      $(pair[0]).addEventListener("change", function(){
+        if (!currentAccount) return;
+        var times = reminderTimes();
+        times[pair[1]] = cleanReminderTime($(pair[0]).value, REMINDER_TIME_DEFAULTS[pair[1]]);
+        $(pair[0]).value = times[pair[1]];
+        state.reminderTimes = times;
+        state.reminderTimesChangedAt = Date.now();
+        save({ touch: false });
+        var isOn = $("notifToggle").getAttribute("aria-checked") === "true";
+        if (!isOn){
+          reminderStatus("Saved. Reminders will use these times when you turn them on.");
+          return;
+        }
+        currentPushSubscription().then(function(sub){
+          if (!sub || !isCloudMode()) throw new Error("no-sub");
+          return saveReminderRow(sub);
+        }).then(function(){
+          reminderStatus("Saved. We now check at " + reminderTimesWords() + " your time.");
+        }).catch(function(){
+          reminderStatus("Saved on this phone. We will use these times next time reminders connect.");
+        });
       });
     });
     $("notifTestBtn").addEventListener("click", function(){
@@ -32102,6 +32209,8 @@ functions, live secret keys in Supabase secrets.
         firstMealPromptSeen: state.firstMealPromptSeen,
         installCardDismissed: state.installCardDismissed,
         reminderCardDismissed: state.reminderCardDismissed,
+        reminderTimes: state.reminderTimes,
+        reminderTimesChangedAt: state.reminderTimesChangedAt,
         /* Deleting data must not reset the trial, today's free photo,
            or paid Pro — those are account facts, not meal data. */
         proTrialUsed: state.proTrialUsed,
