@@ -831,16 +831,6 @@ functions, live secret keys in Supabase secrets.
   .feature-list li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:17px;align-items:flex-start}
   .feature-list li:last-child{border-bottom:none}
   .feature-list .tick{font-weight:900;flex:0 0 auto}
-  .pro-example-label{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:#E5484D;text-transform:uppercase;margin:0}
-  .pro-example-title{font-size:23px;font-weight:800;line-height:1.2;margin:6px 0 0}
-  .pro-example-sub{font-size:16px;color:var(--ink-soft);margin:6px 0 0;line-height:1.45}
-  .pro-example-list{display:flex;flex-direction:column;gap:10px;margin-top:15px}
-  .pro-example-item{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:16px}
-  .pro-example-text{flex:1;min-width:0}
-  .pro-example-name{display:block;font-size:17px;font-weight:800;line-height:1.25}
-  .pro-example-meta{display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin-top:2px}
-  .pro-example-add{flex:0 0 auto;background:var(--surface-2);color:var(--ink-faint);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-size:15px;font-weight:800;opacity:.55;pointer-events:none;user-select:none}
-  .pro-example-note{font-size:14.5px;color:var(--ink-faint);margin:12px 0 0;line-height:1.45}
   .day-meals button.dm-btn{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;background:none;border:none;padding:10px 0;font-size:17px;text-align:left;color:var(--ink);cursor:pointer}
   .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .calc-grid .full{grid-column:1/-1}
@@ -4789,18 +4779,6 @@ functions, live secret keys in Supabase secrets.
         </div>
         <p class="field-help" id="trialNote">No card for the trial. After 7 days nothing is charged — back to Free, meals stay.</p>
         <p class="small-note" id="proStatus" style="margin-top:14px;">You are on Free. 1 photo meal a day.</p>
-      </div>
-
-      <h2 class="section-head">Sample Pro view</h2>
-      <div class="card">
-        <p class="pro-example-label">Protein coach</p>
-        <p class="pro-example-title">64g protein to go today</p>
-        <p class="pro-example-sub">These get you closer and fit your 520 calories left.</p>
-        <div class="pro-example-list" aria-hidden="true">
-          <div class="pro-example-item"><span class="pro-example-text"><span class="pro-example-name">Tuna in water (180g)</span><span class="pro-example-meta">45g protein &middot; 218 cal</span></span><span class="pro-example-add" aria-disabled="true">+ Add</span></div>
-          <div class="pro-example-item"><span class="pro-example-text"><span class="pro-example-name">Quark (400g)</span><span class="pro-example-meta">48g protein &middot; 280 cal</span></span><span class="pro-example-add" aria-disabled="true">+ Add</span></div>
-        </div>
-        <p class="pro-example-note">Free shows your protein gap; Pro suggests what to eat to close it.</p>
       </div>
 
       <h2 class="section-head pro-includes-head">Pro includes</h2>
@@ -16478,7 +16456,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.3.9";
+  var APP_VERSION = "1.3.10";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
