@@ -17479,6 +17479,25 @@ functions, live secret keys in Supabase secrets.
     var d = new Date(v + "T00:00:00Z");
     return (!isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v) ? v : null;
   }
+  function cleanRecognitionItems(list){
+    return Array.isArray(list) ? list.slice(0, 40).map(function(it){
+      if (!it || typeof it !== "object") return null;
+      return { key: cleanText(it.key, 60), count: cleanNum(it.count, 1, 20),
+        confidence: isFinite(Number(it.confidence)) ? Math.min(1, Math.max(0, Number(it.confidence))) : null,
+        counted: !!it.counted, approx: !!it.approx,
+        sliced: it.sliced == null ? null : !!it.sliced,
+        sliceChosen: !!it.sliceChosen };
+    }).filter(Boolean) : [];
+  }
+  function cleanCountPortionGrams(m){
+    return {
+      count: m.count == null ? null : cleanNum(m.count, 0, 500),
+      portion: (m.portion != null && isFinite(Number(m.portion)))
+        ? Math.round(Math.min(1.4, Math.max(0.08, Number(m.portion))) * 1000) / 1000 : null,
+      grams: (m.grams != null && isFinite(Number(m.grams)) && Number(m.grams) > 0)
+        ? Math.round(Math.min(5000, Number(m.grams)) * 10) / 10 : null
+    };
+  }
   function cleanMeal(m){
     if (!m || typeof m !== "object") return null;
     var date = validDateKey(m.date);
@@ -17493,24 +17512,15 @@ functions, live secret keys in Supabase secrets.
       carbs: cleanNum(m.carbs, 0, 2000), fat: cleanNum(m.fat, 0, 2000),
       fiber: cleanNum(m.fiber, 0, 500), sugar: cleanNum(m.sugar, 0, 2000),
       sodium: cleanNum(m.sodium, 0, 100000),
-      count: m.count == null ? null : cleanNum(m.count, 0, 500),
+      count: cleanCountPortionGrams(m).count,
       ingredients: cleanTextList(m.ingredients, 40, 60),
-      recognitionItems: Array.isArray(m.recognitionItems) ? m.recognitionItems.slice(0, 40).map(function(it){
-        if (!it || typeof it !== "object") return null;
-        return { key: cleanText(it.key, 60), count: cleanNum(it.count, 1, 20),
-          confidence: isFinite(Number(it.confidence)) ? Math.min(1, Math.max(0, Number(it.confidence))) : null,
-          counted: !!it.counted, approx: !!it.approx,
-          sliced: it.sliced == null ? null : !!it.sliced,
-          sliceChosen: !!it.sliceChosen };
-      }).filter(Boolean) : [],
+      recognitionItems: cleanRecognitionItems(m.recognitionItems),
       recognitionConfidence: isFinite(Number(m.recognitionConfidence)) && m.recognitionConfidence != null
         ? Math.min(1, Math.max(0, Number(m.recognitionConfidence))) : null,
       removedIngredients: cleanTextList(m.removedIngredients, 40, 60),
       addedIngredients: cleanTextList(m.addedIngredients, 40, 60),
-      portion: (m.portion != null && isFinite(Number(m.portion)))
-        ? Math.round(Math.min(1.4, Math.max(0.08, Number(m.portion))) * 1000) / 1000 : null,
-      grams: (m.grams != null && isFinite(Number(m.grams)) && Number(m.grams) > 0)
-        ? Math.round(Math.min(5000, Number(m.grams)) * 10) / 10 : null,
+      portion: cleanCountPortionGrams(m).portion,
+      grams: cleanCountPortionGrams(m).grams,
       source: ["photo","manual","barcode","usual","saved","coach"].indexOf(m.source) >= 0 ? m.source : "manual", /* meals from the old scanner read as manual */
       photo: safePhotoUrl(m.photo),
       /* When the person took this meal's photo off on purpose.
@@ -17538,6 +17548,18 @@ functions, live secret keys in Supabase secrets.
       fiber: cleanNum(u.fiber, 0, 500), sugar: cleanNum(u.sugar, 0, 2000),
       sodium: cleanNum(u.sodium, 0, 100000),
       ingredients: cleanTextList(u.ingredients, 40, 60),
+      /* Exact-meal fields: a counted photo meal (4 slices, Regular)
+         must come back exactly when the usual is added, not as a
+         bare name + numbers with the count/portion/photo guess
+         stripped. Older usuals simply have none of these. */
+      count: cleanCountPortionGrams(u).count,
+      recognitionItems: cleanRecognitionItems(u.recognitionItems),
+      recognitionConfidence: isFinite(Number(u.recognitionConfidence)) && u.recognitionConfidence != null
+        ? Math.min(1, Math.max(0, Number(u.recognitionConfidence))) : null,
+      removedIngredients: cleanTextList(u.removedIngredients, 40, 60),
+      addedIngredients: cleanTextList(u.addedIngredients, 40, 60),
+      portion: cleanCountPortionGrams(u).portion,
+      grams: cleanCountPortionGrams(u).grams,
       photo: safePhotoUrl(u.photo),
       sourceMealId: cleanText(u.sourceMealId, 64) || null,
       uses: cleanNum(u.uses, 0, 100000),
@@ -17951,6 +17973,8 @@ functions, live secret keys in Supabase secrets.
         type: keeper.type || dropped.type || "",
         ingredients: (keeper.ingredients && keeper.ingredients.length)
           ? keeper.ingredients : (dropped.ingredients || []),
+        photo: keeper.photo || dropped.photo || null,
+        sourceMealId: keeper.sourceMealId || dropped.sourceMealId || null,
         updatedAt: Math.max(keeper.updatedAt || 0, dropped.updatedAt || 0)
       });
       usualByKey[key] = keeper;
@@ -28503,15 +28527,7 @@ functions, live secret keys in Supabase secrets.
             state.usuals = state.usuals.filter(function(u){ return u !== preEditUsual; });
             recordDeletedUsual(preEditUsual.id);
           } else {
-            preEditUsual.name = data.name;
-            preEditUsual.type = data.type;
-            preEditUsual.kcal = data.kcal; preEditUsual.protein = data.protein;
-            preEditUsual.carbs = data.carbs; preEditUsual.fat = data.fat;
-            preEditUsual.fiber = data.fiber; preEditUsual.sugar = data.sugar;
-            preEditUsual.sodium = data.sodium;
-            preEditUsual.ingredients = data.ingredients.slice();
-            if ("photo" in preEditUsual) preEditUsual.photo = pendingPhoto;
-            preEditUsual.updatedAt = Date.now();
+            syncUsualFromMeal(preEditUsual, Object.assign({}, data, { photo: pendingPhoto }));
           }
         }
         if (!save()) toast("Saved. Storage is full, so the photo might not stay");
@@ -28635,6 +28651,14 @@ functions, live secret keys in Supabase secrets.
       fat: m.fat || 0, fiber: m.fiber || 0, sugar: m.sugar || 0,
       sodium: m.sodium || 0,
       ingredients: Array.isArray(m.ingredients) ? m.ingredients.slice(0, 40) : [],
+      count: m.count != null ? m.count : null,
+      recognitionItems: Array.isArray(m.recognitionItems)
+        ? JSON.parse(JSON.stringify(m.recognitionItems)) : [],
+      recognitionConfidence: m.recognitionConfidence != null ? m.recognitionConfidence : null,
+      removedIngredients: Array.isArray(m.removedIngredients) ? m.removedIngredients.slice() : [],
+      addedIngredients: Array.isArray(m.addedIngredients) ? m.addedIngredients.slice() : [],
+      portion: m.portion != null ? m.portion : null,
+      grams: m.grams != null ? m.grams : null,
       photo: safePhotoUrl(m.photo),
       sourceMealId: m.id || null,
       uses: 0, lastUsed: null, updatedAt: Date.now()
@@ -28652,6 +28676,28 @@ functions, live secret keys in Supabase secrets.
     Array.prototype.forEach.call(document.querySelectorAll(".meal-star"),
       function(b){ if (b.getAttribute("data-meal-id") === mealId) star = b; });
     if (star) star.focus({ preventScroll: true });
+  }
+  /* A usual follows its meal exactly: name, every number, photo,
+     count/portion/grams and the saved guess. Used when a linked
+     usual is re-starred and when its meal is edited. */
+  function syncUsualFromMeal(u, m){
+    u.name = String(m.name || "Meal").slice(0, 120);
+    u.type = m.type || u.type || "";
+    u.kcal = m.kcal || 0; u.protein = m.protein || 0;
+    u.carbs = m.carbs || 0; u.fat = m.fat || 0;
+    u.fiber = m.fiber || 0; u.sugar = m.sugar || 0;
+    u.sodium = m.sodium || 0;
+    u.ingredients = Array.isArray(m.ingredients) ? m.ingredients.slice(0, 40) : [];
+    u.count = m.count != null ? m.count : null;
+    u.recognitionItems = Array.isArray(m.recognitionItems)
+      ? JSON.parse(JSON.stringify(m.recognitionItems)) : [];
+    u.recognitionConfidence = m.recognitionConfidence != null ? m.recognitionConfidence : null;
+    u.removedIngredients = Array.isArray(m.removedIngredients) ? m.removedIngredients.slice() : [];
+    u.addedIngredients = Array.isArray(m.addedIngredients) ? m.addedIngredients.slice() : [];
+    u.portion = m.portion != null ? m.portion : null;
+    u.grams = m.grams != null ? m.grams : null;
+    u.photo = safePhotoUrl(m.photo);
+    u.updatedAt = Date.now();
   }
   function toggleUsualForMeal(m, fromEdit){
     var starHadFocus = !fromEdit && focusWasInside($("todayMeals"));
@@ -28693,14 +28739,21 @@ functions, live secret keys in Supabase secrets.
       if (u.sourceMealId && u.sourceMealId === m.id) linked = u;
     });
     if (linked){
-      linked.name = String(m.name || "Meal").slice(0, 120);
-      linked.type = m.type || linked.type || "";
-      linked.kcal = m.kcal || 0; linked.protein = m.protein || 0;
-      linked.carbs = m.carbs || 0; linked.fat = m.fat || 0;
-      linked.fiber = m.fiber || 0; linked.sugar = m.sugar || 0;
-      linked.sodium = m.sodium || 0;
-      linked.ingredients = Array.isArray(m.ingredients) ? m.ingredients.slice(0, 40) : [];
-      linked.updatedAt = Date.now();
+      /* Edit-form toggles carry no count/guess fields; keep the
+         usual's own rather than wiping them. Photo follows the
+         form (pendingPhoto), including a deliberate removal. */
+      var keepExact = {
+        count: linked.count, recognitionItems: linked.recognitionItems,
+        recognitionConfidence: linked.recognitionConfidence,
+        removedIngredients: linked.removedIngredients,
+        addedIngredients: linked.addedIngredients,
+        portion: linked.portion, grams: linked.grams
+      };
+      syncUsualFromMeal(linked, m);
+      if (!("count" in m)) Object.assign(linked, keepExact);
+      if (!linked.ingredients.length && keepExact.recognitionItems &&
+          keepExact.recognitionItems.length && !("count" in m))
+        linked.ingredients = Array.isArray(m.ingredients) ? m.ingredients.slice(0, 40) : linked.ingredients;
       save();
       refreshUsualUI(fromEdit);
       refocusMealStar(m.id, starHadFocus);
@@ -28789,11 +28842,21 @@ functions, live secret keys in Supabase secrets.
       kcal: m.kcal || 0, protein: m.protein || 0, carbs: m.carbs || 0,
       fat: m.fat || 0, fiber: m.fiber || 0, sugar: m.sugar || 0,
       sodium: m.sodium || 0,
-      count: null,
+      /* Verbatim copy of the usual: name, totals, photo and the
+         counted-meal fields. Nothing is recomputed from the food
+         catalogue here — 4 slices at 1,360 stays 4 slices at
+         1,360 on today and on a past day alike. Frequent usuals
+         are saved meals, so they carry the same fields. */
+      count: m.count != null ? m.count : null,
       ingredients: Array.isArray(m.ingredients) ? m.ingredients.slice() : [],
-      recognitionItems: [], recognitionConfidence: null,
-      removedIngredients: [], addedIngredients: [],
-      portion: null, source: "usual", photo: safePhotoUrl(m.photo), updatedAt: now.getTime()
+      recognitionItems: Array.isArray(m.recognitionItems)
+        ? JSON.parse(JSON.stringify(m.recognitionItems)) : [],
+      recognitionConfidence: m.recognitionConfidence != null ? m.recognitionConfidence : null,
+      removedIngredients: Array.isArray(m.removedIngredients) ? m.removedIngredients.slice() : [],
+      addedIngredients: Array.isArray(m.addedIngredients) ? m.addedIngredients.slice() : [],
+      portion: m.portion != null ? m.portion : null,
+      grams: m.grams != null ? m.grams : null,
+      source: "usual", photo: safePhotoUrl(m.photo), updatedAt: now.getTime()
     };
     state.meals.push(meal);
     var prevLastUsed = m.lastUsed || null;
@@ -28923,7 +28986,7 @@ functions, live secret keys in Supabase secrets.
       [/pasta|spaghetti|noodle|паста|спагети/, "\uD83C\uDF5D"],
       [/rice|ориз/, "\uD83C\uDF5A"],
       [/soup|супа|чорба/, "\uD83C\uDF72"],
-      [/cake|торта/, "\uD83C\uDF70"],
+      [/cake|торта|кекс|keks/, "\uD83C\uDF70"],
       [/cookie|biscuit|бисквит/, "\uD83C\uDF6A"],
       [/chocolate|шоколад/, "\uD83C\uDF6B"],
       [/coffee|кафе/, "\u2615"],
@@ -29267,7 +29330,16 @@ functions, live secret keys in Supabase secrets.
         carbs: Math.round(m.carbs || 0), fat: Math.round(m.fat || 0),
         fiber: Math.round(m.fiber || 0), sugar: Math.round(m.sugar || 0),
         sodium: Math.round(m.sodium || 0),
-        ingredients: Array.isArray(m.ingredients) ? m.ingredients.slice(0, 40) : []
+        ingredients: Array.isArray(m.ingredients) ? m.ingredients.slice(0, 40) : [],
+        photo: safePhotoUrl(m.photo),
+        count: m.count != null ? m.count : null,
+        recognitionItems: Array.isArray(m.recognitionItems)
+          ? JSON.parse(JSON.stringify(m.recognitionItems)) : [],
+        recognitionConfidence: m.recognitionConfidence != null ? m.recognitionConfidence : null,
+        removedIngredients: Array.isArray(m.removedIngredients) ? m.removedIngredients.slice() : [],
+        addedIngredients: Array.isArray(m.addedIngredients) ? m.addedIngredients.slice() : [],
+        portion: m.portion != null ? m.portion : null,
+        grams: m.grams != null ? m.grams : null
       };
     }
     var seen = {}, out = [];
@@ -29329,7 +29401,15 @@ functions, live secret keys in Supabase secrets.
       label: food.name, protein: food.protein, kcal: food.kcal,
       carbs: food.carbs, fat: food.fat, fiber: food.fiber,
       sugar: food.sugar, sodium: food.sodium,
-      ingredients: food.ingredients
+      ingredients: food.ingredients,
+      photo: food.photo || null,
+      count: food.count != null ? food.count : null,
+      recognitionItems: food.recognitionItems || [],
+      recognitionConfidence: food.recognitionConfidence != null ? food.recognitionConfidence : null,
+      removedIngredients: food.removedIngredients || [],
+      addedIngredients: food.addedIngredients || [],
+      portion: food.portion != null ? food.portion : null,
+      grams: food.grams != null ? food.grams : null
     };
   }
   function proteinSuggestions(gap, calLeft, dayKey, eatenNames, excludedKeys,
@@ -29455,11 +29535,16 @@ functions, live secret keys in Supabase secrets.
       kcal: pick.kcal, protein: pick.protein, carbs: pick.carbs,
       fat: pick.fat, fiber: pick.fiber, sugar: pick.sugar,
       sodium: pick.sodium,
-      count: null,
+      count: pick.count != null ? pick.count : null,
       ingredients: Array.isArray(pick.ingredients) ? pick.ingredients.slice() : [],
-      recognitionItems: [], recognitionConfidence: null,
-      removedIngredients: [], addedIngredients: [],
-      portion: null, source: "coach", photo: null, updatedAt: now.getTime()
+      recognitionItems: Array.isArray(pick.recognitionItems)
+        ? JSON.parse(JSON.stringify(pick.recognitionItems)) : [],
+      recognitionConfidence: pick.recognitionConfidence != null ? pick.recognitionConfidence : null,
+      removedIngredients: Array.isArray(pick.removedIngredients) ? pick.removedIngredients.slice() : [],
+      addedIngredients: Array.isArray(pick.addedIngredients) ? pick.addedIngredients.slice() : [],
+      portion: pick.portion != null ? pick.portion : null,
+      grams: pick.grams != null ? pick.grams : null,
+      source: "coach", photo: safePhotoUrl(pick.photo), updatedAt: now.getTime()
     };
     state.meals.push(meal);
     var usualRef = pick.food && pick.food.usualRef;
