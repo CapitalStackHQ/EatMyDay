@@ -16456,7 +16456,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.3.1";
+  var APP_VERSION = "1.3.2";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -25008,7 +25008,42 @@ functions, live secret keys in Supabase secrets.
   var countEditedByUser = false; /* user tapped + or -: that count carries to a swapped guess */
   var recognitionTicker = null;
   var recognitionStartedAt = 0;
+  var recognitionDeadlineHandler = null;
   var clipReady = false;
+  /* Plain diagnostic for the bigger-checker download/cache, kept on
+     the device only. When a photo check times out the failure copy
+     can say what actually happened (downloaded X of Y MB, saving on
+     the phone failed, storage full) instead of a generic guess. */
+  function clipDiagSave(patch){
+    try {
+      var cur = {};
+      try { cur = JSON.parse(localStorage.getItem("eatMyDayClipDiag.v1") || "{}"); } catch(e){}
+      Object.keys(patch).forEach(function(k){ cur[k] = patch[k]; });
+      cur.at = Date.now();
+      localStorage.setItem("eatMyDayClipDiag.v1", JSON.stringify(cur));
+    } catch(e){}
+  }
+  function clipDiagText(){
+    try {
+      var d = JSON.parse(localStorage.getItem("eatMyDayClipDiag.v1") || "null");
+      if (!d || !d.event) return "";
+      if (d.event === "cached") return " The bigger checker is saved on this phone, so the next photo should be fast.";
+      if (d.event === "downloading" && d.mb != null)
+        return " The bigger checker was still downloading (" + d.mb + " MB" +
+          (d.totalMb ? " of " + d.totalMb + " MB" : "") +
+          ") and keeps downloading in the background for next time.";
+      if (d.event === "cache-failed")
+        return " The checker downloaded but could not be saved on this phone" +
+          (d.cacheError ? " (" + d.cacheError + ")" : "") +
+          ", so it may download again next time. Freeing some storage helps.";
+      if (d.event === "download-failed")
+        return " The bigger checker download stopped at " + (d.mb || 0) + " MB" +
+          (d.totalMb ? " of " + d.totalMb + " MB" : "") + ".";
+      if (d.event === "no-room")
+        return " There is not enough free storage on this phone to save the bigger checker (about 60 MB).";
+    } catch(e){}
+    return "";
+  }
 
   function recognitionItemName(item, includeCount){
     var p = RECOGNITION_FOODS[item.key];
@@ -25587,12 +25622,14 @@ functions, live secret keys in Supabase secrets.
   }
   function stopRecognitionTicker(){
     if (recognitionTicker){ clearInterval(recognitionTicker); recognitionTicker = null; }
+    recognitionDeadlineHandler = null;
   }
   function setRecognitionProgress(text){
     var el = $("recognitionProgressText");
     if (el && text) el.textContent = text;
   }
-  function showRecognitionLoading(){
+  function showRecognitionLoading(forceNew){
+    var wasLoading = !$("recognitionLoading").classList.contains("hidden");
     $("recognitionPanel").classList.remove("hidden");
     $("recognitionLoading").classList.remove("hidden");
     $("recognitionResult").classList.add("hidden");
@@ -25601,12 +25638,30 @@ functions, live secret keys in Supabase secrets.
     $("recognitionLoadingText").textContent = (recognitionModelsReady && clipReady)
       ? "Working out what the food is. This can take a bit."
       : "First photo check downloads the checker (about 60 MB). Use Wi-Fi if you can. A first guess shows up before the download finishes.";
-    recognitionStartedAt = Date.now();
+    /* The 75-second bound runs from the photo being picked, not
+       from whenever analysis happens to start, and a second
+       showRecognitionLoading() call must not restart the clock. */
+    if (forceNew || !wasLoading || !recognitionStartedAt)
+      recognitionStartedAt = Date.now();
     scheduleMealDraftSave();
     setRecognitionProgress("Starting…");
     stopRecognitionTicker();
     recognitionTicker = setInterval(function(){
       var secs = Math.round((Date.now() - recognitionStartedAt) / 1000);
+      /* The ticker itself enforces the bound. The old design relied
+         on one setTimeout armed after photo decoding; if anything
+         cleared it, threw before it, or blocked its path, the
+         spinner ran for minutes while this ticker kept counting.
+         Now the counting code is also the stopping code. */
+      if (secs >= 75 && recognitionDeadlineHandler &&
+          !$("recognitionLoading").classList.contains("hidden")){
+        var handler = recognitionDeadlineHandler;
+        recognitionDeadlineHandler = null;
+        try { handler(); } catch(e){
+          try { showRecognitionFailure("timeout", []); } catch(e2){}
+        }
+        return;
+      }
       var mm = Math.floor(secs / 60), ss = secs % 60;
       var el = $("recognitionProgressText");
       if (el && !$("recognitionLoading").classList.contains("hidden")){
@@ -25633,8 +25688,12 @@ functions, live secret keys in Supabase secrets.
     if (kind === "load" || kind === "timeout"){
       $("recognitionFailureTitle").textContent = kind === "timeout"
         ? "This is taking too long" : "The photo checker did not load";
-      $("recognitionFailureText").textContent = "The files did not download. You might be offline. Or your data is slow. Your photo is still here. Try again on Wi-Fi. Or type the name and numbers yourself below.";
-      renderRecognitionAlternatives([]);
+      $("recognitionFailureText").textContent =
+        "We stopped waiting so you are not stuck. Your photo is still here." +
+        clipDiagText() +
+        " Tap a guess below if it looks right, try again, or type the name and numbers yourself.";
+      renderRecognitionAlternatives(alternatives || [], "Our best guesses",
+        "The quick check was not sure. Tap one only if it looks right.");
     } else if (kind === "format"){
       $("recognitionFailureTitle").textContent = "That photo would not open";
       $("recognitionFailureText").textContent = "Your browser cannot read that picture. Some phones save photos that way. Pick a JPG or PNG instead. Or type the name and numbers yourself below.";
@@ -30737,25 +30796,32 @@ functions, live secret keys in Supabase secrets.
     function progress(text){ if (onProgress) onProgress(text); }
     function download(){
       var controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
-      var stallTimer = null;
+      var stallTimer = null, received = 0, total = 0, lastDiagMb = -10;
       function armStall(){
         if (!controller) return;
         clearTimeout(stallTimer);
+        /* Abort only a truly stalled download (no bytes for 30s).
+           There is deliberately NO overall time abort: the old
+           150s cap killed slow-but-working downloads at ~40 MB,
+           nothing was cached, and every retry restarted from zero
+           (and the abort then triggered the 86 MB fallback). The
+           UI is freed by the 75s deadline; this download may keep
+           going in the background so the model is cached next time. */
         stallTimer = setTimeout(function(){ try { controller.abort(); } catch(e){} }, 30000);
       }
       armStall();
-      var overall = setTimeout(function(){
-        if (controller){ try { controller.abort(); } catch(e){} }
-      }, 150000);
+      clipDiagSave({ event:"downloading", mb:0, totalMb:0 });
       return fetch(url, controller ? { signal: controller.signal } : undefined)
       .then(function(response){
         if (!response.ok) throw new Error("Model download failed: " + response.status);
-        var total = parseInt(response.headers.get("content-length") || "0", 10);
+        total = parseInt(response.headers.get("content-length") || "0", 10);
         if (!response.body || !response.body.getReader){
-          return response.arrayBuffer();
+          return response.arrayBuffer().then(function(buf){
+            received = buf.byteLength; return buf;
+          });
         }
         var reader = response.body.getReader();
-        var chunks = [], received = 0;
+        var chunks = [];
         function pump(){
           return reader.read().then(function(part){
             if (part.done) return;
@@ -30763,6 +30829,11 @@ functions, live secret keys in Supabase secrets.
             chunks.push(part.value);
             received += part.value.length;
             var mb = Math.round(received / 1048576);
+            if (mb - lastDiagMb >= 5){
+              lastDiagMb = mb;
+              clipDiagSave({ event:"downloading", mb:mb,
+                totalMb: total > 0 ? Math.round(total / 1048576) : 0 });
+            }
             progress(total > 0
               ? "Downloading the bigger checker " + Math.round(received / total * 100) + "% (" + mb + " MB)"
               : "Downloading the bigger checker " + mb + " MB");
@@ -30775,25 +30846,39 @@ functions, live secret keys in Supabase secrets.
           return buffer.buffer;
         });
       }).then(function(buffer){
-        clearTimeout(stallTimer); clearTimeout(overall);
-        /* Keep the model on the device so the next photo is fast.
-           If storing fails (full storage), recognition still works. */
-        if (window.caches){
-          /* Ask the browser not to evict the model under storage
-             pressure, and verify the copy really landed: a silent
-             failed put here meant a 43 MB re-download on mobile
-             data at the next photo, with no explanation. */
-          if (navigator.storage && navigator.storage.persist)
-            navigator.storage.persist().catch(function(){});
-          caches.open("meal-photo-clip-v1").then(function(cache){
-            return cache.put(url, new Response(buffer.slice(0))).then(function(){
-              return cache.match(url);
-            });
-          }).catch(function(){});
+        clearTimeout(stallTimer);
+        var mb = Math.round(buffer.byteLength / 1048576);
+        if (!window.caches){
+          clipDiagSave({ event:"cache-failed", mb:mb, cacheError:"no cache storage" });
+          return buffer;
         }
-        return buffer;
+        if (navigator.storage && navigator.storage.persist)
+          navigator.storage.persist().catch(function(){});
+        /* Await and verify the save (bounded): the old fire-and-
+           forget put could fail silently (quota, eviction), so the
+           model was never cached and every photo re-downloaded. */
+        var put = caches.open("meal-photo-clip-v1").then(function(cache){
+          return cache.put(url, new Response(buffer.slice(0))).then(function(){
+            return cache.match(url);
+          }).then(function(found){
+            if (!found) throw new Error("saved copy not found");
+            return true;
+          });
+        });
+        return withTimeout(put, 20000).then(function(){
+          clipDiagSave({ event:"cached", mb:mb, cacheError:"" });
+          return buffer;
+        }, function(err){
+          clipDiagSave({ event:"cache-failed", mb:mb,
+            cacheError: String((err && err.name) || err || "unknown").slice(0, 60) });
+          return buffer;
+        });
       }, function(err){
-        clearTimeout(stallTimer); clearTimeout(overall);
+        clearTimeout(stallTimer);
+        clipDiagSave({ event:"download-failed",
+          mb: Math.round(received / 1048576),
+          totalMb: total > 0 ? Math.round(total / 1048576) : 0 });
+        if (err && typeof err === "object") err.clipPhase = "download";
         throw err;
       });
     }
@@ -30806,7 +30891,10 @@ functions, live secret keys in Supabase secrets.
         return cached.arrayBuffer();
       }
       return download();
-    }).catch(function(){ return download(); });
+    }).catch(function(err){
+      if (err && err.clipPhase === "download") throw err;
+      return download();
+    });
   }
   function createClipSession(url, onProgress){
     return fetchClipModelBuffer(url, onProgress).then(function(buffer){
@@ -30814,7 +30902,10 @@ functions, live secret keys in Supabase secrets.
       return withTimeout(window.ort.InferenceSession.create(buffer, {
         executionProviders: ["wasm"],
         graphOptimizationLevel: "all"
-      }), 45000);
+      }), 45000).catch(function(err){
+        if (err && typeof err === "object" && !err.clipPhase) err.clipPhase = "session";
+        throw err;
+      });
     });
   }
   function loadClipSession(onProgress){
@@ -30832,26 +30923,45 @@ functions, live secret keys in Supabase secrets.
       window.ort.env.wasm.numThreads = window.crossOriginIsolated
         ? Math.min(4, navigator.hardwareConcurrency || 2) : 1;
       var startClip = function(){ return createClipSession(CLIP_MODEL_URL, onProgress); };
-      var guarded = startClip;
-      if (window.caches && navigator.connection &&
-          (navigator.connection.saveData ||
-           /^(slow-)?2g$/.test(navigator.connection.effectiveType || ""))){
-        guarded = function(){
-          return caches.open("meal-photo-clip-v1").then(function(cache){
-            return cache.match(CLIP_MODEL_URL);
-          }).then(function(cached){
-            if (cached) return startClip();
+      var guarded = function(){
+        if (!window.caches) return startClip();
+        return caches.open("meal-photo-clip-v1").then(function(cache){
+          return cache.match(CLIP_MODEL_URL);
+        }).then(function(cached){
+          if (cached) return startClip();
+          var slowData = navigator.connection &&
+            (navigator.connection.saveData ||
+             /^(slow-)?2g$/.test(navigator.connection.effectiveType || ""));
+          if (slowData){
             if (onProgress) onProgress("Saving your data: quick checker only this time. The bigger checker downloads on Wi-Fi.");
             throw new Error("quick-checker-only");
-          });
-        };
-      }
+          }
+          /* If the phone plainly has no room to save a ~60 MB
+             checker, downloading it again every photo helps nobody:
+             quick checker only, and say why. */
+          if (navigator.storage && navigator.storage.estimate){
+            return navigator.storage.estimate().then(function(est){
+              var free = (est && est.quota) ? est.quota - (est.usage || 0) : 0;
+              if (est && est.quota && free < 55 * 1048576){
+                clipDiagSave({ event:"no-room" });
+                if (onProgress) onProgress("Not enough storage to save the bigger checker. Quick checker only this time.");
+                throw new Error("quick-checker-only");
+              }
+              return startClip();
+            }, function(){ return startClip(); });
+          }
+          return startClip();
+        });
+      };
       return guarded().catch(function(err){
         if (err && /quick-checker-only/.test(String(err.message || err))) throw err;
-        /* A timeout means this phone is already struggling; downloading
-           the 86 MB full-size model on top would take minutes. Only a
-           fast, clean failure (fp16 unsupported) earns the fallback. */
-        if (err && /timed out/i.test(String(err.message || err))) throw err;
+        /* Only a session-start failure (fp16 unsupported) earns the
+           86 MB fallback. A download abort/timeout must never: the
+           old code treated its own 150s download abort as fp16
+           failure and started an even bigger download, which is
+           how a photo check reached five minutes. */
+        if (!err || err.clipPhase !== "session") throw err;
+        if (/timed out/i.test(String(err.message || err))) throw err;
         /* Some browsers cannot run the smaller fp16 model; the full-size
            model is the fallback rather than giving up on toppings. */
         if (onProgress) onProgress("That version would not start. Trying the other one");
@@ -32927,107 +33037,146 @@ functions, live secret keys in Supabase secrets.
     portionEditedByUser = false;
     countEditedByUser = false;
     showRecognitionLoading();
-    function decodeSource(){
-      if (typeof source !== "string") return Promise.resolve(source);
-      return withTimeout(new Promise(function(resolve, reject){
-        var img = new Image();
-        img.onload = function(){ resolve(img); };
-        img.onerror = function(){ reject(new Error("That photo would not open")); };
-        img.src = source;
-      }), 25000);
+    /* State and the deadline live OUTSIDE photo decoding now. The
+       old watchdog was armed only after decode resolved and was
+       cleared at the top of maybeApply() before the outcome was
+       applied, so an exception (or a token bump) in between left
+       the spinner running for minutes with nothing able to stop
+       it. Now: armed immediately, enforced by the ticker as well
+       as this timer, cleared only once a terminal UI is on screen,
+       and every apply path is exception-proofed. */
+    var tfDone = false, clipDone = false;
+    var tfData = null, clipData = null, clipMainData = null, resultShown = false;
+    var saveExpiry = null, watchdog = null, settled = false;
+    var clipStageText = "";
+    function clearTimers(){
+      if (watchdog) clearTimeout(watchdog);
+      if (saveExpiry) clearTimeout(saveExpiry);
+      watchdog = null; saveExpiry = null;
+      recognitionDeadlineHandler = null;
     }
-    decodeSource().then(function(img){
-      if (token !== recognitionToken) return;
-      /* Two checkers run side by side: the smaller one (MobileNet +
-         COCO-SSD) usually answers first and its guess is shown straight
-         away; the bigger one (MobileCLIP, toppings/fillings) refines it
-         when it arrives. Waiting for everything before showing anything
-         is what made a bread photo look like nothing happened. */
-      var tfDone = false, clipDone = false;
-      var tfData = null, clipData = null, clipMainData = null, resultShown = false;
-      var saveExpiry = null;
-      /* Once the watchdog settles the check, a late result must
-         never swap the guess under the person's finger after Save
-         has lit up. Settled means settled. */
-      var settled = false;
-      /* Hard bound on the spinner: 75 seconds, never minutes. A
-         result already on screen also gets its Save button back
-         30 seconds after it first shows, whatever the slower
-         checker is still doing; a late answer after that is
-         ignored, never swapped under the person's finger. */
-      function armSaveExpiry(){
-        if (saveExpiry) return;
-        saveExpiry = setTimeout(function(){
-          if (token !== recognitionToken || settled) return;
-          settled = true;
-          clearTimeout(watchdog);
-          if (recognition){
-            recognition.stillChecking = false;
-            renderRecognition();
-            updateSaveState();
-          }
-        }, 30000);
+    function mobileCandidates(){
+      return tfData && tfData.mobileResult.ok ? tfData.mobileResult.value : [];
+    }
+    function cocoGroups(){
+      return tfData && tfData.cocoResult.ok ? groupCocoFoodDetections(tfData.cocoResult.value) : [];
+    }
+    function bestGuessChips(){
+      var chips = [];
+      try {
+        if (clipMainData || clipData){
+          var outcome = buildEnsembleOutcome(clipData || clipMainData,
+            mobileCandidates(), cocoGroups(), photoContext());
+          if (outcome && outcome.result){
+            chips = (outcome.result.items || []).slice(0, 1).map(function(item){
+              return { key:item.key, count:item.count || 1,
+                confidence:item.confidence, counted:!!item.counted,
+                approx:!!outcome.result.countApprox, sliced:!!item.sliced };
+            }).concat(outcome.result.alternatives || []);
+          } else if (outcome && outcome.alternatives) chips = outcome.alternatives;
+        }
+      } catch(e){}
+      if (!chips.length){
+        try { chips = recognitionAlternativesFrom(mobileCandidates(), cocoGroups(), null); }
+        catch(e){}
       }
-      var watchdog = setTimeout(function(){
-        if (token !== recognitionToken || settled) return;
+      if (!chips.length){
+        var top = mobileCandidates()[0];
+        if (top && top.confidence >= 0.01)
+          chips = [{ key:top.key, count:1, confidence:top.confidence, counted:false }];
+      }
+      var seen = {};
+      return chips.filter(function(c){
+        if (!c || !RECOGNITION_FOODS[c.key] || seen[c.key]) return false;
+        seen[c.key] = true; return true;
+      }).slice(0, 3);
+    }
+    function settleWithFailure(kind){
+      if (settled) return;
+      settled = true;
+      clearTimers();
+      try {
+        if ($("mealName").value.trim() && kind === "timeout")
+          showRecognitionFailure("typedSlow", bestGuessChips());
+        else
+          showRecognitionFailure(kind, bestGuessChips());
+      } catch(e){
+        try { showRecognitionFailure("timeout", []); } catch(e2){}
+      }
+    }
+    function deadlineFire(){
+      if (token !== recognitionToken || settled) return;
+      /* The bigger checker may keep downloading in the background
+         so it is cached for next time; only the waiting ends. A
+         late result is ignored (settled), never swapped in. */
+      if (resultShown && recognition){
         settled = true;
-        if (resultShown && recognition){
+        clearTimers();
+        try {
           recognition.stillChecking = false;
           renderRecognition();
           updateSaveState();
-        } else if (!resultShown){
-          if ($("mealName").value.trim())
-            showRecognitionFailure("typedSlow", []);
-          else
-            showRecognitionFailure("timeout");
-        }
-      }, 75000);
-      function mobileCandidates(){
-        return tfData && tfData.mobileResult.ok ? tfData.mobileResult.value : [];
+        } catch(e){}
+        return;
       }
-      function cocoGroups(){
-        return tfData && tfData.cocoResult.ok ? groupCocoFoodDetections(tfData.cocoResult.value) : [];
-      }
-      var coverageCache;
-      function photoContext(){
-        if (coverageCache === undefined) coverageCache = photoFoodCoverage(img);
-        return {
-          detections: tfData && tfData.cocoResult.ok ? tfData.cocoResult.value : [],
-          width: img.naturalWidth || img.width,
-          height: img.naturalHeight || img.height,
-          coverage: coverageCache
-        };
-      }
-      function tfWorked(){
-        return !!(tfData && (tfData.mobileResult.ok || tfData.cocoResult.ok));
-      }
-      function maybeApply(){
+      settleWithFailure("timeout");
+    }
+    recognitionDeadlineHandler = deadlineFire;
+    var remaining = Math.max(0, recognitionStartedAt + 75000 - Date.now());
+    watchdog = setTimeout(deadlineFire, remaining);
+    function armSaveExpiry(){
+      if (saveExpiry) return;
+      saveExpiry = setTimeout(function(){
         if (token !== recognitionToken || settled) return;
+        settled = true;
+        clearTimers();
+        if (recognition){
+          try {
+            recognition.stillChecking = false;
+            renderRecognition();
+            updateSaveState();
+          } catch(e){}
+        }
+      }, 30000);
+    }
+    var coverageCache, decodedImg = null;
+    function photoContext(){
+      if (coverageCache === undefined && decodedImg)
+        coverageCache = photoFoodCoverage(decodedImg);
+      return {
+        detections: tfData && tfData.cocoResult.ok ? tfData.cocoResult.value : [],
+        width: decodedImg ? (decodedImg.naturalWidth || decodedImg.width) : 0,
+        height: decodedImg ? (decodedImg.naturalHeight || decodedImg.height) : 0,
+        coverage: coverageCache
+      };
+    }
+    function tfWorked(){
+      return !!(tfData && (tfData.mobileResult.ok || tfData.cocoResult.ok));
+    }
+    function maybeApply(){
+      if (token !== recognitionToken || settled) return;
+      try {
         var bothDone = tfDone && clipDone;
-        if (bothDone){ clearTimeout(watchdog); if (saveExpiry) clearTimeout(saveExpiry); }
         var outcome = null;
         if (clipData || clipMainData) outcome = buildEnsembleOutcome(clipData || clipMainData, mobileCandidates(), cocoGroups(), photoContext());
         else if (tfWorked()) outcome = buildRecognitionOutcome(mobileCandidates(), cocoGroups(), photoContext());
         if (outcome && outcome.result){
           lastRecognitionContext = outcome.context;
-          /* Never overwrite a count/ingredient the person already fixed,
-             or a meal name they typed after a failure message. */
           var typedName = $("mealName").value.trim();
           if (!recognitionEdited && (resultShown || !typedName ||
               (recognition && typedName === recognition.generatedName))){
             applyRecognition(outcome.result, !bothDone);
             resultShown = true;
-            if (!bothDone) armSaveExpiry();
+            if (bothDone){ settled = true; clearTimers(); }
+            else armSaveExpiry();
           } else if (bothDone){
             settled = true;
+            clearTimers();
             if (recognition){
               recognition.stillChecking = false;
               renderRecognition();
               updateSaveState();
             } else {
-              /* Typed name kept: end the loading plainly and offer
-                 the guess as a chip instead of spinning until a
-                 false "did not download" message. */
               var guessChips = (outcome.result.items || []).slice(0, 1).map(function(item){
                 return { key: item.key, count: item.count || 1,
                   confidence: item.confidence, counted: !!item.counted,
@@ -33040,24 +33189,57 @@ functions, live secret keys in Supabase secrets.
         }
         if (!bothDone){
           if (tfDone || clipDone){
-            setRecognitionStage("First check was not sure. Still looking");
+            /* Never overwrite a live download progress line with a
+               generic one: "Downloading 62%" is the useful truth. */
+            if (!clipStageText || clipDone)
+              setRecognitionStage("First check was not sure. Still looking");
           }
           return;
         }
-        if (resultShown) return;
+        settled = true;
+        clearTimers();
+        if (resultShown){
+          if (recognition){
+            recognition.stillChecking = false;
+            renderRecognition();
+            updateSaveState();
+          }
+          return;
+        }
         if (!clipData && !tfWorked()){
-          showRecognitionFailure("load");
+          showRecognitionFailure("load", bestGuessChips());
           return;
         }
         lastRecognitionContext = outcome ? outcome.context : null;
         showRecognitionFailure(outcome ? outcome.failure : "none",
-          outcome ? outcome.alternatives : []);
+          outcome ? outcome.alternatives : bestGuessChips());
+      } catch(err){
+        /* An exception here used to strand the spinner forever
+           (watchdog already cleared). Now it ends plainly with
+           whatever guesses exist. */
+        if (tfDone && clipDone) settleWithFailure("timeout");
+        else if (!resultShown)
+          setRecognitionStage(clipStageText || "Still looking");
       }
+    }
+    function decodeSource(){
+      if (typeof source !== "string") return Promise.resolve(source);
+      return withTimeout(new Promise(function(resolve, reject){
+        var img = new Image();
+        img.onload = function(){ resolve(img); };
+        img.onerror = function(){ reject(new Error("That photo would not open")); };
+        img.src = source;
+      }), 25000);
+    }
+    decodeSource().then(function(img){
+      if (token !== recognitionToken || settled) return;
+      decodedImg = img;
       var tfSettled = settlePromise(loadRecognitionModels(function(text){
-        if (token === recognitionToken && !resultShown) setRecognitionStage(text);
+        if (token === recognitionToken && !resultShown && !clipStageText)
+          setRecognitionStage(text);
       }).then(function(models){
         if (token !== recognitionToken) return null;
-        setRecognitionStage("Looking at your photo");
+        if (!clipStageText) setRecognitionStage("Looking at your photo");
         var mobilePromise = models.mobile
           ? settlePromise(withTimeout(classifyFoodWithMobileNet(models.mobile, img), 30000))
           : Promise.resolve({ ok:false });
@@ -33067,24 +33249,24 @@ functions, live secret keys in Supabase secrets.
         return Promise.all([mobilePromise, cocoPromise]).then(function(results){
           return { mobileResult:results[0], cocoResult:results[1] };
         });
-      })).then(function(settled){
+      })).then(function(settledTf){
         tfDone = true;
-        tfData = settled.ok ? settled.value : null;
+        tfData = settledTf.ok ? settledTf.value : null;
         maybeApply();
       });
-      /* The bigger checker starts after the small one settles (or
-         12 seconds, whichever first): downloading both at once on
-         phone data starved the quick first guess, which is the
-         whole point of having two checkers. When everything is
-         already cached this delay is effectively zero. */
       var clipGate = Promise.race([
         tfSettled,
         new Promise(function(resolve){ setTimeout(resolve, 12000); })
       ]);
       clipGate.then(function(){
-        if (token !== recognitionToken || settled) return;
+        if (token !== recognitionToken) return;
+        /* Even if the UI deadline already settled, starting the
+           bigger checker still caches the model for next time;
+           its result is simply ignored for this photo. */
         settlePromise(loadClipSession(function(text){
-          if (token === recognitionToken && !resultShown) setRecognitionStage(text);
+          clipStageText = text;
+          if (token === recognitionToken && !resultShown && !settled)
+            setRecognitionStage(text);
         }).then(function(session){
           if (token !== recognitionToken) return null;
           return clipEmbeddingsForImage(session, img, function(mainScored){
@@ -33094,14 +33276,18 @@ functions, live secret keys in Supabase secrets.
           }).then(function(embeddings){
             return scoreClipPhoto(embeddings);
           });
-        })).then(function(settled){
+        })).then(function(settledClip){
           clipDone = true;
-          clipData = settled.ok ? settled.value : null;
+          clipData = settledClip.ok ? settledClip.value : null;
           maybeApply();
         });
       });
     }).catch(function(){
-      if (token === recognitionToken) showRecognitionFailure("format");
+      if (token === recognitionToken && !settled){
+        settled = true;
+        clearTimers();
+        showRecognitionFailure("format");
+      }
     });
   }
 
@@ -33214,7 +33400,7 @@ functions, live secret keys in Supabase secrets.
         $("photoEmpty").classList.add("hidden");
         $("photoPreviewWrap").classList.remove("hidden");
       } catch(e){ /* preview is a nicety; recognition still runs */ }
-      showRecognitionLoading();
+      showRecognitionLoading(true);
       setRecognitionStage("Opening your photo");
       decodePhotoBlob(blob).then(function(canvas){
         /* Smaller copy is what gets saved with the meal. */
