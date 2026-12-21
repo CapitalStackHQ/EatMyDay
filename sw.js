@@ -34,7 +34,7 @@
    open tabs; the page already running is never reloaded mid-meal,
    it just picks the new copy up on its next open. */
 var SHELL_CACHE = "eatmyday-shell-v4";
-var LIB_CACHE = "eatmyday-libs-v2";
+var LIB_CACHE = "eatmyday-libs-v3"; /* v1.3.4: drop possibly-poisoned library/model copies from the slow-download attempts */
 var SHELL_FILES = [
   "./index.html",
   "./pro.html",

@@ -16456,7 +16456,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.3.3";
+  var APP_VERSION = "1.3.4";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -25010,6 +25010,25 @@ functions, live secret keys in Supabase secrets.
   var recognitionStartedAt = 0;
   var recognitionDeadlineHandler = null;
   var clipReady = false;
+  /* Last checker errors, plain name+message only (no secrets, no
+     photo data). The failure screen shows these so a screenshot
+     identifies the actual stage that broke instead of a generic
+     "did not load" — rounds 1-3 of the slow-photo fix hid the
+     real exception, which made each next fix a guess. */
+  var recognitionDiag = { quick:"", bigger:"", apply:"" };
+  function diagErrorText(err){
+    if (!err) return "";
+    var name = err.name ? String(err.name) : "Error";
+    var msg = err.message ? String(err.message) : String(err);
+    return (name + ": " + msg).replace(/\s+/g, " ").slice(0, 140);
+  }
+  function recognitionDiagText(){
+    var parts = [];
+    if (recognitionDiag.quick) parts.push("quick checker: " + recognitionDiag.quick);
+    if (recognitionDiag.bigger) parts.push("bigger checker: " + recognitionDiag.bigger);
+    if (recognitionDiag.apply) parts.push("result step: " + recognitionDiag.apply);
+    return parts.length ? " (Details: " + parts.join("; ") + ")" : "";
+  }
   /* Plain diagnostic for the bigger-checker download/cache, kept on
      the device only. When a photo check times out the failure copy
      can say what actually happened (downloaded X of Y MB, saving on
@@ -25694,7 +25713,8 @@ functions, live secret keys in Supabase secrets.
         (clipDiagText() || " The bigger checker had not finished downloading yet.") +
         (failAlts.length
           ? " Tap a guess below if it looks right, try again, or type the name and numbers yourself."
-          : " Try again, or type the name and numbers yourself.");
+          : " Try again, or type the name and numbers yourself.") +
+        recognitionDiagText();
       renderRecognitionAlternatives(failAlts, "Our best guesses",
         "The quick check was not sure. Tap one only if it looks right.");
     } else if (kind === "format"){
@@ -30863,8 +30883,12 @@ functions, live secret keys in Supabase secrets.
           clipDiagSave({ event:"cache-failed", mb:mb, cacheError:"no cache storage" });
           return buffer;
         }
-        if (navigator.storage && navigator.storage.persist)
-          navigator.storage.persist().catch(function(){});
+        try {
+          if (navigator.storage && navigator.storage.persist){
+            var persistResult = navigator.storage.persist();
+            if (persistResult && persistResult.catch) persistResult.catch(function(){});
+          }
+        } catch(e){}
         /* Await and verify the save (bounded): the old fire-and-
            forget put could fail silently (quota, eviction), so the
            model was never cached and every photo re-downloaded. */
@@ -30936,10 +30960,12 @@ functions, live secret keys in Supabase secrets.
       /* Absolute https wasm path: works the same on GitHub Pages,
          Netlify, or any static https site. No cross-origin isolation
          there, so one thread — slower, but it runs. */
-      window.ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/";
-      window.ort.env.wasm.simd = true;
-      window.ort.env.wasm.numThreads = window.crossOriginIsolated
-        ? Math.min(4, navigator.hardwareConcurrency || 2) : 1;
+      try {
+        window.ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/";
+        window.ort.env.wasm.simd = true;
+        window.ort.env.wasm.numThreads = window.crossOriginIsolated
+          ? Math.min(4, navigator.hardwareConcurrency || 2) : 1;
+      } catch(e){ /* defaults still run, just slower */ }
       var startClip = function(){ return createClipSession(CLIP_MODEL_URL, onProgress); };
       var guarded = function(){
         if (!window.caches) return startClip();
@@ -30957,8 +30983,13 @@ functions, live secret keys in Supabase secrets.
           /* If the phone plainly has no room to save a ~60 MB
              checker, downloading it again every photo helps nobody:
              quick checker only, and say why. */
-          if (navigator.storage && navigator.storage.estimate){
-            return navigator.storage.estimate().then(function(est){
+          var estimatePromise = null;
+          try {
+            if (navigator.storage && navigator.storage.estimate)
+              estimatePromise = navigator.storage.estimate();
+          } catch(e){}
+          if (estimatePromise){
+            return estimatePromise.then(function(est){
               var free = (est && est.quota) ? est.quota - (est.usage || 0) : 0;
               if (est && est.quota && free < 55 * 1048576){
                 clipDiagSave({ event:"no-room" });
@@ -33050,8 +33081,10 @@ functions, live secret keys in Supabase secrets.
     };
   }
 
-  function analyzePhoto(source){
+  function analyzePhoto(source, attempt){
     if (!source) return;
+    attempt = attempt || 0;
+    if (!attempt) recognitionDiag = { quick:"", bigger:"", apply:"" };
     var token = ++recognitionToken;
     recognitionEdited = false;
     portionEditedByUser = false;
@@ -33244,6 +33277,19 @@ functions, live secret keys in Supabase secrets.
           return;
         }
         if (!clipData && !tfWorked()){
+          /* Both checkers failed fast (CDN hiccup, poisoned cached
+             library copy, transient network). One automatic retry
+             gives the quick checker a fair chance before any
+             failure screen; the person did nothing wrong. */
+          if (!attempt && Date.now() - attemptStartedAt < 30000){
+            settled = true;
+            clearTimers();
+            setRecognitionStage("That did not load. Trying once more");
+            setTimeout(function(){
+              if (pendingPhoto) analyzePhoto(pendingPhoto, 1);
+            }, 1200);
+            return;
+          }
           showRecognitionFailure("load", bestGuessChips());
           return;
         }
@@ -33251,6 +33297,7 @@ functions, live secret keys in Supabase secrets.
         showRecognitionFailure(outcome ? outcome.failure : "none",
           outcome ? outcome.alternatives : bestGuessChips());
       } catch(err){
+        recognitionDiag.apply = diagErrorText(err);
         /* An exception here used to strand the spinner forever
            (watchdog already cleared). Now it ends plainly with
            whatever guesses exist. */
@@ -33277,11 +33324,18 @@ functions, live secret keys in Supabase secrets.
       }).then(function(models){
         if (token !== recognitionToken) return null;
         if (!clipStageText) setRecognitionStage("Looking at your photo");
+        /* Deferred calls: a synchronous throw inside classify or
+           detect must become a settled failure of that half only,
+           never kill the whole attempt before chips can exist. */
         var mobilePromise = models.mobile
-          ? settlePromise(withTimeout(classifyFoodWithMobileNet(models.mobile, img), 30000))
+          ? settlePromise(withTimeout(Promise.resolve().then(function(){
+              return classifyFoodWithMobileNet(models.mobile, img);
+            }), 30000))
           : Promise.resolve({ ok:false });
         var cocoPromise = models.coco
-          ? settlePromise(withTimeout(models.coco.detect(img, 20, 0.35), 30000))
+          ? settlePromise(withTimeout(Promise.resolve().then(function(){
+              return models.coco.detect(img, 20, 0.35);
+            }), 30000))
           : Promise.resolve({ ok:false });
         /* Publish each half as soon as it lands, so best-guess
            chips exist even if the other half is still working
@@ -33304,6 +33358,14 @@ functions, live secret keys in Supabase secrets.
       })).then(function(settledTf){
         tfDone = true;
         tfData = settledTf.ok ? settledTf.value : null;
+        if (!settledTf.ok) recognitionDiag.quick = diagErrorText(settledTf.error);
+        else if (tfData){
+          if (tfData.mobileResult && !tfData.mobileResult.ok && tfData.mobileResult.error)
+            recognitionDiag.quick = "food naming: " + diagErrorText(tfData.mobileResult.error);
+          if (tfData.cocoResult && !tfData.cocoResult.ok && tfData.cocoResult.error)
+            recognitionDiag.quick = (recognitionDiag.quick ? recognitionDiag.quick + "; " : "") +
+              "counting: " + diagErrorText(tfData.cocoResult.error);
+        }
         maybeApply();
       });
       var clipGate = Promise.race([
@@ -33331,6 +33393,7 @@ functions, live secret keys in Supabase secrets.
         })).then(function(settledClip){
           clipDone = true;
           clipData = settledClip.ok ? settledClip.value : null;
+          if (!settledClip.ok) recognitionDiag.bigger = diagErrorText(settledClip.error);
           maybeApply();
         });
       });
