@@ -249,7 +249,10 @@ functions, live secret keys in Supabase secrets.
      follows the person to another device). White is the default. */
   (function applySavedThemeEarly(){
     try {
-      if (window.localStorage.getItem("eatMyDayTheme.v1") === "dark"){
+      var savedTheme = window.localStorage.getItem("eatMyDayTheme.v1");
+      if (savedTheme === "dark" ||
+          (savedTheme === "system" && window.matchMedia &&
+           window.matchMedia("(prefers-color-scheme: dark)").matches)){
         document.documentElement.setAttribute("data-theme", "dark");
         var cs = document.querySelector('meta[name="color-scheme"]');
         if (cs) cs.setAttribute("content", "dark");
@@ -1380,6 +1383,7 @@ functions, live secret keys in Supabase secrets.
   .legal-inner p a:focus-visible{outline:3px solid rgba(245,163,0,.55);outline-offset:2px;border-radius:6px}
   .account-legal{margin-top:26px;text-align:center;font-size:15px;color:#6B6B6B}
   .account-legal a{color:#6B6B6B;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:14px 4px;display:inline-block;white-space:nowrap}
+  .account-version{margin:-4px 0 10px;text-align:center;font-size:13px;font-weight:600;color:var(--ink-faint)}
   /* FAQ: tap a question, the answer slides open (~200ms) and any
      other open answer closes. One open at a time. */
   .faq-list{display:flex;flex-direction:column;gap:12px;margin-top:22px}
@@ -2292,15 +2296,14 @@ functions, live secret keys in Supabase secrets.
   }
 
   /* ===== Account: Dark mode row + Help / Contact Support ===== */
-  .theme-row{display:flex;align-items:center;gap:14px;cursor:pointer;margin-top:12px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 6px rgba(0,0,0,.04)}
+  .theme-row{margin-top:12px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 1px 6px rgba(0,0,0,.04)}
   .theme-row-text{flex:1;min-width:0}
   .theme-row-title{font-size:19px;font-weight:800;line-height:1.25;color:var(--ink)}
   .theme-row-sub{font-size:15px;font-weight:600;color:var(--ink-soft);margin-top:2px;line-height:1.4}
-  .theme-switch{flex:0 0 auto;width:58px;height:34px;min-height:34px;padding:3px;border:2px solid var(--line-strong);border-radius:999px;background:var(--surface-3);display:flex;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .theme-switch .theme-knob{width:24px;height:24px;border-radius:50%;background:#FFFFFF;border:1.5px solid var(--line-strong);box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .18s ease}
-  .theme-switch[aria-checked="true"]{background:var(--accent);border-color:var(--accent)}
-  .theme-switch[aria-checked="true"] .theme-knob{transform:translateX(24px);border-color:rgba(0,0,0,.15)}
-  .theme-switch:focus-visible{outline:3px solid rgba(245,163,0,.55);outline-offset:2px}
+  .theme-choices{display:flex;gap:6px;margin-top:14px;padding:5px;background:var(--surface-2);border:1px solid var(--line);border-radius:16px}
+  .theme-choice{flex:1;min-width:0;min-height:48px;padding:10px 6px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--ink-soft);font:inherit;font-size:16px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+  .theme-choice[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .theme-choice:focus-visible{outline:3px solid rgba(245,163,0,.55);outline-offset:2px}
   .support-btn{margin-top:12px;text-decoration:none}
   /* ===== Report a bug (Account + Add a meal) ===== */
   .bug-btn{margin-top:12px;border-radius:16px}
@@ -2324,7 +2327,6 @@ functions, live secret keys in Supabase secrets.
   .grams-row .text-input{flex:1;min-width:0}
   .grams-row .mini-btn{flex:0 0 auto;min-height:56px;padding:10px 18px;border-radius:16px}
   .grams-status{margin-top:10px;font-size:15px;font-weight:700;line-height:1.45;color:var(--ink)}
-  @media (prefers-reduced-motion: reduce){ .theme-switch .theme-knob{transition:none} }
 
   /* ============================================================
      DARK MODE (Account > Dark mode; white is the default).
@@ -3448,7 +3450,7 @@ functions, live secret keys in Supabase secrets.
   }
   @media (min-width:1024px){
     #page-account.active{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
-    #page-account .account-back,#page-account .page-title,#page-account .account-legal{grid-column:1/-1}
+    #page-account .account-back,#page-account .page-title,#page-account .account-legal,#page-account .account-version{grid-column:1/-1}
     #page-account .account-card{grid-column:1}
     #page-account .account-actions{grid-column:2;margin-top:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
     #page-account .support-btn{grid-column:1}
@@ -4760,12 +4762,17 @@ functions, live secret keys in Supabase secrets.
       <button type="button" class="danger-btn account-delete" id="deleteAccountBtn">Delete account</button>
       <div class="theme-row" id="themeRow">
         <div class="theme-row-text">
-          <p class="theme-row-title" id="darkModeLabel">Dark mode</p>
-          <p class="theme-row-sub" id="darkModeSub">Easier on your eyes at night.</p>
+          <p class="theme-row-title" id="themeLabel">Theme</p>
+          <p class="theme-row-sub" id="themeSub">Pick how EatMyDay looks. System follows your phone.</p>
         </div>
-        <button type="button" class="theme-switch" id="darkModeToggle" role="switch" aria-checked="false" aria-labelledby="darkModeLabel" aria-describedby="darkModeSub"><span class="theme-knob" aria-hidden="true"></span></button>
+        <div class="theme-choices" role="group" aria-labelledby="themeLabel" aria-describedby="themeSub">
+          <button type="button" class="theme-choice" data-theme-choice="system" aria-pressed="false">System</button>
+          <button type="button" class="theme-choice" data-theme-choice="light" aria-pressed="true">Light</button>
+          <button type="button" class="theme-choice" data-theme-choice="dark" aria-pressed="false">Dark</button>
+        </div>
       </div>
       <p class="account-legal"><a href="?page=faq" id="accountFaqBtn">FAQ</a> &middot; <a href="?page=terms" id="accountTermsBtn">Terms of Service</a> &middot; <a href="?page=privacy" id="accountPrivacyBtn">Privacy Policy</a></p>
+      <p class="account-version" id="appVersionLine"></p>
     </section>
 
     <!-- ===== REPORT A BUG (opened from Account or Add a meal) ===== -->
@@ -16130,26 +16137,63 @@ functions, live secret keys in Supabase secrets.
      a stale copy look newer for profile/target), so without its own
      stamp the merge-before-sync saw a tie, let the cloud copy win,
      and a light choice was overwritten by the old dark one. */
+  var APP_VERSION = "2026.12.21";
   var THEME_KEY = "eatMyDayTheme.v1";
+  /* The choice is "system", "light" or "dark". Anything saved before
+     System existed is already "dark" or "light" and stays exactly
+     that; no saved choice means Light, the white default. Only a
+     tap on System ever stores "system". */
+  function cleanThemeChoice(v){
+    return (v === "system" || v === "dark" || v === "light") ? v : "light";
+  }
+  var themeChoice = "light";
+  try { themeChoice = cleanThemeChoice(window.localStorage.getItem(THEME_KEY)); } catch(e){}
+  var systemDarkQuery = null;
+  try {
+    if (window.matchMedia) systemDarkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  } catch(e){}
+  function resolvedTheme(choice){
+    if (choice === "dark") return "dark";
+    if (choice === "system" && systemDarkQuery && systemDarkQuery.matches) return "dark";
+    return "light";
+  }
   function currentTheme(){
     return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
   }
-  function applyTheme(theme){
-    var dark = theme === "dark";
+  function applyTheme(choice){
+    themeChoice = cleanThemeChoice(choice);
+    var dark = resolvedTheme(themeChoice) === "dark";
     if (dark) document.documentElement.setAttribute("data-theme", "dark");
     else document.documentElement.removeAttribute("data-theme");
     var cs = document.querySelector('meta[name="color-scheme"]');
     if (cs) cs.setAttribute("content", dark ? "dark" : "light");
     var tc = document.querySelector('meta[name="theme-color"]');
     if (tc) tc.setAttribute("content", dark ? "#101012" : "#FAFAF9");
-    var toggle = document.getElementById("darkModeToggle");
-    if (toggle) toggle.setAttribute("aria-checked", dark ? "true" : "false");
+    var buttons = document.querySelectorAll("[data-theme-choice]");
+    Array.prototype.forEach.call(buttons, function(btn){
+      btn.setAttribute("aria-pressed",
+        btn.getAttribute("data-theme-choice") === themeChoice ? "true" : "false");
+    });
+    var versionLine = document.getElementById("appVersionLine");
+    if (versionLine) versionLine.textContent = "Version " + APP_VERSION;
   }
-  function setThemeChoice(theme){
-    applyTheme(theme);
-    try { window.localStorage.setItem(THEME_KEY, theme); } catch(e){}
+  /* Phone theme flips while System is picked: follow it live.
+     This only repaints; it never rewrites the saved choice or
+     its stamp, so it cannot win a merge over a real tap. */
+  if (systemDarkQuery){
+    var onSystemThemeChange = function(){
+      if (themeChoice === "system") applyTheme("system");
+    };
+    if (systemDarkQuery.addEventListener)
+      systemDarkQuery.addEventListener("change", onSystemThemeChange);
+    else if (systemDarkQuery.addListener)
+      systemDarkQuery.addListener(onSystemThemeChange);
+  }
+  function setThemeChoice(choice){
+    applyTheme(choice);
+    try { window.localStorage.setItem(THEME_KEY, themeChoice); } catch(e){}
     if (currentAccount){
-      state.theme = theme;
+      state.theme = themeChoice;
       state.themeChangedAt = Date.now();
       save({ touch: false }); /* device cache + cloud account, like everything else */
     }
@@ -16158,11 +16202,11 @@ functions, live secret keys in Supabase secrets.
      device too. An account that never chose keeps whatever this
      device already shows. */
   function syncThemeFromAccount(){
-    if (state.theme === "dark" || state.theme === "light"){
+    if (state.theme === "system" || state.theme === "dark" || state.theme === "light"){
       applyTheme(state.theme);
-      try { window.localStorage.setItem(THEME_KEY, state.theme); } catch(e){}
+      try { window.localStorage.setItem(THEME_KEY, themeChoice); } catch(e){}
     } else {
-      applyTheme(currentTheme());
+      applyTheme(themeChoice);
     }
   }
   var setupSel = { gender: null, lifeStage: null, pregnancyStage: null, units: null, activity: null, goal: null };
@@ -17591,7 +17635,7 @@ functions, live secret keys in Supabase secrets.
       out.firstMealSaved = !!d.firstMealSaved || out.meals.length > 0;
       out.installCardDismissed = !!d.installCardDismissed;
       out.installCardPending = !!d.installCardPending && !out.installCardDismissed;
-      out.theme = (d.theme === "dark" || d.theme === "light") ? d.theme : null;
+      out.theme = (d.theme === "system" || d.theme === "dark" || d.theme === "light") ? d.theme : null;
       out.themeChangedAt = out.theme ? clampTime(d.themeChangedAt) : 0;
       out.hasPassword = !!d.hasPassword;
       out.profilePictureAt = clampTime(d.profilePictureAt);
@@ -20058,7 +20102,7 @@ functions, live secret keys in Supabase secrets.
     $("accountEmail").title = currentAccount.email;
     $("accountPlan").textContent = (paidProActive() || legacyProActive())
       ? "Pro" : (trialActive() ? "Pro trial" : "Free plan");
-    $("darkModeToggle").setAttribute("aria-checked", currentTheme() === "dark" ? "true" : "false");
+    applyTheme(themeChoice); /* picked System/Light/Dark button + version line */
     $("removeAccountPhotoBtn").classList.toggle("hidden", !currentAccount.photo);
     $("aEmail").value = currentAccount.email;
     ["emailPassword","emailTypeConfirm",
@@ -20180,7 +20224,6 @@ functions, live secret keys in Supabase secrets.
      person chooses - never a surprise jump. Nothing typed is wiped
      except on logout, account delete, account switch or Delete
      everything, so one person's draft never shows to the next. */
-  var BUG_REPORT_VERSION = "2026-12-16";
   function wireBugReport(){
     var photos = [];        /* { dataUrl, name, auto } compressed JPEGs, max 3 */
     var contextLines = [];  /* plain lines shown to the user and sent */
@@ -20384,7 +20427,7 @@ functions, live secret keys in Supabase secrets.
       lines.push("Plan: " + ((paidProActive() || legacyProActive()) ? "Pro" :
         (trialActive() ? "Pro trial" : "Free")));
       lines.push("Opened from: " + (returnPage === "account" ? "Account" : "Add a meal"));
-      lines.push("App version: " + BUG_REPORT_VERSION);
+      lines.push("App version: " + APP_VERSION);
       lines.push("Phone/browser: " + String(navigator.userAgent || "").slice(0, 300));
       return lines.join("\n");
     }
@@ -20465,7 +20508,7 @@ functions, live secret keys in Supabase secrets.
         plan: (paidProActive() || legacyProActive()) ? "Pro" :
           (trialActive() ? "Pro trial" : "Free"),
         openedFrom: returnPage === "account" ? "Account" : "Add a meal",
-        appVersion: BUG_REPORT_VERSION,
+        appVersion: APP_VERSION,
         userAgent: String(navigator.userAgent || "").slice(0, 300),
         images: photos.map(function(p){
           return { name: p.name, dataUrl: p.dataUrl };
@@ -20543,9 +20586,12 @@ functions, live secret keys in Supabase secrets.
       backClose("screen", "account", function(){ goTo(accountReturnPage || "today"); });
     });
     $("editProfileBtn").addEventListener("click", function(){ goTo("editprofile"); });
-    $("themeRow").addEventListener("click", function(){
-      setThemeChoice(currentTheme() === "dark" ? "light" : "dark");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-theme-choice]"), function(btn){
+      btn.addEventListener("click", function(){
+        setThemeChoice(btn.getAttribute("data-theme-choice"));
+      });
     });
+    applyTheme(themeChoice); /* paints the picked button + version line */
     $("editProfileBackBtn").addEventListener("click", function(){
       backClose("screen", "editprofile", function(){ goTo("account"); });
     });
