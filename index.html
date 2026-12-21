@@ -20611,6 +20611,204 @@ functions, live secret keys in Supabase secrets.
       });
     });
   }
+  /* ===== Meal reminders (Account switch) =====
+     Smart, free, off unless the person taps the switch: around
+     10:00 / 14:00 / 20:00 in their own time zone the server
+     checks whether that meal is logged today and only then
+     sends a push. Permission is asked from this tap only, never
+     on load or Welcome. The subscription row lives in the
+     push_subscriptions table (own-row RLS); the sender is the
+     send-meal-reminders Edge Function on a 15-minute cron.
+     Until Richard's server steps are done, turning it on fails
+     plainly ("not ready yet") and leaves nothing half-on. */
+  var REMINDER_FLAG_KEY = "eatMyDayReminders.v1";
+  var reminderBusy = false;
+  function remindersSupported(){
+    return "serviceWorker" in navigator && "PushManager" in window &&
+      "Notification" in window;
+  }
+  function reminderFlagAccount(){
+    try { return window.localStorage.getItem(REMINDER_FLAG_KEY) || ""; }
+    catch(e){ return ""; }
+  }
+  function setReminderFlag(accountId){
+    try {
+      if (accountId) window.localStorage.setItem(REMINDER_FLAG_KEY, accountId);
+      else window.localStorage.removeItem(REMINDER_FLAG_KEY);
+    } catch(e){}
+  }
+  function reminderStatus(msg){
+    var el = $("notifStatus");
+    if (!el) return;
+    el.textContent = msg || "";
+    el.classList.toggle("hidden", !msg);
+  }
+  function paintReminderSwitch(on){
+    var btn = $("notifToggle");
+    if (btn) btn.setAttribute("aria-checked", on ? "true" : "false");
+    var test = $("notifTestBtn");
+    if (test) test.classList.toggle("hidden", !on);
+  }
+  function vapidKeyBytes(){
+    var key = String((window.EATMYDAY_SUPABASE_CONFIG || {}).VAPID_PUBLIC_KEY || "");
+    var pad = "=".repeat((4 - key.length % 4) % 4);
+    var raw = window.atob((key + pad).replace(/-/g, "+").replace(/_/g, "/"));
+    var bytes = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+    return bytes;
+  }
+  function reminderTimezone(){
+    try {
+      return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+    } catch(e){ return "UTC"; }
+  }
+  function currentPushSubscription(){
+    if (!remindersSupported()) return Promise.resolve(null);
+    return navigator.serviceWorker.ready.then(function(reg){
+      return reg.pushManager.getSubscription();
+    }).catch(function(){ return null; });
+  }
+  /* Save (or refresh) this phone's row for the signed-in account.
+     Rejects if the table is not set up yet, so the caller can
+     undo the browser subscription and say so plainly. */
+  function saveReminderRow(sub){
+    var json = sub.toJSON ? sub.toJSON() : {};
+    var keys = json.keys || {};
+    if (!sub.endpoint || !keys.p256dh || !keys.auth)
+      return Promise.reject(new Error("bad-subscription"));
+    return getSupabase().from("push_subscriptions").upsert({
+      user_id: currentAccount.id,
+      endpoint: sub.endpoint,
+      p256dh: keys.p256dh,
+      auth: keys.auth,
+      timezone: reminderTimezone(),
+      enabled: true,
+      updated_at: new Date().toISOString()
+    }, { onConflict: "user_id,endpoint" }).then(function(res){
+      if (res && res.error) throw res.error;
+      return true;
+    });
+  }
+  /* Remove this account's row for this phone. Used by the switch,
+     log out and (via the database cascade) delete account. The
+     browser subscription itself is dropped too, so a different
+     account on this phone starts clean. */
+  function removeReminderSubscription(){
+    var acct = currentAccount;
+    setReminderFlag("");
+    if (!remindersSupported()) return Promise.resolve(true);
+    return currentPushSubscription().then(function(sub){
+      var jobs = [];
+      if (sub && acct && isCloudMode()){
+        jobs.push(getSupabase().from("push_subscriptions").delete()
+          .eq("user_id", acct.id).eq("endpoint", sub.endpoint)
+          .then(function(){}, function(){}));
+      }
+      if (sub) jobs.push(sub.unsubscribe().catch(function(){}));
+      return Promise.all(jobs).then(function(){ return true; });
+    }).catch(function(){ return true; });
+  }
+  function refreshReminderCard(){
+    var btn = $("notifToggle");
+    if (!btn || !currentAccount) return;
+    if (!remindersSupported()){
+      paintReminderSwitch(false);
+      reminderStatus("This browser can't do reminders. Add EatMyDay to your home screen, open it from there, and try again.");
+      return;
+    }
+    if (Notification.permission === "denied"){
+      paintReminderSwitch(false);
+      reminderStatus("Reminders are blocked for EatMyDay in your phone settings. Allow notifications there, then come back.");
+      return;
+    }
+    var mine = reminderFlagAccount() === currentAccount.id;
+    paintReminderSwitch(mine && Notification.permission === "granted");
+    if (!mine) { reminderStatus(""); return; }
+    /* On for this account: make sure the row still matches this
+       phone (time zone can change when travelling). Quiet heal,
+       no words unless something is actually broken. */
+    currentPushSubscription().then(function(sub){
+      if (!currentAccount || reminderFlagAccount() !== currentAccount.id) return;
+      if (!sub){
+        paintReminderSwitch(false);
+        reminderStatus("Reminders are off on this phone. Tap the switch to turn them on.");
+        return;
+      }
+      if (isCloudAccount() && isCloudMode())
+        saveReminderRow(sub).catch(function(){});
+    });
+  }
+  function turnRemindersOn(){
+    if (!isCloudAccount() || !isCloudMode()){
+      reminderStatus("Reminders need your cloud account. Log in, then try again.");
+      return Promise.resolve();
+    }
+    return Notification.requestPermission().then(function(permission){
+      if (permission !== "granted"){
+        paintReminderSwitch(false);
+        reminderStatus(permission === "denied"
+          ? "Reminders are blocked for EatMyDay in your phone settings. Allow notifications there, then come back."
+          : "No problem, reminders stay off. Tap the switch any time to turn them on.");
+        return null;
+      }
+      return navigator.serviceWorker.ready.then(function(reg){
+        return reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: vapidKeyBytes()
+        });
+      });
+    }).then(function(sub){
+      if (!sub) return null;
+      return saveReminderRow(sub).then(function(){
+        setReminderFlag(currentAccount.id);
+        paintReminderSwitch(true);
+        reminderStatus("On. We check at 10am, 2pm and 8pm your time, and only remind you about a meal you haven't logged.");
+        toast("Meal reminders on");
+      }).catch(function(){
+        /* Server side not set up yet (or offline): undo the
+           browser subscription so nothing is half-on. */
+        return sub.unsubscribe().catch(function(){}).then(function(){
+          paintReminderSwitch(false);
+          reminderStatus("Reminders aren't ready yet. Try again later — nothing was turned on.");
+        });
+      });
+    }).catch(function(){
+      paintReminderSwitch(false);
+      reminderStatus("Reminders aren't ready yet. Try again later — nothing was turned on.");
+    });
+  }
+  /* One gentle ask on Today, after the first saved meal (existing
+     users with meals see it once on their next Today visit). The
+     native permission popup is NEVER fired on page load: browsers
+     punish that and people reflex-tap Don't allow, which blocks
+     reminders for good. This card asks first; only Turn on opens
+     the native popup. Never stacked with the home screen card:
+     if that card showed this session, this one waits for a later
+     visit. Not now (or turning on, whatever happens next) means
+     the card never comes back — the Account switch stays. */
+  var installCardSeenThisSession = false;
+  function markReminderCardDone(){
+    if (currentAccount && !state.reminderCardDismissed){
+      state.reminderCardDismissed = true;
+      save({ touch: false });
+    }
+    var card = $("reminderCard");
+    if (card) card.classList.add("hidden");
+  }
+  function renderReminderCard(isPast){
+    var card = $("reminderCard");
+    if (!card) return;
+    var installCard = $("installCard");
+    var show = !!currentAccount && isCloudAccount() && !isPast &&
+      remindersSupported() &&
+      Notification.permission === "default" &&
+      !state.reminderCardDismissed &&
+      reminderFlagAccount() !== currentAccount.id &&
+      state.meals && state.meals.length > 0 &&
+      !installCardSeenThisSession &&
+      !(installCard && !installCard.classList.contains("hidden"));
+    card.classList.toggle("hidden", !show);
+  }
   function wireAccount(){
     $("curPassword").addEventListener("input", updatePasswordGate);
     /* Logged in and forgot it: the reset link goes to the account
@@ -20643,172 +20841,6 @@ functions, live secret keys in Supabase secrets.
     });
     applyTheme(themeChoice); /* paints the picked button + version line */
 
-    /* ===== Meal reminders (Account switch) =====
-       Smart, free, off unless the person taps the switch: around
-       10:00 / 14:00 / 20:00 in their own time zone the server
-       checks whether that meal is logged today and only then
-       sends a push. Permission is asked from this tap only, never
-       on load or Welcome. The subscription row lives in the
-       push_subscriptions table (own-row RLS); the sender is the
-       send-meal-reminders Edge Function on a 15-minute cron.
-       Until Richard's server steps are done, turning it on fails
-       plainly ("not ready yet") and leaves nothing half-on. */
-    var REMINDER_FLAG_KEY = "eatMyDayReminders.v1";
-    var reminderBusy = false;
-    function remindersSupported(){
-      return "serviceWorker" in navigator && "PushManager" in window &&
-        "Notification" in window;
-    }
-    function reminderFlagAccount(){
-      try { return window.localStorage.getItem(REMINDER_FLAG_KEY) || ""; }
-      catch(e){ return ""; }
-    }
-    function setReminderFlag(accountId){
-      try {
-        if (accountId) window.localStorage.setItem(REMINDER_FLAG_KEY, accountId);
-        else window.localStorage.removeItem(REMINDER_FLAG_KEY);
-      } catch(e){}
-    }
-    function reminderStatus(msg){
-      var el = $("notifStatus");
-      if (!el) return;
-      el.textContent = msg || "";
-      el.classList.toggle("hidden", !msg);
-    }
-    function paintReminderSwitch(on){
-      var btn = $("notifToggle");
-      if (btn) btn.setAttribute("aria-checked", on ? "true" : "false");
-      var test = $("notifTestBtn");
-      if (test) test.classList.toggle("hidden", !on);
-    }
-    function vapidKeyBytes(){
-      var key = String((window.EATMYDAY_SUPABASE_CONFIG || {}).VAPID_PUBLIC_KEY || "");
-      var pad = "=".repeat((4 - key.length % 4) % 4);
-      var raw = window.atob((key + pad).replace(/-/g, "+").replace(/_/g, "/"));
-      var bytes = new Uint8Array(raw.length);
-      for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
-      return bytes;
-    }
-    function reminderTimezone(){
-      try {
-        return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-      } catch(e){ return "UTC"; }
-    }
-    function currentPushSubscription(){
-      if (!remindersSupported()) return Promise.resolve(null);
-      return navigator.serviceWorker.ready.then(function(reg){
-        return reg.pushManager.getSubscription();
-      }).catch(function(){ return null; });
-    }
-    /* Save (or refresh) this phone's row for the signed-in account.
-       Rejects if the table is not set up yet, so the caller can
-       undo the browser subscription and say so plainly. */
-    function saveReminderRow(sub){
-      var json = sub.toJSON ? sub.toJSON() : {};
-      var keys = json.keys || {};
-      if (!sub.endpoint || !keys.p256dh || !keys.auth)
-        return Promise.reject(new Error("bad-subscription"));
-      return getSupabase().from("push_subscriptions").upsert({
-        user_id: currentAccount.id,
-        endpoint: sub.endpoint,
-        p256dh: keys.p256dh,
-        auth: keys.auth,
-        timezone: reminderTimezone(),
-        enabled: true,
-        updated_at: new Date().toISOString()
-      }, { onConflict: "user_id,endpoint" }).then(function(res){
-        if (res && res.error) throw res.error;
-        return true;
-      });
-    }
-    /* Remove this account's row for this phone. Used by the switch,
-       log out and (via the database cascade) delete account. The
-       browser subscription itself is dropped too, so a different
-       account on this phone starts clean. */
-    function removeReminderSubscription(){
-      var acct = currentAccount;
-      setReminderFlag("");
-      if (!remindersSupported()) return Promise.resolve(true);
-      return currentPushSubscription().then(function(sub){
-        var jobs = [];
-        if (sub && acct && isCloudMode()){
-          jobs.push(getSupabase().from("push_subscriptions").delete()
-            .eq("user_id", acct.id).eq("endpoint", sub.endpoint)
-            .then(function(){}, function(){}));
-        }
-        if (sub) jobs.push(sub.unsubscribe().catch(function(){}));
-        return Promise.all(jobs).then(function(){ return true; });
-      }).catch(function(){ return true; });
-    }
-    function refreshReminderCard(){
-      var btn = $("notifToggle");
-      if (!btn || !currentAccount) return;
-      if (!remindersSupported()){
-        paintReminderSwitch(false);
-        reminderStatus("This browser can't do reminders. Add EatMyDay to your home screen, open it from there, and try again.");
-        return;
-      }
-      if (Notification.permission === "denied"){
-        paintReminderSwitch(false);
-        reminderStatus("Reminders are blocked for EatMyDay in your phone settings. Allow notifications there, then come back.");
-        return;
-      }
-      var mine = reminderFlagAccount() === currentAccount.id;
-      paintReminderSwitch(mine && Notification.permission === "granted");
-      if (!mine) { reminderStatus(""); return; }
-      /* On for this account: make sure the row still matches this
-         phone (time zone can change when travelling). Quiet heal,
-         no words unless something is actually broken. */
-      currentPushSubscription().then(function(sub){
-        if (!currentAccount || reminderFlagAccount() !== currentAccount.id) return;
-        if (!sub){
-          paintReminderSwitch(false);
-          reminderStatus("Reminders are off on this phone. Tap the switch to turn them on.");
-          return;
-        }
-        if (isCloudAccount() && isCloudMode())
-          saveReminderRow(sub).catch(function(){});
-      });
-    }
-    function turnRemindersOn(){
-      if (!isCloudAccount() || !isCloudMode()){
-        reminderStatus("Reminders need your cloud account. Log in, then try again.");
-        return Promise.resolve();
-      }
-      return Notification.requestPermission().then(function(permission){
-        if (permission !== "granted"){
-          paintReminderSwitch(false);
-          reminderStatus(permission === "denied"
-            ? "Reminders are blocked for EatMyDay in your phone settings. Allow notifications there, then come back."
-            : "No problem, reminders stay off. Tap the switch any time to turn them on.");
-          return null;
-        }
-        return navigator.serviceWorker.ready.then(function(reg){
-          return reg.pushManager.subscribe({
-            userVisibleOnly: true,
-            applicationServerKey: vapidKeyBytes()
-          });
-        });
-      }).then(function(sub){
-        if (!sub) return null;
-        return saveReminderRow(sub).then(function(){
-          setReminderFlag(currentAccount.id);
-          paintReminderSwitch(true);
-          reminderStatus("On. We check at 10am, 2pm and 8pm your time, and only remind you about a meal you haven't logged.");
-          toast("Meal reminders on");
-        }).catch(function(){
-          /* Server side not set up yet (or offline): undo the
-             browser subscription so nothing is half-on. */
-          return sub.unsubscribe().catch(function(){}).then(function(){
-            paintReminderSwitch(false);
-            reminderStatus("Reminders aren't ready yet. Try again later — nothing was turned on.");
-          });
-        });
-      }).catch(function(){
-        paintReminderSwitch(false);
-        reminderStatus("Reminders aren't ready yet. Try again later — nothing was turned on.");
-      });
-    }
     $("notifToggle").addEventListener("click", function(){
       if (reminderBusy || !currentAccount) return;
       if (!remindersSupported()){ refreshReminderCard(); return; }
@@ -20858,38 +20890,6 @@ functions, live secret keys in Supabase secrets.
       });
     });
 
-    /* One gentle ask on Today, after the first saved meal (existing
-       users with meals see it once on their next Today visit). The
-       native permission popup is NEVER fired on page load: browsers
-       punish that and people reflex-tap Don't allow, which blocks
-       reminders for good. This card asks first; only Turn on opens
-       the native popup. Never stacked with the home screen card:
-       if that card showed this session, this one waits for a later
-       visit. Not now (or turning on, whatever happens next) means
-       the card never comes back — the Account switch stays. */
-    var installCardSeenThisSession = false;
-    function markReminderCardDone(){
-      if (currentAccount && !state.reminderCardDismissed){
-        state.reminderCardDismissed = true;
-        save({ touch: false });
-      }
-      var card = $("reminderCard");
-      if (card) card.classList.add("hidden");
-    }
-    function renderReminderCard(isPast){
-      var card = $("reminderCard");
-      if (!card) return;
-      var installCard = $("installCard");
-      var show = !!currentAccount && isCloudAccount() && !isPast &&
-        remindersSupported() &&
-        Notification.permission === "default" &&
-        !state.reminderCardDismissed &&
-        reminderFlagAccount() !== currentAccount.id &&
-        state.meals && state.meals.length > 0 &&
-        !installCardSeenThisSession &&
-        !(installCard && !installCard.classList.contains("hidden"));
-      card.classList.toggle("hidden", !show);
-    }
     $("reminderNotNowBtn").addEventListener("click", markReminderCardDone);
     $("reminderTurnOnBtn").addEventListener("click", function(){
       if (!currentAccount) return;
