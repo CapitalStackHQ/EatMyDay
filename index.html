@@ -220,7 +220,11 @@
      ============================================================ */
   window.EATMYDAY_SUPABASE_CONFIG = {
     SUPABASE_URL: "https://mgwrlbefxpqupumrnkio.supabase.co",
-    SUPABASE_ANON_KEY: "sb_publishable_d3BPtcsSGP3XEE17pEEP8w_DM3b6NDb"
+    SUPABASE_ANON_KEY: "sb_publishable_d3BPtcsSGP3XEE17pEEP8w_DM3b6NDb",
+    /* Public half of the meal-reminder push key. Safe in a browser,
+       like the keys above; the private half lives only in Supabase
+       Edge Function secrets. */
+    VAPID_PUBLIC_KEY: "BJoMnPW5rkpsLdT3mfwBgFSrTFzFe9FZUHPAX54SJKTwLG_MhRG0Is-ITrdiDVe8afqQKQ8X7cwBrXNQItSFlvI"
   };
 </script>
 <script>
@@ -2304,6 +2308,18 @@ functions, live secret keys in Supabase secrets.
   .theme-choice{flex:1;min-width:0;min-height:48px;padding:10px 6px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--ink-soft);font:inherit;font-size:16px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
   .theme-choice[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   .theme-choice:focus-visible{outline:3px solid rgba(245,163,0,.55);outline-offset:2px}
+  /* ===== Account: Meal reminders card ===== */
+  .notif-head{display:flex;align-items:center;gap:14px}
+  .notif-switch{flex:0 0 auto;width:64px;height:40px;min-height:40px;padding:4px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface-2);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .notif-switch-knob{display:block;width:30px;height:30px;border-radius:50%;background:var(--surface);border:1px solid var(--line-strong);transition:transform .18s ease}
+  .notif-switch[aria-checked="true"]{background:#111111;border-color:#111111}
+  .notif-switch[aria-checked="true"] .notif-switch-knob{transform:translateX(24px);background:#FFFFFF;border-color:#FFFFFF}
+  .notif-switch:disabled{opacity:.55}
+  .notif-switch:focus-visible{outline:3px solid rgba(245,163,0,.55);outline-offset:2px}
+  .notif-status{margin-top:10px;font-size:15px;font-weight:700;line-height:1.45;color:var(--ink)}
+  .notif-test{margin-top:8px;padding:8px 2px;min-height:44px;border:none;background:none;font:inherit;font-size:15px;font-weight:800;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  html[data-theme="dark"] .notif-switch[aria-checked="true"]{background:#F5A300;border-color:#F5A300}
+  html[data-theme="dark"] .notif-switch[aria-checked="true"] .notif-switch-knob{background:#111111;border-color:#111111}
   .support-btn{margin-top:12px;text-decoration:none}
   /* ===== Report a bug (Account + Add a meal) ===== */
   .bug-btn{margin-top:12px;border-radius:16px}
@@ -3635,7 +3651,7 @@ functions, live secret keys in Supabase secrets.
       </ul>
 
       <h2>The free plan</h2>
-      <p>The free account is yours to keep. Free gives you the Today, Add a meal, Profile and Account pages and <strong>1 saved photo meal a day</strong>. Typed-in meals and barcode scans have no limit. Your usual meals and your streak are free. So is a short weekly report. Progress and History are Pro. So are past days, the full weekly report, the protein coach, the goal date and downloading your meals as a file.</p>
+      <p>The free account is yours to keep. Free gives you the Today, Add a meal, Profile and Account pages and <strong>1 saved photo meal a day</strong>. Typed-in meals and barcode scans have no limit. Your usual meals and your streak are free. So is a short weekly report, and meal reminders if you turn them on. Progress and History are Pro. So are past days, the full weekly report, the protein coach, the goal date and downloading your meals as a file.</p>
 
       <h2>Pro and the free trial</h2>
       <p>Pro takes the daily limit off photo meals. It opens Progress and History too, so you can add forgotten meals to past days. The full weekly report, the protein coach on Today, the goal date in Progress and downloading your meals as a file are Pro as well. Pro costs <strong>$4.99/mo</strong> or <strong>$24.99/yr ($2.08/mo)</strong>. These are <strong>launch prices</strong>. They may go up later for new subscribers. If you are already subscribed, your price stays the same while you stay subscribed. There is a <strong>7-day free trial</strong>, once per account and once per device.</p>
@@ -3690,6 +3706,7 @@ functions, live secret keys in Supabase secrets.
         <li><strong>Your profile picture</strong>, if you add one, or your Google profile picture if you sign in with Google.</li>
         <li><strong>Your plan</strong>: Free, Pro or free trial, and how many free photo meals you used today.</li>
         <li><strong>Bug reports</strong>, only if you send one. See "If you report a bug" below.</li>
+        <li><strong>Meal reminders</strong>, only if you turn them on in Account. Your phone gives us a code for sending the reminders, plus your time zone, so they arrive at the right time. That is only used for reminders. Turn the switch off and we delete the code.</li>
       </ul>
 
       <h2>Your password</h2>
@@ -4770,6 +4787,17 @@ functions, live secret keys in Supabase secrets.
           <button type="button" class="theme-choice" data-theme-choice="light" aria-pressed="true">Light</button>
           <button type="button" class="theme-choice" data-theme-choice="dark" aria-pressed="false">Dark</button>
         </div>
+      </div>
+      <div class="theme-row" id="notifRow">
+        <div class="notif-head">
+          <div class="theme-row-text">
+            <p class="theme-row-title" id="notifLabel">Meal reminders</p>
+            <p class="theme-row-sub">We only remind you if you haven't logged that meal.</p>
+          </div>
+          <button type="button" class="notif-switch" id="notifToggle" role="switch" aria-checked="false" aria-labelledby="notifLabel"><span class="notif-switch-knob" aria-hidden="true"></span></button>
+        </div>
+        <p class="notif-status hidden" id="notifStatus" role="status"></p>
+        <button type="button" class="notif-test hidden" id="notifTestBtn">Send a test reminder</button>
       </div>
       <p class="account-legal"><a href="?page=faq" id="accountFaqBtn">FAQ</a> &middot; <a href="?page=terms" id="accountTermsBtn">Terms of Service</a> &middot; <a href="?page=privacy" id="accountPrivacyBtn">Privacy Policy</a></p>
       <p class="account-version" id="appVersionLine"></p>
@@ -20103,6 +20131,7 @@ functions, live secret keys in Supabase secrets.
     $("accountPlan").textContent = (paidProActive() || legacyProActive())
       ? "Pro" : (trialActive() ? "Pro trial" : "Free plan");
     applyTheme(themeChoice); /* picked System/Light/Dark button + version line */
+    refreshReminderCard();
     $("removeAccountPhotoBtn").classList.toggle("hidden", !currentAccount.photo);
     $("aEmail").value = currentAccount.email;
     ["emailPassword","emailTypeConfirm",
@@ -20592,6 +20621,221 @@ functions, live secret keys in Supabase secrets.
       });
     });
     applyTheme(themeChoice); /* paints the picked button + version line */
+
+    /* ===== Meal reminders (Account switch) =====
+       Smart, free, off unless the person taps the switch: around
+       10:00 / 14:00 / 20:00 in their own time zone the server
+       checks whether that meal is logged today and only then
+       sends a push. Permission is asked from this tap only, never
+       on load or Welcome. The subscription row lives in the
+       push_subscriptions table (own-row RLS); the sender is the
+       send-meal-reminders Edge Function on a 15-minute cron.
+       Until Richard's server steps are done, turning it on fails
+       plainly ("not ready yet") and leaves nothing half-on. */
+    var REMINDER_FLAG_KEY = "eatMyDayReminders.v1";
+    var reminderBusy = false;
+    function remindersSupported(){
+      return "serviceWorker" in navigator && "PushManager" in window &&
+        "Notification" in window;
+    }
+    function reminderFlagAccount(){
+      try { return window.localStorage.getItem(REMINDER_FLAG_KEY) || ""; }
+      catch(e){ return ""; }
+    }
+    function setReminderFlag(accountId){
+      try {
+        if (accountId) window.localStorage.setItem(REMINDER_FLAG_KEY, accountId);
+        else window.localStorage.removeItem(REMINDER_FLAG_KEY);
+      } catch(e){}
+    }
+    function reminderStatus(msg){
+      var el = $("notifStatus");
+      if (!el) return;
+      el.textContent = msg || "";
+      el.classList.toggle("hidden", !msg);
+    }
+    function paintReminderSwitch(on){
+      var btn = $("notifToggle");
+      if (btn) btn.setAttribute("aria-checked", on ? "true" : "false");
+      var test = $("notifTestBtn");
+      if (test) test.classList.toggle("hidden", !on);
+    }
+    function vapidKeyBytes(){
+      var key = String((window.EATMYDAY_SUPABASE_CONFIG || {}).VAPID_PUBLIC_KEY || "");
+      var pad = "=".repeat((4 - key.length % 4) % 4);
+      var raw = window.atob((key + pad).replace(/-/g, "+").replace(/_/g, "/"));
+      var bytes = new Uint8Array(raw.length);
+      for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+      return bytes;
+    }
+    function reminderTimezone(){
+      try {
+        return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+      } catch(e){ return "UTC"; }
+    }
+    function currentPushSubscription(){
+      if (!remindersSupported()) return Promise.resolve(null);
+      return navigator.serviceWorker.ready.then(function(reg){
+        return reg.pushManager.getSubscription();
+      }).catch(function(){ return null; });
+    }
+    /* Save (or refresh) this phone's row for the signed-in account.
+       Rejects if the table is not set up yet, so the caller can
+       undo the browser subscription and say so plainly. */
+    function saveReminderRow(sub){
+      var json = sub.toJSON ? sub.toJSON() : {};
+      var keys = json.keys || {};
+      if (!sub.endpoint || !keys.p256dh || !keys.auth)
+        return Promise.reject(new Error("bad-subscription"));
+      return getSupabase().from("push_subscriptions").upsert({
+        user_id: currentAccount.id,
+        endpoint: sub.endpoint,
+        p256dh: keys.p256dh,
+        auth: keys.auth,
+        timezone: reminderTimezone(),
+        enabled: true,
+        updated_at: new Date().toISOString()
+      }, { onConflict: "user_id,endpoint" }).then(function(res){
+        if (res && res.error) throw res.error;
+        return true;
+      });
+    }
+    /* Remove this account's row for this phone. Used by the switch,
+       log out and (via the database cascade) delete account. The
+       browser subscription itself is dropped too, so a different
+       account on this phone starts clean. */
+    function removeReminderSubscription(){
+      var acct = currentAccount;
+      setReminderFlag("");
+      if (!remindersSupported()) return Promise.resolve(true);
+      return currentPushSubscription().then(function(sub){
+        var jobs = [];
+        if (sub && acct && isCloudMode()){
+          jobs.push(getSupabase().from("push_subscriptions").delete()
+            .eq("user_id", acct.id).eq("endpoint", sub.endpoint)
+            .then(function(){}, function(){}));
+        }
+        if (sub) jobs.push(sub.unsubscribe().catch(function(){}));
+        return Promise.all(jobs).then(function(){ return true; });
+      }).catch(function(){ return true; });
+    }
+    function refreshReminderCard(){
+      var btn = $("notifToggle");
+      if (!btn || !currentAccount) return;
+      if (!remindersSupported()){
+        paintReminderSwitch(false);
+        reminderStatus("This browser can't do reminders. Add EatMyDay to your home screen, open it from there, and try again.");
+        return;
+      }
+      if (Notification.permission === "denied"){
+        paintReminderSwitch(false);
+        reminderStatus("Reminders are blocked for EatMyDay in your phone settings. Allow notifications there, then come back.");
+        return;
+      }
+      var mine = reminderFlagAccount() === currentAccount.id;
+      paintReminderSwitch(mine && Notification.permission === "granted");
+      if (!mine) { reminderStatus(""); return; }
+      /* On for this account: make sure the row still matches this
+         phone (time zone can change when travelling). Quiet heal,
+         no words unless something is actually broken. */
+      currentPushSubscription().then(function(sub){
+        if (!currentAccount || reminderFlagAccount() !== currentAccount.id) return;
+        if (!sub){
+          paintReminderSwitch(false);
+          reminderStatus("Reminders are off on this phone. Tap the switch to turn them on.");
+          return;
+        }
+        if (isCloudAccount() && isCloudMode())
+          saveReminderRow(sub).catch(function(){});
+      });
+    }
+    function turnRemindersOn(){
+      if (!isCloudAccount() || !isCloudMode()){
+        reminderStatus("Reminders need your cloud account. Log in, then try again.");
+        return Promise.resolve();
+      }
+      return Notification.requestPermission().then(function(permission){
+        if (permission !== "granted"){
+          paintReminderSwitch(false);
+          reminderStatus(permission === "denied"
+            ? "Reminders are blocked for EatMyDay in your phone settings. Allow notifications there, then come back."
+            : "No problem, reminders stay off. Tap the switch any time to turn them on.");
+          return null;
+        }
+        return navigator.serviceWorker.ready.then(function(reg){
+          return reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: vapidKeyBytes()
+          });
+        });
+      }).then(function(sub){
+        if (!sub) return null;
+        return saveReminderRow(sub).then(function(){
+          setReminderFlag(currentAccount.id);
+          paintReminderSwitch(true);
+          reminderStatus("On. We check at 10am, 2pm and 8pm your time, and only remind you about a meal you haven't logged.");
+          toast("Meal reminders on");
+        }).catch(function(){
+          /* Server side not set up yet (or offline): undo the
+             browser subscription so nothing is half-on. */
+          return sub.unsubscribe().catch(function(){}).then(function(){
+            paintReminderSwitch(false);
+            reminderStatus("Reminders aren't ready yet. Try again later — nothing was turned on.");
+          });
+        });
+      }).catch(function(){
+        paintReminderSwitch(false);
+        reminderStatus("Reminders aren't ready yet. Try again later — nothing was turned on.");
+      });
+    }
+    $("notifToggle").addEventListener("click", function(){
+      if (reminderBusy || !currentAccount) return;
+      if (!remindersSupported()){ refreshReminderCard(); return; }
+      reminderBusy = true;
+      $("notifToggle").disabled = true;
+      var isOn = $("notifToggle").getAttribute("aria-checked") === "true";
+      var job = isOn
+        ? removeReminderSubscription().then(function(){
+            paintReminderSwitch(false);
+            reminderStatus("");
+            toast("Meal reminders off");
+          })
+        : turnRemindersOn();
+      Promise.resolve(job).catch(function(){}).then(function(){
+        reminderBusy = false;
+        $("notifToggle").disabled = false;
+      });
+    });
+    $("notifTestBtn").addEventListener("click", function(){
+      if (!currentAccount || !isCloudMode()) return;
+      var btn = $("notifTestBtn");
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+      getSupabase().auth.getSession().then(function(res){
+        var session = res && res.data ? res.data.session : null;
+        if (!session || !session.access_token) throw new Error("no-session");
+        return withTimeout(fetch(SUPABASE_URL + "/functions/v1/send-meal-reminders", {
+          method: "POST",
+          headers: {
+            "Authorization": "Bearer " + session.access_token,
+            "apikey": SUPABASE_ANON_KEY,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ test: true })
+        }), 20000);
+      }).then(function(r){
+        if (r && r.ok){
+          reminderStatus("Test sent. Close EatMyDay and check it arrives.");
+        } else {
+          reminderStatus("The test could not be sent. Reminders may not be set up yet — try again later.");
+        }
+      }).catch(function(){
+        reminderStatus("The test could not be sent. Check your internet, then try again.");
+      }).then(function(){
+        btn.disabled = false;
+        btn.textContent = "Send a test reminder";
+      });
+    });
     $("editProfileBackBtn").addEventListener("click", function(){
       backClose("screen", "editprofile", function(){ goTo("account"); });
     });
@@ -21057,6 +21301,10 @@ functions, live secret keys in Supabase secrets.
           var synced = false;
           flushSyncBeforeLogout().then(function(ok){
             synced = !!ok;
+            /* This phone must stop getting this account's reminders
+               the moment it logs out, whoever logs in next. */
+            return capWait(removeReminderSubscription(), 1200, null);
+          }).then(function(){
             return capWait(getSupabase().auth.signOut(), 1500, null);
           }).then(function(){
             finishLogout(synced ? "Logged out"
@@ -21188,6 +21436,9 @@ functions, live secret keys in Supabase secrets.
         if (cloudSyncTimer){ clearTimeout(cloudSyncTimer); cloudSyncTimer = null; }
         clearStoredCloudSession();
         purgeDeletedAccountLocalData(deletingId, deletingEmail);
+        /* Reminder rows go with the account (database cascade);
+           drop this phone's subscription too so nothing lingers. */
+        removeReminderSubscription();
         currentAccount = null;
         state = blankData();
         document.body.classList.remove("account-open");

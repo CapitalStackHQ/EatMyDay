@@ -33,7 +33,7 @@
    skipWaiting + clients.claim mean a new worker never waits behind
    open tabs; the page already running is never reloaded mid-meal,
    it just picks the new copy up on its next open. */
-var SHELL_CACHE = "eatmyday-shell-v2";
+var SHELL_CACHE = "eatmyday-shell-v3";
 var LIB_CACHE = "eatmyday-libs-v2";
 var SHELL_FILES = [
   "./index.html",
@@ -203,4 +203,39 @@ self.addEventListener("fetch", function (event) {
   }
   /* Everything else (Supabase, Open Food Facts, Stripe, Hugging
      Face model): straight to the network, never stored here. */
+});
+
+/* Meal reminders: the server only sends when that meal is not
+   logged yet. Tapping opens EatMyDay on Today. */
+self.addEventListener("push", function (event) {
+  var data = {};
+  try { data = event.data ? event.data.json() : {}; } catch (e) {}
+  var title = data.title || "EatMyDay";
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body: data.body || "Time to log your meal.",
+      icon: "./icon-192.png",
+      badge: "./icon-192.png",
+      tag: data.tag || "eatmyday-reminder",
+      data: { url: data.url || "./" }
+    })
+  );
+});
+
+self.addEventListener("notificationclick", function (event) {
+  event.notification.close();
+  var target = (event.notification.data && event.notification.data.url) || "./";
+  event.waitUntil(
+    clients.matchAll({ type: "window", includeUncontrolled: true })
+      .then(function (list) {
+        for (var i = 0; i < list.length; i++) {
+          var client = list[i];
+          if (client.url.indexOf(self.location.origin) === 0 && "focus" in client) {
+            if ("navigate" in client) client.navigate(target).catch(function () {});
+            return client.focus();
+          }
+        }
+        return clients.openWindow(target);
+      })
+  );
 });
