@@ -3706,7 +3706,7 @@ functions, live secret keys in Supabase secrets.
       <p>Card payments are taken by Stripe. The price is shown before you buy, and tax is included in it. A paid plan renews on its own until you cancel. Cancelling stops the next payment, and Pro stays on until the end of the time you already paid for. You can unsubscribe inside the app, on the Pro page. Switching from Monthly to Yearly happens straight away, with credit for the unused part of the month. Switching from Yearly to Monthly happens at the end of the paid year.</p>
 
       <h2>Refunds</h2>
-      <p>If you change your mind, email <a href="mailto:eatmyday.support@gmail.com">eatmyday.support@gmail.com</a> within <strong>7 days of your first Pro payment</strong> and we will refund that payment in full.</p>
+      <p>If you change your mind, email <a href="mailto:support@eatmyday.com">support@eatmyday.com</a> within <strong>7 days of your first Pro payment</strong> and we will refund that payment in full.</p>
       <p>After those 7 days, we refund only if something went wrong on our side. Say you were charged twice. Or you paid and Pro never turned on. Or you were charged after cancelling. Email us and we will sort it out.</p>
       <p>Refunds go back to the payment method you paid with. When your Pro payment is refunded in full, Pro ends.</p>
 
@@ -3731,7 +3731,7 @@ functions, live secret keys in Supabase secrets.
       <p>Bulgarian law applies to these terms.</p>
 
       <h2>Talk to us</h2>
-      <p>Questions about these terms, or anything else? Email us at <a href="mailto:eatmyday.support@gmail.com">eatmyday.support@gmail.com</a>.</p>
+      <p>Questions about these terms, or anything else? Email us at <a href="mailto:support@eatmyday.com">support@eatmyday.com</a>.</p>
 
       <p class="legal-cross">See also our <a href="?page=privacy" id="legalToPrivacy">Privacy Policy</a>.</p>
     </article>
@@ -3792,7 +3792,7 @@ functions, live secret keys in Supabase secrets.
       <p>If this policy changes, the new version will be posted on this page and the date at the top will change.</p>
 
       <h2>Talk to us</h2>
-      <p>Questions about your data, or want it removed? Email us at <a href="mailto:eatmyday.support@gmail.com">eatmyday.support@gmail.com</a>.</p>
+      <p>Questions about your data, or want it removed? Email us at <a href="mailto:support@eatmyday.com">support@eatmyday.com</a>.</p>
 
       <p class="legal-cross">See also our <a href="?page=terms" id="legalToTerms">Terms of Service</a>.</p>
     </article>
@@ -4827,7 +4827,7 @@ functions, live secret keys in Supabase secrets.
         <li><span class="tick">✓</span><span>Calorie target</span></li>
       </ul></div>
 
-      <p class="pro-help">You have questions? Check out <a href="?page=faq" id="proFaqBtn">FAQ</a> or <a href="mailto:eatmyday.support@gmail.com?subject=EatMyDay%20support">Email us</a></p>
+      <p class="pro-help">You have questions? Check out <a href="?page=faq" id="proFaqBtn">FAQ</a> or <a href="mailto:support@eatmyday.com?subject=EatMyDay%20support">Email us</a></p>
     </section>
 
     <!-- ===== ACCOUNT (opened from the avatar, not a bottom tab) ===== -->
@@ -4848,7 +4848,7 @@ functions, live secret keys in Supabase secrets.
         <button type="button" class="big-btn" id="editProfileBtn">Edit profile</button>
         <button type="button" class="ghost-btn" id="logoutBtn">Log out</button>
       </div>
-      <a class="ghost-btn support-btn" id="helpSupportBtn" href="mailto:eatmyday.support@gmail.com?subject=EatMyDay%20support&amp;body=What%20happened%3F%0A%0A">Help / Contact Support</a>
+      <a class="ghost-btn support-btn" id="helpSupportBtn" href="mailto:support@eatmyday.com?subject=EatMyDay%20support&amp;body=What%20happened%3F%0A%0A">Help / Contact Support</a>
       <button type="button" class="ghost-btn bug-btn" data-bug-report="account">Report a bug</button>
       <button type="button" class="danger-btn account-delete" id="deleteAccountBtn">Delete account</button>
       <div class="theme-row" id="themeRow">
@@ -16487,7 +16487,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.4.2";
+  var APP_VERSION = "1.4.3";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -21080,7 +21080,7 @@ functions, live secret keys in Supabase secrets.
   }
   /* ---------------- report a bug ----------------
      The form sends to a Supabase Edge Function named "bug-report",
-     which emails eatmyday.support@gmail.com with the photos attached.
+     which emails the support inbox with the photos attached.
      The email key lives only in Supabase secrets, never in this file.
      Sending is live. If it fails, the words say what went wrong and
      offer the phone's share sheet or email app as a button the
@@ -21349,16 +21349,16 @@ functions, live secret keys in Supabase secrets.
         try {
           var files = photos.map(dataUrlToFile);
           if (navigator.canShare({ files: files })){
-            showStatus("Your phone will ask where to send this. Pick your email app, send it to eatmyday.support@gmail.com, and keep the photos attached. Your words are still here if anything goes wrong.");
+            showStatus("Your phone will ask where to send this. Pick your email app, send it to support@eatmyday.com, and keep the photos attached. Your words are still here if anything goes wrong.");
             return navigator.share({ title: subject, text: text, files: files })
               .catch(function(){ /* person closed the share sheet */ });
           }
         } catch(e){ /* fall through to the email app */ }
       }
-      showStatus("Your email app will open with your words filled in. Send it to eatmyday.support@gmail.com" +
+      showStatus("Your email app will open with your words filled in. Send it to support@eatmyday.com" +
         (photos.length ? " and attach your photos there" : "") +
         ". Your words and photos are still here if anything goes wrong.");
-      window.location.href = "mailto:eatmyday.support@gmail.com?subject=" +
+      window.location.href = "mailto:support@eatmyday.com?subject=" +
         encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
       return Promise.resolve();
     }
@@ -22040,7 +22040,7 @@ functions, live secret keys in Supabase secrets.
     $("helpSupportBtn").addEventListener("click", function(){
       /* Version + plan in the draft, so support need not ask.
          The person sees and can edit it before sending. */
-      this.href = "mailto:eatmyday.support@gmail.com?subject=" +
+      this.href = "mailto:support@eatmyday.com?subject=" +
         encodeURIComponent("EatMyDay support") + "&body=" +
         encodeURIComponent("What happened?\n\n\nApp version: " + APP_VERSION +
           "\nPlan: " + (hasPro() ? "Pro" : "Free"));
