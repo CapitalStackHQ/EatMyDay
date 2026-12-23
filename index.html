@@ -3809,12 +3809,12 @@ functions, live secret keys in Supabase secrets.
 
         <div class="faq-item">
           <button type="button" class="faq-q" id="faqQ2" aria-expanded="false" aria-controls="faqA2"><span>How is my calorie target calculated?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-          <div class="faq-a" id="faqA2" role="region" aria-labelledby="faqQ2"><div class="faq-a-inner"><p>From your age, sex, height, weight, how active you are, and your goal. It is a starting point, not an exact number. Weight not moving after 2 weeks? Nudge your target a little in Profile.</p></div></div>
+          <div class="faq-a" id="faqA2" role="region" aria-labelledby="faqQ2"><div class="faq-a-inner"><p>From your age, sex, height, weight, how active you are, and your goal. If you tell us you are pregnant or breastfeeding, we add calories and never cut them for weight loss. It is a starting point, not an exact number. Weight not moving after 2 weeks? Nudge your target a little in Profile.</p></div></div>
         </div>
 
         <div class="faq-item">
           <button type="button" class="faq-q" id="faqQ3" aria-expanded="false" aria-controls="faqA3"><span>How accurate are photo meals?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-          <div class="faq-a" id="faqA3" role="region" aria-labelledby="faqQ3"><div class="faq-a-inner"><p>They are guesses. Good ones, most of the time, but not exact. Handy when you do not want to type everything out, like a mixed plate or eating out. Want it exact? Scan the barcode, or type it in.</p></div></div>
+          <div class="faq-a" id="faqA3" role="region" aria-labelledby="faqQ3"><div class="faq-a-inner"><p>They are guesses. Good ones, most of the time, but not exact, and you can change anything before you save. You do not need to weigh your food. Want it exact? Scan the barcode, type it in, or use “I know the grams”.</p></div></div>
         </div>
 
         <div class="faq-item">
@@ -3828,8 +3828,18 @@ functions, live secret keys in Supabase secrets.
         </div>
 
         <div class="faq-item">
-          <button type="button" class="faq-q" id="faqQ6" aria-expanded="false" aria-controls="faqA6"><span>Do I need to weigh all my food?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-          <div class="faq-a" id="faqA6" role="region" aria-labelledby="faqQ6"><div class="faq-a-inner"><p>No. That is the point of the app. Scan packaged food. Save the stuff you eat a lot as usuals. Take a photo when you feel lazy. Weighing food helps, but you do not have to.</p></div></div>
+          <button type="button" class="faq-q" id="faqQ6" aria-expanded="false" aria-controls="faqA6"><span>Where does my meal photo go?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
+          <div class="faq-a" id="faqA6" role="region" aria-labelledby="faqQ6"><div class="faq-a-inner"><p>The photo is checked on your own phone. If you save the meal, a small copy is saved with it in your account, so you can see it on your other devices. Delete the meal and the photo goes too. We do not sell your data, and there are no ads.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faqQ7" aria-expanded="false" aria-controls="faqA7"><span>How do I delete my account?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
+          <div class="faq-a" id="faqA7" role="region" aria-labelledby="faqQ7"><div class="faq-a-inner"><p>On the Account page. If you pay for Pro, unsubscribe first, so no more payments go out. Deleting removes your account and everything you saved, and you can't undo it. Payment records stay with Stripe, as the law requires.</p></div></div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q" id="faqQ8" aria-expanded="false" aria-controls="faqA8"><span>Can I download my meals?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
+          <div class="faq-a" id="faqA8" role="region" aria-labelledby="faqQ8"><div class="faq-a-inner"><p>Yes, with Pro. Open History, pick the week, and tap “Download my meals”. You get a file with that week's meals and numbers.</p></div></div>
         </div>
       </div>
     </article>
@@ -16477,7 +16487,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.4.0";
+  var APP_VERSION = "1.4.1";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
