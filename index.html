@@ -3698,10 +3698,10 @@ functions, live secret keys in Supabase secrets.
       </ul>
 
       <h2>The free plan</h2>
-      <p>The free account is yours to keep. Free gives you the Today, Add a meal, Profile and Account pages and <strong>1 saved photo meal a day</strong>. Typed-in meals and barcode scans have no limit. Your usual meals and your streak are free. So is a short weekly report, and meal reminders if you turn them on. Progress and History are Pro. So are past days, the full weekly report, the protein coach, the goal date and downloading your meals as a file.</p>
+      <p>The free account is yours to keep. Free gives you the Today, Add a meal, History, Profile and Account pages and <strong>1 saved photo meal a day</strong>. Typed-in meals and barcode scans have no limit. Your usual meals and your streak are free. So is a short weekly report, and meal reminders if you turn them on. History shows your last 7 days to look at. Progress is Pro. So are History back up to 2 years, changing or adding meals on past days, the full weekly report, the protein coach, the goal date and downloading your meals as a file.</p>
 
       <h2>Pro and the free trial</h2>
-      <p>Pro takes the daily limit off photo meals. It opens Progress and History too, so you can add forgotten meals to past days. The full weekly report, the protein coach on Today, the goal date in Progress and downloading your meals as a file are Pro as well. Pro costs <strong>$4.99/mo</strong> or <strong>$24.99/yr ($2.08/mo)</strong>. These are <strong>launch prices</strong>. They may go up later for new subscribers. If you are already subscribed, your price stays the same while you stay subscribed. There is a <strong>7-day free trial</strong>, once per account and once per device.</p>
+      <p>Pro takes the daily limit off photo meals. It opens Progress and History back up to 2 years too, so you can change past meals and add forgotten meals to past days. The full weekly report, the protein coach on Today, the goal date in Progress and downloading your meals as a file are Pro as well. Pro costs <strong>$4.99/mo</strong> or <strong>$24.99/yr ($2.08/mo)</strong>. These are <strong>launch prices</strong>. They may go up later for new subscribers. If you are already subscribed, your price stays the same while you stay subscribed. There is a <strong>7-day free trial</strong>, once per account and once per device.</p>
       <div class="legal-note"><p>The free trial asks for no card and charges nothing when it ends.</p></div>
       <p>Card payments are taken by Stripe. The price is shown before you buy, and tax is included in it. A paid plan renews on its own until you cancel. Cancelling stops the next payment, and Pro stays on until the end of the time you already paid for. You can unsubscribe inside the app, on the Pro page. Switching from Monthly to Yearly happens straight away, with credit for the unused part of the month. Switching from Yearly to Monthly happens at the end of the paid year.</p>
 
@@ -3804,7 +3804,7 @@ functions, live secret keys in Supabase secrets.
       <div class="faq-list">
         <div class="faq-item">
           <button type="button" class="faq-q" id="faqQ1" aria-expanded="false" aria-controls="faqA1"><span>Is Free really free forever?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-          <div class="faq-a" id="faqA1" role="region" aria-labelledby="faqQ1"><div class="faq-a-inner"><p>Yes. No card needed. You get your calorie target and 1 photo meal a day. Barcode scans and typed-in meals have no limit. Your usual meals are free too. Pro is up to you.</p></div></div>
+          <div class="faq-a" id="faqA1" role="region" aria-labelledby="faqQ1"><div class="faq-a-inner"><p>Yes. No card needed. You get your calorie target and 1 photo meal a day. Barcode scans and typed-in meals have no limit. Your usual meals are free too, and History shows your last 7 days to look at. Pro is up to you.</p></div></div>
         </div>
 
         <div class="faq-item">
@@ -3824,7 +3824,7 @@ functions, live secret keys in Supabase secrets.
 
         <div class="faq-item">
           <button type="button" class="faq-q" id="faqQ5" aria-expanded="false" aria-controls="faqA5"><span>If I cancel Pro, do I lose my meals?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-          <div class="faq-a" id="faqA5" role="region" aria-labelledby="faqQ5"><div class="faq-a-inner"><p>No. Your account stays. So does everything you logged. If you paid for Pro, it stays on until the end of the time you paid for. After that you go back to the Free limits, so photo meals go back to 1 a day and History and Progress lock again.</p></div></div>
+          <div class="faq-a" id="faqA5" role="region" aria-labelledby="faqQ5"><div class="faq-a-inner"><p>No. Your account stays. So does everything you logged. If you paid for Pro, it stays on until the end of the time you paid for. After that you go back to the Free limits, so photo meals go back to 1 a day, Progress locks again, and History goes back to your last 7 days to look at.</p></div></div>
         </div>
 
         <div class="faq-item">
@@ -4235,7 +4235,7 @@ functions, live secret keys in Supabase secrets.
         <p class="photo-allowance" id="photoAllowanceNote">You get 1 free photo meal today. Barcode scans are free forever.</p>
         <div id="photoLockedCard" class="card locked-inline hidden">
           <h2>Free photo meal used today</h2>
-          <p>Pro removes the photo limit and opens Progress, History, forgotten meals on past days, the full weekly report, the protein coach, your goal date and downloading your meals as a file.</p>
+          <p>Pro removes the photo limit and opens Progress, History back up to 2 years, forgotten meals on past days, the full weekly report, the protein coach, your goal date and downloading your meals as a file.</p>
           <div class="btn-stack">
             <button type="button" class="big-btn buy-pro-btn" id="photoBuyProBtn">Buy Pro</button>
             <button type="button" class="ghost-btn trial-btn" id="photoTrialBtn">Start 7-day free trial</button>
@@ -4317,7 +4317,7 @@ functions, live secret keys in Supabase secrets.
                 <input class="text-input" id="addIngredientInput" type="text" placeholder="Enter the ingredient" autocomplete="off" aria-label="Add a missing ingredient" maxlength="60" />
                 <button type="button" class="mini-btn" id="addIngredientBtn">Add</button>
               </div>
-              <p class="recognition-note" id="recognitionIngredientsNote">A photo can miss things. Cheese under egg. Sauce. Oil. Chips with an amount change the numbers by about that much when you add or remove them. Chips marked note only do not change the numbers. Maybe chips are not counted until you tap them.</p>
+              <p class="recognition-note" id="recognitionIngredientsNote">A photo can miss things. Cheese under egg. Sauce. Oil. Ingredients with calories change the numbers by about that much when you add or remove them. Ones marked note only do not change the numbers. Maybe ingredients are not counted until you tap them.</p>
             </div>
           </div>
 
@@ -4633,6 +4633,7 @@ functions, live secret keys in Supabase secrets.
           <button type="button" class="progress-week-btn" id="historyNextWeekBtn" aria-label="Show the next week" disabled><svg viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M4 12h22"></path><path d="m18 4 8 8-8 8"></path></svg></button>
         </div>
         <div id="historyWeekList"></div>
+        <p class="small-note hidden" id="historyFreeNote" style="margin:12px 0 10px;">Free shows your last 7 days to look at. Changing past meals, adding forgotten meals and going back up to 2 years are in Pro.</p>
       </div>
       <div class="btn-stack hidden" id="exportWrap">
         <button type="button" class="ghost-btn" id="exportBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M4 21h16"></path></svg><span>Download this week's meals</span></button>
@@ -4647,7 +4648,7 @@ functions, live secret keys in Supabase secrets.
           <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
         </div>
         <h2 id="lockedHeading">Progress is in Pro</h2>
-        <p id="lockedText">Go back up to 2 years, week by week. See your average, consistency and goal date. Pro also opens History, where forgotten meals can be added to past days, the full weekly report, the protein coach on Today and downloading your meals as a file.</p>
+        <p id="lockedText">Go back up to 2 years, week by week. See your average, consistency and goal date. Pro also opens History back up to 2 years, where past meals can be changed and forgotten meals can be added, the full weekly report, the protein coach on Today and downloading your meals as a file.</p>
         <div class="btn-stack">
           <button type="button" class="big-btn buy-pro-btn" id="lockedBuyProBtn">Buy Pro</button>
           <button type="button" class="ghost-btn trial-btn" id="lockedTrialBtn">Start 7-day free trial</button>
@@ -4755,9 +4756,9 @@ functions, live secret keys in Supabase secrets.
         </div>
       </div>
 
-      <div class="profile-danger-row"><h2 class="section-head profile-danger-head">Danger Zone</h2><button type="button" class="danger-info-btn" id="dangerInfoBtn" aria-label="About Delete everything" aria-expanded="false"><span class="info-dot" aria-hidden="true">i</span></button></div>
-      <div class="info-pop danger-info-pop hidden" id="dangerInfo" role="status"><span class="danger-info-copy"><span class="danger-info-title">Delete everything</span><span class="danger-info-text">This deletes your meals, your usual meals, your logged weights and your profile answers, so your calorie target goes too. You then set up again from the start.<br><br>Your account stays, and so does Pro or your free trial. This is not Delete account.</span></span><button type="button" class="info-pop-close" id="dangerInfoClose" aria-label="Close">&times;</button></div>
-      <button type="button" class="danger-btn profile-delete-btn" id="wipeBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="M6 7l1 13h10l1-13"></path><path d="M10 11v5M14 11v5"></path></svg><span id="wipeBtnLabel">Delete everything</span></button>
+      <div class="profile-danger-row"><h2 class="section-head profile-danger-head">Danger Zone</h2><button type="button" class="danger-info-btn" id="dangerInfoBtn" aria-label="About Clear my meals and answers" aria-expanded="false"><span class="info-dot" aria-hidden="true">i</span></button></div>
+      <div class="info-pop danger-info-pop hidden" id="dangerInfo" role="status"><span class="danger-info-copy"><span class="danger-info-title">Clear my meals and answers</span><span class="danger-info-text">This clears your meals, your usual meals, your logged weights and your profile answers, so your calorie target goes too. You then set up again from the start.<br><br>Your account stays, and so does Pro or your free trial. This is not Delete account.</span></span><button type="button" class="info-pop-close" id="dangerInfoClose" aria-label="Close">&times;</button></div>
+      <button type="button" class="danger-btn profile-delete-btn" id="wipeBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="M6 7l1 13h10l1-13"></path><path d="M10 11v5M14 11v5"></path></svg><span id="wipeBtnLabel">Clear my meals and answers</span></button>
     </section>
 
     <!-- ===== PRO ===== -->
@@ -4811,6 +4812,7 @@ functions, live secret keys in Supabase secrets.
         <li><span class="tick">✓</span><span>Type in as many meals as you want</span></li>
         <li><span class="tick">✓</span><span>Scan barcodes, no limit</span></li>
         <li><span class="tick">✓</span><span>Your usual meals, one tap to add</span></li>
+        <li><span class="tick">✓</span><span>See your last 7 days</span></li>
         <li><span class="tick">✓</span><span>Short weekly report</span></li>
         <li><span class="tick">✓</span><span>Calorie target</span></li>
       </ul></div>
@@ -5003,7 +5005,7 @@ functions, live secret keys in Supabase secrets.
 <div class="unsubscribe-modal hidden" id="unsubscribeModal">
   <div class="unsubscribe-card" role="dialog" aria-modal="true" aria-labelledby="unsubscribeTitle">
     <h2 id="unsubscribeTitle">Are you sure you want to unsubscribe?</h2>
-    <p id="unsubscribeText">If you unsubscribe, you lose the Pro features. Photo meals go back to 1 a day. Progress and History lock again.</p>
+    <p id="unsubscribeText">If you unsubscribe, you lose the Pro features. Photo meals go back to 1 a day. Progress locks again, and History goes back to your last 7 days to look at.</p>
     <p id="unsubscribeTrialNote" class="hidden">Your free trial will end now. It will not start again.</p>
     <p>Your account and your meals stay. Nothing gets deleted.</p>
     <div class="form-block" id="unsubscribePasswordWrap">
@@ -16475,7 +16477,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.3.15";
+  var APP_VERSION = "1.4.0";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -17358,7 +17360,7 @@ functions, live secret keys in Supabase secrets.
           if (document.querySelector("#page-today.active")) renderToday();
           if (document.querySelector("#page-profile.active")) renderGoal(true);
           if (document.querySelector("#page-progress.active") && hasPro()) renderProgress();
-          if (document.querySelector("#page-history.active") && hasPro()) renderHistory();
+          if (document.querySelector("#page-history.active")) renderHistory();
         });
       }
       return syncCloudNow();
@@ -17455,7 +17457,7 @@ functions, live secret keys in Supabase secrets.
             if (document.querySelector("#page-today.active")) renderToday();
             if (document.querySelector("#page-profile.active")) renderGoal(true);
             if (document.querySelector("#page-progress.active") && hasPro()) renderProgress();
-            if (document.querySelector("#page-history.active") && hasPro()) renderHistory();
+            if (document.querySelector("#page-history.active")) renderHistory();
           });
         }
       }
@@ -18182,7 +18184,7 @@ functions, live secret keys in Supabase secrets.
      - meals, weights and usuals are unioned by id/date; the newest
        edit of the same meal wins;
      - a deleted meal stays deleted via its tombstone;
-     - "Delete everything" stamps resetAt, so a stale copy cannot
+     - "Clear my meals and answers" stamps resetAt, so a stale copy cannot
        resurrect what was wiped;
      - profile/target/Pro come from whichever copy changed last;
      - a blank copy never beats a copy that has anything in it.
@@ -18200,7 +18202,7 @@ functions, live secret keys in Supabase secrets.
     var older = newer === local ? cloud : local;
     if (cloudPre && !localPre){ newer = local; older = cloud; }
     if (localPre && !cloudPre){ newer = cloud; older = local; }
-    /* Sides that are not from before a Delete everything. History
+    /* Sides that are not from before a Clear my meals and answers. History
        fields (weekly seen, coach memory, dismissed usuals, first-meal
        and install-card state) merge from these sides only, so a stale
        device cannot bring the wiped history back. Account facts
@@ -18342,7 +18344,7 @@ functions, live secret keys in Supabase secrets.
     var usualById = Object.create(null);
     function addUsuals(d, preReset){
       (d.usuals || []).forEach(function(u){
-        /* After Delete everything, a usual genuinely starred or
+        /* After Clear my meals and answers, a usual genuinely starred or
            edited after the wipe on a stale device still counts;
            one from before the wipe stays wiped. */
         if (preReset && !((u.updatedAt || 0) > resetAt)) return;
@@ -18736,8 +18738,10 @@ functions, live secret keys in Supabase secrets.
     if (acct.cloud) refreshReminderCard();
   }
   /* ---------------- Free vs Pro limits ----------------
-     Free: 1 saved photo meal per calendar day, Today + Profile,
-     unlimited manual and barcode meals. Progress and History are Pro.
+     Free: 1 saved photo meal per calendar day, Today + Profile + last-7-days History,
+     unlimited manual and barcode meals. Progress is Pro. History
+     on Free shows the last 7 days to look at only; Pro goes back
+     up to 2 years and can change or add past-day meals.
      Photo usage lives inside the account data, so it syncs to the
      cloud row with everything else and switching devices does not
      reset it. Only a successfully saved photo meal counts. Opening
@@ -18837,6 +18841,18 @@ functions, live secret keys in Supabase secrets.
   }
   function legacyProActive(){ return false; }
   function hasPro(){ return paidProActive() || legacyProActive() || trialActive(); }
+  /* Free History window: today and the 6 days before it. */
+  function freeHistoryStartKey(){ return addDaysKey(todayKey(), -6); }
+  function canViewHistoryDay(key){
+    return hasPro() || (key >= freeHistoryStartKey() && key <= todayKey());
+  }
+  function pastDayProToast(kind){
+    toast(kind === "add"
+      ? "Adding forgotten meals to past days is in Pro"
+      : kind === "earlier"
+      ? "Free shows your last 7 days. Pro goes back up to 2 years"
+      : "Changing past meals is in Pro. You can look at them on Free");
+  }
   function proEndDateText(){
     var b = billingInfo();
     if (!b || !b.currentPeriodEnd) return "";
@@ -18848,7 +18864,8 @@ functions, live secret keys in Supabase secrets.
   function relockProPagesIfNeeded(){
     if (hasPro()) return false;
     if (document.querySelector("#page-progress.active")){ goTo("progress"); return true; }
-    if (document.querySelector("#page-history.active")){ goTo("history"); return true; }
+    /* History stays open on Free, capped to the last 7 days. */
+    if (document.querySelector("#page-history.active")) renderHistory();
     return false;
   }
   function refreshProUI(){
@@ -19351,7 +19368,7 @@ functions, live secret keys in Supabase secrets.
   }
   function showProUpgrade(reason){
     proUpgradeNotice = reason === "photo"
-      ? "You used your free photo meal today. Pro has no photo limit. Progress, History, forgotten meals on past days, the full weekly report, the protein coach, your goal date and downloading your meals as a file open with it too."
+      ? "You used your free photo meal today. Pro has no photo limit. Progress, History back up to 2 years, forgotten meals on past days, the full weekly report, the protein coach, your goal date and downloading your meals as a file open with it too."
       : "";
     goTo("pro");
   }
@@ -19366,13 +19383,14 @@ functions, live secret keys in Supabase secrets.
     lockedReturnPage = page;
     var isProgress = page === "progress";
     $("lockedTitle").textContent = isProgress ? "Progress" : "History";
-    $("lockedHeading").textContent = (isProgress ? "Progress" : "History") + " is in Pro";
+    $("lockedHeading").textContent = isProgress
+      ? "Progress is in Pro" : "History back to 2 years is in Pro";
     $("lockedText").textContent = isProgress
-      ? "Go back up to 2 years, week by week. See your average, consistency and goal date. Pro also opens History, where forgotten meals can be added to past days, the full weekly report, the protein coach on Today and downloading your meals as a file."
-      : "Go back up to 2 years, week by week. Look at meals from past days and add forgotten meals to them. Download my meals as a file if you want. Pro also opens Progress, the full weekly report, the protein coach and your goal date.";
+      ? "Go back up to 2 years, week by week. See your average, consistency and goal date. Pro also opens History back up to 2 years, where past meals can be changed and forgotten meals can be added, the full weekly report, the protein coach on Today and downloading your meals as a file."
+      : "Free shows your last 7 days to look at. Pro goes back up to 2 years, lets you change past meals and add forgotten meals to them, and lets you download your meals as a file. Pro also opens Progress, the full weekly report, the protein coach and your goal date.";
     /* Do not leave the person's progress/history sitting in the page
        behind the paywall; Pro renders it all again when unlocked. */
-    ["progressChart", "weightChart", "paceCard", "historyWeekList", "historyWeekRange"].forEach(function(id){
+    ["progressChart", "weightChart", "paceCard"].forEach(function(id){
       var el = $(id); if (el) el.innerHTML = "";
     });
     $("weeklyAvg").textContent = "\u2014";
@@ -22826,7 +22844,7 @@ functions, live secret keys in Supabase secrets.
   var toastActionContext = ""; /* what the Undo undoes, e.g. "Meal deleted" */
   var toastActionUntil = 0;
   var pendingMealDelete = null; /* meal deleted, Undo still tappable; tombstone not written yet */
-  /* Log out / Delete everything / account switch / account delete
+  /* Log out / Clear my meals and answers / account switch / account delete
      must never leave a live Undo behind: dead on Welcome, or
      worse, resurrecting one meal/usual after a wipe that said
      everything was deleted. finalize=true writes the pending
@@ -23173,6 +23191,10 @@ functions, live secret keys in Supabase secrets.
     return Date.now() - lastMealDeleteAt < 600;
   }
   function deleteMealWithUndo(mealId, afterDelete){
+    var guardMeal = state.meals.filter(function(m){ return m.id === mealId; })[0];
+    if (guardMeal && guardMeal.date < todayKey() && !hasPro()){
+      pastDayProToast("change"); return;
+    }
     var hadFocus = focusWasInside($("todayMeals")) ||
       focusWasInside($("historyWeekList"));
     var openDraft = readMealDraft();
@@ -23182,6 +23204,7 @@ functions, live secret keys in Supabase secrets.
     var index = -1, meal = null;
     state.meals.forEach(function(m, i){ if (m.id === mealId){ index = i; meal = m; } });
     if (!meal){ toast("That meal is already gone"); return; }
+    if (meal.date < todayKey() && !hasPro()){ pastDayProToast("change"); return; }
     lastMealDeleteAt = Date.now();
     finalizePendingMealDelete(); /* an older Undo bar is replaced by this one */
     var copy = JSON.parse(JSON.stringify(meal));
@@ -24536,9 +24559,10 @@ functions, live secret keys in Supabase secrets.
        it by accident; this keeps that in step on every page. */
     if (page !== "add" && page !== "bugreport") firstMealFlowActive = false; /* a bug report from Add a meal returns to Add, flow intact */
     document.body.classList.toggle("first-meal-open", firstMealFlowActive);
-    /* Progress and History are Pro: Free sees the locked screen
-       instead, with the bottom tabs still visible and that tab lit. */
-    var lockedPage = ((page === "progress" || page === "history") && !hasPro()) ? page : null;
+    /* Progress is Pro: Free sees the locked screen instead, with
+       the bottom tabs still visible and that tab lit. History
+       opens on Free too, capped to the last 7 days to look at. */
+    var lockedPage = (page === "progress" && !hasPro()) ? page : null;
     var displayPage = lockedPage ? "locked" : page;
     document.body.classList.toggle("account-open", page === "account" || page === "editprofile" || page === "bugreport");
     Array.prototype.forEach.call(document.querySelectorAll(".page"), function(s){
@@ -24554,7 +24578,7 @@ functions, live secret keys in Supabase secrets.
     if (page === "today"){ if (!keepViewDay) viewDayKey = null; renderToday(); }
     if (lockedPage) renderLocked(lockedPage);
     if (page === "progress" && !lockedPage) renderProgress();
-    if (page === "history" && !lockedPage) renderHistory();
+    if (page === "history") renderHistory();
     if (page === "add"){
       updatePhotoAllowanceUI();
       /* Starring on Today mid-edit must not leave a stale
@@ -25128,15 +25152,16 @@ functions, live secret keys in Supabase secrets.
     }
     return n || String(name).trim();
   }
-  /* Tapping a past day in the strip shows that day. Past days are
-     Pro, like History: on Free the tap opens the Pro lock screen
-     instead. Tapping today's date comes back to today. On Pro a
-     forgotten meal can be added straight to the day shown. */
+  /* Tapping a past day in the strip shows that day. On Free it
+     opens History at that day to look at (the strip is inside
+     the last 7 days); changing it is Pro. Tapping today's date
+     comes back to today. On Pro a forgotten meal can be added
+     straight to the day shown. */
   function pickViewDay(key, isToday){
     var restoreDay = refocusAfterRender($("weekStrip"),
       '[data-day-key="' + key + '"]');
     if (isToday){ viewDayKey = null; renderToday(); restoreDay(); return; }
-    if (!hasPro()){ goTo("history"); return; }
+    if (!hasPro()){ historyOpenDay = key; goTo("history"); return; }
     viewDayKey = key;
     renderToday();
     restoreDay();
@@ -25201,7 +25226,7 @@ functions, live secret keys in Supabase secrets.
           b.setAttribute("aria-label", (isToday ? "Today, " : "") +
             dd.toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long" }) +
             (isFuture ? ". Not yet."
-              : (!isToday && !hasPro() ? ". Past days are in Pro." : "")));
+              : (!isToday && !hasPro() ? ". See that day in History. Changing past days is in Pro." : "")));
           b.innerHTML = '<span class="wd-name">' + dd.toLocaleDateString("en-GB", { weekday:"short" }) +
             '</span><span class="wd-num">' + dd.getDate() + "</span>";
           b.addEventListener("click", function(){ pickViewDay(key, isToday); });
@@ -25667,8 +25692,8 @@ functions, live secret keys in Supabase secrets.
     var help = hasPro()
       ? "Wrong day? Pick the day you ate it."
       : (editingMeal && editingMeal.date < today && !editingStartedLegit)
-        ? "Past days are in Pro. This meal cannot be changed on Free."
-        : "Past days are in Pro. Pick today to save this meal on Free.";
+        ? "Changing past meals is in Pro. This meal cannot be changed on Free."
+        : "Adding forgotten meals to past days is in Pro. Pick today to save this meal on Free.";
     $("mealDayHelp").textContent = help;
     /* The hour guess must never label a past day: moving the
        Day back clears a type nobody picked, moving it back to
@@ -25712,7 +25737,7 @@ functions, live secret keys in Supabase secrets.
     if (!day || day > today)
       return refuse("Pick the day you ate it. It cannot be in the future.");
     if (day < today && !hasPro())
-      return refuse("Past days are in Pro. Pick today to save this meal on Free.");
+      return refuse("Adding forgotten meals to past days is in Pro. Pick today to save this meal on Free.");
     var originalMeal = editingId
       ? state.meals.filter(function(x){ return x.id === editingId; })[0] : null;
     if (day < oldestMealDay() &&
@@ -25727,6 +25752,7 @@ functions, live secret keys in Supabase secrets.
     var m = null;
     state.meals.forEach(function(x){ if (x.id === id) m = x; });
     if (!m) return;
+    if (m.date < todayKey() && !hasPro()){ pastDayProToast("change"); return; }
     resetAddForm();
     editingId = id;
     editingStartedLegit = hasPro() || m.date >= todayKey();
@@ -35318,7 +35344,7 @@ functions, live secret keys in Supabase secrets.
           ". About +" + addedKcal + " cal."
         : delta
           ? "Added " + delta.label.toLowerCase() + ". It was already counted, so numbers did not change."
-          : "Added as a note only. Numbers did not change.");
+          : "Added as a note only. The numbers did not change.");
       if (ingredientHadFocus)
         $("addIngredientInput").focus({ preventScroll: true });
     });
@@ -35353,7 +35379,7 @@ functions, live secret keys in Supabase secrets.
             ". About +" + confirmKcal + " cal."
           : confirmDelta
             ? "Added " + confirmDelta.label.toLowerCase() + ". It was already counted, so numbers did not change."
-            : "Added as a note only. Numbers did not change.");
+            : "Added as a note only. The numbers did not change.");
         return;
       }
       var btn = ev.target.closest ? ev.target.closest("[data-remove-ingredient]") : null;
@@ -35648,9 +35674,9 @@ functions, live secret keys in Supabase secrets.
         if (dayMeal && dayMeal.date < todayKey() && !hasPro() &&
             !(editingStartedLegit && editDay === todayKey())){
           var pastErr = $("addError");
-          pastErr.textContent = "Past days are in Pro, so this meal cannot be changed on Free.";
+          pastErr.textContent = "Changing past meals is in Pro, so this meal cannot be changed on Free.";
           pastErr.classList.remove("hidden");
-          toast("Past days are in Pro");
+          toast("Changing past meals is in Pro");
           return;
         }
         dayChanged = !!(dayMeal && dayMeal.date !== editDay);
@@ -35870,6 +35896,10 @@ functions, live secret keys in Supabase secrets.
 
     $("deleteMealBtn").addEventListener("click", function(){
       if (!editingId) return;
+      var delMeal = state.meals.filter(function(x){ return x.id === editingId; })[0];
+      if (delMeal && delMeal.date < todayKey() && !hasPro()){
+        pastDayProToast("change"); return;
+      }
       var deleteId = editingId;
       var backTo2 = editingReturn;
       var delReturnDay = (backTo2 === "today" && editingReturnDay && hasPro())
@@ -36119,6 +36149,9 @@ functions, live secret keys in Supabase secrets.
   }
   var lastUsualAdd = { key: "", at: 0 };
   function addUsualToToday(item){
+    if (viewDayKey && viewDayKey < todayKey() && !hasPro()){
+      pastDayProToast("add"); return;
+    }
     var m = item.meal;
     /* A double-tap is one serving, not two: the row rebuilds in
        place, so guard by meal and time, not by the button. */
@@ -38385,13 +38418,59 @@ functions, live secret keys in Supabase secrets.
     return dateObj.toLocaleDateString("en-GB", opts);
   }
   function renderHistoryWeekList(){
-    var week = weekDays(historyWeekOffset);
-    renderWeekNav("historyWeekRange", "historyPrevWeekBtn",
-      "historyNextWeekBtn", historyWeekOffset, week.days);
-    /* Newest day first, Sunday down to Monday. */
-    var days = week.days.slice().reverse();
+    var pro = hasPro();
+    var weekDaysList;
+    if (pro){
+      var week = weekDays(historyWeekOffset);
+      weekDaysList = week.days;
+      renderWeekNav("historyWeekRange", "historyPrevWeekBtn",
+        "historyNextWeekBtn", historyWeekOffset, week.days);
+      $("historyPrevWeekBtn").setAttribute("aria-label", "Show the week before");
+      $("historyNextWeekBtn").setAttribute("aria-label", "Show the next week");
+    } else {
+      /* Free: rolling last 7 days (today-6..today) to look at.
+         No week paging past that window. */
+      historyWeekOffset = 0;
+      if (historyOpenDay && !canViewHistoryDay(historyOpenDay))
+        historyOpenDay = null;
+      var tKey = todayKey();
+      weekDaysList = [];
+      for (var fi = 6; fi >= 0; fi--){
+        var fKey = addDaysKey(tKey, -fi);
+        var fList = mealsOn(fKey);
+        var fTotals = totals(fList);
+        weekDaysList.push({
+          date: new Date(fKey + "T12:00:00"), key: fKey, list: fList,
+          totals: fTotals, isToday: fKey === tKey, isFuture: false,
+          eaten: fTotals.kcal, hasMeals: fList.length > 0,
+          status: dayStatus(fTotals.kcal, fList.length > 0, fKey === tKey)
+        });
+      }
+      var rangeEl = $("historyWeekRange");
+      var rangeHtml = "Last 7 days<small>" +
+        esc(historyDayLabel(weekDaysList[0].date) + " \u2013 " +
+          historyDayLabel(weekDaysList[6].date)) + "</small>";
+      if (rangeEl.innerHTML !== rangeHtml) rangeEl.innerHTML = rangeHtml;
+      rangeEl.disabled = false;
+      rangeEl.setAttribute("aria-disabled", "true");
+      rangeEl.setAttribute("aria-label",
+        "Last 7 days, " + historyDayLabel(weekDaysList[0].date) +
+        " to " + historyDayLabel(weekDaysList[6].date) +
+        ". Earlier days are in Pro");
+      /* Earlier arrow stays tappable so the tap can say plainly
+         why it stops; it never pages past the free window. */
+      $("historyPrevWeekBtn").disabled = false;
+      $("historyPrevWeekBtn").setAttribute("aria-label",
+        "Earlier days are in Pro");
+      $("historyNextWeekBtn").disabled = true;
+      $("historyNextWeekBtn").setAttribute("aria-label", "Show the next week");
+    }
+    var freeNote = $("historyFreeNote");
+    if (freeNote) freeNote.classList.toggle("hidden", pro);
+    /* Newest day first. */
+    var days = weekDaysList.slice().reverse();
     $("exportWrap").classList.toggle("hidden",
-      !week.days.some(function(day){ return day.hasMeals; }));
+      !pro || !weekDaysList.some(function(day){ return day.hasMeals; }));
     var box = $("historyWeekList");
     var goal = (state.profile && state.profile.goal) || "keep";
     box.innerHTML = days.map(function(day){
@@ -38404,7 +38483,8 @@ functions, live secret keys in Supabase secrets.
         if (!day.isToday && !day.isFuture)
           return '<div class="hist-day-block"><button type="button" ' +
             'class="hist-empty-row hist-plain" data-history-open-day="' + day.key +
-            '" aria-label="' + esc(name) + ', no meals logged. Open that day">' +
+            '" aria-label="' + esc(name) + ', no meals logged. ' +
+            (pro ? "Open that day" : "Adding forgotten meals is in Pro") + '">' +
             '<span class="he-date">' + esc(name) + '</span>' +
             '<span class="he-none">' + none + ' \u203A</span></button></div>';
         if (day.isToday)
@@ -38445,7 +38525,7 @@ functions, live secret keys in Supabase secrets.
           var typeHtml = meta ? '<span class="dm-type">' + esc(meta) + " \u00B7 </span>" : "";
           return '<li style="display:block;padding:0;"><button type="button" class="dm-btn" data-edit-meal="' + esc(m.id) +
             '" title="' + esc(healedSavedMealName(m)) + '"><span class="dm-name">' + typeHtml + esc(cleanMealName(healedSavedMealName(m))) +
-            '<span class="dm-type" style="display:block">' + fmt(m.protein) + 'g protein</span>' +
+            '<span class="dm-type" style="display:block">' + fmt(m.protein) + 'g protein \u00B7 ' + fmt(m.carbs) + 'g carbs \u00B7 ' + fmt(m.fat) + 'g fat</span>' +
             '</span><span class="dm-kcal">' + fmt(m.kcal) +
             ' cal <span class="dm-chev" aria-hidden="true">\u203A</span></span></button></li>';
         }).join("");
@@ -38473,6 +38553,7 @@ functions, live secret keys in Supabase secrets.
       btn.addEventListener("click", function(){
         var key = btn.getAttribute("data-history-day");
         if (key === todayKey()){ goTo("today"); return; }
+        if (!canViewHistoryDay(key)){ pastDayProToast("earlier"); return; }
         var dayHadFocus = focusWasInside(box);
         historyOpenDay = historyOpenDay === key ? null : key;
         renderHistoryWeekList();
@@ -38495,6 +38576,7 @@ functions, live secret keys in Supabase secrets.
     });
     Array.prototype.forEach.call(box.querySelectorAll("[data-history-open-day]"), function(btn){
       btn.addEventListener("click", function(){
+        if (!hasPro()){ pastDayProToast("add"); return; }
         viewDayKey = btn.getAttribute("data-history-open-day");
         goTo("today", true);
       });
@@ -38504,6 +38586,7 @@ functions, live secret keys in Supabase secrets.
     });
     Array.prototype.forEach.call(box.querySelectorAll("[data-history-add-day]"), function(btn){
       btn.addEventListener("click", function(){
+        if (!hasPro()){ pastDayProToast("add"); return; }
         if (mealDraftPromptBlocks()) return;
         if (unsavedMealInProgress()){ goToUnsavedMeal(); return; }
         viewDayKey = btn.getAttribute("data-history-add-day");
@@ -39433,12 +39516,14 @@ functions, live secret keys in Supabase secrets.
     });
   }
 
-  /* ---------------- history: one week at a time, back 2 years ---------------- */
+  /* ---------------- history: Pro one week at a time back 2 years;
+     Free the last 7 days to look at ---------------- */
   function renderHistory(){
     renderHistoryWeekList();
   }
   function wireHistory(){
     $("historyPrevWeekBtn").addEventListener("click", function(){
+      if (!hasPro()){ pastDayProToast("earlier"); return; }
       if (historyWeekOffset > -104){
         historyWeekOffset -= 1; historyOpenDay = null; renderHistory();
         if (this.disabled) $("historyNextWeekBtn").focus({ preventScroll: true });
@@ -39451,6 +39536,7 @@ functions, live secret keys in Supabase secrets.
       }
     });
     $("historyWeekRange").addEventListener("click", function(){
+      if (!hasPro()){ pastDayProToast("earlier"); return; }
       if (historyWeekOffset < 0){
         var rangeHadFocus = document.activeElement === this;
         historyWeekOffset = 0; historyOpenDay = null; renderHistory();
@@ -39460,6 +39546,9 @@ functions, live secret keys in Supabase secrets.
     });
 
     $("exportBtn").addEventListener("click", function(){
+      if (!hasPro()){
+        toast("Downloading your meals as a file is in Pro"); return;
+      }
       /* Only the week on screen: the arrows choose what downloads. */
       var exportWeek = weekDays(historyWeekOffset);
       var exportMonday = exportWeek.monday;
@@ -39789,9 +39878,9 @@ functions, live secret keys in Supabase secrets.
       var btn = $("wipeBtn");
       if (!wipeArmed){
         wipeArmed = true;
-         $("wipeBtnLabel").textContent = "Tap again to delete everything";
+         $("wipeBtnLabel").textContent = "Tap again to clear my meals and answers";
         btn.classList.add("armed");
-        setTimeout(function(){ wipeArmed = false; $("wipeBtnLabel").textContent = "Delete everything"; btn.classList.remove("armed"); }, 5000);
+        setTimeout(function(){ wipeArmed = false; $("wipeBtnLabel").textContent = "Clear my meals and answers"; btn.classList.remove("armed"); }, 5000);
         return;
       }
       /* The account itself stays — only its data is cleared. Whether
@@ -39848,7 +39937,7 @@ functions, live secret keys in Supabase secrets.
       resetAddForm(true);
       if (clearBugReportDraft) clearBugReportDraft();
       wipeArmed = false;
-      $("wipeBtnLabel").textContent = "Delete everything";
+      $("wipeBtnLabel").textContent = "Clear my meals and answers";
       btn.classList.remove("armed");
       setupSel = { gender: null, lifeStage: null, pregnancyStage: null, units: null, activity: null, goal: null };
       profileLifeStageSel = { lifeStage: null, pregnancyStage: null };
@@ -39863,7 +39952,7 @@ functions, live secret keys in Supabase secrets.
       ["gFemale","gMale"].forEach(function(id){ $(id).setAttribute("aria-pressed", "false"); });
       Array.prototype.forEach.call(document.querySelectorAll("[data-units],[data-activity],[data-goal]"), function(b){ b.setAttribute("aria-pressed", "false"); });
       showSetup();
-      toast("Deleted. Your account stays. Set up again when you are ready");
+      toast("Cleared. Your account stays. Set up again when you are ready");
     });
     $("editUnits").addEventListener("change", function(){ toggleCalcUnits(true); syncProfileChoices(); previewTarget(); });
     /* The target numbers update right away as answers change, but they
@@ -39905,7 +39994,7 @@ functions, live secret keys in Supabase secrets.
     document.addEventListener("keydown", function(ev){
       if (ev.key === "Escape") setGoalInfo(false);
     });
-    /* The "i" beside Danger Zone: what Delete everything removes,
+    /* The "i" beside Danger Zone: what Clear my meals and answers removes,
        and what it does not touch (the account, Pro, the trial). */
     function setDangerInfo(open){
       $("dangerInfo").classList.toggle("hidden", !open);
@@ -40650,7 +40739,7 @@ functions, live secret keys in Supabase secrets.
             " Your free trial stays on until it ends, or unsubscribe again to end it.";
       } else {
         $("unsubscribeText").textContent =
-          "If you unsubscribe, you lose the Pro features. Photo meals go back to 1 a day. Progress and History lock again.";
+          "If you unsubscribe, you lose the Pro features. Photo meals go back to 1 a day. Progress locks again, and History goes back to your last 7 days to look at.";
       }
       /* Ending a trial early uses it up, so say so before they tap. */
       $("unsubscribeTrialNote").classList.toggle("hidden",
@@ -41263,7 +41352,7 @@ functions, live secret keys in Supabase secrets.
     renderKeepingFocus(function(){
       if (document.querySelector("#page-today.active")) renderToday();
       if (document.querySelector("#page-progress.active") && hasPro()) renderProgress();
-      if (document.querySelector("#page-history.active") && hasPro()) renderHistory();
+      if (document.querySelector("#page-history.active")) renderHistory();
     });
   }, 60000);
 })();
