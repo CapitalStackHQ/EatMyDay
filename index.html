@@ -29,8 +29,8 @@
      so clickjacking headers would need a custom domain host. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://challenges.cloudflare.com https://accounts.google.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://unpkg.com https://storage.googleapis.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://challenges.cloudflare.com https://accounts.google.com; worker-src 'self' blob:; child-src 'self' blob:; media-src 'self' blob: data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com https://billing.stripe.com; frame-src https://challenges.cloudflare.com https://accounts.google.com; manifest-src 'self'" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-<link rel="icon" type="image/png" sizes="192x192" href="icon-512.png" />
-<link rel="apple-touch-icon" sizes="192x192" href="icon-512.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png" />
 <meta name="description" content="EatMyDay. Take a photo of your meal to get a calorie guess. Add it to your day." />
 <link rel="canonical" href="https://eatmyday.com/" />
 <meta name="p:domain_verify" content="70e4efaf8dd1fcc9e7ac6a5f18995716"/>
@@ -1389,7 +1389,7 @@ functions, live secret keys in Supabase secrets.
   .legal-note{background:#FFF7E6;border:1.5px solid #F5A300;border-radius:16px;padding:15px 17px;margin-top:14px}
   .legal-note p{margin-top:0;color:#111111;font-weight:600}
   .legal-cross{margin-top:36px;padding-top:22px;border-top:1px solid #E7E7E7;font-size:17px;color:#6B6B6B}
-  .legal-cross a{color:#111111;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+  .legal-cross a{display:inline-block;padding:12px 2px;margin:-12px -2px;color:#111111;font-weight:800;text-decoration:underline;text-underline-offset:3px}
   .legal-inner p a{color:#111111;font-weight:800;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
   .legal-inner p a:focus-visible{outline:3px solid rgba(245,163,0,.55);outline-offset:2px;border-radius:6px}
   .account-legal{margin-top:26px;text-align:center;font-size:15px;color:#6B6B6B}
@@ -2260,7 +2260,6 @@ functions, live secret keys in Supabase secrets.
 
     /* Profile: readable width, activity choices three across. */
     #page-profile{max-width:920px;margin:0 auto}
-    .activity-list{grid-template-columns:repeat(3,1fr)}
     #page-locked{max-width:780px;margin:0 auto}
     .locked-card .btn-stack{flex-direction:row}
     .locked-card .btn-stack>*{flex:1}
@@ -3373,10 +3372,12 @@ functions, live secret keys in Supabase secrets.
     #setupScreen .life-stage-choices .choice{text-align:center;min-height:54px}
     .setup-result{margin-top:6vh}
 
-    /* Profile: use the width, fields/activity in rows */
+    /* Profile: use the width, fields in a row */
     #page-profile{max-width:1040px}
     #page-profile .calc-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
-    #page-profile .activity-list{grid-template-columns:repeat(5,minmax(0,1fr))}
+    /* Goal weight is the rightmost field here, so its info popup
+       opens leftwards instead of running off the right edge. */
+    #goalWeightInfo{left:auto;right:0}
     #page-profile .profile-life-stage-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
     #page-profile .profile-save-btn{max-width:520px}
     #page-profile .profile-delete-btn{max-width:520px}
@@ -3678,7 +3679,7 @@ functions, live secret keys in Supabase secrets.
 
     <article id="legalTerms" aria-labelledby="legalTermsTitle">
       <h1 id="legalTermsTitle" tabindex="-1">Terms of Service</h1>
-      <p class="legal-updated">Last updated: 21 December 2026</p>
+      <p class="legal-updated">Last updated: 24 December 2026</p>
       <p class="legal-lead">These are the rules for EatMyDay. Use the app and you agree to them.</p>
 
       <h2>What EatMyDay does</h2>
@@ -3808,7 +3809,7 @@ functions, live secret keys in Supabase secrets.
 
         <div class="faq-item">
           <button type="button" class="faq-q" id="faqQ2" aria-expanded="false" aria-controls="faqA2"><span>How is my calorie target calculated?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-          <div class="faq-a" id="faqA2" role="region" aria-labelledby="faqQ2"><div class="faq-a-inner"><p>From your age, sex, height, weight, how active you are, and your goal. If you tell us you are pregnant or breastfeeding, we add calories and never cut them for weight loss. It is a starting point, not an exact number. Weight not moving after 2 weeks? Nudge your target a little in Profile.</p></div></div>
+          <div class="faq-a" id="faqA2" role="region" aria-labelledby="faqQ2"><div class="faq-a-inner"><p>From your age, sex, height, weight, how active you are, and your goal. If you tell us you are pregnant or breastfeeding, we add calories and never cut them for weight loss. If you tell us menopause, any weight-loss cut is gentler and protein is a little higher. It is a starting point, not an exact number. Weight not moving after 2 weeks? Nudge your target a little in Profile.</p></div></div>
         </div>
 
         <div class="faq-item">
@@ -4200,7 +4201,7 @@ functions, live secret keys in Supabase secrets.
       <!-- Protein-gap coach (Pro): when protein is well short today,
            concrete foods sized to close the gap. Free sees one teaser
            line. Filled in by renderProteinCoach(). -->
-      <div class="card protein-coach hidden" id="proteinCoach" aria-live="polite"></div>
+      <div class="card protein-coach hidden" id="proteinCoach"></div>
       <button type="button" class="protein-teaser hidden" id="proteinTeaser"></button>
 
       <div class="past-day-bar hidden" id="pastDayBar">
@@ -4241,7 +4242,7 @@ functions, live secret keys in Supabase secrets.
       <button type="button" class="back-to-today hidden" id="manualBackBtn" aria-label="Back"><span class="back-arrow" aria-hidden="true">&larr;</span><span>Back</span></button>
 
       <div style="margin-top:22px;">
-        <p class="photo-allowance" id="photoAllowanceNote">You get 1 free photo meal today. Barcode scans are free forever.</p>
+        <p class="photo-allowance" id="photoAllowanceNote">You get 1 free photo meal today. Barcode scans have no limit.</p>
         <div id="photoLockedCard" class="card locked-inline hidden">
           <h2>Free photo meal used today</h2>
           <p>Pro removes the photo limit and opens Progress, History back up to 2 years, forgotten meals on past days, the full weekly report, the protein coach, your goal date and downloading your meals as a file.</p>
@@ -4645,7 +4646,7 @@ functions, live secret keys in Supabase secrets.
         <p class="small-note hidden" id="historyFreeNote" style="margin:12px 0 10px;">Free shows your last 7 days to look at. Changing past meals, adding forgotten meals and going back up to 2 years are in Pro.</p>
       </div>
       <div class="btn-stack hidden" id="exportWrap">
-        <button type="button" class="ghost-btn" id="exportBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M4 21h16"></path></svg><span>Download this week's meals</span></button>
+        <button type="button" class="ghost-btn" id="exportBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M4 21h16"></path></svg><span>Download my meals</span></button>
       </div>
     </section>
 
@@ -4865,9 +4866,9 @@ functions, live secret keys in Supabase secrets.
         <div class="notif-head">
           <div class="theme-row-text">
             <p class="theme-row-title" id="notifLabel">Meal reminders</p>
-            <p class="theme-row-sub">We only remind you if you haven't logged that meal.</p>
+            <p class="theme-row-sub" id="notifSub">We only remind you if you haven't logged that meal.</p>
           </div>
-          <button type="button" class="notif-switch" id="notifToggle" role="switch" aria-checked="false" aria-labelledby="notifLabel"><span class="notif-switch-knob" aria-hidden="true"></span></button>
+          <button type="button" class="notif-switch" id="notifToggle" role="switch" aria-checked="false" aria-labelledby="notifLabel" aria-describedby="notifSub"><span class="notif-switch-knob" aria-hidden="true"></span></button>
         </div>
         <p class="notif-status hidden" id="notifStatus" role="status"></p>
         <button type="button" class="notif-times-btn" id="notifTimesBtn" aria-expanded="false" aria-controls="notifTimes">Reminder times</button>
@@ -5836,7 +5837,7 @@ functions, live secret keys in Supabase secrets.
     meatlessSarmi: { label:"Meatless sarmi (постни сарми)", plural:"meatless sarmi portions", countLabel:"Meatless sarmi portion", countPlural:"Meatless sarmi portions", ingredients:["pickled cabbage leaves", "rice", "onion", "oil", "paprika"], possible:["walnuts", "raisins", "carrot", "herbs", "dried plums"], nutrition:[400, 7, 58, 15, 8, 10, 900] },
     meatlessStuffedPeppers: { label:"Meatless stuffed peppers (постни пълнени чушки)", plural:"meatless stuffed peppers portions", countLabel:"Meatless stuffed peppers portion", countPlural:"Meatless stuffed peppers portions", ingredients:["dried peppers", "rice", "onion", "oil", "tomato"], possible:["beans", "walnuts", "carrot", "herbs"], nutrition:[375, 9, 62, 9, 9, 14, 700] },
     oshav: { label:"Oshav dried fruit compote (ошав)", plural:"glasses of oshav", countLabel:"Glass of oshav", countPlural:"Glasses of oshav", ingredients:["dried plums", "dried apples", "dried pears", "water", "sugar"], possible:["cinnamon", "raisins", "dried figs"], nutrition:[135, 1, 34, 0, 3, 27, 10] },
-    sodenaPitka: { label:"Sodena pitka soda bread (содена питка)", plural:"slices of sodena pitka", countLabel:"Slice of sodena pitka", countPlural:"Slices of sodena pitka", ingredients:["flour", "baking soda", "water", "oil", "salt"], possible:["honey on top", "walnuts"], nutrition:[200, 6, 38, 3, 2, 2, 420] },
+    sodenaPitka: { label:"Sodena pitka soda bread (содена питка)", plural:"slices of sodena pitka", countLabel:"Slice of sodena pitka", countPlural:"Slices of sodena pitka", ingredients:["flour", "baking soda", "water", "oil", "salt"], possible:["honey", "walnuts"], nutrition:[200, 6, 38, 3, 2, 2, 420] },
   };
   /* Base weight in grams for ONE item / ONE regular portion above,
      used only when the person taps "I know the grams" and types a
@@ -16486,7 +16487,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.4.4";
+  var APP_VERSION = "1.4.5";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -16718,6 +16719,22 @@ functions, live secret keys in Supabase secrets.
   var cloudSyncLastAttemptAt = 0;
   var cloudLoadedFor = null; /* account id whose cloud row has been fetched + merged this session; syncing before that could push a blank/stale copy over the real row */
   var cloudRefreshInFlight = false;
+  /* Account-load generation guard: a slow saved-session check or
+     cloud refresh that lands after the person logged in as someone
+     else (or logged out) must drop silently, never switch the
+     account back. Every applyAccount / log-out / delete bumps the
+     intent generation; a load is also stale when a newer load for
+     a different account has started since. Same-account loads
+     never block each other. */
+  var accountIntentGeneration = 0;
+  var accountLoadSeq = 0;
+  var latestAccountLoadSeq = 0;
+  var latestAccountLoadId = null;
+  function invalidateAccountLoads(){ accountIntentGeneration++; }
+  function accountLoadStillCurrent(seq, id, generation){
+    return generation === accountIntentGeneration &&
+      (seq === latestAccountLoadSeq || latestAccountLoadId === id);
+  }
   var PENDING_CLAIM_KEY = "eatMyDayPendingClaim.v1";
   function isCloudMode(){ return cloudConfigured && !!(window.supabase && window.supabase.createClient); }
   function setCloudSyncState(s){
@@ -17330,6 +17347,8 @@ functions, live secret keys in Supabase secrets.
   }
   function recoveryLinkFailureMessage(err){
     var msg = err && err.message ? String(err.message) : "";
+    if (/timed out/i.test(msg))
+      return "That took too long. Check your internet, then tap the link in your email again.";
     if (navigator.onLine === false || /failed to fetch|network/i.test(msg))
       return "You are offline. Connect to the internet, then tap the link in your email again.";
     if (/code verifier|verifier/i.test(msg))
@@ -17361,9 +17380,14 @@ functions, live secret keys in Supabase secrets.
     return withTimeout(getSupabase().auth.getSession(), 20000).then(function(res){
       var session = res && res.data ? res.data.session : null;
       if (!session || !session.user || session.user.id !== acctId) throw new Error("no-session");
+      /* Logged out (or switched) while the session check ran:
+         do not even start loading the old account again. */
+      if (!currentAccount || currentAccount.id !== acctId)
+        throw new Error("no-session");
       return loadCloudAccount(session.user, null);
     }).then(function(){
       cloudRefreshInFlight = false;
+      if (!currentAccount || currentAccount.id !== acctId) return false;
       if (!$("app").classList.contains("hidden")){
         renderKeepingFocus(function(){
           if (document.querySelector("#page-today.active")) renderToday();
@@ -17375,7 +17399,8 @@ functions, live secret keys in Supabase secrets.
       return syncCloudNow();
     }).catch(function(){
       cloudRefreshInFlight = false;
-      setCloudSyncState("offline");
+      if (currentAccount && currentAccount.id === acctId)
+        setCloudSyncState("offline");
       return false;
     });
   }
@@ -17656,6 +17681,10 @@ functions, live secret keys in Supabase secrets.
      (email log-in, sign-up, or a password just set through a reset
      link) — that settles the question whatever the identities say. */
   function loadCloudAccount(user, claimData, claimLocalId, provenHasPassword){
+    var loadSeq = ++accountLoadSeq;
+    latestAccountLoadSeq = loadSeq;
+    latestAccountLoadId = user.id;
+    var loadGeneration = accountIntentGeneration;
     var sb = getSupabase();
     /* Ask Supabase for the user as they are now, not as the saved
        session remembers them: identities and providers may have
@@ -17672,6 +17701,12 @@ functions, live secret keys in Supabase secrets.
       return withTimeout(Promise.resolve(sb.from("user_data").select("*").eq("user_id", user.id).maybeSingle()), 20000)
         .then(function(res){ return { fresh: fresh, res: res }; });
     }).then(function(out){
+      /* Stale landing (manual log-in as someone else, or log-out,
+         while this load ran): drop it before it touches the
+         pending claim, the cached accounts or the screen.
+         Callers check currentAccount before routing. */
+      if (!accountLoadStillCurrent(loadSeq, user.id, loadGeneration))
+        return null;
       var res = out.res;
       if (res && res.error) throw res.error;
       var row = res ? res.data : null;
@@ -18716,6 +18751,7 @@ functions, live secret keys in Supabase secrets.
     return ok;
   }
   function applyAccount(acct){
+    invalidateAccountLoads(); /* any older load still running is stale now */
     /* Switching accounts: the old account's Undo dies here (its
        pending meal delete is written down first, in that account). */
     if (currentAccount && currentAccount.id !== acct.id) clearToastUndo(true);
@@ -19047,7 +19083,7 @@ functions, live secret keys in Supabase secrets.
   function callPaymentFunction(name, body){
     if (!isCloudAccount() || !isCloudMode())
       return Promise.reject(new Error("Log in first, then try again."));
-    return getSupabase().auth.getSession().then(function(res){
+    return withTimeout(getSupabase().auth.getSession(), 20000).then(function(res){
       var session = res && res.data ? res.data.session : null;
       if (!session || !session.access_token)
         throw new Error("Log in again first, then try again.");
@@ -19076,7 +19112,8 @@ functions, live secret keys in Supabase secrets.
         return data.url;
       });
     }).catch(function(err){
-      if (err && err.message && !/failed to fetch|network/i.test(err.message))
+      if (err && err.message &&
+          !/failed to fetch|network|timed out/i.test(err.message))
         throw err;
       throw new Error("No connection. Check your internet and try again.");
     });
@@ -19393,8 +19430,8 @@ functions, live secret keys in Supabase secrets.
         ? "Free trial is on. Photo meals have no daily limit."
         : "Pro is on. Photo meals have no daily limit.")
       : (used
-        ? "Free photo meal used today. Barcode scans are free forever."
-        : "You get 1 free photo meal today. Barcode scans are free forever.");
+        ? "Free photo meal used today. Barcode scans have no limit."
+        : "You get 1 free photo meal today. Barcode scans have no limit.");
     note.classList.toggle("used", blocked);
     $("photoLockedCard").classList.toggle("hidden", !(blocked && !pendingPhoto) || manualFormIsOpen());
     ["photoCameraChoice", "galleryChoice"].forEach(function(id){
@@ -20350,6 +20387,8 @@ functions, live secret keys in Supabase secrets.
       btn.disabled = false;
       btn.querySelector("span").textContent = "Continue with Google";
       gisReady = false;
+      if (!currentAccount || !signedInUser ||
+          currentAccount.id !== signedInUser.id) return;
       routeAfterAuth(false);
     }).catch(function(err){
       if (credentialGeneration !== gisGeneration) return;
@@ -20420,6 +20459,7 @@ functions, live secret keys in Supabase secrets.
     btn.disabled = true;
     btn.querySelector("span").textContent = "Opening Google...";
     function stop(message){
+      if (!oauthInFlight) return;
       oauthInFlight = false;
       pendingRememberChoice = null;
       stashOAuthClaim(null);
@@ -20434,10 +20474,10 @@ functions, live secret keys in Supabase secrets.
          early capture still knows this was Google, not an email
          link, and lands on Log in instead of the reset screen. */
       try { window.sessionStorage.setItem("eatMyDayOAuthPending.v1", String(Date.now())); } catch(e){}
-      getSupabase().auth.signInWithOAuth({
+      withTimeout(getSupabase().auth.signInWithOAuth({
         provider: "google",
         options: { redirectTo: appPageUrl() + "?eatmyday=oauth-google" }
-      }).then(function(res){
+      }), 20000).then(function(res){
         /* On success the browser leaves for Google, so reaching here
            with no error is unusual; only an error needs words. */
         if (res && res.error){
@@ -20446,13 +20486,15 @@ functions, live secret keys in Supabase secrets.
             ? "Google sign-in is not ready yet. Use email for now."
             : "Google sign-in did not work. Try again, or use email for now.");
         }
-      }).catch(function(){
-        stop("Google sign-in did not work. Try again, or use email for now.");
+      }).catch(function(err){
+        stop(err && /timed out/i.test(String(err.message || ""))
+          ? "No connection. Check your internet and try again, or use email for now."
+          : "Google sign-in did not work. Try again, or use email for now.");
       });
     }
-    fetch(SUPABASE_URL + "/auth/v1/settings", {
+    withTimeout(fetch(SUPABASE_URL + "/auth/v1/settings", {
       headers: { apikey: SUPABASE_ANON_KEY }
-    }).then(function(r){ return r.json(); }).then(function(settings){
+    }), 15000).then(function(r){ return r.json(); }).then(function(settings){
       var external = settings && settings.external ? settings.external : null;
       if (external && external.google === false)
         return stop("Google sign-in is not ready yet. Use email for now.");
@@ -20603,6 +20645,11 @@ functions, live secret keys in Supabase secrets.
           /* They just chose a password: that is proof enough. */
           return loadCloudAccount(user, claim ? claim.data : null, claim ? claim.localId : null, true).then(function(acct){
             if (authGen !== authEntryGeneration) return;
+            if (!acct){
+              doneBtn();
+              if (currentAccount) routeAfterAuth(false);
+              return;
+            }
             if (pendingAccountPhoto){
               acct.photo = pendingAccountPhoto;
               pendingAccountPhoto = null;
@@ -20685,6 +20732,7 @@ functions, live secret keys in Supabase secrets.
           return loadCloudAccount(user, null, null, true);
         }).then(function(){
           if (authGen !== authEntryGeneration) return;
+          if (!currentAccount){ doneBtn(); return; }
           confirmationSentFor = null;
           $("lPassword").value = "";
           doneBtn();
@@ -20761,6 +20809,7 @@ functions, live secret keys in Supabase secrets.
            and loadCloudAccount remembers that in the cache and the
            cloud row. */
         return loadCloudAccount(user, null, null, true).then(function(){
+          if (!currentAccount || currentAccount.id !== user.id) return;
           routeAfterAuth(false, true);
           toast("Password changed. You are logged in.");
         }).catch(function(){
@@ -20841,8 +20890,10 @@ functions, live secret keys in Supabase secrets.
         clearRecoveryIntent();
         cleanRecoveryUrl();
         loadCloudAccount(user, null).then(function(){
+          if (!currentAccount || currentAccount.id !== user.id) return;
           routeAfterAuth(false, true);
         }).catch(function(){
+          if (currentAccount && currentAccount.id !== user.id) return;
           if (!offlineCloudFallback(user.id)) showAuth("login");
         });
         return;
@@ -20854,10 +20905,18 @@ functions, live secret keys in Supabase secrets.
       clearRecoveryIntent();
       cleanRecoveryUrl();
       if (isCloudMode()){
-        getSupabase().auth.signOut().catch(function(){}).then(function(){
+        /* Cap the wait like log-out does: Back must never hang
+           on a stalled sign-out. */
+        var recoveryBackDone = false;
+        function recoveryBackFinish(){
+          if (recoveryBackDone) return;
+          recoveryBackDone = true;
           clearStoredCloudSession();
           showAuth("login");
-        });
+        }
+        setTimeout(recoveryBackFinish, 1500);
+        getSupabase().auth.signOut().catch(function(){})
+          .then(recoveryBackFinish);
       } else {
         showAuth("login");
       }
@@ -21012,6 +21071,7 @@ functions, live secret keys in Supabase secrets.
      the password-reset flow and the Terms/Privacy pages: showApp is
      the only way in, and the checks below run again before it opens. */
   var passwordPromptTimer = null;
+  var passwordPromptWaits = 0;
   function maybeShowPasswordPrompt(){
     if (passwordPromptTimer) clearTimeout(passwordPromptTimer);
     passwordPromptTimer = setTimeout(function(){
@@ -21021,7 +21081,16 @@ functions, live secret keys in Supabase secrets.
       if (!state.profile || !(state.target > 0)) return; /* setup not finished */
       if (legalOpen || recoveryActive()) return;
       if ($("app").classList.contains("hidden")) return;
-      if (!$("unsubscribeModal").classList.contains("hidden")) return;
+      /* Never stack over another popup (Escape/Back would hit
+         both): wait for it to close, then ask. */
+      if (anyModalOpen()){
+        if (passwordPromptWaits < 65){
+          passwordPromptWaits++;
+          maybeShowPasswordPrompt();
+        }
+        return;
+      }
+      passwordPromptWaits = 0;
       document.body.classList.add("modal-open");
       $("passwordPromptModal").classList.remove("hidden");
       modalOpened("passwordPromptModal");
@@ -21482,11 +21551,12 @@ functions, live secret keys in Supabase secrets.
     mine.then(function(){ if (reminderChain === mine) reminderBusy = false; });
     return run;
   }
-  function stashPendingReminderDelete(userId, endpoint){
+  function stashPendingReminderDelete(userId, endpoint, allRows){
     try {
-      if (userId && endpoint)
+      if (userId && (endpoint || allRows))
         window.localStorage.setItem(REMINDER_PENDING_DELETE_KEY,
-          JSON.stringify({ userId: userId, endpoint: endpoint, at: Date.now() }));
+          JSON.stringify({ userId: userId, endpoint: endpoint || null,
+            all: !!allRows, at: Date.now() }));
       else window.localStorage.removeItem(REMINDER_PENDING_DELETE_KEY);
     } catch(e){}
   }
@@ -21494,25 +21564,50 @@ functions, live secret keys in Supabase secrets.
     try {
       var stash = JSON.parse(window.localStorage.getItem(
         REMINDER_PENDING_DELETE_KEY) || "null");
-      return (stash && stash.userId && stash.endpoint) ? stash : null;
+      return (stash && stash.userId && (stash.endpoint || stash.all))
+        ? stash : null;
     } catch(e){ return null; }
+  }
+  function clearPendingReminderDeleteIfSame(stash){
+    var now = pendingReminderDelete();
+    if (now && stash && now.userId === stash.userId &&
+        now.endpoint === stash.endpoint && !!now.all === !!stash.all &&
+        now.at === stash.at)
+      stashPendingReminderDelete(null, null);
   }
   /* Finish a switch-off delete that could not land (offline at
      the time). Only the same account can delete its own row, so
      this waits for that account, on login / Account / back
      online. The browser subscription is already dropped, so no
      reminder can arrive meanwhile. */
-  function retryPendingReminderDelete(){
+  function retryPendingReminderDeleteNow(){
     var stash = pendingReminderDelete();
     if (!stash || !currentAccount || currentAccount.id !== stash.userId ||
         !isCloudMode()) return Promise.resolve(false);
-    return withTimeout(Promise.resolve(getSupabase().from("push_subscriptions")
-      .delete().eq("user_id", stash.userId).eq("endpoint", stash.endpoint)), 15000)
+    /* Turned back on since the delete was remembered: the row
+       this would delete is the live one. Forget the stash,
+       delete nothing. */
+    if (remindersWanted() && reminderFlagAccount() === stash.userId){
+      clearPendingReminderDeleteIfSame(stash);
+      return Promise.resolve(true);
+    }
+    var del = getSupabase().from("push_subscriptions")
+      .delete().eq("user_id", stash.userId);
+    if (!stash.all) del = del.eq("endpoint", stash.endpoint);
+    return withTimeout(Promise.resolve(del), 15000)
       .then(function(res){
         if (res && res.error) throw res.error;
-        stashPendingReminderDelete(null, null);
+        /* Only clear the stash we just finished: a newer pending
+           delete stashed meanwhile must survive. */
+        clearPendingReminderDeleteIfSame(stash);
         return true;
       }).catch(function(){ return false; });
+  }
+  /* Queued, like every other reminder job, so it can never land
+     after a turn-on that was tapped after it. Callers already
+     inside a reminder job use the Now form above. */
+  function retryPendingReminderDelete(){
+    return runReminderJob(retryPendingReminderDeleteNow);
   }
   /* Which reminders already went out today, kept on this phone
      across an off/on so turning reminders back on inside the
@@ -21757,7 +21852,7 @@ functions, live secret keys in Supabase secrets.
     var acct = currentAccount;
     return runReminderJob(function(){
       if (explicitOff) setReminderPreference(false, acct && acct.id);
-      return removeReminderSubscriptionNow(acct);
+      return removeReminderSubscriptionNow(acct, explicitOff);
     });
   }
   /* Resolves { deleted: true } only when the server code really
@@ -21766,47 +21861,60 @@ functions, live secret keys in Supabase secrets.
      delete is remembered on this phone and finished on the
      next login / Account visit / back online, and the caller
      says so in plain words instead of claiming it is gone. */
-  function removeReminderSubscriptionNow(acct){
+  function removeReminderSubscriptionNow(acct, explicitOff){
     if (reminderFlagAccount() === (acct && acct.id)) setReminderFlag("");
-    if (!remindersSupported()) return Promise.resolve({ deleted: true });
     return currentPushSubscription().then(function(sub){
-      if (!sub) return { deleted: true };
+      function dropBrowserSub(){
+        return sub ? sub.unsubscribe().catch(function(){}) : Promise.resolve();
+      }
       if (!acct || !isCloudMode()){
         /* The cloud library never loaded (cached account opened
            offline): the server row cannot be deleted from here,
            but the browser subscription still drops so nothing
            can arrive, the delete is stashed to finish on the
-           next login / online, and the words stay honest. */
-        if (acct) stashPendingReminderDelete(acct.id, sub.endpoint);
-        return sub.unsubscribe().catch(function(){})
-          .then(function(){ return { deleted: false }; });
+           next login / online, and the words stay honest. An
+           explicit Off remembers to delete every row; log-out
+           only ever this phone's. */
+        if (acct && (sub || explicitOff))
+          stashPendingReminderDelete(acct.id,
+            sub ? sub.endpoint : null, !!explicitOff);
+        return dropBrowserSub()
+          .then(function(){ return { deleted: !acct }; });
       }
+      if (!sub && !explicitOff) return { deleted: true };
       /* Remember today's sent claims before the row goes, so an
          off/on inside the same hour does not re-send. */
-      return withTimeout(Promise.resolve(getSupabase().from("push_subscriptions")
-        .select("last_sent").eq("user_id", acct.id)
-        .eq("endpoint", sub.endpoint).maybeSingle()), 10000)
-        .then(function(res){
-          if (res && res.data && res.data.last_sent)
-            stashReminderSent(acct.id, res.data.last_sent);
-        }).catch(function(){})
-        .then(function(){
-          return withTimeout(Promise.resolve(getSupabase()
-            .from("push_subscriptions").delete()
-            .eq("user_id", acct.id).eq("endpoint", sub.endpoint)), 15000);
-        }).then(function(res){
-          if (res && res.error) throw res.error;
-          var stash = pendingReminderDelete();
-          if (stash && stash.userId === acct.id &&
-              stash.endpoint === sub.endpoint)
-            stashPendingReminderDelete(null, null);
-          return sub.unsubscribe().catch(function(){})
-            .then(function(){ return { deleted: true }; });
-        }).catch(function(){
-          stashPendingReminderDelete(acct.id, sub.endpoint);
-          return sub.unsubscribe().catch(function(){})
-            .then(function(){ return { deleted: false }; });
-        });
+      var sentRead = sub
+        ? withTimeout(Promise.resolve(getSupabase().from("push_subscriptions")
+            .select("last_sent").eq("user_id", acct.id)
+            .eq("endpoint", sub.endpoint).maybeSingle()), 10000)
+            .then(function(res){
+              if (res && res.data && res.data.last_sent)
+                stashReminderSent(acct.id, res.data.last_sent);
+            }).catch(function(){})
+        : Promise.resolve();
+      return sentRead.then(function(){
+        /* Explicit Off is an account choice, so every phone's
+           row goes, not just this one's. Log-out deletes only
+           this phone's row; the choice and other phones stay. */
+        var del = getSupabase().from("push_subscriptions")
+          .delete().eq("user_id", acct.id);
+        if (!explicitOff) del = del.eq("endpoint", sub.endpoint);
+        return withTimeout(Promise.resolve(del), 15000);
+      }).then(function(res){
+        if (res && res.error) throw res.error;
+        var stash = pendingReminderDelete();
+        if (stash && stash.userId === acct.id &&
+            (explicitOff || stash.endpoint === (sub && sub.endpoint)))
+          stashPendingReminderDelete(null, null);
+        return dropBrowserSub()
+          .then(function(){ return { deleted: true }; });
+      }).catch(function(){
+        stashPendingReminderDelete(acct.id,
+          sub ? sub.endpoint : null, !!explicitOff);
+        return dropBrowserSub()
+          .then(function(){ return { deleted: false }; });
+      });
     }).catch(function(){ return { deleted: false }; });
   }
   function refreshReminderCard(){
@@ -21860,6 +21968,22 @@ functions, live secret keys in Supabase secrets.
             return sub ? sub.unsubscribe().catch(function(){}) : null;
           });
         });
+      } else if (flag === acctId){
+        /* The choice is Off (turned off on another phone and the
+           merge brought it here, or this phone's row was deleted
+           with the rest): disconnect this phone too, so its
+           subscription and flag do not stay live under Off. */
+        runReminderJob(function(){
+          if (!currentAccount || currentAccount.id !== acctId ||
+              remindersWanted()) return null;
+          return currentPushSubscription().then(function(sub){
+            if (sub) stashPendingReminderDelete(acctId, sub.endpoint);
+            if (reminderFlagAccount() === acctId) setReminderFlag("");
+            return sub ? sub.unsubscribe().catch(function(){}) : null;
+          }).then(function(){
+            return retryPendingReminderDeleteNow();
+          });
+        });
       } else {
         retryPendingReminderDelete();
       }
@@ -21888,7 +22012,7 @@ functions, live secret keys in Supabase secrets.
         runReminderJob(function(){
           if (!currentAccount || currentAccount.id !== acctId || !remindersWanted())
             throw new Error("reminders-off");
-          return retryPendingReminderDelete().then(function(){
+          return retryPendingReminderDeleteNow().then(function(){
             return saveReminderRow(sub, acctId);
           });
         }).then(function(){
@@ -21905,7 +22029,7 @@ functions, live secret keys in Supabase secrets.
       runReminderJob(function(){
         if (!currentAccount || currentAccount.id !== acctId || !remindersWanted())
           return null;
-        return retryPendingReminderDelete().then(function(){
+        return retryPendingReminderDeleteNow().then(function(){
           if (!currentAccount || currentAccount.id !== acctId || !remindersWanted())
             return null;
           return turnRemindersOnNow(currentAccount, true);
@@ -21924,6 +22048,13 @@ functions, live secret keys in Supabase secrets.
      no toast, and a failure keeps the choice on with plain
      words instead of silently turning it off. */
   function turnRemindersOnNow(acct, restore){
+    /* Queued behind a log-out / account switch: this job belongs
+       to whoever tapped, and only ever paints for them. */
+    if (!acct || !currentAccount || currentAccount.id !== acct.id)
+      return Promise.resolve();
+    function stillMine(){
+      return !!(currentAccount && currentAccount.id === acct.id);
+    }
     var wantedBefore = remindersWanted();
     /* Optimistic: flip the switch the moment it is tapped (when
        permission is already granted) instead of after the network
@@ -21931,10 +22062,12 @@ functions, live secret keys in Supabase secrets.
     if (remindersSupported() && Notification.permission === "granted")
       paintReminderSwitch(true);
     if (!isCloudAccount() || !isCloudMode()){
-      paintReminderSwitch(wantedBefore);
-      reminderStatus(wantedBefore
-        ? "Reminders are on for your account. They will connect on this phone when you are back online."
-        : "Reminders need your cloud account. Log in, then try again.");
+      if (stillMine()){
+        paintReminderSwitch(wantedBefore);
+        reminderStatus(wantedBefore
+          ? "Reminders are on for your account. They will connect on this phone when you are back online."
+          : "Reminders need your cloud account. Log in, then try again.");
+      }
       return Promise.resolve();
     }
     /* This phone may still hold a different account's
@@ -21945,6 +22078,7 @@ functions, live secret keys in Supabase secrets.
     var otherFlag = reminderFlagAccount();
     if (otherFlag && acct && otherFlag !== acct.id){
       return currentPushSubscription().then(function(oldSub){
+        if (!stillMine()) return null;
         if (oldSub) stashPendingReminderDelete(otherFlag, oldSub.endpoint);
         if (reminderFlagAccount() === otherFlag) setReminderFlag("");
         return oldSub ? oldSub.unsubscribe().catch(function(){}) : null;
@@ -21956,6 +22090,7 @@ functions, live secret keys in Supabase secrets.
        its own subscribes nothing. */
     return withTimeout(Notification.requestPermission(), 120000).then(function(permission){
       if (permission !== "granted"){
+        if (!stillMine()) return null;
         paintReminderSwitch(wantedBefore);
         reminderStatus(permission === "denied"
           ? (wantedBefore
@@ -21966,6 +22101,7 @@ functions, live secret keys in Supabase secrets.
             : "No problem, reminders stay off. Tap the switch any time to turn them on."));
         return null;
       }
+      if (!stillMine()) return null;
       paintReminderSwitch(true);
       /* A hung worker or subscribe must not strand the switch:
          15 seconds, then the plain not-ready words below. */
@@ -21977,8 +22113,15 @@ functions, live secret keys in Supabase secrets.
       }), 15000);
     }).then(function(sub){
       if (!sub) return null;
+      if (!stillMine()) return null;
       return saveReminderRow(sub, acct && acct.id, true).then(function(){
         if (!currentAccount || !acct || currentAccount.id !== acct.id) return;
+        /* A remembered delete for this same phone is finished
+           business now that the row is live again (issue 8). */
+        var stash = pendingReminderDelete();
+        if (stash && stash.userId === acct.id &&
+            stash.endpoint === sub.endpoint)
+          stashPendingReminderDelete(null, null);
         setReminderPreference(true, acct.id);
         setReminderFlag(acct.id);
         paintReminderSwitch(true);
@@ -21987,8 +22130,13 @@ functions, live secret keys in Supabase secrets.
         if (!restore) toast("Meal reminders on");
       }).catch(function(){
         /* Server side not set up yet (or offline): undo the
-           browser subscription so nothing is half-on. */
+           browser subscription so nothing is half-on — unless a
+           different account is signed in now, whose live
+           subscription this same endpoint may be. Then leave
+           it, and paint nothing onto their Account page. */
+        if (!stillMine() && currentAccount) return null;
         return sub.unsubscribe().catch(function(){}).then(function(){
+          if (!stillMine()) return;
           paintReminderSwitch(wantedBefore);
           reminderStatus(wantedBefore
             ? "Reminders are on for your account, but this phone could not connect just now. They will try again when you open Account while online."
@@ -21996,6 +22144,7 @@ functions, live secret keys in Supabase secrets.
         });
       });
     }).catch(function(){
+      if (!stillMine()) return;
       paintReminderSwitch(wantedBefore);
       reminderStatus(wantedBefore
         ? "Reminders are on for your account, but this phone could not connect just now. They will try again when you open Account while online."
@@ -22105,7 +22254,9 @@ functions, live secret keys in Supabase secrets.
         paintReminderSwitch(!wanted);
       if (wanted){
         reminderStatus("");
+        var offAcctId = currentAccount.id;
         removeReminderSubscription(true).then(function(result){
+          if (!currentAccount || currentAccount.id !== offAcctId) return;
           if (result && result.deleted === false){
             reminderStatus("Off on this phone. We could not delete the code yet. It will be removed when you are back online.");
             toast("Meal reminders off on this phone");
@@ -22179,8 +22330,10 @@ functions, live secret keys in Supabase secrets.
     $("reminderNotNowBtn").addEventListener("click", markReminderCardDone);
     $("reminderTurnOnBtn").addEventListener("click", function(){
       if (!currentAccount) return;
+      var cardAcctId = currentAccount.id;
       markReminderCardDone();
       turnRemindersOn().then(function(){
+        if (!currentAccount || currentAccount.id !== cardAcctId) return;
         if (reminderFlagAccount() !== (currentAccount && currentAccount.id))
           toast("Reminders aren't on. You can turn them on any time in Account.", null, null, 5000);
       });
@@ -22225,6 +22378,24 @@ functions, live secret keys in Supabase secrets.
       $("removeAccountPhotoBtn").classList.add("hidden");
       toast("Profile picture removed");
     });
+    /* Email/password changes can take a while (captcha + two
+       calls) and Back stays live: completion must never yank
+       someone who walked away back to Account, and failure must
+       never land silently on the hidden Edit profile page. */
+    function editProfileStillShowing(){
+      return !!document.querySelector(
+        "#page-editprofile.active, #page-account.active");
+    }
+    function finishEditProfileChange(message){
+      if (editProfileStillShowing()) goTo("account");
+      toast(message, null, null, message.length > 40 ? 7000 : 2600);
+    }
+    function showEditProfileError(id, message, acctId){
+      authError(id, message);
+      if (message && !editProfileStillShowing() && currentAccount &&
+          (!acctId || currentAccount.id === acctId))
+        toast(message, null, null, 7000);
+    }
     var editEmailInFlight = false;
     $("aEmail").addEventListener("input", function(){
       authError("accountEditError", "");
@@ -22281,8 +22452,7 @@ functions, live secret keys in Supabase secrets.
         emailDone();
         save();
         updateHeaderAvatar();
-        goTo("account");
-        toast(isCloudAccount()
+        finishEditProfileChange(isCloudAccount()
           ? "Saved. Check your new email and tap the link. Until then, log in with your old email."
           : "Changes saved");
       }
@@ -22290,7 +22460,7 @@ functions, live secret keys in Supabase secrets.
         $("emailPassword").value = "";
         $("emailTypeConfirm").value = "";
         emailDone();
-        authError("accountEditError", message);
+        showEditProfileError("accountEditError", message, emailAccountId);
       }
       if (isCloudAccount() && isCloudMode()){
         var sb = getSupabase();
@@ -22437,8 +22607,8 @@ functions, live secret keys in Supabase secrets.
           $("newPassword").value = "";
           $("confirmNewPassword").value = "";
           doneBtn();
-          goTo("account");
-          toast("Password set. You can now log in with email too.");
+          finishEditProfileChange(
+            "Password set. You can now log in with email too.");
         }
         var setting = getSupabase().auth.updateUser({ password: next });
         setting.then(function(lateRes){
@@ -22452,7 +22622,8 @@ functions, live secret keys in Supabase secrets.
           if (err && /timed out/i.test(String(err.message || "")))
             setTimedOut = true;
           doneBtn();
-          authError("passwordError", plainSetPasswordError(err));
+          showEditProfileError("passwordError",
+            plainSetPasswordError(err), setAccountId);
         });
         return;
       }
@@ -22481,8 +22652,7 @@ functions, live secret keys in Supabase secrets.
           $("newPassword").value = "";
           $("confirmNewPassword").value = "";
           doneBtn();
-          goTo("account");
-          toast("Password changed");
+          finishEditProfileChange("Password changed");
         }
         getCaptchaToken().then(function(captchaToken){
           return withTimeout(sb.auth.signInWithPassword({
@@ -22513,13 +22683,13 @@ functions, live secret keys in Supabase secrets.
           if (/timed out/i.test(msg)) changeTimedOut = true;
           doneBtn();
           if (msg === "current-wrong"){
-            authError("passwordError", "That current password is wrong. Your password was not changed.");
+            showEditProfileError("passwordError", "That current password is wrong. Your password was not changed.", changeAccountId);
           } else if (/timed out/i.test(msg)){
-            authError("passwordError", changeStage === "save"
+            showEditProfileError("passwordError", changeStage === "save"
               ? "That took too long, so we could not tell if your password changed. Wait a moment. If this screen does not move on, log in with the new password. If that does not work, use your old one."
-              : "That took too long. Check your internet and try again. Your password was not changed.");
+              : "That took too long. Check your internet and try again. Your password was not changed.", changeAccountId);
           } else {
-            authError("passwordError", cloudErrorMessage(err, "Something went wrong. Try again. Your password has not been changed."));
+            showEditProfileError("passwordError", cloudErrorMessage(err, "Something went wrong. Try again. Your password has not been changed."), changeAccountId);
           }
         });
         return;
@@ -22536,12 +22706,16 @@ functions, live secret keys in Supabase secrets.
           currentAccount.hash = newHash;
           persistAccounts();
           doneBtn();
-          goTo("account");
-          toast("Password changed");
+          finishEditProfileChange("Password changed");
         });
-      }).catch(function(){ doneBtn(); authError("passwordError", "Something went wrong. Try again."); });
+      }).catch(function(){
+        doneBtn();
+        showEditProfileError("passwordError",
+          "Something went wrong. Try again.");
+      });
     });
     function finishLogout(message, purgeCache){
+      invalidateAccountLoads();
       clearToastUndo(true); /* no dead Undo on Welcome */
       /* Once everything is safely synced, forget this account's cached
          copy on the device too, so the next person here cannot read it
@@ -22660,6 +22834,14 @@ functions, live secret keys in Supabase secrets.
             finishLogout(synced ? "Logged out"
               : "Logged out. A copy stays on this phone until you log in again and it syncs, so no meal is lost.", synced);
           });
+          return;
+        }
+        if (currentAccount && currentAccount.cloud){
+          /* Cached cloud account, cloud library never loaded:
+             reminders must still stop on this phone. The server
+             delete is remembered and finished on next log-in. */
+          capWait(removeReminderSubscription(), 1200, null)
+            .then(function(){ finishLogout("Logged out"); });
           return;
         }
         finishLogout("Logged out");
@@ -22782,6 +22964,7 @@ functions, live secret keys in Supabase secrets.
       function finishDelete(){
         if (deleteFinished) return;
         deleteFinished = true;
+        invalidateAccountLoads();
         clearToastUndo(false);
         deleteInFlight = false;
         if (cloudSyncTimer){ clearTimeout(cloudSyncTimer); cloudSyncTimer = null; }
@@ -23186,7 +23369,10 @@ functions, live secret keys in Supabase secrets.
     t.classList.remove("hidden");
     toastShownOverModal = !!toastActionFn && anyModalOpen();
     if ("inert" in t) t.inert = anyModalOpen() && !toastShownOverModal;
-    var life = durationMs || (hasAction ? 8000 : 2600);
+    /* Long instructions need longer to read: plain toasts scale
+       with length (short ones stay snappy). Undo keeps its 8s. */
+    var life = durationMs || (hasAction ? 8000
+      : (msg.length > 90 ? 7000 : (msg.length > 60 ? 5000 : 2600)));
     if (keepUndo){
       life = Math.max(life, toastActionUntil - nowMs);
       if (pendingMealDelete && pendingMealDelete.timer){
@@ -23901,6 +24087,7 @@ functions, live secret keys in Supabase secrets.
     var height = Math.round(heightCmFromInputs() * 10) / 10;
     var weight = Math.round(weightKgFromInputs() * 10) / 10;
     var prevGoalWeightKg = state.profile && state.profile.goalWeightKg;
+    var prevProfileWeightKg = state.profile ? state.profile.weight : null;
     state.profile = {
       age: Math.round(age), gender: setupSel.gender, units: setupSel.units || "metric",
       height: height, weight: weight, weightUpdatedAt: Date.now(),
@@ -23929,6 +24116,14 @@ functions, live secret keys in Supabase secrets.
     }
     var plan = calcPlan(state.profile);
     pendingTarget = plan.target;
+    /* Profile, target and stamp move together, right now: saving
+       the new answers with the old stamp/target let sync revert
+       them under the result screen, and closing the app there
+       left new answers with a target worked out from the old
+       ones (a hand-set target flag included). */
+    state.target = plan.target;
+    state.targetManual = false;
+    state.profileUpdatedAt = Date.now();
     var totalInches = Math.round(height / 2.54);
     var heightText = isImperial()
       ? Math.floor(totalInches / 12) + " ft " + (totalInches % 12) + " in"
@@ -23968,6 +24163,38 @@ functions, live secret keys in Supabase secrets.
     var floorNote = floorNoteText(plan);
     $("resultFloorNote").textContent = floorNote;
     $("resultFloorNote").classList.toggle("hidden", !floorNote);
+    /* A weight changed through Change your answers is today's
+       weight, exactly like a changed Profile weight: it goes in
+       the weight log, or Progress keeps showing the old logged
+       weight as current while Profile shows the new one.
+       Saving answers without touching the weight never invents
+       a weigh-in, and a brand-new setup keeps its old behaviour
+       (Progress reads the profile weight until a weigh-in). */
+    var setupGoalReached = false;
+    if (setupEditing && prevProfileWeightKg != null &&
+        Math.abs(prevProfileWeightKg - weight) > 0.05){
+      var setupToday = todayKey();
+      var setupSavedAt = Date.now();
+      var prevWeighIn = (state.weights || [])
+        .filter(function(w){ return w.date < setupToday; })
+        .sort(function(a, b){ return a.date < b.date ? 1 : -1; })[0];
+      setupGoalReached = goalReachedNow(
+        prevWeighIn ? prevWeighIn.kg : null, weight,
+        state.profile.goalWeightKg || null, state.profile.goal || null,
+        state.goalCelebratedKgs && state.goalCelebratedKgs.length
+          ? state.goalCelebratedKgs : state.goalCelebratedKg);
+      if (setupGoalReached){
+        state.goalCelebratedKg = state.profile.goalWeightKg;
+        state.goalCelebratedKgs = (state.goalCelebratedKgs || [])
+          .concat([state.profile.goalWeightKg]).slice(-50);
+      }
+      state.weights = (state.weights || [])
+        .filter(function(w){ return w.date !== setupToday; });
+      state.weights.push({ date: setupToday, kg: weight,
+        updatedAt: setupSavedAt });
+      state.deletedWeights = (state.deletedWeights || [])
+        .filter(function(t){ return t.date !== setupToday; });
+    }
     state.setupDraft = null;
     save();
     /* Brand-new account, no meals yet: the button leads to the
@@ -23988,6 +24215,7 @@ functions, live secret keys in Supabase secrets.
     summary.setAttribute("aria-label", "Your target is " +
       $("resultCalories").textContent + " calories a day. Aim for this number.");
     summary.focus({ preventScroll: true });
+    if (setupGoalReached) showGoalReached(weight);
   }
   /* Save setup answers as they go, so logging back in (or reopening the app)
      resumes with everything prefilled instead of starting again. */
@@ -24145,7 +24373,10 @@ functions, live secret keys in Supabase secrets.
       $("deleteAccountBtn").click();
     });
 
-    /* Continue: check this one answer, then show the next question. */
+    /* Continue: check this one answer, then show the next question.
+       A rapid double-tap must not skip a question when answers are
+       already filled in, so successful advances are spaced out. */
+    var setupContinueAt = 0;
     $("setupForm").addEventListener("submit", function(ev){
       ev.preventDefault();
       var problem = validateStep(setupStep);
@@ -24160,6 +24391,9 @@ functions, live secret keys in Supabase secrets.
         $("setupExitWrap").classList.toggle("hidden", !under13);
         return;
       }
+      var nowMs = Date.now();
+      if (nowMs - setupContinueAt < 500) return;
+      setupContinueAt = nowMs;
       if (setupStep < SETUP_TOTAL - 1){ captureSetupDraft(setupStep + 1); showStep(setupStep + 1); }
       else finishSetup();
     });
@@ -24531,17 +24765,38 @@ functions, live secret keys in Supabase secrets.
         if (entry.name === "passwordPromptModal" ||
             entry.name === "goalReachedModal" ||
             entry.name === "macrosModal" ||
-            entry.name === "usualsModal"){
+            entry.name === "usualsModal" ||
+            entry.name === "timePickerModal" ||
+            entry.name === "confirmSentModal"){
           document.body.classList.add("modal-open");
           $(entry.name).classList.remove("hidden");
           if (entry.name === "usualsModal") renderUsualsPopup();
+          if (entry.name === "macrosModal")
+            $("macrosSeeMoreBtn").setAttribute("aria-expanded", "true");
           modalOpened(entry.name);
           var firstBtn = entry.name === "passwordPromptModal"
             ? $("passwordPromptSetBtn")
             : entry.name === "macrosModal" ? $("macrosCloseBtn")
             : entry.name === "usualsModal" ? $("usualsCloseBtn")
+            : entry.name === "timePickerModal" ? $("timePickerSaveBtn")
+            : entry.name === "confirmSentModal" ? $("confirmSentOkBtn")
             : $("goalReachedLaterBtn");
           if (firstBtn) firstBtn.focus({ preventScroll: true });
+        } else if (forward && backTop() === entry){
+          /* Delete/unsubscribe must never resurrect a password
+             box, but the dead Forward step must not eat the
+             next Back either: consume this entry and step the
+             browser back under it, so screen, stack and the
+             next Back all agree. Forward again re-consumes. */
+          backStack.pop();
+          backForwardStack.unshift(entry);
+          backSuppressPops++;
+          backTraversalPending = true;
+          try { history.back(); }
+          catch(e){
+            backSuppressPops--;
+            backTraversalPending = false;
+          }
         } else {
           var below = backStack[backStack.length - 2] || null;
           applyBackLayer(below, [], forward);
@@ -25264,13 +25519,13 @@ functions, live secret keys in Supabase secrets.
     if (!n) return n;
     n = n.replace(/\s*[\(\[][^\(\)\[\]]*[\)\]]/g, " "); /* (pizza dough, tomato...) */
     n = n.replace(/\s*(\.\.\.|\u2026)+\s*$/, "");
-    n = n.replace(/\s+\d+(?:[.,]\d+)?\s*(?:g|kg|ml|l|oz|lb|cl)\.?$/i, ""); /* pack size */
-    var company = /^(?:services?|company|co|inc|llc|ltd|gmbh|s\.a\.|srl|bv|nv|plc|group|holdings|international|industries|foods?|beverages?)$/i;
+    n = n.replace(/\s+\d+(?:[.,]\d+)?\s*(?:кг|мл|гр|г|л|g|kg|ml|l|oz|lb|cl)\.?$/i, ""); /* pack size */
+    var company = /^(?:services?|company|co|inc|llc|ltd|gmbh|s\.a\.|srl|bv|nv|plc|group|holdings|international|industries|foods?|beverages?|еоод|оод|ад|ет)$/i;
     var words = n.split(" ").filter(Boolean);
     /* All-caps barcode names often end with the company, like
        "COCA-COLA SERVICES EUROPE": cut from the company word. */
-    var capsLetters = n.replace(/[^A-Za-z\u00C0-\u024F]/g, "");
-    var capsUpper = n.replace(/[^A-Z\u00C0-\u00DE]/g, "");
+    var capsLetters = n.replace(/[^A-Za-z\u00C0-\u024F\u0400-\u04FF]/g, "");
+    var capsUpper = n.replace(/[^A-Z\u00C0-\u00DE\u0400-\u042F]/g, "");
     if (capsLetters.length >= 4 && capsUpper.length / capsLetters.length >= 0.7){
       for (var wi = 1; wi < words.length; wi++){
         if (company.test(words[wi].replace(/[.,]+$/, ""))){ words = words.slice(0, wi); break; }
@@ -25279,13 +25534,13 @@ functions, live secret keys in Supabase secrets.
     while (words.length > 1 && company.test(words[words.length - 1].replace(/[.,]+$/, "")))
       words.pop();
     n = words.join(" ").replace(/[\s,;:\-\u2013\u2014]+$/, "").trim();
-    var letters = n.replace(/[^A-Za-z\u00C0-\u024F]/g, "");
-    var upper = n.replace(/[^A-Z\u00C0-\u00DE]/g, "");
+    var letters = n.replace(/[^A-Za-z\u00C0-\u024F\u0400-\u04FF]/g, "");
+    var upper = n.replace(/[^A-Z\u00C0-\u00DE\u0400-\u042F]/g, "");
     if (letters.length >= 4 && upper.length / letters.length >= 0.7){
       var keepCaps = { BBQ:1, KFC:1, USA:1, UK:1 };
       n = n.split(" ").map(function(w){
         return w.split("-").map(function(part){
-          var bare = part.replace(/[^A-Za-z\u00C0-\u024F]/g, "");
+          var bare = part.replace(/[^A-Za-z\u00C0-\u024F\u0400-\u04FF]/g, "");
           if (keepCaps[bare.toUpperCase()] && bare.length === part.length) return part.toUpperCase();
           if (!bare) return part;
           return part.charAt(0).toUpperCase() + part.slice(1).toLowerCase();
@@ -25592,7 +25847,7 @@ functions, live secret keys in Supabase secrets.
   function addMealTitleText(){
     var day = validDateKey($("mealDate").value) ||
       ((viewDayKey && hasPro()) ? viewDayKey : null);
-    if (day && day < todayKey())
+    if (day && day !== todayKey())
       return "Add a meal \u2014 for " +
         historyDayLabel(new Date(day + "T12:00:00"));
     return "Add a meal";
@@ -25604,10 +25859,15 @@ functions, live secret keys in Supabase secrets.
     var note = $("barcodeDayNote");
     if (note){
       var past = day && day < todayKey();
+      var future = day && day > todayKey();
       note.textContent = past
         ? "This meal goes on " + historyDayLabel(new Date(day + "T12:00:00")) + "."
+        : future
+        ? "This meal is dated " +
+          historyDayLabel(new Date(day + "T12:00:00")) +
+          ", in the future. Pick today or an earlier day to save it."
         : "";
-      note.classList.toggle("hidden", !past);
+      note.classList.toggle("hidden", !past && !future);
     }
   }
   var sugarHintKey = "";
@@ -25834,9 +26094,14 @@ functions, live secret keys in Supabase secrets.
     var editingMeal = editingId
       ? state.meals.filter(function(x){ return x.id === editingId; })[0] : null;
     if (editingMeal && editingMeal.date < input.min) input.min = editingMeal.date;
-    var show = hasPro() || input.value < today;
+    /* Show the Day field whenever the chosen day is not today,
+       future included: a future-dated meal must be fixable in
+       the form, not refused at Save pointing at a hidden field. */
+    var show = hasPro() || input.value !== today;
     $("mealDayBlock").classList.toggle("hidden", !show);
-    var help = hasPro()
+    var help = input.value > today
+      ? "This meal is dated in the future. Pick today or an earlier day to save it."
+      : hasPro()
       ? "Wrong day? Pick the day you ate it."
       : (editingMeal && editingMeal.date < today && !editingStartedLegit)
         ? "Changing past meals is in Pro. This meal cannot be changed on Free."
@@ -26069,7 +26334,41 @@ functions, live secret keys in Supabase secrets.
     var sl = sliceInfo(item);
     if (sl && item.sliced)
       return item.count === 1 ? sl.one : item.count + " " + sl.many.toLowerCase();
-    return item.count === 1 ? p.label : item.count + " " + p.plural;
+    /* Name what was counted, in its own unit: 4 deviled egg
+       halves are not "4 deviled eggs", 2 slices of banana bread
+       are not "2 banana breads", 2 bowls of ramen are not
+       "2 ramen". The count label/plural carry that unit; use
+       them when they name a unit the plain plural does not.
+       A Bulgarian name in the label (ошав, содена питка) stays
+       in the generated name too. */
+    var unitWord = /\b(slices?|glass(?:es)?|bowls?|cups?|plates?|servings?|pieces?|portions?|halves|half|cans?|pots?|scoops?|wedges?|segments?)\b/i;
+    function withBulgarian(name){
+      var bg = /\([^)]*[\u0400-\u04FF][^)]*\)/.exec(p.label || "");
+      return bg && name.indexOf(bg[0]) === -1 ? name + " " + bg[0] : name;
+    }
+    if (item.count === 1){
+      var one = String(p.countLabel || "");
+      /* "Slice of banana bread", "Glass of oshav", "Deviled egg
+         half": the unit is part of what one of them is. A bare
+         unit ("bowl") or a portion/serving keeps the plain
+         label, which already names the meal. */
+      if (one.indexOf(" ") !== -1 && unitWord.test(one) &&
+          !/\b(portion|serving)\b/i.test(one) && !unitWord.test(p.label))
+        return withBulgarian(one.charAt(0).toUpperCase() + one.slice(1));
+      return p.label;
+    }
+    var many = String(p.countPlural || "");
+    var manyUnit = unitWord.exec(many);
+    if (manyUnit && many.toLowerCase().indexOf(manyUnit[0].toLowerCase()) !== -1 &&
+        !new RegExp("\\b" + manyUnit[0] + "\\b", "i").test(p.plural || "")){
+      if (many.indexOf(" ") === -1)
+        /* Bare unit ("bowls"): name the food after it. */
+        return withBulgarian(item.count + " " + many.toLowerCase() +
+          " of " + p.label.charAt(0).toLowerCase() + p.label.slice(1));
+      return withBulgarian(item.count + " " +
+        many.charAt(0).toLowerCase() + many.slice(1));
+    }
+    return withBulgarian(item.count + " " + p.plural);
   }
   function generatedNameForItems(items){
     var valid = (Array.isArray(items) ? items : []).filter(function(item){
@@ -26077,8 +26376,23 @@ functions, live secret keys in Supabase secrets.
     });
     if (!valid.length) return "Meal";
     var names = valid.map(function(item){ return recognitionItemName(item, true); });
-    if (names.length <= 2) return names.join(" and ");
-    return names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+    var full = names.length <= 2 ? names.join(" and ")
+      : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+    /* The saved name, the name box and the draft all stop at 120
+       characters. A long spread name must end inside that with
+       plain words, not be cut mid-list at Save dropping foods
+       whose calories are still counted (and breaking the stale-
+       name heal, which no longer recognised the cut name). The
+       items list on screen still shows every food. */
+    if (full.length <= 120) return full;
+    var kept = [];
+    for (var ni = 0; ni < names.length; ni++){
+      var trial = kept.concat([names[ni]]).join(", ") + ", and more";
+      if (trial.length > 120 && kept.length) break;
+      kept.push(names[ni]);
+      if (trial.length > 120) break;
+    }
+    return kept.join(", ") + ", and more";
   }
   function recognitionMealName(){
     if (!recognition || !Array.isArray(recognition.items) || !recognition.items.length) return "Meal";
@@ -26101,21 +26415,38 @@ functions, live secret keys in Supabase secrets.
       return text.toLowerCase().replace(/\d+/g, "#").replace(/\s+/g, " ").trim();
     }
     if (stripCounts(n) === stripCounts(generatedNameForItems(valid))) return true;
+    /* Names generated before the count-unit wording ("4 deviled
+       eggs", "2 banana breads", an uncapped spread list) are
+       still generated names, not the person's own words: they
+       heal to the unit wording at the saved count. */
+    var legacyNames = valid.map(function(item){
+      var food = RECOGNITION_FOODS[item.key], sl = sliceInfo(item);
+      if (sl && item.sliced)
+        return item.count === 1 ? sl.one : item.count + " " + sl.many.toLowerCase();
+      return item.count === 1 ? food.label : item.count + " " + food.plural;
+    });
+    var legacyFull = legacyNames.length <= 2 ? legacyNames.join(" and ")
+      : legacyNames.slice(0, -1).join(", ") + " and " +
+        legacyNames[legacyNames.length - 1];
+    if (stripCounts(n) === stripCounts(legacyFull)) return true;
     if (valid.length === 1){
       var item = valid[0], food = RECOGNITION_FOODS[item.key], sl = sliceInfo(item);
-      var forms = [food.label, food.plural];
-      if (sl) forms.push(sl.one, sl.many);
+      var forms = [food.label, food.plural, food.countLabel, food.countPlural,
+        String(food.countPlural || "") + " of " + food.label];
       /* A bare typed name ("Burger", "Cookies") is the person's
          own words, never a stale generated name: only a name
          carrying a count digit can be stale. And a slice name
          never heals to whole (or the other way): the numbers
          would stop matching the words. */
       if (!/^\d+\s+/.test(n)) return false;
-      return forms.some(function(form, formIndex){
-        var f = String(form).toLowerCase();
-        var sliceForm = sl && formIndex >= 2;
-        if (sl && sliceForm !== !!item.sliced) return false;
-        return n.replace(/^\d+\s+/, "") === f;
+      var bare = n.replace(/^\d+\s+/, "");
+      if (sl){
+        var sliceForms = [sl.one.toLowerCase(), sl.many.toLowerCase()];
+        if (sliceForms.indexOf(bare) !== -1) return !!item.sliced;
+        if (item.sliced) return false;
+      }
+      return forms.some(function(form){
+        return bare === String(form).toLowerCase();
       });
     }
     return false;
@@ -26184,14 +26515,21 @@ functions, live secret keys in Supabase secrets.
       });
     });
     /* Already added by hand: it is not "possible" any more,
-       and must not show (or save) twice. Aliases count too. */
+       and must not show (or save) twice. Aliases count too.
+       One that was confirmed and then removed is possible
+       again: it is offered back, counting nothing until it is
+       tapped again, instead of only returning by typing it. */
+    var addedKeys = {};
     (recognition.addedIngredients || []).forEach(function(ingredient){
-      seen[ingredientIdentity(ingredient)] = true;
+      var addedKey = ingredientIdentity(ingredient);
+      addedKeys[addedKey] = true;
+      if (!ingredientIsRemoved(ingredient)) seen[addedKey] = true;
     });
     recognition.items.forEach(function(item){
       (RECOGNITION_FOODS[item.key].possible || []).forEach(function(ingredient){
         var key = ingredientIdentity(ingredient);
-        if (!seen[key] && !ingredientIsRemoved(ingredient)){
+        if (!seen[key] &&
+            (!ingredientIsRemoved(ingredient) || addedKeys[key])){
           seen[key] = true; out.push(ingredient);
         }
       });
@@ -26583,8 +26921,27 @@ functions, live secret keys in Supabase secrets.
         visiblePlateChips.map(function(key){
           var food = RECOGNITION_FOODS[key];
           if (!food) return "";
-          return '<button type="button" class="plate-chip" data-plate-chip="' + key + '">+ ' +
-            esc(food.label) + " · " + food.nutrition[0] + " cal</button>";
+          /* Label the real increase, not the food's full calories:
+             an added ingredient already inside this food is not
+             counted twice, and a removed one stays removed from
+             it too, so the tap can add less than the full row.
+             Run the tap's own arithmetic (item added at Regular,
+             typed grams cleared as the tap clears them) and show
+             the difference, exactly like the ingredient chips. */
+          var plateBefore = recognitionNutrition().kcal;
+          var plateGrams = manualGrams;
+          manualGrams = null;
+          recognition.items.push({ key: key, count: 1, portion: 1 });
+          var plateDelta = recognitionNutrition().kcal - plateBefore;
+          recognition.items.pop();
+          manualGrams = plateGrams;
+          return '<button type="button" class="plate-chip" data-plate-chip="' + key +
+            '" aria-label="Add ' + esc(food.label) +
+            (plateDelta >= 0
+              ? ", about " + plateDelta + " calories more"
+              : ". Typed grams clear, so the total goes down by " +
+                (-plateDelta) + " calories") + '">+ ' +
+            esc(food.label) + " · " + plateDelta + " cal</button>";
         }).join("") + "</div>";
     }
     var totalPieces = recognition.items.reduce(function(sum, item){ return sum + item.count; }, 0);
@@ -26597,7 +26954,12 @@ functions, live secret keys in Supabase secrets.
         : totalPieces === 1
           ? (recognition.items.length === 1 && /portion/i.test(RECOGNITION_FOODS[recognition.items[0].key].countLabel || "")
               ? "Tap + if there is more than one portion."
-              : "We could not count them properly. It starts at 1. Tap + if there is more.")
+              /* One glass of oshav, one slice of sodena pitka,
+                 one apple: a single item was not miscounted, so
+                 do not claim a counting failure. Pile foods are
+                 the portion-labelled ones above; everything else
+                 at 1 is one countable thing with a + beside it. */
+              : "Tap + if there is more than one.")
           : "Tap − or + if we counted wrong.";
     var slicedSeen = {};
     recognition.items.forEach(function(it){
@@ -26632,9 +26994,20 @@ functions, live secret keys in Supabase secrets.
         var beforeKcal = recognitionNutrition().kcal;
         if (possibleChip){
           recognition.addedIngredients = recognition.addedIngredients || [];
-          recognition.addedIngredients.push(ingredient);
-          chipKcal = recognitionNutrition().kcal - beforeKcal;
-          recognition.addedIngredients.pop();
+          var alreadyAdded = recognition.addedIngredients.some(function(ing){
+            return ingredientIdentity(ing) === ingredientIdentity(ingredient);
+          });
+          if (alreadyAdded && ingredientIsRemoved(ingredient)){
+            var savedRemoved = recognition.removed;
+            recognition.removed = Object.assign({}, savedRemoved);
+            clearIngredientRemoved(ingredient);
+            chipKcal = recognitionNutrition().kcal - beforeKcal;
+            recognition.removed = savedRemoved;
+          } else {
+            recognition.addedIngredients.push(ingredient);
+            chipKcal = recognitionNutrition().kcal - beforeKcal;
+            recognition.addedIngredients.pop();
+          }
         } else {
           recognition.removed = recognition.removed || {};
           var chipKey = ingredient.toLowerCase();
@@ -26815,11 +27188,24 @@ functions, live secret keys in Supabase secrets.
       $("mealGrams").value = "";
     }
     var item = available ? recognition.items[0] : null;
+    /* Drinks are known by ml (a 330ml can); their base grams are ml. */
+    var drinkKeys = ["soda","juice","oshav","smoothie","milkshake","coffee",
+      "tea","proteinShake","lemonade","icedCoffee","latte","cappuccino",
+      "hotChocolate","matcha","bubbleTea","glassOfMilk","energyDrink",
+      "espresso","affogato","kombucha","kefir","ayran","boza","icedTea",
+      "turkishCoffee","blendedIcedCoffee","beer","cocktail","redWine",
+      "whiteWine","champagne","eggnog","spiritsShot","aperolSpritz"];
+    var unit = item && drinkKeys.indexOf(item.key) >= 0 ? "ml" : "grams";
+    $("gramsToggleBtn").textContent = "I know the " + unit;
+    $("mealGramsLabel").textContent = "Total " + unit;
+    $("mealGrams").placeholder = "Enter " + unit;
+    $("gramsApplyBtn").textContent = "Use " + unit;
+    $("gramsClearBtn").textContent = "Clear " + unit;
     $("mealGramsHelp").textContent = item && item.count > 1
-      ? "Total grams for all of them together, not each one. The camera guess turns off while grams are in."
-      : "Total grams for this meal. The camera guess turns off while grams are in.";
+      ? "Total " + unit + " for all of them together, not each one. The camera guess turns off while this is in."
+      : "Total " + unit + " for this meal. The camera guess turns off while this is in.";
     $("gramsStatus").textContent = manualGrams
-      ? "Using " + manualGrams + "g total. Clear grams to go back to the camera guess." : "";
+      ? "Using " + manualGrams + (unit === "ml" ? "ml" : "g") + " total. Clear " + unit + " to go back to the camera guess." : "";
     $("gramsStatus").classList.toggle("hidden", !manualGrams);
     $("gramsClearWrap").classList.toggle("hidden", !manualGrams);
     if (resetPanel) $("gramsError").classList.add("hidden");
@@ -34318,7 +34704,7 @@ functions, live secret keys in Supabase secrets.
       englishMuffin:"toast", naanBread:"toast", pitaBread:"toast", breadRolls:"toast", lyutenitsaToast:"toast", peanutButterToast:"toast", honeyToast:"toast", nutellaToast:"toast",
       granola:"breakfastBowl", muesli:"breakfastBowl", smoothieBowl:"breakfastBowl", acaiBowl:"breakfastBowl", chiaPudding:"breakfastBowl",
       boiledEggs:"eggs", poachedEggs:"eggs", eggsBenedict:"eggs", mishMash:"eggs", sirenePoShopski:"eggs",
-      bacon:"meat", ham:"meat", souvlaki:"meat", cevapi:"meat", grilledChicken:"meat", roastChicken:"meat", porkChops:"meat", ribs:"meat", shepherdsPie:"meat", stuffedPeppers:"meat", sarmi:"meat", meatlessSarmi:"meat", meatlessStuffedPeppers:"meat", kavarma:"meat", meatLoaf:"meat",
+      bacon:"meat", ham:"meat", souvlaki:"meat", cevapi:"meat", grilledChicken:"meat", roastChicken:"meat", porkChops:"meat", ribs:"meat", shepherdsPie:"meat", stuffedPeppers:"meat", sarmi:"meat", meatlessSarmi:"side", meatlessStuffedPeppers:"side", kavarma:"meat", meatLoaf:"meat",
       cheesePlate:"side", garlicKnots:"side", tofuDish:"side", cornOnCob:"side", grilledVegetables:"side", ratatouille:"side", corn:"side", peas:"side", beans:"side", lentils:"side", chickpeas:"side", broccoli:"side", cauliflower:"side", zucchini:"side", bellPepper:"side", mushroom:"side", carrot:"side",
       fruitSalad:"fruit", watermelon:"fruit", melon:"fruit", grapes:"fruit", blueberries:"fruit", avocado:"fruit", apple:"fruit", strawberry:"fruit", orange:"fruit", lemon:"fruit", fig:"fruit", pineapple:"fruit", banana:"fruit", pomegranate:"fruit",
       proteinShake:"drink", lemonade:"drink", icedCoffee:"drink", latte:"drink", cappuccino:"drink", hotChocolate:"drink", matcha:"drink", bubbleTea:"drink", glassOfMilk:"drink", energyDrink:"drink", espresso:"drink",
@@ -35190,7 +35576,7 @@ functions, live secret keys in Supabase secrets.
           renderRecognition();
           updateRecognitionEstimate();
           shiftNutritionBoxes(plateBoxes, plateOld);
-          showToast(RECOGNITION_FOODS[plateKey].label + " added. Tap its size if it looks bigger or smaller." +
+          toast(RECOGNITION_FOODS[plateKey].label + " added. Tap its size if it looks bigger or smaller." +
             (plateHadGrams ? " Grams cleared. Back to the camera guess." : ""));
         }
         return;
@@ -35538,10 +35924,26 @@ functions, live secret keys in Supabase secrets.
       var removeOld = recognitionNutrition();
       recognitionEdited = true;
       recognition.removed = recognition.removed || {};
-      recognition.removed[btn.getAttribute("data-remove-ingredient").toLowerCase()] = true;
+      var removedName = btn.getAttribute("data-remove-ingredient");
+      recognition.removed[removedName.toLowerCase()] = true;
       renderRecognition();
       updateRecognitionEstimate();
       shiftNutritionBoxes(removeBoxes, removeOld);
+      /* A stray tap on a chip is easy; removing one gets the
+         same Undo as deleting a meal. A confirmed possible
+         ingredient also comes back as a possible chip (above),
+         so it can be re-added even after this toast is gone. */
+      var removeRecognition = recognition;
+      toast("Removed " + removedName, "Undo", function(){
+        if (recognition !== removeRecognition) return;
+        var undoBoxes = captureNutritionBoxes();
+        var undoOld = recognitionNutrition();
+        clearIngredientRemoved(removedName);
+        recognitionEdited = true;
+        renderRecognition();
+        updateRecognitionEstimate();
+        shiftNutritionBoxes(undoBoxes, undoOld);
+      }, 8000);
       if (chipHadFocus){
         var chips = $("recognitionPanel")
           .querySelectorAll("[data-remove-ingredient]");
@@ -36872,7 +37274,7 @@ functions, live secret keys in Supabase secrets.
     var dismissed = Object.create(null);
     (state.dismissedUsuals || []).forEach(function(k){ dismissed[k] = true; });
     function qualifies(m){
-      var name = String(m.name || "").trim();
+      var name = String(healedSavedMealName(m) || "").trim();
       return name.length >= 2 && name.length <= 120 && !!coachNameKey(name)
         && (m.protein || 0) >= 27
         && (m.kcal || 0) > 0 && (m.kcal || 0) <= 900
@@ -36881,8 +37283,9 @@ functions, live secret keys in Supabase secrets.
     }
     function toFood(m, fromUsual, count, lastDate){
       return {
-        key: "mine:" + coachNameKey(m.name),
-        name: String(m.name).trim(), short: String(m.name).trim(),
+        key: "mine:" + coachNameKey(healedSavedMealName(m)),
+        name: String(healedSavedMealName(m)).trim(),
+        short: String(healedSavedMealName(m)).trim(),
         cat: "mine", personal: true, fromUsual: !!fromUsual,
         timesEaten: count || 0, lastDate: lastDate || m.lastUsed || m.date || null,
         usualRef: fromUsual ? m : null,
@@ -36910,7 +37313,7 @@ functions, live secret keys in Supabase secrets.
       var la = String(a.lastUsed || ""), lb = String(b.lastUsed || "");
       return lb < la ? -1 : (lb > la ? 1 : 0);
     }).forEach(function(u){
-      var k = coachNameKey(u.name);
+      var k = coachNameKey(healedSavedMealName(u));
       if (!k || seen[k] || !qualifies(u)) return;
       seen[k] = true;
       out.push(toFood(u, true, u.uses || 0));
@@ -36921,7 +37324,7 @@ functions, live secret keys in Supabase secrets.
       if (!m.date || m.date < cutoff || m.date >= todayKey()) return;
       if (m.source === "coach") return;
       if (dismissed[usualKeyFor(m)] || dismissed[legacyUsualKey(m)]) return;
-      var k = coachNameKey(m.name);
+      var k = coachNameKey(healedSavedMealName(m));
       if (!k) return;
       if (!groups[k]) groups[k] = { meal: m, count: 0 };
       groups[k].count++;
@@ -36933,7 +37336,7 @@ functions, live secret keys in Supabase secrets.
         return a.meal.date < b.meal.date ? 1 : (a.meal.date > b.meal.date ? -1 : 0);
       })
       .forEach(function(g){
-        var k = coachNameKey(g.meal.name);
+        var k = coachNameKey(healedSavedMealName(g.meal));
         if (seen[k] || !qualifies(g.meal)) return;
         seen[k] = true;
         out.push(toFood(g.meal, false, g.count, g.meal.date));
@@ -37174,7 +37577,7 @@ functions, live secret keys in Supabase secrets.
     var show = !isPast && state.target > 0 && mt.protein > 0 && list.length > 0;
     var proCard = show && hasPro();
     var teaserCard = show && !hasPro() && gap >= 15;
-    var eatenNames = list.map(function(m){ return m.name; });
+    var eatenNames = list.map(function(m){ return healedSavedMealName(m); });
     var personalFoods = personalProteinFoods(eatenNames);
     var cycleContext = proteinCoachContext(gap, calLeft, eatenNames, personalFoods);
     if (proteinCoachCycle.context !== cycleContext){
@@ -37395,6 +37798,38 @@ functions, live secret keys in Supabase secrets.
       foodMap[key].kcal += kcal || 0;
       foodMap[key].times += 1;
     }
+    var topFoodNameMap = null;
+    function topFoodKeyForName(name){
+      if (!topFoodNameMap){
+        topFoodNameMap = Object.create(null);
+        Object.keys(RECOGNITION_FOODS).forEach(function(key){
+          var food = RECOGNITION_FOODS[key];
+          [food.label, food.plural, food.countLabel, food.countPlural,
+           String(food.countPlural || "") + " of " + food.label,
+           String(food.label || "").replace(/\s*\([^)]*\)\s*$/, "")]
+            .forEach(function(form, formIndex){
+              var f = String(form || "").toLowerCase()
+                .replace(/\s+/g, " ").trim();
+              if (!f) return;
+              /* A bare count unit ("bowls", "burgers" for a
+                 chicken burger) is not a food name and would
+                 collide across foods: only count wording that
+                 names the food, or matches its label/plural. */
+              if ((formIndex === 2 || formIndex === 3) &&
+                  f.indexOf(" ") === -1 &&
+                  f !== String(food.label || "").toLowerCase() &&
+                  f !== String(food.plural || "").toLowerCase())
+                return;
+              /* A name two foods share maps to neither. */
+              topFoodNameMap[f] =
+                (f in topFoodNameMap && topFoodNameMap[f] !== key)
+                  ? null : key;
+            });
+        });
+      }
+      return topFoodNameMap[String(name || "").toLowerCase()
+        .replace(/\s+/g, " ").trim()] || null;
+    }
     logged.forEach(function(d){
       sumKcal += d.totals.kcal;
       sumProtein += d.totals.protein;
@@ -37405,7 +37840,16 @@ functions, live secret keys in Supabase secrets.
         byMeal[type] = (byMeal[type] || 0) + (m.kcal || 0);
         var items = (Array.isArray(m.recognitionItems) ? m.recognitionItems : [])
           .filter(function(item){ return item && RECOGNITION_FOODS[item.key]; });
-        if (items.length){
+        /* A photo meal the person renamed ranks under their own
+           name, whole, like every other screen: custom names
+           win. Only a name that still looks generated splits
+           into its foods below. */
+        var savedName = cleanMealName(healedSavedMealName(m));
+        if (items.length && savedName &&
+            !nameLooksGeneratedFor(m.name, items)){
+          addTopFood("name:" + savedName.toLowerCase().replace(/\s+/g, " ").trim(),
+            savedName, m.kcal || 0);
+        } else if (items.length){
           /* Same food groups together whatever the count was, and
              a spread splits its calories across its foods (in
              catalogue proportion, so the parts sum to the meal). */
@@ -37430,13 +37874,23 @@ functions, live secret keys in Supabase secrets.
           });
         } else {
           var name = cleanMealName(healedSavedMealName(m)) || "Meal";
-          /* "2 eggs" and "3 eggs" are one food; a typed name
-             without a count keeps its own words. */
-          var stripped = name.replace(/^\d+(?:[.,]\d+)?\s+(?:slices?\s+of\s+)?/i, "")
+          /* "2 burgers" and "3 burgers" are one food; a typed
+             name without a count keeps its own words. */
+          var stripped = name.replace(/^\d+(?:[.,]\d+)?\s+(?:(?:slices?|glass(?:es)?|bowls?|cups?|pieces?|portions?|servings?|plates?)\s+of\s+)?/i, "")
             .replace(/^\d+(?:[.,]\d+)?\s*[x\u00d7]\s*/i, "").trim();
           if (stripped) name = stripped.charAt(0).toUpperCase() + stripped.slice(1);
-          addTopFood("name:" + name.toLowerCase().replace(/\s+/g, " ").trim(),
-            name, m.kcal || 0);
+          /* The same food typed by hand and photographed is one
+             top food: an exact catalogue name (label, plural or
+             count wording) lands in the photo food's row. A name
+             two foods share, or no food matches, keeps its own
+             row under the person's words. */
+          var foodKey = topFoodKeyForName(name);
+          if (foodKey)
+            addTopFood("food:" + foodKey, RECOGNITION_FOODS[foodKey].label,
+              m.kcal || 0);
+          else
+            addTopFood("name:" + name.toLowerCase().replace(/\s+/g, " ").trim(),
+              name, m.kcal || 0);
         }
       });
     });
@@ -37476,7 +37930,7 @@ functions, live secret keys in Supabase secrets.
       else if (bestGoal === "lose" && bestDiff === 0) bestNote = "right on your goal";
     }
     var mealRows = ["Breakfast","Lunch","Dinner","Snack","Other"]
-      .filter(function(type){ return byMeal[type] > 0; })
+      .filter(function(type){ return byMeal[type] != null; })
       .map(function(type){
         var exactPct = sumKcal > 0 ? byMeal[type] / sumKcal * 100 : 0;
         return { type: type, kcal: Math.round(byMeal[type]),
@@ -37909,10 +38363,47 @@ functions, live secret keys in Supabase secrets.
         servingGrams = servingGrams * (/fl/i.test(m[2]) ? 29.57 : 28.35);
       if (servingGrams != null && (servingGrams < 1 || servingGrams > 5000)) servingGrams = null;
     }
+    /* Some database rows carry only per-serving numbers (common
+       for single-serve packs, whose packet may show no per-100g
+       column to copy). When a per-100g value is missing but its
+       per-serving twin and the serving grams are there, work
+       the per-100g number out instead of opening blank boxes.
+       The same caps apply; a typed correction still wins. */
+    var perServingUsed = false;
+    if (servingGrams != null && servingGrams >= 1 && servingGrams <= 5000){
+      var servingKcal = offNum(n, "energy-kcal_serving");
+      if (servingKcal == null){
+        var servingKj = offNum(n, "energy_serving");
+        if (servingKj != null) servingKcal = servingKj / 4.184;
+      }
+      var servingSodium = offNum(n, "sodium_serving");
+      if (servingSodium != null) servingSodium = servingSodium * 1000;
+      else {
+        var servingSalt = offNum(n, "salt_serving");
+        if (servingSalt != null) servingSodium = servingSalt * 400;
+      }
+      var perServing = {
+        kcal: servingKcal,
+        protein: offNum(n, "proteins_serving"),
+        carbs: offNum(n, "carbohydrates_serving"),
+        fat: offNum(n, "fat_serving"),
+        fiber: offNum(n, "fiber_serving"),
+        sugar: offNum(n, "sugars_serving"),
+        sodium: servingSodium
+      };
+      for (var sk in perServing){
+        if (per100[sk] == null && perServing[sk] != null){
+          per100[sk] = Math.min(caps[sk], Math.max(0,
+            perServing[sk] * 100 / servingGrams));
+          perServingUsed = true;
+        }
+      }
+    }
     return {
       name: cleanText(p.product_name || p.product_name_en || p.generic_name, 120).trim(),
       brand: cleanText(p.brands, 80).split(",")[0].trim(),
       per100: per100,
+      perServingUsed: perServingUsed,
       servingGrams: servingGrams ? Math.round(servingGrams * 10) / 10 : null,
       servingLabel: cleanText(p.serving_size, 40).trim()
     };
@@ -37999,10 +38490,13 @@ functions, live secret keys in Supabase secrets.
       var anyMacro = ["protein","carbs","fat","fiber","sugar","sodium"]
         .some(function(k){ return p[k] != null; });
       note.textContent = p.kcal != null
-        ? "Check the numbers against the packet. Then tell us how much you ate." + missingText
+        ? "Check the numbers against the packet. Then tell us how much you ate." +
+          (product.perServingUsed
+            ? " We worked out the per-100g numbers from one serving."
+            : "") + missingText
         : anyMacro
           ? "We found the product, but it has no calories listed. Copy the calories from the label, and check the other numbers." + missingText
-          : "We found the product, but it has no nutrition numbers. Copy them from the label below. They are usually under \u201Cper 100g\u201D.";
+          : "We found the product, but it has no nutrition numbers. Copy them from the label below, from the \u201Cper 100g\u201D column if there is one.";
     } else if (reason === "server"){
       nameEl.textContent = "Lookup did not work";
       brandEl.classList.add("hidden");
@@ -38020,7 +38514,7 @@ functions, live secret keys in Supabase secrets.
       brandEl.classList.add("hidden");
       $("barcodeSourceNote").textContent = "Barcode " + code;
       $("barcodeName").value = "";
-      note.textContent = "We could not find that barcode. Type the name and copy the numbers from the label. They are usually under \u201Cper 100g\u201D.";
+      note.textContent = "We could not find that barcode. Type the name and copy the numbers from the label, from the \u201Cper 100g\u201D column if there is one.";
     }
     barcodeServingGrams = product ? product.servingGrams : null;
     var hasServing = !!barcodeServingGrams;
@@ -38501,7 +38995,9 @@ functions, live secret keys in Supabase secrets.
         date: date, key: key, list: list, totals: t,
         isToday: key === today, isFuture: key > today,
         eaten: t.kcal, hasMeals: list.length > 0,
-        status: dayStatus(t.kcal, list.length > 0, key === today)
+        /* A future day has not happened: judge it like today
+           (still open), never as a finished very-low/missed day. */
+        status: dayStatus(t.kcal, list.length > 0, key >= today)
       });
     }
     return { monday: monday, days: days };
@@ -38599,7 +39095,7 @@ functions, live secret keys in Supabase secrets.
           historyDayLabel(weekDaysList[6].date)) + "</small>";
       if (rangeEl.innerHTML !== rangeHtml) rangeEl.innerHTML = rangeHtml;
       rangeEl.disabled = false;
-      rangeEl.setAttribute("aria-disabled", "true");
+      rangeEl.setAttribute("aria-disabled", "false");
       rangeEl.setAttribute("aria-label",
         "Last 7 days, " + historyDayLabel(weekDaysList[0].date) +
         " to " + historyDayLabel(weekDaysList[6].date) +
@@ -38647,7 +39143,12 @@ functions, live secret keys in Supabase secrets.
       }
       var diff = day.eaten - state.target;
       var pillText, pillKind, barKind;
-      if (diff === 0){
+      if (day.isFuture){
+        /* Not happened yet: plain numbers, no verdict colours. */
+        pillText = diff === 0 ? "On goal"
+          : diff < 0 ? fmt(-diff) + " left" : "+" + fmt(diff) + " over";
+        pillKind = "neutral"; barKind = "neutral";
+      } else if (diff === 0){
         pillText = "On goal"; pillKind = day.status.kind; barKind = day.status.kind;
       } else if (diff < 0){
         /* Today still has room to eat: "left". A finished day
@@ -38676,9 +39177,12 @@ functions, live secret keys in Supabase secrets.
             '</span><span class="dm-kcal">' + fmt(m.kcal) +
             ' cal <span class="dm-chev" aria-hidden="true">\u203A</span></span></button></li>';
         }).join("");
+        /* A future day can be opened to fix its meals, but
+           adding to it would only refuse at Save: no add path. */
         detail = '<div class="hist-detail"><ul class="day-meals">' + items + "</ul>" +
-          '<button type="button" class="hist-add-btn" data-history-add-day="' +
-          day.key + '">Add a meal to this day</button></div>';
+          (day.isFuture ? ""
+            : '<button type="button" class="hist-add-btn" data-history-add-day="' +
+              day.key + '">Add a meal to this day</button>') + "</div>";
       }
       var aria = day.isToday
         ? "Today, " + fmt(day.eaten) + " calories, " + pillText + ". Go to Today"
@@ -38733,6 +39237,10 @@ functions, live secret keys in Supabase secrets.
     });
     Array.prototype.forEach.call(box.querySelectorAll("[data-history-add-day]"), function(btn){
       btn.addEventListener("click", function(){
+        if (btn.getAttribute("data-history-add-day") > todayKey()){
+          toast("That day has not happened yet. Pick today or an earlier day.");
+          return;
+        }
         if (!hasPro()){ pastDayProToast("add"); return; }
         if (mealDraftPromptBlocks()) return;
         if (unsavedMealInProgress()){ goToUnsavedMeal(); return; }
@@ -38758,7 +39266,9 @@ functions, live secret keys in Supabase secrets.
        eaten, so it never drags the average down (or up) — it
        joins the average tomorrow. The chart and consistency dots
        still show today as it stands. */
-    var finished = logged.filter(function(d){ return !d.isToday; });
+    var finished = logged.filter(function(d){
+      return !d.isToday && !d.isFuture;
+    });
     var todayLogged = logged.some(function(d){ return d.isToday; });
     var navLabel = renderWeekNav("progressWeekRange", "progressPrevWeekBtn",
       "progressNextWeekBtn", progressWeekOffset, days);
@@ -38872,7 +39382,8 @@ functions, live secret keys in Supabase secrets.
     var goalPct = state.target / scaleMax * 100;
     var plotCols = [], dayCols = [];
     days.forEach(function(day){
-      var st = day.status;
+      var st = day.isFuture ? { kind: "neutral", word: "Not yet" }
+        : day.status;
       var dayLabel = day.date.toLocaleDateString("en-GB", { weekday:"short" });
       var inner;
       if (!day.hasMeals){
@@ -38899,7 +39410,8 @@ functions, live secret keys in Supabase secrets.
       rangeEnd + ", goal " + fmt(state.target) + " calories. " +
       days.map(function(day){
         var name = day.isToday ? "Today" : day.date.toLocaleDateString("en-GB", { weekday:"long" });
-        return name + ": " + (day.hasMeals ? fmt(day.eaten) + " calories, " + day.status.word
+        return name + ": " + (day.hasMeals ? fmt(day.eaten) + " calories, " +
+          (day.isFuture ? "not yet" : day.status.word)
           : day.isFuture ? "not yet"
           : day.isToday ? "today, no meals yet" : "no meals logged");
       }).join(". "));
@@ -39074,7 +39586,7 @@ functions, live secret keys in Supabase secrets.
       /* Half the tip's rough width, so a long imperial tip at the
          first/last day stays inside the chart. */
       var tipHalf = Math.max(66, Math.min(110, Math.round(tipText.length * 4)));
-      tip = '<div class="weight-tip" role="status" style="left:clamp(' + tipHalf + 'px,' +
+      tip = '<div class="weight-tip" style="left:clamp(' + tipHalf + 'px,' +
         (pts[pickedIndex].x / 700 * 100).toFixed(2) +
         '%,calc(100% - ' + tipHalf + 'px));top:' + (pts[pickedIndex].y / 240 * 100).toFixed(2) + '%;">' +
         esc(tipText) + "</div>";
@@ -39482,7 +39994,7 @@ functions, live secret keys in Supabase secrets.
       '<span class="goal-direction-note">' + esc(goalLabel) + "</span></div>" +
       '<div class="goal-stats">' +
       '<div class="goal-stat"><div class="goal-stat-val">' +
-        (current != null ? esc(goalWeightText(current)) : "&mdash;") +
+        (current != null ? esc(goalWeightText(current)) : "\u2014") +
         '</div><div class="goal-stat-name">Now</div></div>' +
       '<div class="goal-stat"><div class="goal-stat-val">' +
         (goalKg ? esc(goalWeightText(goalKg)) : "Not set") +
@@ -39773,7 +40285,7 @@ functions, live secret keys in Supabase secrets.
       var rows = [head];
       weekMeals.slice().sort(function(a, b){
         return String(a.date).localeCompare(String(b.date)) ||
-          (mealTimeMinutes(a) - mealTimeMinutes(b)) ||
+          (mealSortMinutes(a) - mealSortMinutes(b)) ||
           ((a.updatedAt || 0) - (b.updatedAt || 0));
       }).forEach(function(m){
         rows.push([
@@ -40503,7 +41015,10 @@ functions, live secret keys in Supabase secrets.
         ((btn.id === "lockedTrialBtn" || btn.id === "weeklyTrialBtn" || btn.id === "photoTrialBtn") && ended));
       btn.classList.toggle("is-timer", !paid && active);
       btn.classList.toggle("is-ended", ended);
-      if (active && !paid){
+      if (trialStartInFlight && !paid && !active){
+        btn.textContent = "Starting trial...";
+        btn.disabled = true;
+      } else if (active && !paid){
         btn.textContent = "Free trial: " + formatTrialLeft(trialMsLeft()) + " left";
         btn.disabled = true;
       } else if (state.proTrialUsed){
@@ -40722,8 +41237,12 @@ functions, live secret keys in Supabase secrets.
   }
   var trialStartInFlight = false;
   var trialBillingCheckedFor = null;
-  function startTrial(source){
+  function startTrial(source, sourcePage){
     if (trialStartInFlight) return;
+    if (!sourcePage){
+      var activePage = document.querySelector(".page.active");
+      sourcePage = activePage ? activePage.id : "";
+    }
     if (liveSubscription()){
       toast("Fix your card first. Tap Manage Pro. Do not buy Pro again.");
       goTo("pro");
@@ -40732,6 +41251,7 @@ functions, live secret keys in Supabase secrets.
     if (paidProActive() || legacyProActive() || trialActive() || state.proTrialUsed) return;
     var trialAcctId = currentAccount ? currentAccount.id : null;
     trialStartInFlight = true;
+    renderUpgradeButtons(); /* Starting trial... straight away */
     if (deviceTrialBlocksTrial()){
       trialStartInFlight = false;
       toast("Free trial ended");
@@ -40750,13 +41270,14 @@ functions, live secret keys in Supabase secrets.
         new Promise(function(resolve){ setTimeout(resolve, 4000); })
       ]).then(function(){
         trialStartInFlight = false;
+        renderUpgradeButtons();
         if (!currentAccount || currentAccount.id !== trialAcctId) return;
         if (liveSubscription() || paidProActive() || legacyProActive()){
           renderPro();
           toast("Pro is already on");
           return;
         }
-        startTrial(source);
+        startTrial(source, sourcePage);
       });
       return;
     }
@@ -40767,7 +41288,9 @@ functions, live secret keys in Supabase secrets.
     var timer = setTimeout(function(){
       if (!settled){
         settled = true; trialStartInFlight = false;
-        if (currentAccount && currentAccount.id === trialAcctId) beginTrial(source);
+        renderUpgradeButtons();
+        if (currentAccount && currentAccount.id === trialAcctId)
+          beginTrial(source, sourcePage);
       }
     }, 900);
     deviceTrialIdb("get").then(function(m){
@@ -40782,15 +41305,17 @@ functions, live secret keys in Supabase secrets.
         renderPro();
         return;
       }
-      beginTrial(source);
+      beginTrial(source, sourcePage);
     }).catch(function(){
       if (!settled){
         settled = true; trialStartInFlight = false; clearTimeout(timer);
-        if (currentAccount && currentAccount.id === trialAcctId) beginTrial(source);
+        renderUpgradeButtons();
+        if (currentAccount && currentAccount.id === trialAcctId)
+          beginTrial(source, sourcePage);
       }
     });
   }
-  function beginTrial(source){
+  function beginTrial(source, sourcePage){
     if (liveSubscription() || paidProActive() || legacyProActive() || trialActive() || state.proTrialUsed) return;
     if (deviceTrialBlocksTrial()){
       toast("Free trial ended");
@@ -40814,6 +41339,13 @@ functions, live secret keys in Supabase secrets.
        Add a meal with the photo choices live again, or Today
        where the full weekly report replaces the teaser. From the
        Pro page itself, stay and show the countdown. */
+    /* Only go back to the unlocked thing if they are still on
+       the screen they tapped from. If they walked away during
+       the check, the toast above is the whole landing: Pro is
+       on, nobody gets yanked back. */
+    var nowPage = document.querySelector(".page.active");
+    var stillThere = !sourcePage || (nowPage && nowPage.id === sourcePage);
+    if (!stillThere) return;
     if (source === "locked")
       goTo(lockedReturnPage === "history" ? "history" : "progress");
     else if (source === "photo") goTo("add");
@@ -41275,7 +41807,7 @@ functions, live secret keys in Supabase secrets.
        tokens, ?code=, token_hash — see resolveRecoverySession).
        Only a plain visit restores the saved session as before. */
     var startupSession = recoveryLinkKind === "recovery"
-      ? resolveRecoverySession()
+      ? withTimeout(resolveRecoverySession(), 20000)
       : (window.EATMYDAY_OAUTH_CODE
           ? getSupabase().auth.exchangeCodeForSession(window.EATMYDAY_OAUTH_CODE)
           : getSupabase().auth.getSession());
@@ -41313,10 +41845,15 @@ functions, live secret keys in Supabase secrets.
       }
       if (session && session.user){
         if (bootMovedOn()) return; /* already typing on Log in: leave them there */
+        /* A manual log-in already landed or is running: the slow
+           saved-session answer must not switch the account back. */
+        if (currentAccount || authEntryInFlight || gisInFlight ||
+            oauthInFlight) return;
         var oauthClaim = takeOAuthClaim();
         return loadCloudAccount(session.user,
           oauthClaim ? oauthClaim.data : null,
           oauthClaim ? oauthClaim.localId : null).then(function(){
+          if (!currentAccount || currentAccount.id !== session.user.id) return;
           if (legalOpen){
             /* Reading Terms/Privacy: Back now leads into the app. */
             $("legalBackLabel").textContent = "Back";
@@ -41326,6 +41863,8 @@ functions, live secret keys in Supabase secrets.
           routeAfterAuth(false, true);
         }).catch(function(){
           if (legalOpen || bootMovedOn()) return;
+          if (currentAccount || authEntryInFlight || gisInFlight ||
+              oauthInFlight) return;
           if (!offlineCloudFallback(session.user.id))
             showWelcome("No connection. Check your internet, then tap Log in. Your account is safe.");
         });
@@ -41339,7 +41878,8 @@ functions, live secret keys in Supabase secrets.
         authError("oauthError", window.EATMYDAY_OAUTH_ERROR);
         return;
       }
-      if (res && res.error && offlineCloudFallback()) return;
+      if (res && res.error && !currentAccount && !authEntryInFlight &&
+          !gisInFlight && !oauthInFlight && offlineCloudFallback()) return;
       if (window.EATMYDAY_AUTH_LINK_ERROR){
         /* An old sign-up confirmation link: say so on Log in instead
            of silently opening Sign up as if nothing happened. */
@@ -41371,6 +41911,8 @@ functions, live secret keys in Supabase secrets.
       if (recoveryLinkKind === "error") return;
       if (legalOpen) return; /* reading Terms/Privacy: leave them there */
       if (bootMovedOn()) return; /* already on Sign up / Log in: leave them there */
+      if (currentAccount || authEntryInFlight || gisInFlight ||
+          oauthInFlight) return;
       if (window.EATMYDAY_OAUTH_CODE || window.EATMYDAY_OAUTH_ERROR){
         cleanRecoveryUrl();
         showAuth("login", false, true);

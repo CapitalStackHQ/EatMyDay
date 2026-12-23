@@ -41,7 +41,7 @@ var SHELL_FILES = [
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
-  "./favicon-64.png"
+  "./favicon.svg"
 ];
 var LIB_HOSTS = ["cdn.jsdelivr.net", "unpkg.com"];
 var LIB_PATH_PREFIX = { "storage.googleapis.com": "/tfjs-models/" };
@@ -96,7 +96,7 @@ function looksLikeApp(text) {
 }
 function isShellFile(url) {
   if (url.origin !== self.location.origin) return false;
-  return /\/(manifest\.json|icon-192\.png|icon-512\.png|favicon-64\.png|pro\.html)$/
+  return /\/(manifest\.json|icon-192\.png|icon-512\.png|favicon\.svg|pro\.html)$/
     .test(url.pathname);
 }
 function isLibraryFile(url) {
