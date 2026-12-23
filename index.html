@@ -3753,7 +3753,7 @@ functions, live secret keys in Supabase secrets.
         <li><strong>Your profile picture</strong>, if you add one, or your Google profile picture if you sign in with Google.</li>
         <li><strong>Your plan</strong>: Free, Pro or free trial, and how many free photo meals you used today.</li>
         <li><strong>Bug reports</strong>, only if you send one. See "If you report a bug" below.</li>
-        <li><strong>Meal reminders</strong>, only if you turn them on in Account. Your phone gives us a code for sending the reminders, plus your time zone and the reminder times you picked, so they arrive at the right time. We keep a short record of which reminders were already sent, so you never get the same one twice. At each picked time our server checks whether that meal is logged today, and only then sends the reminder. The reminder itself is delivered by your phone or browser maker's push service, which sees that a reminder was sent and when, but not your meals. That is only used for reminders. Turn the switch off and we delete the code. If you are offline at that moment, we delete it when you are back online, and the app tells you.</li>
+        <li><strong>Meal reminders</strong>, only if you turn them on in Account. Your phone gives us a code for sending the reminders, plus your time zone and the reminder times you picked, so they arrive at the right time. We keep a short record of which reminders were already sent, so you never get the same one twice. At each picked time our server checks whether that meal is logged today, and only then sends the reminder. The reminder itself is delivered by your phone or browser maker's push service, which sees that a reminder was sent and when, but not your meals. That is only used for reminders. Turn the switch off and we delete the code. Logging out deletes this phone's code too, so reminders cannot arrive for the wrong account; your on/off choice and times stay saved to your account, and logging back in reconnects this phone if notifications are already allowed. If you are offline at that moment, we delete it when you are back online, and the app tells you.</li>
       </ul>
 
       <h2>Your password</h2>
@@ -16467,7 +16467,7 @@ functions, live secret keys in Supabase secrets.
      Each account owns its own data (profile, target, meals, weights, Pro
      flag). `state` always points at the logged-in account's data, so every
      screen below works per account without knowing about accounts. */
-  function blankData(){ return { profile: null, target: 0, meals: [], deletedMeals: [], deletedUsuals: [], deletedWeights: [], weights: [], usuals: [], dismissedUsuals: [], dismissedUsualEvents: [], weeklyReportSeen: null, weeklyFullReportSeen: null, pro: false, proTrialEndsAt: null, proTrialStartedAt: 0, proTrialCancelledAt: 0, proTrialUsed: false, targetManual: false, profileUpdatedAt: 0, billing: "yearly", billingChangedAt: 0, paidBilling: null, setupDraft: null, photoMealUsage: { date: null, count: 0, events: [] }, goalCelebratedKg: null, goalCelebratedKgs: [], passwordPromptSeen: false, hasPassword: false, theme: null, themeChangedAt: 0, firstMealPromptSeen: false, firstMealSaved: false, installCardPending: false, installCardDismissed: false, reminderCardDismissed: false, reminderTimes: null, reminderTimesChangedAt: 0, coachRecent: [], profilePictureAt: 0, profilePictureRemoved: false, resetAt: 0, updatedAt: 0 }; }
+  function blankData(){ return { profile: null, target: 0, meals: [], deletedMeals: [], deletedUsuals: [], deletedWeights: [], weights: [], usuals: [], dismissedUsuals: [], dismissedUsualEvents: [], weeklyReportSeen: null, weeklyFullReportSeen: null, pro: false, proTrialEndsAt: null, proTrialStartedAt: 0, proTrialCancelledAt: 0, proTrialUsed: false, targetManual: false, profileUpdatedAt: 0, billing: "yearly", billingChangedAt: 0, paidBilling: null, setupDraft: null, photoMealUsage: { date: null, count: 0, events: [] }, goalCelebratedKg: null, goalCelebratedKgs: [], passwordPromptSeen: false, hasPassword: false, theme: null, themeChangedAt: 0, firstMealPromptSeen: false, firstMealSaved: false, installCardPending: false, installCardDismissed: false, reminderCardDismissed: false, remindersOn: false, remindersChangedAt: 0, reminderTimes: null, reminderTimesChangedAt: 0, coachRecent: [], profilePictureAt: 0, profilePictureRemoved: false, resetAt: 0, updatedAt: 0 }; }
   var state = blankData();
 
   /* ---------------- dark mode ----------------
@@ -16487,7 +16487,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.4.1";
+  var APP_VERSION = "1.4.2";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -17434,6 +17434,7 @@ functions, live secret keys in Supabase secrets.
         /* Edits made while the fetch was in flight merge in too. */
         if (state !== stateAtStart) merged = mergeData(merged, state);
         var changed = JSON.stringify(normalizeData(merged)) !== JSON.stringify(normalizeData(state));
+        var remindersWantedBefore = !!state.remindersOn;
         state = merged;
         acct.data = state;
         /* The picture bytes live outside the merged data, so pick
@@ -17459,6 +17460,10 @@ functions, live secret keys in Supabase secrets.
         /* A theme tap on another device arrives through this merge:
            show it now instead of at the next restart. */
         syncThemeFromAccount();
+        /* A reminder choice changed on another device arrives
+           through this merge: reconnect or disconnect this phone
+           to match, instead of waiting for an Account visit. */
+        if (!!state.remindersOn !== remindersWantedBefore) refreshReminderCard();
         if (changed && !$("app").classList.contains("hidden")){
           /* Same pages as the refresh path: an open History or
              Progress must not sit stale while Download already
@@ -18101,6 +18106,8 @@ functions, live secret keys in Supabase secrets.
       out.firstMealSaved = !!d.firstMealSaved || out.meals.length > 0;
       out.installCardDismissed = !!d.installCardDismissed;
       out.reminderCardDismissed = !!d.reminderCardDismissed;
+      out.remindersOn = !!d.remindersOn;
+      out.remindersChangedAt = clampTime(d.remindersChangedAt);
       out.reminderTimes = cleanReminderTimes(d.reminderTimes);
       out.reminderTimesChangedAt = out.reminderTimes ? clampTime(d.reminderTimesChangedAt) : 0;
       out.installCardPending = !!d.installCardPending && !out.installCardDismissed;
@@ -18479,6 +18486,30 @@ functions, live secret keys in Supabase secrets.
     if (timesPick && ((timesPick.reminderTimesChangedAt || 0) > 0 || !out.reminderTimes)){
       out.reminderTimes = timesPick.reminderTimes;
       out.reminderTimesChangedAt = timesPick.reminderTimesChangedAt || 0;
+    }
+    /* Reminder on/off is an account choice, like Theme: the last
+       explicit tap wins by its own stamp, so logging out (which
+       deletes this phone's push code for privacy) never turns the
+       choice off, and another account never inherits it. A copy
+       from before the choice was recorded has stamp 0; an explicit
+       stamped choice on either side beats it. */
+    var remindersPick = null;
+    [[cloud, cloudPre], [local, localPre]].forEach(function(pair){
+      var d = pair[0];
+      if (!(d.remindersChangedAt > 0)) return;
+      if (pair[1] && !(d.remindersChangedAt > resetAt)) return;
+      if (!remindersPick || d.remindersChangedAt > remindersPick.remindersChangedAt)
+        remindersPick = d;
+    });
+    if (remindersPick){
+      out.remindersOn = !!remindersPick.remindersOn;
+      out.remindersChangedAt = remindersPick.remindersChangedAt;
+    } else if (!cloudPre || !localPre) {
+      /* No stamped choice yet (older copies): keep an "on" either
+         live side recorded, never resurrect one from before a
+         Clear my meals and answers. */
+      out.remindersOn = liveSides.some(function(d){ return !!d.remindersOn; });
+      out.remindersChangedAt = 0;
     }
     /* Monthly/Yearly pick: the last explicit tap wins, by its own
        billingChangedAt stamp — not by updatedAt, which adding a
@@ -21524,6 +21555,19 @@ functions, live secret keys in Supabase secrets.
       else window.localStorage.removeItem(REMINDER_FLAG_KEY);
     } catch(e){}
   }
+  function remindersWanted(){
+    return !!(state && state.remindersOn);
+  }
+  /* Record the account's explicit on/off choice. Only ever for
+     the account currently signed in, and only from a real tap
+     (or the one-time migration below) — logging out must never
+     call this, or the choice would die with the session. */
+  function setReminderPreference(on, acctId){
+    if (!currentAccount || (acctId && currentAccount.id !== acctId)) return;
+    state.remindersOn = !!on;
+    state.remindersChangedAt = Date.now();
+    save({ touch: false });
+  }
   function reminderStatus(msg){
     var el = $("notifStatus");
     if (!el) return;
@@ -21563,18 +21607,19 @@ functions, live secret keys in Supabase secrets.
        the job runs: a time picked just before an explicit Off
        must never recreate the server row after the delete. */
     runReminderJob(function(){
-      if (reminderFlagAccount() !== acctId) throw new Error("reminders-off");
+      if (!remindersWanted() || !currentAccount || currentAccount.id !== acctId)
+        throw new Error("reminders-off");
       return currentPushSubscription().then(function(sub){
-        if (!sub || !isCloudMode()) throw new Error("no-sub");
-        if (reminderFlagAccount() !== acctId) throw new Error("reminders-off");
+        if (!sub || !isCloudMode() || reminderFlagAccount() !== acctId)
+          throw new Error("no-sub");
         return saveReminderRow(sub, acctId);
       });
     }).then(function(){
-      if (reminderFlagAccount() === acctId)
+      if (remindersWanted() && currentAccount && currentAccount.id === acctId)
         reminderStatus("Saved. We now check at " + reminderTimesWords() + " your time.");
     }).catch(function(){
-      if (reminderFlagAccount() === acctId)
-        reminderStatus("Saved on this phone. We will use these times next time reminders connect.");
+      if (remindersWanted() && currentAccount && currentAccount.id === acctId)
+        reminderStatus("Saved. Reminders will use these times when this phone connects.");
     });
   }
   /* Our own time picker popup (the phone's own one can cut its
@@ -21668,7 +21713,9 @@ functions, live secret keys in Supabase secrets.
        explicit Off the flag is gone, and a late upsert must
        never recreate the deleted row. A fresh turn-on sets the
        flag only after its row saves, so it is exempt. */
-    if (!restoreSent && reminderFlagAccount() !== (acctId || (currentAccount && currentAccount.id)))
+    if (!restoreSent && reminderFlagAccount() !== (acctId || (currentAccount && currentAccount.id)) &&
+        !(remindersWanted() && currentAccount &&
+          currentAccount.id === (acctId || currentAccount.id)))
       return Promise.reject(new Error("reminders-off"));
     var json = sub.toJSON ? sub.toJSON() : {};
     var keys = json.keys || {};
@@ -21704,9 +21751,13 @@ functions, live secret keys in Supabase secrets.
      log out and (via the database cascade) delete account. The
      browser subscription itself is dropped too, so a different
      account on this phone starts clean. */
-  function removeReminderSubscription(){
+  /* explicitOff = the person tapped the switch off, so the
+     account choice goes off too. Log out calls this without it:
+     the push code is deleted for privacy, the choice stays. */
+  function removeReminderSubscription(explicitOff){
     var acct = currentAccount;
     return runReminderJob(function(){
+      if (explicitOff) setReminderPreference(false, acct && acct.id);
       return removeReminderSubscriptionNow(acct);
     });
   }
@@ -21766,81 +21817,139 @@ functions, live secret keys in Supabase secrets.
     /* A turn-on/off job is running: it owns the switch paint.
        Re-entering Account mid-job must not flip it back. */
     if (reminderBusy) return;
-    retryPendingReminderDelete();
+    var acctId = currentAccount.id;
+    /* One-time migration: reminders turned on before the choice
+       was saved to the account. This phone's flag proves the
+       person chose on, and no stamped choice exists yet, so
+       record it now — from here on it survives log out. */
+    if (!state.remindersChangedAt && reminderFlagAccount() === acctId &&
+        remindersSupported() && Notification.permission === "granted")
+      setReminderPreference(true, acctId);
+    var wanted = remindersWanted();
     if (!remindersSupported()){
-      paintReminderSwitch(false);
-      reminderStatus("This browser can't do reminders. Add EatMyDay to your home screen, open it from there, and try again.");
+      paintReminderSwitch(wanted);
+      reminderStatus(wanted
+        ? "Reminders are on for your account, but this browser can't do them. Add EatMyDay to your home screen, open it from there, and they will connect. Tap the switch to turn them off."
+        : "This browser can't do reminders. Add EatMyDay to your home screen, open it from there, and try again.");
       return;
     }
     if (Notification.permission === "denied"){
-      paintReminderSwitch(false);
-      reminderStatus("Reminders are blocked for EatMyDay in your phone settings. Allow notifications there, then come back.");
+      paintReminderSwitch(wanted);
+      reminderStatus(wanted
+        ? "Reminders are on for your account, but notifications are blocked for EatMyDay in your phone settings. Allow them there, then come back. Tap the switch to turn reminders off."
+        : "Reminders are blocked for EatMyDay in your phone settings. Allow notifications there, then come back.");
       return;
     }
-    var mine = reminderFlagAccount() === currentAccount.id;
-    paintReminderSwitch(mine && Notification.permission === "granted");
-    if (!mine){
+    if (!wanted){
+      paintReminderSwitch(false);
       var pending = pendingReminderDelete();
-      reminderStatus(pending && pending.userId === currentAccount.id
+      reminderStatus(pending && pending.userId === acctId
         ? "Reminders are off on this phone. We still need to delete the code on the server. That happens when you are back online."
         : "");
-      return;
-    }
-    if (Notification.permission !== "granted"){
-      paintReminderSwitch(false);
-      reminderStatus("Reminders are off on this phone. Tap the switch to turn them on.");
-      return;
-    }
-    /* On for this account: make sure the row still matches this
-       phone (time zone can change when travelling). Quiet heal,
-       no words unless something is actually broken. */
-    currentPushSubscription().then(function(sub){
-      if (!currentAccount || reminderFlagAccount() !== currentAccount.id) return;
-      if (!sub){
-        paintReminderSwitch(false);
-        reminderStatus("Reminders are off on this phone. Tap the switch to turn them on.");
-        return;
-      }
-      if (isCloudAccount() && isCloudMode()){
-        var acctId = currentAccount.id;
-        /* Queued like every reminder job, flag re-checked when it
-           runs: an Off tapped while this heal was on its way
-           deletes after it, or the heal sees the flag gone and
-           writes nothing. Either way no row survives the Off. */
+      /* A flag for a different account means this phone may still
+         hold that account's subscription (account switched without
+         logging out). Drop it so their reminders cannot arrive
+         while this account is signed in, and remember the server
+         delete for when they log back in. Their saved choice is
+         untouched and reconnects then. */
+      var flag = reminderFlagAccount();
+      if (flag && flag !== acctId){
         runReminderJob(function(){
-          if (reminderFlagAccount() !== acctId) throw new Error("reminders-off");
-          return saveReminderRow(sub, acctId);
+          return currentPushSubscription().then(function(sub){
+            if (sub) stashPendingReminderDelete(flag, sub.endpoint);
+            if (reminderFlagAccount() === flag) setReminderFlag("");
+            return sub ? sub.unsubscribe().catch(function(){}) : null;
+          });
+        });
+      } else {
+        retryPendingReminderDelete();
+      }
+      return;
+    }
+    /* Wanted on for this account: the switch shows the choice,
+       whatever this phone still needs. */
+    paintReminderSwitch(true);
+    if (Notification.permission !== "granted"){
+      reminderStatus("Reminders are on for your account. This phone hasn't allowed notifications yet — tap the switch to allow them.");
+      return;
+    }
+    if (!isCloudAccount() || !isCloudMode()){
+      reminderStatus("Reminders are on for your account. They will connect on this phone when you are back online.");
+      return;
+    }
+    /* Permission already granted: reconnect silently. This is
+       the log-out/log-in path — log out deleted the code, so
+       subscribe again and re-save the row, no tap needed. A
+       remembered delete for this account finishes first, in
+       the same job, so it can never delete the new row. */
+    currentPushSubscription().then(function(sub){
+      if (!currentAccount || currentAccount.id !== acctId || !remindersWanted()) return;
+      if (sub && reminderFlagAccount() === acctId){
+        /* Already connected: quiet heal so times/time zone match. */
+        runReminderJob(function(){
+          if (!currentAccount || currentAccount.id !== acctId || !remindersWanted())
+            throw new Error("reminders-off");
+          return retryPendingReminderDelete().then(function(){
+            return saveReminderRow(sub, acctId);
+          });
         }).then(function(){
           if (!currentAccount || currentAccount.id !== acctId) return;
-          /* Clear a stale "Saved..." / could-not-reach line once
-             the row really matches this phone again. */
           var el = $("notifStatus");
-          if (el && /^(Saved|On, but)/.test(el.textContent || ""))
+          if (el && /^(Saved|On, but|Reminders are on)/.test(el.textContent || ""))
             reminderStatus("");
         }).catch(function(){
-          if (!currentAccount || currentAccount.id !== acctId) return;
-          if (reminderFlagAccount() !== acctId) return;
+          if (!currentAccount || currentAccount.id !== acctId || !remindersWanted()) return;
           reminderStatus("On, but we could not reach the server. Reminders may not arrive until you open Account while online.");
         });
+        return;
       }
+      runReminderJob(function(){
+        if (!currentAccount || currentAccount.id !== acctId || !remindersWanted())
+          return null;
+        return retryPendingReminderDelete().then(function(){
+          if (!currentAccount || currentAccount.id !== acctId || !remindersWanted())
+            return null;
+          return turnRemindersOnNow(currentAccount, true);
+        });
+      });
     });
   }
   function turnRemindersOn(){
     var acct = currentAccount;
     return runReminderJob(function(){
-      return turnRemindersOnNow(acct);
+      return turnRemindersOnNow(acct, false);
     });
   }
-  function turnRemindersOnNow(acct){
+  /* restore = the account already chose on and permission is
+     already granted (log back in, new phone): reconnect quietly,
+     no toast, and a failure keeps the choice on with plain
+     words instead of silently turning it off. */
+  function turnRemindersOnNow(acct, restore){
+    var wantedBefore = remindersWanted();
     /* Optimistic: flip the switch the moment it is tapped (when
        permission is already granted) instead of after the network
        round trips. Every failure path below paints it back off. */
     if (remindersSupported() && Notification.permission === "granted")
       paintReminderSwitch(true);
     if (!isCloudAccount() || !isCloudMode()){
-      paintReminderSwitch(false);
-      reminderStatus("Reminders need your cloud account. Log in, then try again.");
+      paintReminderSwitch(wantedBefore);
+      reminderStatus(wantedBefore
+        ? "Reminders are on for your account. They will connect on this phone when you are back online."
+        : "Reminders need your cloud account. Log in, then try again.");
       return Promise.resolve();
+    }
+    /* This phone may still hold a different account's
+       subscription (switched without logging out): drop it
+       first, so their reminders cannot arrive for this account,
+       and remember their server delete for their next log-in.
+       Their saved choice is untouched. */
+    var otherFlag = reminderFlagAccount();
+    if (otherFlag && acct && otherFlag !== acct.id){
+      return currentPushSubscription().then(function(oldSub){
+        if (oldSub) stashPendingReminderDelete(otherFlag, oldSub.endpoint);
+        if (reminderFlagAccount() === otherFlag) setReminderFlag("");
+        return oldSub ? oldSub.unsubscribe().catch(function(){}) : null;
+      }).then(function(){ return turnRemindersOnNow(acct, restore); });
     }
     /* An ignored permission prompt must not hold the reminder
        queue (and a later Off / log-out delete behind it) forever.
@@ -21848,10 +21957,14 @@ functions, live secret keys in Supabase secrets.
        its own subscribes nothing. */
     return withTimeout(Notification.requestPermission(), 120000).then(function(permission){
       if (permission !== "granted"){
-        paintReminderSwitch(false);
+        paintReminderSwitch(wantedBefore);
         reminderStatus(permission === "denied"
-          ? "Reminders are blocked for EatMyDay in your phone settings. Allow notifications there, then come back."
-          : "No problem, reminders stay off. Tap the switch any time to turn them on.");
+          ? (wantedBefore
+            ? "Reminders are on for your account, but notifications are blocked for EatMyDay in your phone settings. Allow them there, then come back. Tap the switch to turn reminders off."
+            : "Reminders are blocked for EatMyDay in your phone settings. Allow notifications there, then come back.")
+          : (wantedBefore
+            ? "Reminders are on for your account. This phone hasn't allowed notifications yet — tap the switch to allow them."
+            : "No problem, reminders stay off. Tap the switch any time to turn them on."));
         return null;
       }
       paintReminderSwitch(true);
@@ -21867,21 +21980,27 @@ functions, live secret keys in Supabase secrets.
       if (!sub) return null;
       return saveReminderRow(sub, acct && acct.id, true).then(function(){
         if (!currentAccount || !acct || currentAccount.id !== acct.id) return;
+        setReminderPreference(true, acct.id);
         setReminderFlag(acct.id);
         paintReminderSwitch(true);
-        reminderStatus("On. We check at " + reminderTimesWords() + " your time, and only remind you about a meal you haven't logged.");
-        toast("Meal reminders on");
+        reminderStatus(restore ? "" :
+          "On. We check at " + reminderTimesWords() + " your time, and only remind you about a meal you haven't logged.");
+        if (!restore) toast("Meal reminders on");
       }).catch(function(){
         /* Server side not set up yet (or offline): undo the
            browser subscription so nothing is half-on. */
         return sub.unsubscribe().catch(function(){}).then(function(){
-          paintReminderSwitch(false);
-          reminderStatus("Reminders aren't ready yet. Try again later — nothing was turned on.");
+          paintReminderSwitch(wantedBefore);
+          reminderStatus(wantedBefore
+            ? "Reminders are on for your account, but this phone could not connect just now. They will try again when you open Account while online."
+            : "Reminders aren't ready yet. Try again later — nothing was turned on.");
         });
       });
     }).catch(function(){
-      paintReminderSwitch(false);
-      reminderStatus("Reminders aren't ready yet. Try again later — nothing was turned on.");
+      paintReminderSwitch(wantedBefore);
+      reminderStatus(wantedBefore
+        ? "Reminders are on for your account, but this phone could not connect just now. They will try again when you open Account while online."
+        : "Reminders aren't ready yet. Try again later — nothing was turned on.");
     });
   }
   /* One gentle ask on Today, after the first saved meal (existing
@@ -21910,6 +22029,7 @@ functions, live secret keys in Supabase secrets.
       remindersSupported() &&
       Notification.permission === "default" &&
       !state.reminderCardDismissed &&
+      !remindersWanted() &&
       reminderFlagAccount() !== currentAccount.id &&
       state.meals && state.meals.length > 0 &&
       !installCardSeenThisSession &&
@@ -21958,17 +22078,35 @@ functions, live secret keys in Supabase secrets.
 
     $("notifToggle").addEventListener("click", function(){
       if (!currentAccount) return;
-      if (!remindersSupported()){ refreshReminderCard(); return; }
-      var isOn = $("notifToggle").getAttribute("aria-checked") === "true";
+      var wanted = remindersWanted();
+      /* On for the account but this phone has not allowed
+         notifications yet: the tap completes turning on here
+         (opens the permission ask), it does not turn the
+         choice off. Blocked in phone settings or unsupported:
+         the tap turns the choice off, as the status line says. */
+      if (wanted && remindersSupported() &&
+          Notification.permission === "default"){
+        turnRemindersOn();
+        return;
+      }
+      if (wanted && remindersSupported() &&
+          Notification.permission === "granted" &&
+          reminderFlagAccount() !== currentAccount.id){
+        /* On, allowed, but not connected on this phone yet
+           (reconnect failed): the tap retries connecting. */
+        turnRemindersOn();
+        return;
+      }
+      if (!remindersSupported() && !wanted){ refreshReminderCard(); return; }
       /* Flip instantly (turning on only once permission exists,
          so the switch never flickers On around the prompt);
          the slow subscribe/save/delete queues behind any job
          already running and runs in tap order. */
-      if (isOn || Notification.permission === "granted")
-        paintReminderSwitch(!isOn);
-      if (isOn) reminderStatus("");
-      if (isOn){
-        removeReminderSubscription().then(function(result){
+      if (wanted || (remindersSupported() && Notification.permission === "granted"))
+        paintReminderSwitch(!wanted);
+      if (wanted){
+        reminderStatus("");
+        removeReminderSubscription(true).then(function(result){
           if (result && result.deleted === false){
             reminderStatus("Off on this phone. We could not delete the code yet. It will be removed when you are back online.");
             toast("Meal reminders off on this phone");
@@ -21983,7 +22121,7 @@ functions, live secret keys in Supabase secrets.
     window.addEventListener("online", function(){
       retryPendingReminderDelete();
       if (currentAccount &&
-          reminderFlagAccount() === currentAccount.id)
+          (remindersWanted() || reminderFlagAccount() === currentAccount.id))
         refreshReminderCard();
     });
     $("notifTimesBtn").addEventListener("click", function(){
@@ -39902,6 +40040,8 @@ functions, live secret keys in Supabase secrets.
         firstMealPromptSeen: state.firstMealPromptSeen,
         installCardDismissed: state.installCardDismissed,
         reminderCardDismissed: state.reminderCardDismissed,
+        remindersOn: state.remindersOn,
+        remindersChangedAt: state.remindersChangedAt,
         reminderTimes: state.reminderTimes,
         reminderTimesChangedAt: state.reminderTimesChangedAt,
         /* Deleting data must not reset the trial, today's free photo,
@@ -39935,6 +40075,8 @@ functions, live secret keys in Supabase secrets.
       state = blankData();
       Object.keys(keep).forEach(function(k){ state[k] = keep[k]; });
       state.resetAt = Date.now();
+      if (state.remindersOn || state.remindersChangedAt)
+        state.remindersChangedAt = Math.max(state.remindersChangedAt || 0, state.resetAt);
       state.deletedMeals = wipedIds.map(function(id){ return { id: id, at: state.resetAt }; })
         .concat(oldDeletedMeals.filter(function(t){ return wipedIds.indexOf(t.id) === -1; }));
       state.deletedUsuals = wipedUsualIds.map(function(id){ return { id: id, at: state.resetAt }; })
