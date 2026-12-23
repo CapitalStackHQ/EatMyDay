@@ -291,10 +291,15 @@ self.addEventListener("push", function (event) {
       if (art.badge) options.badge = art.badge;
       return self.registration.showNotification(title, options);
     }).catch(function () {
-      /* Artwork must never eat the reminder itself. */
+      /* Artwork must never eat the reminder itself: one retry
+         with the plain icon, and if even that is refused
+         (permission revoked mid-push) swallow it instead of
+         retrying the identical call into an unhandled rejection. */
+      if (!options.badge && options.icon === "./icon-192.png") return null;
       delete options.badge;
       options.icon = "./icon-192.png";
-      return self.registration.showNotification(title, options);
+      return self.registration.showNotification(title, options)
+        .catch(function () { return null; });
     })
   );
 });
