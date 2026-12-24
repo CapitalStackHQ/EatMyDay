@@ -685,6 +685,15 @@ functions, live secret keys in Supabase secrets.
   .add-choice svg{ width:34px; height:34px; flex:0 0 34px; stroke:var(--ink); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
   .add-choice .ac-title{ display:block; font-size:20px; font-weight:800; line-height:1.2; }
   .add-choice .ac-sub{ display:block; font-size:15px; font-weight:500; color:var(--ink-soft); margin-top:2px; }
+  /* Quick add: search the food list by name (2026-12-24) */
+  .quick-search{ margin-bottom:18px; }
+  .quick-results{ display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+  .quick-result{ display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:60px; padding:12px 16px; box-sizing:border-box; background:var(--surface); border:1.5px solid var(--line-strong); border-radius:16px; color:var(--ink); font:inherit; text-align:left; cursor:pointer; }
+  .quick-result:active{ transform:scale(.99); }
+  .quick-result .qr-name{ font-size:18px; font-weight:800; line-height:1.25; overflow-wrap:anywhere; }
+  .quick-result .qr-meta{ display:block; font-size:14.5px; font-weight:500; color:var(--ink-soft); margin-top:2px; }
+  .quick-result .qr-cal{ flex:0 0 auto; font-size:17px; font-weight:800; white-space:nowrap; }
+  .quick-none{ font-size:16px; font-weight:600; color:var(--ink-soft); line-height:1.45; margin-top:10px; }
   /* The file input itself fills its label, invisible but present and
      tappable (never display:none): tapping the label taps the input, so
      the phone opens the camera/gallery straight away. A script calling
@@ -3759,7 +3768,7 @@ functions, live secret keys in Supabase secrets.
       </ul>
 
       <h2>The free plan</h2>
-      <p>The free account is yours to keep. Free gives you the Today, Add a meal, History, Profile and Account pages and <strong>1 saved photo meal a day</strong>. Typed-in meals and barcode scans have no limit. Your usual meals and your streak are free. So is a short weekly report, and meal reminders if you turn them on. History shows your last 7 days to look at. Progress is Pro. So are History back up to 2 years, changing or adding meals on past days, the full weekly report, the protein coach, the goal date and downloading your meals as a file.</p>
+      <p>The free account is yours to keep. Free gives you the Today, Add a meal, History, Profile and Account pages and <strong>1 saved photo meal a day</strong>. Typed-in meals, food search and barcode scans have no limit. Your usual meals and your streak are free. So is a short weekly report, and meal reminders if you turn them on. History shows your last 7 days to look at. Progress is Pro. So are History back up to 2 years, changing or adding meals on past days, the full weekly report, the protein coach, the goal date and downloading your meals as a file.</p>
 
       <h2>Pro and the free trial</h2>
       <p>Pro takes the daily limit off photo meals. It opens Progress and History back up to 2 years too, so you can change past meals and add forgotten meals to past days. The full weekly report, the protein coach on Today, the goal date in Progress and downloading your meals as a file are Pro as well. Pro costs <strong>$4.99/mo</strong> or <strong>$24.99/yr ($2.08/mo)</strong>. These are <strong>launch prices</strong>. They may go up later for new subscribers. If you are already subscribed, your price stays the same while you stay subscribed. There is a <strong>7-day free trial</strong>, once per account and once per device.</p>
@@ -3866,7 +3875,7 @@ functions, live secret keys in Supabase secrets.
       <div class="faq-list">
         <div class="faq-item">
           <button type="button" class="faq-q" id="faqQ1" aria-expanded="false" aria-controls="faqA1"><span>Is Free really free forever?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-          <div class="faq-a" id="faqA1" role="region" aria-labelledby="faqQ1"><div class="faq-a-inner"><p>Yes. No card needed. You get your calorie target and 1 photo meal a day. Barcode scans and typed-in meals have no limit. Your usual meals are free too, and History shows your last 7 days to look at. Pro is up to you.</p></div></div>
+          <div class="faq-a" id="faqA1" role="region" aria-labelledby="faqQ1"><div class="faq-a-inner"><p>Yes. No card needed. You get your calorie target and 1 photo meal a day. Food search, barcode scans and typed-in meals have no limit. Your usual meals are free too, and History shows your last 7 days to look at. Pro is up to you.</p></div></div>
         </div>
 
         <div class="faq-item">
@@ -4300,11 +4309,11 @@ functions, live secret keys in Supabase secrets.
     <section class="page" id="page-add" aria-label="Add a meal">
       <button type="button" class="back-to-today" id="backToTodayBtn" aria-label="Back"><span class="back-arrow" aria-hidden="true">&larr;</span><span>Back</span></button>
       <h1 class="page-title" id="addTitle" tabindex="-1">Add a meal</h1>
-      <p class="page-sub" id="addSub">Take a photo of your food and we guess the calories. Or scan a barcode for the label numbers. Check everything before you save it.</p>
+      <p class="page-sub" id="addSub">Take a photo of your food and we guess the calories. Or search a food by name, or scan a barcode. Check everything before you save it.</p>
       <button type="button" class="back-to-today hidden" id="manualBackBtn" aria-label="Back"><span class="back-arrow" aria-hidden="true">&larr;</span><span>Back</span></button>
 
       <div style="margin-top:22px;">
-        <p class="photo-allowance" id="photoAllowanceNote">You get 1 free photo meal today. Barcode scans have no limit.</p>
+        <p class="photo-allowance" id="photoAllowanceNote">You get 1 free photo meal today. Food search and barcode scans have no limit.</p>
         <div id="photoLockedCard" class="card locked-inline hidden">
           <h2>Free photo meal used today</h2>
           <p>Pro removes the photo limit and opens Progress, History back up to 2 years, forgotten meals on past days, the full weekly report, the protein coach, your goal date and downloading your meals as a file.</p>
@@ -4327,6 +4336,10 @@ functions, live secret keys in Supabase secrets.
           <button type="button" class="add-choice" id="barcodeBtn">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M18 6v12M21 6v12" stroke-width="2.4"></path></svg>
             <span><span class="ac-title">Scan barcode</span><span class="ac-sub">For packets, tins and bottles</span></span>
+          </button>
+          <button type="button" class="add-choice" id="quickAddBtn" aria-controls="manualMealForm">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <span><span class="ac-title">Search foods</span><span class="ac-sub">Doner, moussaka, burger and more</span></span>
           </button>
           <button type="button" class="add-choice add-choice-manual" id="addManualBtn" aria-expanded="false" aria-controls="manualMealForm">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
@@ -4409,10 +4422,10 @@ functions, live secret keys in Supabase secrets.
             <div class="choice-row" id="recognitionAlternatives" style="margin-top:10px;"></div>
           </div>
 
-          <div class="btn-stack" style="margin-top:10px;">
+          <div class="btn-stack" id="recognitionBugWrap" style="margin-top:10px;">
             <button type="button" class="ghost-btn bug-btn" data-bug-report="add">Wrong guess? Report a bug</button>
           </div>
-          <p class="recognition-privacy">The check happens on your phone. A small copy of the photo is saved with the meal. First photo check downloads about 60 MB. Use Wi-Fi if you can.</p>
+          <p class="recognition-privacy" id="recognitionPrivacy">The check happens on your phone. A small copy of the photo is saved with the meal. First photo check downloads about 60 MB. Use Wi-Fi if you can.</p>
         </div>
         <!-- Camera inputs carry capture="environment" so the camera opens;
              gallery inputs have no capture attribute, so the photo picker
@@ -4506,6 +4519,13 @@ functions, live secret keys in Supabase secrets.
       <!-- Manual meal form: hidden until "Add meal manually" is tapped
            (or a photo guess / barcode result / meal edit needs it). -->
       <div id="manualMealForm" class="hidden">
+      <div class="form-block quick-search hidden" id="quickSearchBlock">
+        <label class="field-label" for="quickSearchInput">Search foods</label>
+        <input class="text-input" id="quickSearchInput" type="search" placeholder="Try doner, moussaka or burger" autocomplete="off" maxlength="60" aria-describedby="quickSearchHelp" />
+        <p class="field-help" id="quickSearchHelp">Tap a food and we fill in the numbers. You can change them.</p>
+        <div class="quick-results hidden" id="quickSearchResults" role="listbox" aria-label="Foods that match"></div>
+        <p class="quick-none hidden" id="quickSearchNone">No food with that name. Check the spelling, or type the meal and numbers yourself below.</p>
+      </div>
       <div class="check-name-grid">
       <div class="form-block">
         <label class="field-label" for="mealName">Meal name</label>
@@ -4528,7 +4548,7 @@ functions, live secret keys in Supabase secrets.
 
       <div class="form-block check-card hidden" id="portionBlock">
         <span class="field-label" id="portionLabel">How big is each portion?</span>
-        <p class="field-help" style="margin:4px 0 10px;">We guessed the size from your photo. Wrong size? Tap another one and the numbers update.</p>
+        <p class="field-help" id="portionHelp" style="margin:4px 0 10px;">We guessed the size from your photo. Wrong size? Tap another one and the numbers update.</p>
         <div class="choice-row" role="group" aria-labelledby="portionLabel">
           <button type="button" class="choice" data-portion="0.2" aria-pressed="false">Tiny</button>
           <button type="button" class="choice" data-portion="0.7" aria-pressed="false">Small</button>
@@ -4897,7 +4917,7 @@ functions, live secret keys in Supabase secrets.
       <div class="card pro-free"><ul class="feature-list">
         <li><span class="tick">✓</span><span>1 photo meal a day</span></li>
         <li><span class="tick">✓</span><span>Type in as many meals as you want</span></li>
-        <li><span class="tick">✓</span><span>Scan barcodes, no limit</span></li>
+        <li><span class="tick">✓</span><span>Search foods and scan barcodes, no limit</span></li>
         <li><span class="tick">✓</span><span>Your usual meals, one tap to add</span></li>
         <li><span class="tick">✓</span><span>See your last 7 days</span></li>
         <li><span class="tick">✓</span><span>Short weekly report</span></li>
@@ -18369,7 +18389,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.6.3";
+  var APP_VERSION = "1.7.0";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -18475,7 +18495,7 @@ functions, live secret keys in Supabase secrets.
   var portion = 1;
   var manualGrams = null; /* total grams typed by the person; null = camera estimate */
   var recognition = null;    /* {items, confidence, alternatives, countKnown} */
-  var estimateSource = null; /* photo, manual, barcode, usual, or saved */
+  var estimateSource = null; /* photo, manual, barcode, usual, saved, or quick (searched food list) */
   var recognitionToken = 0;  /* ignores results for a photo already replaced */
   var recognitionModelsPromise = null;
   var clipSessionPromise = null;
@@ -19860,7 +19880,7 @@ functions, live secret keys in Supabase secrets.
       ingredientBaseline: cleanIngredientBaseline(m.ingredientBaseline),
       portion: cleanCountPortionGrams(m).portion,
       grams: cleanCountPortionGrams(m).grams,
-      source: ["photo","manual","barcode","usual","saved","coach"].indexOf(m.source) >= 0 ? m.source : "manual", /* meals from the old scanner read as manual */
+      source: ["photo","manual","barcode","usual","saved","coach","quick"].indexOf(m.source) >= 0 ? m.source : "manual", /* meals from the old scanner read as manual */
       photo: safePhotoUrl(m.photo),
       /* When the person took this meal's photo off on purpose.
          0 = never, or a photo is on the meal again. The merge uses
@@ -21394,8 +21414,8 @@ functions, live secret keys in Supabase secrets.
         ? "Free trial is on. Photo meals have no daily limit."
         : "Pro is on. Photo meals have no daily limit.")
       : (used
-        ? "Free photo meal used today. Barcode scans have no limit."
-        : "You get 1 free photo meal today. Barcode scans have no limit.");
+        ? "Free photo meal used today. Food search and barcode scans have no limit."
+        : "You get 1 free photo meal today. Food search and barcode scans have no limit.");
     note.classList.toggle("used", blocked);
     $("photoLockedCard").classList.toggle("hidden", !(blocked && !pendingPhoto) || manualFormIsOpen());
     ["photoCameraChoice", "galleryChoice"].forEach(function(id){
@@ -27020,7 +27040,7 @@ functions, live secret keys in Supabase secrets.
   function manualFormHasWork(){
     if (!manualFormIsOpen()) return false;
     var ids = ["mealName","nKcal","nProtein","nCarbs","nFat","nFiber",
-      "nSugar","nSodium","mealGrams","addIngredientInput"];
+      "nSugar","nSodium","mealGrams","addIngredientInput","quickSearchInput"];
     for (var i = 0; i < ids.length; i++){
       var el = $(ids[i]);
       if (el && el.value.trim()) return true;
@@ -27126,6 +27146,7 @@ functions, live secret keys in Supabase secrets.
       manualOpen: manualFormIsOpen(),
       usual: $("usualToggleBtn").getAttribute("aria-pressed") === "true",
       addIngredient: mealDraftField("addIngredientInput"),
+      quickQuery: mealDraftField("quickSearchInput"),
       gramsInput: mealDraftField("mealGrams"),
       checking: !$("recognitionLoading").classList.contains("hidden") ||
         !!(recognition && recognition.stillChecking),
@@ -27238,7 +27259,7 @@ functions, live secret keys in Supabase secrets.
       editingReturn = ["today","history","progress"].indexOf(draft.editingReturn) >= 0
         ? draft.editingReturn : "today";
       editingReturnDay = validDateKey(draft.editingReturnDay);
-      estimateSource = ["photo","manual","barcode","usual","saved"].indexOf(draft.estimateSource) >= 0
+      estimateSource = ["photo","manual","barcode","usual","saved","quick"].indexOf(draft.estimateSource) >= 0
         ? draft.estimateSource : null;
       newPhotoTaken = !!draft.newPhotoTaken;
       freshPhotoRecognition = !!draft.freshPhotoRecognition;
@@ -27384,6 +27405,7 @@ functions, live secret keys in Supabase secrets.
       if (cleanText(draft.estimateName, 120)) $("estimateName").textContent = cleanText(draft.estimateName, 120);
       if (cleanText(draft.estimateNote, 400)) $("estimateNote").textContent = cleanText(draft.estimateNote, 400);
       $("addIngredientInput").value = cleanText(draft.addIngredient, 60);
+      $("quickSearchInput").value = cleanText(draft.quickQuery, 60);
       /* A grams value typed but not applied is still the person's
          typing: it comes back exactly, even over applied grams. */
       var dirtyGrams = cleanText(draft.gramsInput, 12);
@@ -27706,7 +27728,7 @@ functions, live secret keys in Supabase secrets.
     if (!list.length){
       box.innerHTML = isPast
         ? '<div class="empty-box">Nothing logged that day. Add a forgotten meal above.</div>'
-        : '<div class="empty-box">No meals yet. Tap Photo meal, Scan barcode or Add manually to start.</div>';
+        : '<div class="empty-box">No meals yet. Tap Photo meal, Search foods, Scan barcode or Add manually to start.</div>';
       return;
     }
     box.innerHTML = "";
@@ -27843,6 +27865,7 @@ functions, live secret keys in Supabase secrets.
       $("photoEmpty").classList.toggle("hidden", !!pendingPhoto);
       updatePhotoAllowanceUI();
     }
+    syncQuickSearchBlock();
   }
   function manualFormIsOpen(){
     var form = $("manualMealForm");
@@ -27910,7 +27933,7 @@ functions, live secret keys in Supabase secrets.
     $("addSub").textContent = ((viewDayKey && hasPro() && viewDayKey < todayKey())
       ? "This meal goes on " + historyDayLabel(new Date(viewDayKey + "T12:00:00")) + ". "
       : "") +
-      "Take a photo of your food and we guess the calories. Or scan a barcode for the label numbers. Check everything before you save it.";
+      "Take a photo of your food and we guess the calories. Or search a food by name, or scan a barcode. Check everything before you save it.";
     $("barcodePanel").classList.add("hidden");
     $("barcodeResult").classList.add("hidden");
     $("barcodeError").classList.add("hidden");
@@ -27925,6 +27948,10 @@ functions, live secret keys in Supabase secrets.
     });
     $("barcodeSaveBtn").disabled = false;
     $("usualToggleBtn").classList.add("hidden");
+    $("quickSearchInput").value = "";
+    $("quickSearchResults").innerHTML = "";
+    $("quickSearchResults").classList.add("hidden");
+    $("quickSearchNone").classList.add("hidden");
     $("mealName").value = "";
     editingReturnDay = null;
     $("mealDate").value = (viewDayKey && hasPro()) ? viewDayKey : todayKey();
@@ -28000,17 +28027,21 @@ functions, live secret keys in Supabase secrets.
     var kcalLabel = document.querySelector('label[for="nKcal"]');
     if (kcalLabel)
       kcalLabel.textContent = resultVisible ? "Calories" : "Calories (cal)";
-    if (resultVisible && !editingId) $("addTitle").textContent = "Check this meal";
-    else if (!resultVisible && $("addTitle").textContent === "Check this meal")
+    if (resultVisible && !editingId) $("addTitle").textContent = estimateSource === "quick" ? "Add this meal" : "Check this meal";
+    else if (!resultVisible && ($("addTitle").textContent === "Check this meal" || $("addTitle").textContent === "Add this meal"))
       $("addTitle").textContent = addMealTitleText();
     var wrap = $("photoPreviewWrap"), slot = $("checkPhotoSlot"), home = $("photoPreviewHome");
     if (wrap && slot && home){
       if (resultVisible && wrap.parentNode !== slot) slot.appendChild(wrap);
       else if (!resultVisible && wrap.parentNode !== home) home.parentNode.insertBefore(wrap, home);
     }
+    var bugWrap = $("recognitionBugWrap"), privacy = $("recognitionPrivacy");
+    if (bugWrap) bugWrap.classList.toggle("hidden", estimateSource === "quick");
+    if (privacy) privacy.classList.toggle("hidden", estimateSource === "quick");
     if (resultVisible){
       var tier = "Our guess";
-      if (recognition.stillChecking) tier = "Still checking";
+      if (estimateSource === "quick") tier = "From the food list";
+      else if (recognition.stillChecking) tier = "Still checking";
       else if (recognition.saved) tier = "Saved guess";
       else tier = recognitionConfidenceTier(recognition);
       $("recognitionTier").textContent = tier;
@@ -28060,10 +28091,11 @@ functions, live secret keys in Supabase secrets.
       ? "Still checking this photo. Save will work in a moment."
       : "Type the name and calories. Then Save will work.";
     hint.classList.toggle("hidden", ready);
-    if (!estimateSource || estimateSource === "manual"){
+    if (!estimateSource || estimateSource === "manual" || estimateSource === "quick"){
       $("estimateName").textContent = $("mealName").value.trim() || "The numbers";
     }
     syncCheckScreen();
+    syncUsualToggleBtn();
     scheduleMealDraftSave();
   }
   function fillEstimate(name, e, note){
@@ -28859,7 +28891,9 @@ functions, live secret keys in Supabase secrets.
     $("recognitionTitle").textContent = recognitionMealName();
 
     var confidenceText;
-    if (recognition.confidenceLabel){
+    if (estimateSource === "quick"){
+      confidenceText = "Typical numbers for a regular portion. Change the count, size or numbers if yours was different.";
+    } else if (recognition.confidenceLabel){
       confidenceText = recognition.confidenceLabel;
     } else if (recognition.confidence != null){
       if (recognition.stillChecking){
@@ -28874,7 +28908,7 @@ functions, live secret keys in Supabase secrets.
     } else {
       confidenceText = "Saved guess. Check it still looks right.";
     }
-    if (recognition.saved) confidenceText = "Saved guess. " + confidenceText;
+    if (recognition.saved && estimateSource !== "quick") confidenceText = "Saved guess. " + confidenceText;
     updateSaveState();
     if (recognition.stillChecking) confidenceText += " The guess may change in a moment. Wait a second before you save.";
     $("recognitionConfidence").textContent = confidenceText;
@@ -28949,7 +28983,9 @@ functions, live secret keys in Supabase secrets.
         }).join("") + "</div>";
     }
     var totalPieces = recognition.items.reduce(function(sum, item){ return sum + item.count; }, 0);
-    $("recognitionCountNote").textContent = recognition.items.length >= 4
+    $("recognitionCountNote").textContent = estimateSource === "quick"
+      ? "Tap − or + to change how many."
+      : recognition.items.length >= 4
       ? "Tap − or + next to a food if its number is wrong."
       : recognition.countApprox
       ? "Pieces on top of each other are hard to count, so this number is about right, not exact. Tap − or + to fix it. Calories update with it."
@@ -29062,6 +29098,10 @@ functions, live secret keys in Supabase secrets.
       $("recognitionPossible").innerHTML = "";
       possibleWrap.classList.add("hidden");
     }
+    var ingNote = $("recognitionIngredientsNote");
+    if (ingNote) ingNote.textContent = estimateSource === "quick"
+      ? "Ingredients with calories change the numbers by about that much when you add or remove them. Ones marked note only do not change the numbers. Maybe ingredients are not counted until you tap them."
+      : "A photo can miss things. Cheese under egg. Sauce. Oil. Ingredients with calories change the numbers by about that much when you add or remove them. Ones marked note only do not change the numbers. Maybe ingredients are not counted until you tap them.";
     renderRecognitionAlternatives(recognition.alternatives || [], null,
       recognition.items.length > 1
         ? "Tap one to swap the whole list for just that food. You can undo it."
@@ -29082,7 +29122,9 @@ functions, live secret keys in Supabase secrets.
     if (manualGrams && recognition.items.length === 1){
       fillEstimate(name, recognitionNutrition(),
         "From your grams: " + manualGrams + "g total for " + generatedName +
-        ". The camera guess is off while grams are in. Clear grams to go back to it. Check the name and numbers before you save.");
+        (estimateSource === "quick"
+          ? ". Clear grams to go back to the regular portion. Check the name and numbers before you save."
+          : ". The camera guess is off while grams are in. Clear grams to go back to it. Check the name and numbers before you save."));
       $("addError").classList.add("hidden");
       syncGramsBlock();
       return;
@@ -29098,13 +29140,18 @@ functions, live secret keys in Supabase secrets.
       return portionBucket(itemP) === 0.2;
     });
     fillEstimate(name, recognitionNutrition(),
-      "From the photo: " + generatedName + (divergedSizes
-        ? ". Size set on each food."
-        : ", " + portionWord() + " portion.") +
-      (allTiny
-        ? " It looks like a tiny amount on the plate, so the numbers are scaled right down."
-        : "") +
-      " We guessed the size from the photo too. Wrong size? Tap Tiny, Small, Regular or Large above and the numbers update. Check the name and numbers before you save.");
+      estimateSource === "quick"
+        ? "From the food list: " + generatedName + (divergedSizes
+            ? ". Size set on each food."
+            : ", " + portionWord() + " portion.") +
+          " Wrong size? Tap Tiny, Small, Regular or Large above and the numbers update. Check the name and numbers before you save."
+        : "From the photo: " + generatedName + (divergedSizes
+            ? ". Size set on each food."
+            : ", " + portionWord() + " portion.") +
+          (allTiny
+            ? " It looks like a tiny amount on the plate, so the numbers are scaled right down."
+            : "") +
+          " We guessed the size from the photo too. Wrong size? Tap Tiny, Small, Regular or Large above and the numbers update. Check the name and numbers before you save.");
     $("addError").classList.add("hidden");
     syncGramsBlock();
   }
@@ -29166,6 +29213,10 @@ functions, live secret keys in Supabase secrets.
   function syncPortionBlock(){
     var block = $("portionBlock");
     if (block) block.classList.toggle("hidden", !recognition);
+    var help = $("portionHelp");
+    if (help) help.textContent = estimateSource === "quick"
+      ? "Regular is a normal portion. Wrong size? Tap another one and the numbers update."
+      : "We guessed the size from your photo. Wrong size? Tap another one and the numbers update.";
   }
   /* Grams is a quiet extra for one food only. A spread of different
      foods has no single total weight that means anything, so the
@@ -29205,11 +29256,14 @@ functions, live secret keys in Supabase secrets.
     $("mealGrams").placeholder = "Enter " + unit;
     $("gramsApplyBtn").textContent = "Use " + unit;
     $("gramsClearBtn").textContent = "Clear " + unit;
+    var gramsBackTo = estimateSource === "quick" ? "the regular portion" : "the camera guess";
     $("mealGramsHelp").textContent = item && item.count > 1
-      ? "Total " + unit + " for all of them together, not each one. The camera guess turns off while this is in."
-      : "Total " + unit + " for this meal. The camera guess turns off while this is in.";
+      ? "Total " + unit + " for all of them together, not each one. " +
+        (estimateSource === "quick" ? "The regular portion" : "The camera guess") + " turns off while this is in."
+      : "Total " + unit + " for this meal. " +
+        (estimateSource === "quick" ? "The regular portion" : "The camera guess") + " turns off while this is in.";
     $("gramsStatus").textContent = manualGrams
-      ? "Using " + manualGrams + (unit === "ml" ? "ml" : "g") + " total. Clear " + unit + " to go back to the camera guess." : "";
+      ? "Using " + manualGrams + (unit === "ml" ? "ml" : "g") + " total. Clear " + unit + " to go back to " + gramsBackTo + "." : "";
     $("gramsStatus").classList.toggle("hidden", !manualGrams);
     $("gramsClearWrap").classList.toggle("hidden", !manualGrams);
     if (resetPanel) $("gramsError").classList.add("hidden");
@@ -29221,6 +29275,335 @@ functions, live secret keys in Supabase secrets.
     $("gramsError").classList.add("hidden");
     syncGramsBlock();
   }
+  /* ---------------- quick add: search the food list ----------------
+     The same 638-food catalogue the photo checker uses, searched
+     by name: doner, moussaka, burger and everything else that is
+     not scannable. Tapping a food fills the normal meal form
+     (count, Tiny/Small/Regular/Large, grams, editable numbers,
+     meal type, day, Save as a usual) through the same item
+     machinery as a photo guess, but with source "quick": free
+     and unlimited like typing, it never spends the free photo
+     meal, and past days follow the same Pro rule as every add. */
+  var QUICK_FOOD_ALIASES = {
+    donerPlate:["дюнер","duner","dyuner","doner","döner","донер"],
+    donerKebab:["дюнер","duner","dyuner","doner","döner","донер"],
+    shawarmaWrap:["shawarma","шаурма","дюнер","duner"],
+    shawarmaPlate:["shawarma","шаурма"],
+    moussaka:["мусака","musaka","mousaka"],
+    burger:["бургер","hamburger","хамбургер"],
+    cheeseburger:["чийзбургер","cheese burger"],
+    cappuccino:["капучино","kapuchino","capuccino","cappuchino"],
+    latte:["лате"],
+    keks:["кекс","keks","marble cake"],
+    banitsa:["баница","banica"],
+    shopskaSalad:["шопска салата","shopska"],
+    tarator:["таратор"],
+    kebapche:["кебапче","kebapcheta","кебапчета"],
+    princessaToast:["принцеса","princess toast"],
+    mekitsi:["мекици","mekitsa"],
+    sarmi:["сарми"],
+    stuffedPeppers:["пълнени чушки","palneni chushki"],
+    kavarma:["кавърма"],
+    gyuvech:["гювеч"],
+    patatnik:["патaтник","пататник"],
+    mishMash:["миш маш"],
+    sirenePoShopski:["сирене по шопски"],
+    shkembeChorba:["шкембе чорба","шкембе"],
+    tikvenik:["тиквеник"],
+    garashCake:["гараш"],
+    biscuitCake:["бисквитена торта"],
+    kozunak:["козунак"],
+    tutmanik:["тутманик"],
+    kifla:["кифла"],
+    popara:["попара"],
+    lyutenitsaToast:["лютеница"],
+    lyutenitsaAjvar:["лютеница","айвар","ajvar"],
+    pizza:["пица","pica"],
+    fries:["пържени картофи","parzheni kartofi","chips","french fries"],
+    loadedFries:["пържени картофи с","loaded chips"],
+    pasta:["паста","макарони","spaghetti","спагети"],
+    spaghettiBolognese:["спагети болонезе","bolognese"],
+    salad:["салата"],
+    soup:["супа"],
+    chickenSoup:["пилешка супа"],
+    beanSoup:["боб чорба","бобена супа"],
+    lentilSoup:["леща","лещена супа"],
+    grilledChicken:["пилешка пържола","пиле на скара"],
+    roastChicken:["печено пиле"],
+    friedChicken:["пържено пиле"],
+    chickenBurger:["пилешки бургер"],
+    sandwich:["сандвич"],
+    grilledCheese:["тост с кашкавал"],
+    pancakes:["палачинки","american pancakes"],
+    crepe:["палачинка","палачинки"],
+    omelette:["омлет"],
+    scrambledEggs:["бъркани яйца"],
+    friedEggs:["пържени яйца"],
+    boiledEggs:["варени яйца"],
+    riceDish:["ориз"],
+    riceYogurt:["ориз с кисело мляко"],
+    yogurt:["кисело мляко","yoghurt"],
+    ayran:["айрян"],
+    boza:["боза"],
+    coffee:["кафе","кафe"],
+    turkishCoffee:["турско кафе"],
+    icedCoffee:["студено кафе","фрапе","frappe"],
+    tea:["чай"],
+    beer:["бира"],
+    redWine:["червено вино"],
+    whiteWine:["бяло вино"],
+    cake:["торта"],
+    cookies:["бисквити","biscuits"],
+    iceCream:["сладолед"],
+    chocolateBar:["шоколад"],
+    apple:["ябълка"],
+    banana:["банан"],
+    orange:["портокал"],
+    watermelon:["диня"],
+    grapes:["грозде"],
+    strawberry:["ягоди","ягода"],
+    cheeseAlone:["кашкавал","сирене","cheese"],
+    sirene:["сирене"],
+    breadLoaf:["хляб","bread"],
+    plainBreadSlice:["филия хляб","хляб"],
+    sausage:["наденица","колбас"],
+    salamiSlices:["салам"],
+    ham:["шунка"],
+    meatballs:["кюфтета","кюфте","kyufte","kyufteta"],
+    steak:["пържола"," стек"],
+    porkChops:["свинска пържола"],
+    fishDish:["риба"],
+    salmon:["сьомга"],
+    shrimp:["скариди"],
+    sushi:["суши"],
+    kebabWrap:["кебап","kebab"],
+    gyro:["гирос"],
+    souvlaki:["сувлаки"],
+    falafel:["фалафел"],
+    hummusPita:["хумус"],
+    tzatziki:["дзадзики"],
+    baklava:["баклава"],
+    tiramisu:["тирамису"],
+    cheesecake:["чийзкейк"],
+    croissant:["кроасан"],
+    donut:["поничка","donut","doughnut"],
+    waffle:["гофрета"],
+    hotDog:["хотдог","хот дог"],
+    nuggets:["хапки"],
+    chickenNuggets:["пилешки хапки","nuggets"],
+    chickenStrips:["пилешки ленти"],
+    popcorn:["пуканки"],
+    crisps:["чипс","chips"],
+    cola:["кола"],
+    soda:["газирано","cola","кола","fanta","sprite"],
+    juice:["сок"],
+    lemonade:["лимонада"],
+    milkshake:["шейк"],
+    proteinShake:["протеинов шейк"],
+    proteinBar:["протеинов бар"],
+    oatmeal:["овесени ядки"],
+    porridge:["овесена каша","oatmeal"],
+    overnightOats:["овесени ядки"],
+    cerealBowl:["корнфлейкс","зърнена закуска"],
+    fullBreakfast:["английска закуска"],
+    beansOnToast:["боб на тост"],
+    swedishMeatballs:["шведски кюфтета"],
+    orangeChicken:["пиле с портокал"],
+    karaage:["караге"],
+    shawarma:["шаурма"]
+  };
+  var QUICK_POPULAR = { burger:30, donerPlate:28, donerKebab:26, moussaka:28,
+    pizza:30, fries:26, cappuccino:24, banitsa:24, pasta:22, salad:20,
+    sandwich:20, chickenBurger:18, cheeseburger:18, kebapche:20,
+    shopskaSalad:18, pancakes:16, omelette:16, steak:16, sushi:16,
+    latte:16, keks:16, riceDish:14, soup:14, grilledChicken:16 };
+  function quickNormalize(text){
+    var t = String(text == null ? "" : text).toLowerCase();
+    /* Bulgarian typed on a Bulgarian keyboard still finds the
+       English names: transliterate, then aliases cover the
+       spellings transliteration cannot (мусака -> musaka). */
+    var bg = { "а":"a","б":"b","в":"v","г":"g","д":"d","е":"e","ж":"zh",
+      "з":"z","и":"i","й":"y","к":"k","л":"l","м":"m","н":"n","о":"o",
+      "п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"h","ц":"ts",
+      "ч":"ch","ш":"sh","щ":"sht","ъ":"a","ь":"y","ю":"yu","я":"ya" };
+    t = t.replace(/[\u0400-\u04FF]/g, function(ch){ return bg[ch] || " "; });
+    if (t.normalize) t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return t.replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+  var quickFoodIndex = null;
+  function buildQuickFoodIndex(){
+    if (quickFoodIndex) return quickFoodIndex;
+    quickFoodIndex = Object.keys(RECOGNITION_FOODS)
+      .filter(function(key){ return key !== "notFood"; })
+      .map(function(key){
+        var food = RECOGNITION_FOODS[key];
+        var aliases = (QUICK_FOOD_ALIASES[key] || []).map(quickNormalize)
+          .filter(Boolean);
+        var keyWords = key.replace(/([a-z0-9])([A-Z])/g, "$1 $2");
+        return {
+          key: key, food: food,
+          label: quickNormalize(food.label),
+          aliases: aliases,
+          text: quickNormalize([food.label, food.plural, food.countLabel,
+            food.countPlural, keyWords].join(" ")),
+          ingredients: quickNormalize((food.ingredients || []).join(" "))
+        };
+      });
+    return quickFoodIndex;
+  }
+  function quickEditDistance(a, b, max){
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var prev = [], i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++){
+      var cur = [i], best = i;
+      for (j = 1; j <= b.length; j++){
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1,
+          prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+        if (cur[j] < best) best = cur[j];
+      }
+      if (best > max) return max + 1;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  /* One query word against one food: 0 means no match at all, so
+     every word typed has to match something. Exact and prefix
+     matches on the name beat aliases, which beat ingredients;
+     a small typo still finds the food, ranked below clean hits. */
+  function quickTokenScore(entry, token){
+    var labelWords = entry.label.split(" ");
+    var i, word;
+    if (entry.label === token) return 1000;
+    for (i = 0; i < entry.aliases.length; i++)
+      if (entry.aliases[i] === token) return 900;
+    for (i = 0; i < labelWords.length; i++)
+      if (labelWords[i] === token) return 860;
+    if (entry.label.indexOf(token) === 0) return 820;
+    for (i = 0; i < labelWords.length; i++)
+      if (labelWords[i].indexOf(token) === 0) return 700;
+    for (i = 0; i < entry.aliases.length; i++)
+      if (entry.aliases[i].indexOf(token) === 0) return 640;
+    if (entry.label.indexOf(token) !== -1) return 560;
+    for (i = 0; i < entry.aliases.length; i++)
+      if (entry.aliases[i].indexOf(token) !== -1) return 500;
+    var textWords = entry.text.split(" ");
+    for (i = 0; i < textWords.length; i++)
+      if (textWords[i].indexOf(token) === 0) return 420;
+    if (entry.text.indexOf(token) !== -1) return 340;
+    if (token.length >= 4){
+      var maxDist = token.length >= 8 ? 2 : 1;
+      var words = labelWords.concat(entry.aliases.join(" ").split(" "));
+      var best = maxDist + 1;
+      for (i = 0; i < words.length; i++){
+        word = words[i];
+        if (!word) continue;
+        var d = quickEditDistance(token, word, maxDist);
+        if (d < best) best = d;
+      }
+      if (best <= maxDist) return 320 - best * 60;
+    }
+    if (entry.ingredients.indexOf(token) !== -1) return 140;
+    return 0;
+  }
+  function searchQuickFoods(query){
+    var q = quickNormalize(query);
+    if (q.length < 2) return [];
+    var tokens = q.split(" ");
+    var scored = [];
+    buildQuickFoodIndex().forEach(function(entry){
+      var score = QUICK_POPULAR[entry.key] || 0;
+      for (var i = 0; i < tokens.length; i++){
+        var part = quickTokenScore(entry, tokens[i]);
+        if (!part){ score = 0; break; }
+        score += part;
+      }
+      if (!score) return;
+      if (entry.label === q) score += 500;
+      else if (entry.aliases.indexOf(q) !== -1) score += 420;
+      else if (entry.label.indexOf(q) === 0) score += 260;
+      else if (entry.label.indexOf(q) !== -1) score += 160;
+      scored.push({ key: entry.key, food: entry.food, score: score });
+    });
+    scored.sort(function(a, b){
+      return b.score - a.score ||
+        a.food.label.length - b.food.label.length ||
+        (a.food.label < b.food.label ? -1 : 1);
+    });
+    return scored.slice(0, 8);
+  }
+  function syncQuickSearchBlock(){
+    var block = $("quickSearchBlock");
+    if (!block) return;
+    var show = manualFormIsOpen() && !editingId && !pendingPhoto &&
+      (!estimateSource || estimateSource === "manual" ||
+       estimateSource === "quick") &&
+      $("barcodePanel").classList.contains("hidden");
+    block.classList.toggle("hidden", !show);
+  }
+  function renderQuickSearchResults(){
+    var input = $("quickSearchInput"), box = $("quickSearchResults"),
+        none = $("quickSearchNone");
+    var query = input.value.trim();
+    if (quickNormalize(query).length < 2){
+      box.innerHTML = ""; box.classList.add("hidden");
+      none.classList.add("hidden");
+      return;
+    }
+    var results = searchQuickFoods(query);
+    none.classList.toggle("hidden", results.length > 0);
+    box.classList.toggle("hidden", !results.length);
+    box.innerHTML = results.map(function(r){
+      var count = r.food.defaultCount || 1;
+      var kcal = Math.round((r.food.nutrition[0] || 0) * count);
+      var protein = Math.round((r.food.nutrition[1] || 0) * count);
+      return '<button type="button" class="quick-result" role="option" ' +
+        'data-quick-food="' + esc(r.key) + '" aria-label="Add ' +
+        esc(r.food.label) + ', about ' + kcal + ' calories">' +
+        '<span><span class="qr-name">' + esc(r.food.label) + '</span>' +
+        '<span class="qr-meta">Regular portion &middot; ' + protein +
+        'g protein</span></span>' +
+        '<span class="qr-cal">' + kcal + ' cal</span></button>';
+    }).join("");
+  }
+  function pickQuickFood(key){
+    var food = RECOGNITION_FOODS[key];
+    if (!food || editingId) return;
+    portion = 1;
+    syncPortionSelector();
+    manualGrams = null;
+    $("mealGrams").value = "";
+    recognitionToken++;
+    recognition = {
+      items: [{ key: key, count: food.defaultCount || 1, confidence: null,
+        counted: true, approx: false, sliced: false, sliceChosen: false,
+        portion: 1 }],
+      confidence: null, confidenceLabel: null,
+      alternatives: [], countKnown: true, countApprox: false,
+      removed: {}, addedIngredients: [], ingredientBaseline: null,
+      plateChips: [], portion: 1, saved: false, generatedName: null
+    };
+    estimateSource = "quick";
+    recognitionEdited = false;
+    portionEditedByUser = false;
+    countEditedByUser = false;
+    /* The searched food names the meal; a name typed before the
+       search does not stay on top of different numbers. */
+    $("mealName").value = "";
+    $("quickSearchInput").value = food.label;
+    $("quickSearchResults").innerHTML = "";
+    $("quickSearchResults").classList.add("hidden");
+    $("quickSearchNone").classList.add("hidden");
+    setManualFormOpen(true);
+    renderRecognition();
+    updateRecognitionEstimate();
+    syncPortionBlock();
+    syncGramsBlock(true);
+    syncQuickSearchBlock();
+    updateSaveState();
+    $("recognitionPanel").scrollIntoView({ block:"start" });
+  }
+
   function applyRecognition(result, stillChecking, keepGrams){
     if (!result || !Array.isArray(result.items) || !result.items.length)
       throw new Error("recognition result had no items");
@@ -29256,7 +29639,9 @@ functions, live secret keys in Supabase secrets.
         $("mealName").value.trim() === recognition.generatedName)
       result.generatedName = recognition.generatedName;
     recognition = result;
-    estimateSource = "photo";
+    /* A swapped searched food stays a searched food: it must
+       never spend the free photo meal. */
+    estimateSource = estimateSource === "quick" ? "quick" : "photo";
     if (newPhotoTaken) freshPhotoRecognition = true;
     /* The photo decides the portion size, unless the person already
        tapped a size themselves while the checkers were still working. */
@@ -29289,7 +29674,7 @@ functions, live secret keys in Supabase secrets.
     displayedRecognitionAlternatives = [];
     syncPortionBlock();
     syncGramsBlock(true);
-    if (estimateSource === "photo" || estimateSource === "saved"){
+    if (estimateSource === "photo" || estimateSource === "saved" || estimateSource === "quick"){
       estimateSource = null;
       $("mealName").value = "";
       ["nKcal","nProtein","nCarbs","nFat","nFiber","nSugar","nSodium"].forEach(function(id){ $(id).value = ""; });
@@ -41688,14 +42073,14 @@ functions, live secret keys in Supabase secrets.
           });
           recognitionEdited = true;
           recognition.saved = false;
-          estimateSource = "photo";
+          estimateSource = estimateSource === "quick" ? "quick" : "photo";
           var plateHadGrams = !!manualGrams || !!$("mealGrams").value.trim();
           clearManualGrams();
           renderRecognition();
           updateRecognitionEstimate();
           shiftNutritionBoxes(plateBoxes, plateOld);
           toast(RECOGNITION_FOODS[plateKey].label + " added. Tap its size if it looks bigger or smaller." +
-            (plateHadGrams ? " Grams cleared. Back to the camera guess." : ""));
+            (plateHadGrams ? (estimateSource === "quick" ? " Grams cleared. Back to the regular portion." : " Grams cleared. Back to the camera guess.") : ""));
         }
         return;
       }
@@ -41710,7 +42095,7 @@ functions, live secret keys in Supabase secrets.
           sItem.portion = currentSize < 0.45 ? 0.7 : (currentSize < 0.85 ? 1 : (currentSize > 1.2 ? 0.2 : 1.4));
           recognitionEdited = true;
           recognition.saved = false;
-          estimateSource = "photo";
+          estimateSource = estimateSource === "quick" ? "quick" : "photo";
           renderRecognition();
           updateRecognitionEstimate();
           if (!manualGrams) rescaleNutritionBoxes(sizeBoxes, sizeOld);
@@ -41737,7 +42122,7 @@ functions, live secret keys in Supabase secrets.
           mItem.sliced = wantSliced;
           mItem.sliceChosen = true;
           recognition.saved = false;
-          estimateSource = "photo";
+          estimateSource = estimateSource === "quick" ? "quick" : "photo";
           renderRecognition();
           updateRecognitionEstimate();
           if (!manualGrams) rescaleNutritionBoxes(sliceBoxes, sliceOld);
@@ -41781,7 +42166,7 @@ functions, live secret keys in Supabase secrets.
       }
       var countHadFocus = focusWasInside($("recognitionItems"));
       recognition.saved = false;
-      estimateSource = "photo";
+      estimateSource = estimateSource === "quick" ? "quick" : "photo";
       renderRecognition();
       updateRecognitionEstimate();
       if (!manualGrams) rescaleNutritionBoxes(countBoxes, countOld);
@@ -41908,7 +42293,7 @@ functions, live secret keys in Supabase secrets.
       }, !!(recognition && recognition.stillChecking), hadManualGrams);
       if (!manualGrams) rescaleNutritionBoxes(altBoxes, altOldEstimate);
       if (hadManualGrams && !manualGrams)
-        toast("Grams cleared. Back to the camera guess.");
+        toast(estimateSource === "quick" ? "Grams cleared. Back to the regular portion." : "Grams cleared. Back to the camera guess.");
       if (spreadSnapshot){
         toast("Swapped to " + RECOGNITION_FOODS[alt.key].label, "Undo", function(){
           var undoBoxes = captureNutritionBoxes();
@@ -42079,6 +42464,27 @@ functions, live secret keys in Supabase secrets.
        another photo or scan can be tried. Same in the first-meal
        flow: Back goes to the choices, and Back there returns to
        the snap screen, instead of losing it to Today. */
+    $("quickAddBtn").addEventListener("click", function(){
+      if (!$("barcodePanel").classList.contains("hidden")) closeBarcodePanel();
+      setManualFormOpen(true);
+      scheduleMealDraftSave();
+      $("addTitle").scrollIntoView({ block:"start" });
+      setTimeout(function(){ $("quickSearchInput").focus({ preventScroll:true }); }, 80);
+    });
+    $("quickSearchInput").addEventListener("input", function(){
+      renderQuickSearchResults();
+      scheduleMealDraftSave();
+    });
+    $("quickSearchInput").addEventListener("focus", function(){
+      if (estimateSource !== "quick" || this.value.trim() !==
+          (recognition && recognition.items.length === 1
+            ? RECOGNITION_FOODS[recognition.items[0].key].label : ""))
+        renderQuickSearchResults();
+    });
+    $("quickSearchResults").addEventListener("click", function(ev){
+      var btn = ev.target.closest ? ev.target.closest("[data-quick-food]") : null;
+      if (btn) pickQuickFood(btn.getAttribute("data-quick-food"));
+    });
     $("addManualBtn").addEventListener("click", function(){
       if (!$("barcodePanel").classList.contains("hidden")) closeBarcodePanel();
       setManualFormOpen(true);
@@ -42148,7 +42554,7 @@ functions, live secret keys in Supabase secrets.
       manualGrams = roundedGrams;
       recognitionEdited = true;
       recognition.saved = false;
-      estimateSource = "photo";
+      estimateSource = estimateSource === "quick" ? "quick" : "photo";
       updateRecognitionEstimate();
       toast("Using " + manualGrams + "g total");
       return true;
@@ -42161,10 +42567,10 @@ functions, live secret keys in Supabase secrets.
       clearManualGrams();
       if (recognition){
         recognition.saved = false;
-        estimateSource = "photo";
+        estimateSource = estimateSource === "quick" ? "quick" : "photo";
         updateRecognitionEstimate();
       }
-      toast("Back to the camera guess");
+      toast(estimateSource === "quick" ? "Back to the regular portion" : "Back to the camera guess");
     });
 
     $("mealType").addEventListener("change", function(){
@@ -42208,6 +42614,12 @@ functions, live secret keys in Supabase secrets.
       scheduleMealDraftSave();
     });
     $("recognitionChangeBtn").addEventListener("click", function(){
+      if (estimateSource === "quick"){
+        $("quickSearchBlock").scrollIntoView({ block:"center" });
+        $("quickSearchInput").focus({ preventScroll:true });
+        $("quickSearchInput").select();
+        return;
+      }
       var alt = $("recognitionAlternativesWrap");
       if (alt && !alt.classList.contains("hidden")) alt.scrollIntoView({ block:"center" });
       else { $("mealName").scrollIntoView({ block:"center" }); $("mealName").focus({ preventScroll:true }); }
@@ -42236,14 +42648,14 @@ functions, live secret keys in Supabase secrets.
         /* The big size buttons set every item at once; the small
            per-item size buttons can then adjust one food. */
         if (recognition) recognition.items.forEach(function(it){ it.portion = tapped; });
-        if (recognition && estimateSource === "photo") recognitionEdited = true;
+        if (recognition && (estimateSource === "photo" || estimateSource === "quick")) recognitionEdited = true;
         var hadGrams = !!manualGrams || !!$("mealGrams").value.trim();
         clearManualGrams(); /* tapping a size means back to the camera guess */
-        if (hadGrams) toast("Grams cleared. Back to the camera guess.");
+        if (hadGrams) toast(estimateSource === "quick" ? "Grams cleared. Back to the regular portion." : "Grams cleared. Back to the camera guess.");
         setPressed(portionBtns, b);
-        if (recognition && (estimateSource === "photo" || estimateSource === "saved")){
+        if (recognition && (estimateSource === "photo" || estimateSource === "saved" || estimateSource === "quick")){
           recognition.saved = false;
-          estimateSource = "photo";
+          estimateSource = estimateSource === "quick" ? "quick" : "photo";
           updateRecognitionEstimate();
           if (!portionHadGrams) rescaleNutritionBoxes(portionBoxes, portionOld);
         }
@@ -42673,8 +43085,9 @@ functions, live secret keys in Supabase secrets.
   function refreshUsualUI(fromEdit){
     renderToday();
     /* Always: a star tap on Today while an edit waits must keep
-       the edit button's label true. */
-    if (editingId) syncUsualToggleBtn();
+       the edit button's label true. Same for a searched meal
+       whose Save-as-a-usual button is showing. */
+    if (editingId || estimateSource === "quick") syncUsualToggleBtn();
   }
   function refocusMealStar(mealId, hadFocus){
     if (!hadFocus) return;
@@ -43240,7 +43653,7 @@ functions, live secret keys in Supabase secrets.
   function syncUsualToggleBtn(){
     var btn = $("usualToggleBtn");
     if (!btn) return;
-    if (!editingId){ btn.classList.add("hidden"); return; }
+    if (!editingId && estimateSource !== "quick"){ btn.classList.add("hidden"); return; }
     var probe = { name: $("mealName").value.trim(), kcal: numVal("nKcal"),
       protein: numVal("nProtein"), carbs: numVal("nCarbs"), fat: numVal("nFat"),
       fiber: numVal("nFiber"), sugar: numVal("nSugar"), sodium: numVal("nSodium") };
@@ -44841,6 +45254,20 @@ functions, live secret keys in Supabase secrets.
           : (pendingPhoto || (editedMeal && editedMeal.photo) ||
              (linkedUsual && linkedUsual.photo) || null)
       };
+      if (recognition){
+        /* Searched (or checked) food: the usual keeps the exact
+           count, size and grams, like a saved meal does. */
+        usualMeal.count = recognition.items.reduce(function(sum, item){ return sum + item.count; }, 0);
+        usualMeal.recognitionItems = recognition.items.map(function(item){
+          return { key:item.key, count:item.count, confidence:item.confidence,
+            counted:!!item.counted, approx:!!recognition.countApprox,
+            sliced:item.sliced == null ? null : !!item.sliced, sliceChosen:!!item.sliceChosen,
+            portion:(item.portion != null && isFinite(Number(item.portion))) ? Number(item.portion) : null };
+        });
+        usualMeal.recognitionConfidence = recognition.confidence;
+        usualMeal.portion = portion;
+        usualMeal.grams = (manualGrams && recognition.items.length === 1) ? manualGrams : null;
+      }
       if (!recognition && editedMeal){
         usualMeal.count = editedMeal.count != null ? editedMeal.count : null;
         usualMeal.recognitionItems = Array.isArray(editedMeal.recognitionItems)
@@ -44852,10 +45279,11 @@ functions, live secret keys in Supabase secrets.
         usualMeal.grams = editedMeal.grams != null ? editedMeal.grams : null;
       }
       toggleUsualForMeal(usualMeal, true);
+      syncUsualToggleBtn();
       scheduleMealDraftSave();
     });
     ["mealName","nKcal","nProtein","nCarbs","nFat","nFiber","nSugar","nSodium"].forEach(function(id){
-      $(id).addEventListener("input", function(){ if (editingId) syncUsualToggleBtn(); });
+      $(id).addEventListener("input", function(){ if (editingId || estimateSource === "quick") syncUsualToggleBtn(); });
     });
     /* Weekly report */
     $("weeklyDismissBtn").addEventListener("click", function(){
