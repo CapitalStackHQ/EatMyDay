@@ -33,7 +33,7 @@
    skipWaiting + clients.claim mean a new worker never waits behind
    open tabs; the page already running is never reloaded mid-meal,
    it just picks the new copy up on its next open. */
-var SHELL_CACHE = "eatmyday-shell-v4";
+var SHELL_CACHE = "eatmyday-shell-v5"; /* v1.4.6: notificationclick one-interaction fix */
 var LIB_CACHE = "eatmyday-libs-v4"; /* v1.3.5: evict again — tf arrived without loadLayersModel on Richard's phone */
 var SHELL_FILES = [
   "./index.html",
@@ -306,15 +306,38 @@ self.addEventListener("push", function (event) {
 
 self.addEventListener("notificationclick", function (event) {
   event.notification.close();
-  var target = (event.notification.data && event.notification.data.url) || "./";
+  /* Absolute target inside this worker's scope; anything else in
+     the payload falls back to the app root. */
+  var scope = self.registration.scope;
+  var target = scope;
+  try {
+    var parsed = new URL(
+      (event.notification.data && event.notification.data.url) || "./", scope);
+    if (parsed.origin === self.location.origin) target = parsed.href;
+  } catch (e) {}
+  var scopePath = "/";
+  try { scopePath = new URL(scope).pathname; } catch (e) {}
   event.waitUntil(
     clients.matchAll({ type: "window", includeUncontrolled: true })
       .then(function (list) {
+        /* Chromium allows ONE window interaction per notification
+           click: navigate() + focus() together can spend it on the
+           navigate and get the focus refused, so the tap looks
+           dead and the app never comes forward (Richard, 2026-12-24).
+           So: an already-open app window gets focus() only — it
+           keeps whatever screen and unsaved meal it had. Any other
+           page of ours (pro.html) is not the app, so it is left
+           alone and a fresh app window opens instead, which the
+           installed app captures. Exactly one of focus/openWindow. */
         for (var i = 0; i < list.length; i++) {
           var client = list[i];
-          if (client.url.indexOf(self.location.origin) === 0 && "focus" in client) {
-            if ("navigate" in client) client.navigate(target).catch(function () {});
-            return client.focus();
+          var path = "";
+          try { path = new URL(client.url).pathname; } catch (e) {}
+          if ((path === scopePath || path === scopePath + "index.html") &&
+              "focus" in client) {
+            return client.focus().catch(function () {
+              return clients.openWindow(target);
+            });
           }
         }
         return clients.openWindow(target);
