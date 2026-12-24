@@ -27,7 +27,7 @@
      forms cannot post anywhere else. Note: frame-ancestors cannot be
      set from a meta tag and GitHub Pages cannot send custom headers,
      so clickjacking headers would need a custom domain host. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://challenges.cloudflare.com https://accounts.google.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://unpkg.com https://storage.googleapis.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://challenges.cloudflare.com https://accounts.google.com; worker-src 'self' blob:; child-src 'self' blob:; media-src 'self' blob: data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com https://billing.stripe.com; frame-src https://challenges.cloudflare.com https://accounts.google.com; manifest-src 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://challenges.cloudflare.com https://accounts.google.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://unpkg.com https://storage.googleapis.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://challenges.cloudflare.com https://accounts.google.com https://cloudflareinsights.com; worker-src 'self' blob:; child-src 'self' blob:; media-src 'self' blob: data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com https://billing.stripe.com; frame-src https://challenges.cloudflare.com https://accounts.google.com; manifest-src 'self'" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png" />
@@ -3738,7 +3738,7 @@ functions, live secret keys in Supabase secrets.
 
     <article id="legalPrivacy" class="hidden" aria-labelledby="legalPrivacyTitle">
       <h1 id="legalPrivacyTitle" tabindex="-1">Privacy Policy</h1>
-      <p class="legal-updated">Last updated: 23 December 2026</p>
+      <p class="legal-updated">Last updated: 24 December 2026</p>
       <p class="legal-lead">This page says what EatMyDay collects, why, and what you can do about it.</p>
 
       <h2>The short version</h2>
@@ -3753,6 +3753,7 @@ functions, live secret keys in Supabase secrets.
         <li><strong>Your profile picture</strong>, if you add one, or your Google profile picture if you sign in with Google.</li>
         <li><strong>Your plan</strong>: Free, Pro or free trial, and how many free photo meals you used today.</li>
         <li><strong>Bug reports</strong>, only if you send one. See "If you report a bug" below.</li>
+        <li><strong>Visitor counts</strong>: Cloudflare Web Analytics counts how many people visit, which pages they open, and where they came from (for example Pinterest or Google). It uses no cookies and does not track individual visitors. The counts are not linked to your account or your meals.</li>
         <li><strong>Meal reminders</strong>, only if you turn them on in Account. Your phone gives us a code for sending the reminders, plus your time zone and the reminder times you picked, so they arrive at the right time. We keep a short record of which reminders were already sent, so you never get the same one twice. At each picked time our server checks whether that meal is logged today, and only then sends the reminder. The reminder itself is delivered by your phone or browser maker's push service, which sees that a reminder was sent and when, but not your meals. That is only used for reminders. Turn the switch off and we delete the code. Logging out deletes this phone's code too, so reminders cannot arrive for the wrong account; your on/off choice and times stay saved to your account, and logging back in reconnects this phone if notifications are already allowed. If you are offline at that moment, we delete it when you are back online, and the app tells you.</li>
       </ul>
 
@@ -16487,7 +16488,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.4.6";
+  var APP_VERSION = "1.4.7";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -42050,5 +42051,6 @@ functions, live secret keys in Supabase secrets.
   }, 60000);
 })();
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c65c0dce253b4bf48c130704a89d34cf"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
