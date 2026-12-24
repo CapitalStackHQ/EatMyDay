@@ -18292,7 +18292,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.6.0";
+  var APP_VERSION = "1.6.1";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -23962,10 +23962,13 @@ functions, live secret keys in Supabase secrets.
      punish that and people reflex-tap Don't allow, which blocks
      reminders for good. This card asks first; only Turn on opens
      the native popup. Never stacked with the home screen card:
-     if that card showed this session, this one waits for a later
-     visit. Not now (or turning on, whatever happens next) means
+     while that card is on screen this one waits, and it appears
+     once the home screen card is closed. Permission already
+     granted (another account on this phone turned reminders on
+     before) still gets the ask — only Turn on subscribes this
+     account; granted permission alone never turns anything on.
+     Not now (or turning on, whatever happens next) means
      the card never comes back — the Account switch stays. */
-  var installCardSeenThisSession = false;
   function markReminderCardDone(){
     if (currentAccount && !state.reminderCardDismissed){
       state.reminderCardDismissed = true;
@@ -23980,12 +23983,11 @@ functions, live secret keys in Supabase secrets.
     var installCard = $("installCard");
     var show = !!currentAccount && isCloudAccount() && !isPast &&
       remindersSupported() &&
-      Notification.permission === "default" &&
+      Notification.permission !== "denied" &&
       !state.reminderCardDismissed &&
       !remindersWanted() &&
       reminderFlagAccount() !== currentAccount.id &&
-      state.meals && state.meals.length > 0 &&
-      !installCardSeenThisSession &&
+      (state.firstMealSaved || (state.meals && state.meals.length > 0)) &&
       !(installCard && !installCard.classList.contains("hidden"));
     card.classList.toggle("hidden", !show);
   }
@@ -25450,6 +25452,9 @@ functions, live secret keys in Supabase secrets.
       save({ touch: false });
     }
     renderInstallCard(false);
+    /* The reminder ask waited behind this card; now that it is
+       closed, let it show on this same Today visit. */
+    renderReminderCard(!!(viewDayKey && viewDayKey < todayKey()));
   }
   function renderInstallCard(isPast){
     var card = $("installCard");
@@ -25459,7 +25464,6 @@ functions, live secret keys in Supabase secrets.
       !isStandaloneApp() && !isPast;
     card.classList.toggle("hidden", !show);
     if (!show) return;
-    installCardSeenThisSession = true;
     var manual = !deferredInstallPrompt;
     var steps = $("installSteps");
     steps.classList.toggle("hidden", !manual);
