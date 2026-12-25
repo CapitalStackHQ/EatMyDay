@@ -18407,7 +18407,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.7.2";
+  var APP_VERSION = "1.7.3";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -18509,6 +18509,7 @@ functions, live secret keys in Supabase secrets.
   var pendingPhoto = null;   /* data URL, in memory until saved */
   var photoRemovedByUser = false; /* true only on an explicit Remove-photo tap in this edit */
   var handlePhotoFileRef = null; /* set by wireAdd; the first-meal screen feeds its photo through the same path */
+  var addPhotoOnly = false; /* Today Photo meal: only camera/gallery choices; other entries keep every choice */
   var firstMealFlowActive = false; /* true from the snap-your-first-meal screen until Later or a saved meal; while true the header and tabs stay hidden (body.first-meal-open, synced in goTo) so the flow cannot be lost by tapping a tab, and Back on Add a meal returns to that screen, not Today */
   var portion = 1;
   var manualGrams = null; /* total grams typed by the person; null = camera estimate */
@@ -21455,8 +21456,10 @@ functions, live secret keys in Supabase secrets.
         ? "Free trial is on. Photo meals have no daily limit."
         : "Pro is on. Photo meals have no daily limit.")
       : (used
-        ? "Free photo meal used today. Food search and barcode scans have no limit."
-        : "You get 1 free photo meal today. Food search and barcode scans have no limit.");
+        ? (addPhotoOnly ? "Free photo meal used today."
+          : "Free photo meal used today. Food search and barcode scans have no limit.")
+        : (addPhotoOnly ? "You get 1 free photo meal today."
+          : "You get 1 free photo meal today. Food search and barcode scans have no limit."));
     note.classList.toggle("used", blocked);
     $("photoLockedCard").classList.toggle("hidden", !(blocked && !pendingPhoto) || manualFormIsOpen());
     ["photoCameraChoice", "galleryChoice"].forEach(function(id){
@@ -21479,6 +21482,8 @@ functions, live secret keys in Supabase secrets.
     if (unsavedMealInProgress()){ goToUnsavedMeal(); return; }
     if (!canUsePhotoMeal()){ showProUpgrade("photo"); return; }
     resetAddForm();
+    addPhotoOnly = true;
+    syncAddChoicesMode();
     goTo("add");
   }
   function renderLocked(page){
@@ -27373,7 +27378,7 @@ functions, live secret keys in Supabase secrets.
       if (entry.name === "add" && poppedAddForm){
         /* Form Back to the choices, exactly like the in-app Back:
            the unsaved photo/barcode meal is thrown away. */
-        resetAddForm();
+        resetAddForm(false, true);
         if ($("app").classList.contains("hidden")) showApp("add");
         else goTo("add");
         $("addTitle").scrollIntoView({ block:"start" });
@@ -27607,6 +27612,7 @@ functions, live secret keys in Supabase secrets.
       mode: editingId ? "edit" : (barcodeOpen ? "barcode" :
         ((recognition || pendingPhoto) ? "photo" : "manual")),
       editingId: editingId, editingReturn: editingReturn,
+      addPhotoOnly: !!addPhotoOnly,
       estimateSource: estimateSource, newPhotoTaken: !!newPhotoTaken,
       freshPhotoRecognition: !!freshPhotoRecognition,
       editingStartedLegit: !!editingStartedLegit,
@@ -27738,6 +27744,9 @@ functions, live secret keys in Supabase secrets.
     var restoreFailed = false;
     try {
       resetAddForm(true);
+      addPhotoOnly = draft.mode !== "edit" &&
+        (!!draft.addPhotoOnly || draft.mode === "photo");
+      syncAddChoicesMode();
       editingId = draft.mode === "edit" ? draft.editingId : null;
       editingReturn = ["today","history","progress"].indexOf(draft.editingReturn) >= 0
         ? draft.editingReturn : "today";
@@ -28379,10 +28388,33 @@ functions, live secret keys in Supabase secrets.
   function addMealTitleText(){
     var day = validDateKey($("mealDate").value) ||
       ((viewDayKey && hasPro()) ? viewDayKey : null);
+    var base = addPhotoOnly ? "Photo meal" : "Add a meal";
     if (day && day !== todayKey())
-      return "Add a meal \u2014 for " +
+      return base + " \u2014 for " +
         historyDayLabel(new Date(day + "T12:00:00"));
-    return "Add a meal";
+    return base;
+  }
+  /* Photo meal from Today shows only Take a photo / Choose from
+     gallery: Scan barcode and Add manually have their own Today
+     buttons, and Search foods lives in the manual form. Every
+     other entry (History past day, first-meal "another way")
+     keeps all choices. */
+  function syncAddChoicesMode(){
+    ["barcodeBtn", "quickAddBtn", "addManualBtn"].forEach(function(id){
+      var el = $(id);
+      if (el) el.classList.toggle("hidden", addPhotoOnly);
+    });
+    if (!editingId && $("addTitle").textContent !== "Check this meal" &&
+        $("addTitle").textContent !== "Add this meal")
+      $("addTitle").textContent = addMealTitleText();
+    var pastPrefix = ((viewDayKey && hasPro() && viewDayKey < todayKey())
+      ? "This meal goes on " + historyDayLabel(new Date(viewDayKey + "T12:00:00")) + ". "
+      : "");
+    $("addSub").textContent = pastPrefix + (addPhotoOnly
+      ? "Take a photo of your food and we guess the calories. Check everything before you save it."
+      : "Take a photo of your food and we guess the calories. Or search a food by name, or scan a barcode. Check everything before you save it.");
+    syncQuickSearchBlock();
+    updatePhotoAllowanceUI();
   }
   function syncAddDayNaming(){
     if (!editingId && $("addTitle").textContent !== "Check this meal")
@@ -28408,13 +28440,14 @@ functions, live secret keys in Supabase secrets.
   var usualSugarHintKey = "";
   var usualFiberHintKey = "";
   var usualSugarFiberHintKey = "";
-  function resetAddForm(keepDraft){
+  function resetAddForm(keepDraft, keepPhotoOnly){
     /* Sugar/fibre warnings are per meal form, never remembered
        into the next meal or the next account. */
     sugarHintKey = ""; fiberHintKey = ""; sugarFiberHintKey = "";
     usualSugarHintKey = ""; usualFiberHintKey = ""; usualSugarFiberHintKey = "";
     var prevHold = mealDraftHold;
     if (keepDraft) mealDraftHold = true;
+    if (!keepPhotoOnly) addPhotoOnly = false;
     editingId = null;
     editingStartedLegit = false;
     photoRemovedByUser = false;
@@ -28485,6 +28518,7 @@ functions, live secret keys in Supabase secrets.
     $("deleteMealBtn").classList.add("hidden");
     $("cancelEditBtn").classList.add("hidden");
     setManualFormOpen(false);
+    syncAddChoicesMode();
     syncPortionBlock();
     syncGramsBlock(true);
     Array.prototype.forEach.call(document.querySelectorAll("[data-portion]"), function(b){
@@ -30144,7 +30178,7 @@ functions, live secret keys in Supabase secrets.
   function syncQuickSearchBlock(){
     var block = $("quickSearchBlock");
     if (!block) return;
-    var show = manualFormIsOpen() && !editingId && !pendingPhoto &&
+    var show = manualFormIsOpen() && !addPhotoOnly && !editingId && !pendingPhoto &&
       (!estimateSource || estimateSource === "manual" ||
        estimateSource === "quick") &&
       $("barcodePanel").classList.contains("hidden");
@@ -43323,7 +43357,7 @@ functions, live secret keys in Supabase secrets.
           firstMealFlowActive ||
           !$("barcodePanel").classList.contains("hidden")){
         backClose("screen", "add-form", function(){
-          resetAddForm();
+          resetAddForm(false, true);
           $("addTitle").scrollIntoView({ block:"start" });
         });
         return;
