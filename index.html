@@ -18407,7 +18407,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.7.3";
+  var APP_VERSION = "1.7.4";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -18509,7 +18509,7 @@ functions, live secret keys in Supabase secrets.
   var pendingPhoto = null;   /* data URL, in memory until saved */
   var photoRemovedByUser = false; /* true only on an explicit Remove-photo tap in this edit */
   var handlePhotoFileRef = null; /* set by wireAdd; the first-meal screen feeds its photo through the same path */
-  var addPhotoOnly = false; /* Today Photo meal: only camera/gallery choices; other entries keep every choice */
+  var addPhotoOnly = false; /* Today Photo meal: camera/gallery + Search foods only (barcode/manual have own Today buttons); other entries keep every choice */
   var firstMealFlowActive = false; /* true from the snap-your-first-meal screen until Later or a saved meal; while true the header and tabs stay hidden (body.first-meal-open, synced in goTo) so the flow cannot be lost by tapping a tab, and Back on Add a meal returns to that screen, not Today */
   var portion = 1;
   var manualGrams = null; /* total grams typed by the person; null = camera estimate */
@@ -21456,9 +21456,9 @@ functions, live secret keys in Supabase secrets.
         ? "Free trial is on. Photo meals have no daily limit."
         : "Pro is on. Photo meals have no daily limit.")
       : (used
-        ? (addPhotoOnly ? "Free photo meal used today."
+        ? (addPhotoOnly ? "Free photo meal used today. Food search has no limit."
           : "Free photo meal used today. Food search and barcode scans have no limit.")
-        : (addPhotoOnly ? "You get 1 free photo meal today."
+        : (addPhotoOnly ? "You get 1 free photo meal today. Food search has no limit."
           : "You get 1 free photo meal today. Food search and barcode scans have no limit."));
     note.classList.toggle("used", blocked);
     $("photoLockedCard").classList.toggle("hidden", !(blocked && !pendingPhoto) || manualFormIsOpen());
@@ -28394,13 +28394,14 @@ functions, live secret keys in Supabase secrets.
         historyDayLabel(new Date(day + "T12:00:00"));
     return base;
   }
-  /* Photo meal from Today shows only Take a photo / Choose from
-     gallery: Scan barcode and Add manually have their own Today
-     buttons, and Search foods lives in the manual form. Every
-     other entry (History past day, first-meal "another way")
-     keeps all choices. */
+  /* Photo meal from Today shows Take a photo / Choose from
+     gallery / Search foods: Scan barcode and Add manually have
+     their own Today buttons, so only those two are removed here
+     (Richard, 2026-12-26 — Search foods stays). Every other
+     entry (History past day, first-meal "another way") keeps
+     all choices. */
   function syncAddChoicesMode(){
-    ["barcodeBtn", "quickAddBtn", "addManualBtn"].forEach(function(id){
+    ["barcodeBtn", "addManualBtn"].forEach(function(id){
       var el = $(id);
       if (el) el.classList.toggle("hidden", addPhotoOnly);
     });
@@ -28411,7 +28412,7 @@ functions, live secret keys in Supabase secrets.
       ? "This meal goes on " + historyDayLabel(new Date(viewDayKey + "T12:00:00")) + ". "
       : "");
     $("addSub").textContent = pastPrefix + (addPhotoOnly
-      ? "Take a photo of your food and we guess the calories. Check everything before you save it."
+      ? "Take a photo of your food and we guess the calories. Or search a food by name. Check everything before you save it."
       : "Take a photo of your food and we guess the calories. Or search a food by name, or scan a barcode. Check everything before you save it.");
     syncQuickSearchBlock();
     updatePhotoAllowanceUI();
@@ -30178,7 +30179,7 @@ functions, live secret keys in Supabase secrets.
   function syncQuickSearchBlock(){
     var block = $("quickSearchBlock");
     if (!block) return;
-    var show = manualFormIsOpen() && !addPhotoOnly && !editingId && !pendingPhoto &&
+    var show = manualFormIsOpen() && !editingId && !pendingPhoto &&
       (!estimateSource || estimateSource === "manual" ||
        estimateSource === "quick") &&
       $("barcodePanel").classList.contains("hidden");
