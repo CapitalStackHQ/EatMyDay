@@ -1283,9 +1283,6 @@ functions, live secret keys in Supabase secrets.
   .today-action-sub{display:block;font-size:12.5px;font-weight:700;line-height:1.25;color:#111111}
   .photo-allowance{background:#F5F5F4;border:1.5px solid #111111;border-radius:16px;padding:13px 16px;font-size:16.5px;font-weight:800;line-height:1.4;color:#111111;margin-bottom:12px}
   .photo-allowance.used{background:#FFF7E6;border-color:#F59E0B}
-  .locked-inline{margin-bottom:12px;padding:20px}
-  .locked-inline h2{font-size:23px;font-weight:800;line-height:1.25}
-  .locked-inline p{font-size:17px;color:#6B6B6B;line-height:1.5;margin-top:8px}
   .locked-card{margin-top:22px;padding:28px 22px;text-align:center}
   .locked-icon{width:72px;height:72px;margin:0 auto 16px;border-radius:50%;background:#F5F5F4;display:flex;align-items:center;justify-content:center}
   .locked-icon svg{width:36px;height:36px;stroke:#111111;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -1293,6 +1290,14 @@ functions, live secret keys in Supabase secrets.
   .locked-card p{font-size:18px;color:#6B6B6B;line-height:1.55;margin-top:12px}
   .pro-notice{background:#FFF7E6;border:1.5px solid #F59E0B;border-radius:16px;padding:15px 17px;font-size:17px;font-weight:700;line-height:1.5;color:#111111;margin-top:16px}
   label.is-locked{opacity:.55}
+  /* Free photo used: Take a photo / Choose from gallery stay
+     visible but darkened and dead, Search foods stays normal
+     (Richard, 2026-12-26). */
+  .add-choice.is-locked{opacity:.45;filter:grayscale(1);cursor:not-allowed;background:var(--surface-2)}
+  .add-choice.is-locked:active{transform:none}
+  .add-choice.is-locked .picker-input{cursor:not-allowed}
+  .add-choice.is-locked:hover{background:var(--surface-2);border-color:var(--line-strong)}
+  html[data-theme="dark"] .add-choice.is-locked,html[data-theme="dark"] .add-choice.is-locked:hover{background:var(--surface-2);border-color:var(--line)}
   button.is-timer:disabled{opacity:1;background:#F5F5F4;color:#111111;border-color:#111111;font-variant-numeric:tabular-nums}
   button.is-ended:disabled{opacity:.75;font-variant-numeric:tabular-nums;line-height:1.3;text-align:center}
   /* Unsubscribe popup: sits over the page, scrolls if the keyboard is up */
@@ -2703,7 +2708,6 @@ functions, live secret keys in Supabase secrets.
   html[data-theme="dark"] .barcode-product .bp-brand,
   html[data-theme="dark"] .barcode-product .bp-source,
   html[data-theme="dark"] .locked-card p,
-  html[data-theme="dark"] .locked-inline p,
   html[data-theme="dark"] .unsubscribe-card p,
   html[data-theme="dark"] .goal-weight-delta,
   html[data-theme="dark"] .goal-scale,
@@ -4328,14 +4332,6 @@ functions, live secret keys in Supabase secrets.
 
       <div style="margin-top:22px;">
         <p class="photo-allowance" id="photoAllowanceNote">You get 1 free photo meal today. Food search and barcode scans have no limit.</p>
-        <div id="photoLockedCard" class="card locked-inline hidden">
-          <h2>Free photo meal used today</h2>
-          <p>Pro removes the photo limit and opens Progress, History back up to 2 years, forgotten meals on past days, the full weekly report, the protein coach, your goal date and downloading your meals as a file.</p>
-          <div class="btn-stack">
-            <button type="button" class="big-btn buy-pro-btn" id="photoBuyProBtn">Buy Pro</button>
-            <button type="button" class="ghost-btn trial-btn" id="photoTrialBtn">Start 7-day free trial</button>
-          </div>
-        </div>
         <div id="photoEmpty" class="add-choices">
           <label class="add-choice" id="photoCameraChoice" for="photoInput">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
@@ -18407,7 +18403,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.7.4";
+  var APP_VERSION = "1.7.5";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -21461,9 +21457,12 @@ functions, live secret keys in Supabase secrets.
         : (addPhotoOnly ? "You get 1 free photo meal today. Food search has no limit."
           : "You get 1 free photo meal today. Food search and barcode scans have no limit."));
     note.classList.toggle("used", blocked);
-    $("photoLockedCard").classList.toggle("hidden", !(blocked && !pendingPhoto) || manualFormIsOpen());
+    /* Blocked photo choices stay on screen darkened and disabled
+       so Search foods (and barcode/manual on other entries) is
+       still one tap away; no Pro paragraph card (2026-12-26). */
     ["photoCameraChoice", "galleryChoice"].forEach(function(id){
-      $(id).classList.toggle("hidden", blocked);
+      $(id).classList.toggle("is-locked", blocked);
+      $(id).setAttribute("aria-disabled", blocked ? "true" : "false");
     });
     ["photoInput", "galleryInput"].forEach(function(id){ $(id).disabled = blocked; });
     ["photoChangeChoice", "galleryChangeChoice"].forEach(function(id){
@@ -21471,16 +21470,12 @@ functions, live secret keys in Supabase secrets.
       $(id).setAttribute("aria-disabled", blocked ? "true" : "false");
     });
   }
-  function showProUpgrade(reason){
-    proUpgradeNotice = reason === "photo"
-      ? "You used your free photo meal today. Pro has no photo limit. Progress, History back up to 2 years, forgotten meals on past days, the full weekly report, the protein coach, your goal date and downloading your meals as a file open with it too."
-      : "";
-    goTo("pro");
-  }
   function openPhotoMeal(){
     if (mealDraftPromptBlocks()) return;
     if (unsavedMealInProgress()){ goToUnsavedMeal(); return; }
-    if (!canUsePhotoMeal()){ showProUpgrade("photo"); return; }
+    /* Free photo already used still opens this page: camera and
+       gallery show darkened/disabled, Search foods works as
+       normal. No detour to Pro, no upgrade paragraph. */
     resetAddForm();
     addPhotoOnly = true;
     syncAddChoicesMode();
@@ -26253,8 +26248,10 @@ functions, live secret keys in Supabase secrets.
       ev.preventDefault();
       ev.stopPropagation();
       firstMealFlowActive = false;
-      showApp("today");
-      showProUpgrade("photo");
+      resetAddForm();
+      addPhotoOnly = true;
+      syncAddChoicesMode();
+      showApp("add");
     });
     $("firstMealPhotoInput").addEventListener("change", function(){
       if (!this.files || !this.files[0]){ this.value = ""; return; }
@@ -28364,7 +28361,6 @@ functions, live secret keys in Supabase secrets.
     });
     if (open){
       $("photoEmpty").classList.add("hidden");
-      $("photoLockedCard").classList.add("hidden");
       /* Photo/barcode/first-meal form is a layer over the choices:
          Back returns to the choices. A plain manual meal and an
          edit go straight to Today, so they get no extra layer —
@@ -42770,7 +42766,7 @@ functions, live secret keys in Supabase secrets.
         if (canUsePhotoMeal()) return; /* allowed: let the native camera/gallery open */
         ev.preventDefault();
         ev.stopPropagation();
-        showProUpgrade("photo");
+        updatePhotoAllowanceUI(); /* darkened choices, Search stays live */
       });
     });
     $("photoRemoveBtn").addEventListener("click", function(){
@@ -42836,7 +42832,7 @@ functions, live secret keys in Supabase secrets.
       if (!file){ input.value = ""; return; }
       if (!canUsePhotoMeal()){
         input.value = "";
-        showProUpgrade("photo");
+        updatePhotoAllowanceUI();
         return;
       }
       newPhotoTaken = true;
@@ -48814,7 +48810,7 @@ functions, live secret keys in Supabase secrets.
          payment failed also hides it: fixing the card is the
          only path, a trial on top only confuses the words. */
       btn.classList.toggle("hidden", paid || (liveSubscription() && !active) ||
-        ((btn.id === "lockedTrialBtn" || btn.id === "weeklyTrialBtn" || btn.id === "photoTrialBtn") && ended));
+        ((btn.id === "lockedTrialBtn" || btn.id === "weeklyTrialBtn") && ended));
       btn.classList.toggle("is-timer", !paid && active);
       btn.classList.toggle("is-ended", ended);
       if (trialStartInFlight && !paid && !active){
@@ -49169,8 +49165,6 @@ functions, live secret keys in Supabase secrets.
     $("trialBtn").addEventListener("click", function(){ startTrial("pro"); });
     $("lockedBuyProBtn").addEventListener("click", function(){ openProPlanPicker(); });
     $("lockedTrialBtn").addEventListener("click", function(){ startTrial("locked"); });
-    $("photoBuyProBtn").addEventListener("click", function(){ openProPlanPicker(); });
-    $("photoTrialBtn").addEventListener("click", function(){ startTrial("photo"); });
     /* Unsubscribe asks first. The popup says what they lose, and they
        type their password to confirm. The password is checked before
        anything changes: a wrong password leaves Pro on. A Google-only
