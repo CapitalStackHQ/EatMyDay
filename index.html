@@ -5258,7 +5258,7 @@ functions, live secret keys in Supabase secrets.
         <button type="button" class="progress-week-range" id="progressWeekRange" aria-live="polite" aria-disabled="true"></button>
         <button type="button" class="progress-week-btn" id="progressNextWeekBtn" aria-label="Show the next week" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"></path></svg></button>
       </div>
-      <p class="prog-scope-note">Changes the average above, consistency, calories and macros. Weight and Your goal stay as they are.</p>
+      <p class="prog-scope-note">Applies to calories and macros</p>
 
       <div class="card prog-card prog-consistency-card">
         <div class="consistency" id="progressConsistency"></div>
@@ -19045,7 +19045,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.17";
+  var APP_VERSION = "1.11.18";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -48341,10 +48341,11 @@ functions, live secret keys in Supabase secrets.
       : "";
     var incompleteCount = finished.filter(function(d){
       return (d.status && d.status.kind === "toolittle") || d.list.length <= 1; }).length;
-    var rangeCaption = periodText +
+    var rangeCaption = rangeStart + " to " + rangeEnd + " \u00B7 " +
+      finished.length + (finished.length === 1 ? " logged day" : " logged days") +
       (incompleteCount ? " \u00B7 some incomplete" : "");
     $("progressMacroNote").textContent = finished.length
-      ? "Daily average"
+      ? "Daily average \u00B7 " + rangeCaption
       : "No complete days in " + rangeStart + " to " + rangeEnd + ".";
     var prevProgPct = {};
     Array.prototype.forEach.call($("progressMacros").querySelectorAll(".progress-macro-fill"), function(fill){
@@ -49276,7 +49277,7 @@ functions, live secret keys in Supabase secrets.
     var paceHtml =
       '<div class="goal-card-head"><h2>Your goal</h2>' +
       '<span class="goal-direction-note">' + esc(goalLabel) + "</span></div>" +
-      '<p class="goal-scope">From your logged weights</p>' +
+      '<p class="goal-scope">Current pace</p>' +
       '<div class="goal-stats">' +
       '<div class="goal-stat"><div class="goal-stat-val">' +
         goalValHtml(current) +
