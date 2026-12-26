@@ -2961,9 +2961,9 @@ functions, live secret keys in Supabase secrets.
      Cards like Richard's inspiration, EatMyDay colours/words kept.
      Scoped to #page-add.check-mode so manual/barcode entry is unchanged
      until a photo guess is on screen. */
-  /* Back left, title centre-right on the same row, no dead space under */
+  /* Back left, title right on the same row (Richard 2026-12-26), no dead space under */
   #page-add.check-mode.active{ display:grid; grid-template-columns:auto 1fr; align-items:center; column-gap:10px; }
-  #page-add.check-mode .page-title{ grid-column:2; grid-row:1; text-align:center; font-size:24px; }
+  #page-add.check-mode .page-title{ grid-column:2; grid-row:1; text-align:right; font-size:24px; }
   #page-add.check-mode #manualBackBtn, #page-add.check-mode #backToTodayBtn{ grid-column:1; grid-row:1; margin:0; padding:8px 2px; }
   #page-add.check-mode #addSub{ grid-column:1 / -1; }
   #page-add.check-mode > div{ grid-column:1 / -1; margin-top:8px !important; }
@@ -18327,7 +18327,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.8.2";
+  var APP_VERSION = "1.8.3";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -30123,6 +30123,33 @@ functions, live secret keys in Supabase secrets.
        estimateSource === "quick") &&
       $("barcodePanel").classList.contains("hidden");
     block.classList.toggle("hidden", !show);
+  }
+  /* Clearing or changing the searched food's name (the search
+     box's own X, typing a different food, or clearing the meal
+     name) means the picked food is no longer chosen: its info
+     card, count and ingredient chips go away instead of sitting
+     stale over a different meal (Richard 2026-12-26). The
+     numbers already in the boxes stay, editable as a typed
+     meal; picking a food again fills everything fresh. Photo
+     guesses and edits are never detached this way. */
+  function detachQuickFoodInfo(){
+    if (estimateSource !== "quick" || !recognition || editingId)
+      return false;
+    recognition = null;
+    estimateSource = "manual";
+    recognitionEdited = false;
+    displayedRecognitionAlternatives = [];
+    $("recognitionPanel").classList.add("hidden");
+    $("recognitionResult").classList.add("hidden");
+    $("recognitionAlternativesWrap").classList.add("hidden");
+    setEstimateNote("");
+    syncPortionBlock();
+    syncGramsBlock(true);
+    setManualFormOpen(true);
+    syncCheckScreen();
+    syncQuickSearchBlock();
+    updateSaveState();
+    return true;
   }
   function renderQuickSearchResults(){
     var input = $("quickSearchInput"), box = $("quickSearchResults"),
@@ -43254,6 +43281,14 @@ functions, live secret keys in Supabase secrets.
       setTimeout(function(){ $("quickSearchInput").focus({ preventScroll:true }); }, 80);
     });
     $("quickSearchInput").addEventListener("input", function(){
+      /* The X in the search box (or typing a different food)
+         un-picks the food: its info card disappears. The exact
+         picked label staying in the box keeps it. */
+      if (estimateSource === "quick" && recognition &&
+          recognition.items.length === 1 &&
+          this.value.trim() !==
+            RECOGNITION_FOODS[recognition.items[0].key].label)
+        detachQuickFoodInfo();
       renderQuickSearchResults();
       scheduleMealDraftSave();
     });
@@ -43474,6 +43509,11 @@ functions, live secret keys in Supabase secrets.
             !$("recognitionLoading").classList.contains("hidden"))
           recognitionEdited = true;
         if (id === "mealGrams") $("gramsError").classList.add("hidden");
+        /* Clearing the meal name un-picks a searched food too:
+           no name, no stale info card over the empty form. A
+           renamed meal keeps its count and chips. */
+        if (id === "mealName" && !$("mealName").value.trim())
+          detachQuickFoodInfo();
         updateSaveState();
       });
     });
