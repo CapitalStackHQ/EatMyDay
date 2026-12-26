@@ -4200,7 +4200,7 @@ functions, live secret keys in Supabase secrets.
       <button type="button" class="protein-teaser hidden" id="proteinTeaser"></button>
 
       <div class="past-day-bar hidden" id="pastDayBar">
-        <p>You are looking at a past day. Add a forgotten meal below.</p>
+        <p>You are looking at a past day. You can add a meal to this day below.</p>
       </div>
 
       <div class="today-actions" id="todayActions">
@@ -4220,7 +4220,7 @@ functions, live secret keys in Supabase secrets.
 
       <div id="usualsSection" class="hidden">
         <div class="usuals-head"><h2>Your usuals</h2><button type="button" class="usuals-edit" id="usualsEditBtn" aria-haspopup="dialog">Edit</button></div>
-        <p class="usuals-hint" id="usualsHint">Quick add to today</p>
+        <p class="usuals-hint" id="usualsHint">Tap one to add it to today</p>
         <div class="usuals-list" id="usualsList"></div>
         <button type="button" class="usuals-show-all hidden" id="usualsShowAllBtn" aria-haspopup="dialog">Show all</button>
       </div>
@@ -4315,11 +4315,11 @@ functions, live secret keys in Supabase secrets.
               <h3>What&rsquo;s in it</h3>
               <ul class="ingredient-list" id="recognitionIngredients" tabindex="-1"></ul>
               <div id="recognitionPossibleWrap" class="hidden">
-                <p class="recognition-note">Maybe these too. We are not sure:</p>
+                <p class="recognition-note">Maybe also in it:</p>
                 <ul class="ingredient-list" id="recognitionPossible" style="margin-top:8px;"></ul>
               </div>
               <div class="check-add-row">
-                <input class="text-input" id="addIngredientInput" type="text" placeholder="Enter the ingredient" autocomplete="off" aria-label="Add a missing ingredient" maxlength="60" />
+                <input class="text-input" id="addIngredientInput" type="text" placeholder="Add an ingredient" autocomplete="off" aria-label="Add a missing ingredient" maxlength="60" />
                 <button type="button" class="mini-btn" id="addIngredientBtn">Add</button>
               </div>
               <p class="recognition-note" id="recognitionIngredientsNote">A photo can miss things. Cheese under egg. Sauce. Oil. Ingredients with calories change the numbers by about that much when you add or remove them. Ones marked note only do not change the numbers. Maybe ingredients are not counted until you tap them.</p>
@@ -4395,7 +4395,7 @@ functions, live secret keys in Supabase secrets.
             <div class="barcode-product" id="barcodeProductBox">
               <p class="bp-name" id="barcodeProductName"></p>
               <p class="bp-brand hidden" id="barcodeProductBrand"></p>
-              <p class="bp-source" id="barcodeSourceNote">Numbers from the product label database. Check the packet.</p>
+              <p class="bp-source" id="barcodeSourceNote">Numbers from the product list. Check the packet.</p>
             </div>
             <p class="small-note" id="barcodeResultNote" style="margin-top:14px;"></p>
 
@@ -4492,7 +4492,7 @@ functions, live secret keys in Supabase secrets.
         <button type="button" class="ghost-btn grams-btn" id="gramsToggleBtn" aria-expanded="false" aria-controls="gramsPanel">I know the grams</button>
         <div class="grams-panel hidden" id="gramsPanel">
           <label class="field-label" for="mealGrams" id="mealGramsLabel">Total grams</label>
-          <p class="field-help" id="mealGramsHelp" style="margin:4px 0 10px;">Total grams for all of them. The camera guess turns off while grams are in.</p>
+          <p class="field-help" id="mealGramsHelp" style="margin:4px 0 10px;">Total grams for all of them. The photo guess turns off while grams are in.</p>
           <div class="grams-row">
             <input class="text-input" id="mealGrams" type="number" inputmode="decimal" min="1" max="5000" placeholder="Enter grams" autocomplete="off" />
             <button type="button" class="mini-btn solid" id="gramsApplyBtn">Use grams</button>
@@ -4860,7 +4860,7 @@ functions, live secret keys in Supabase secrets.
         <li><span class="tick">✓</span><span>See your daily calorie target.</span></li>
       </ul></div>
 
-      <p class="pro-help">You have questions? Check out <a href="?page=faq" id="proFaqBtn">FAQ</a> or <a href="mailto:support@eatmyday.com?subject=EatMyDay%20support">Email us</a></p>
+      <p class="pro-help">Questions? Check out <a href="?page=faq" id="proFaqBtn">FAQ</a> or <a href="mailto:support@eatmyday.com?subject=EatMyDay%20support">Email us</a></p>
     </section>
 
     <!-- ===== ACCOUNT (opened from the avatar, not a bottom tab) ===== -->
@@ -4955,7 +4955,7 @@ functions, live secret keys in Supabase secrets.
         <div class="photo-pick-row">
           <label class="mini-btn" for="accountPhotoCamera">Take a photo<input type="file" id="accountPhotoCamera" class="picker-input" accept="image/*" capture="environment" aria-label="Take a new profile picture with your camera" /></label>
           <label class="mini-btn" for="accountPhotoGallery">Choose from gallery<input type="file" id="accountPhotoGallery" class="picker-input" accept="image/*" aria-label="Choose a new profile picture from your gallery" /></label>
-          <button type="button" class="mini-btn hidden" id="removeAccountPhotoBtn">Remove picture</button>
+          <button type="button" class="mini-btn hidden" id="removeAccountPhotoBtn">Remove photo</button>
         </div>
       </div>
 
@@ -4972,7 +4972,7 @@ functions, live secret keys in Supabase secrets.
               <button type="button" class="pw-toggle" data-pw-toggle="emailPassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button>
             </div>
           </div>
-          <p class="small-note hidden" id="emailGoogleNote" style="margin:0 0 16px;">You sign in with Google, so there is no password to type.</p>
+          <p class="small-note hidden" id="emailGoogleNote" style="margin:0 0 16px;">You sign in with Google — no password needed.</p>
           <div class="form-block hidden" id="emailTypeWrap">
             <label class="field-label" for="emailTypeConfirm">Type CHANGE to confirm</label>
             <input class="text-input" id="emailTypeConfirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CHANGE" maxlength="20" />
@@ -5058,7 +5058,7 @@ functions, live secret keys in Supabase secrets.
         <button type="button" class="pw-toggle" data-pw-toggle="unsubscribePassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button>
       </div>
     </div>
-    <p class="hidden" id="unsubscribeGoogleNote">You sign in with Google, so there is no password to type.</p>
+    <p class="hidden" id="unsubscribeGoogleNote">You sign in with Google — no password needed.</p>
     <div class="form-block hidden" id="unsubscribeTypeWrap">
       <label class="field-label" for="unsubscribeTypeConfirm">Type UNSUBSCRIBE to confirm</label>
       <input class="text-input" id="unsubscribeTypeConfirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="UNSUBSCRIBE" maxlength="20" />
@@ -5095,13 +5095,13 @@ functions, live secret keys in Supabase secrets.
           <button type="button" class="big-btn" id="deleteUnsubscribeFirstBtn">Unsubscribe first</button>
         </div>
         <div class="form-block" id="deletePasswordWrap">
-          <label class="field-label" for="deletePassword">Type your password to prove it is you</label>
+          <label class="field-label" for="deletePassword">Type your password to confirm</label>
           <div class="pw-row">
             <input class="text-input" id="deletePassword" type="password" autocomplete="current-password" maxlength="128" placeholder="Enter your password" />
             <button type="button" class="pw-toggle" data-pw-toggle="deletePassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button>
           </div>
         </div>
-        <p class="small-note hidden" id="deleteGoogleNote" style="margin:0 0 16px;">You sign in with Google, so there is no password to type.</p>
+        <p class="small-note hidden" id="deleteGoogleNote" style="margin:0 0 16px;">You sign in with Google — no password needed.</p>
         <div class="form-block hidden" id="deleteTypeWrap">
           <label class="field-label" for="deleteTypeConfirm">Type DELETE to confirm</label>
           <input class="text-input" id="deleteTypeConfirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DELETE" maxlength="20" />
@@ -18325,7 +18325,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.8.0";
+  var APP_VERSION = "1.8.1";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -28059,7 +28059,7 @@ functions, live secret keys in Supabase secrets.
     $("pastDayBar").classList.toggle("hidden", !isPast);
     if (isPast) $("pastDayBar").querySelector("p").textContent =
       "You are looking at " + historyDayLabel(viewDate) +
-      ". Add a forgotten meal below.";
+      ". You can add a meal to this day below.";
     var strip = $("weekStrip");
     if (strip){
       strip.innerHTML = "";
@@ -28149,8 +28149,8 @@ functions, live secret keys in Supabase secrets.
     var box = $("todayMeals");
     if (!list.length){
       box.innerHTML = isPast
-        ? '<div class="empty-box">Nothing logged that day. Add a forgotten meal above.</div>'
-        : '<div class="empty-box">No meals yet. Tap Photo meal, Search foods, Scan barcode or Add manually to start.</div>';
+        ? '<div class="empty-box">Nothing logged that day. Add a meal to this day above.</div>'
+        : '<div class="empty-box">No meals yet. Tap Photo meal, Scan barcode or Add manually to start.</div>';
       return;
     }
     box.innerHTML = "";
@@ -28547,7 +28547,7 @@ functions, live secret keys in Supabase secrets.
     $("saveMealBtn").disabled = !ready;
     var hint = $("saveHint");
     hint.textContent = checking
-      ? "Still checking this photo. Save will work in a moment."
+      ? "Still checking this photo. Save opens when checking finishes."
       : "Type the name and calories. Then Save will work.";
     hint.classList.toggle("hidden", ready);
     if (!estimateSource || estimateSource === "manual" || estimateSource === "quick"){
@@ -28736,7 +28736,7 @@ functions, live secret keys in Supabase secrets.
     }
     fillEstimate(editName, m, recognition
       ? (manualGrams
-          ? "These are the saved numbers, from " + manualGrams + "g total. Clear grams to go back to the camera guess."
+          ? "These are the saved numbers, from " + manualGrams + "g total. Clear grams to go back to the photo guess."
           : "These are the saved numbers. Change the count and they update. Or tap a number and type your own.")
       : null);
     syncGramsBlock();
@@ -29369,7 +29369,7 @@ functions, live secret keys in Supabase secrets.
     }
     if (recognition.saved && estimateSource !== "quick") confidenceText = "Saved guess. " + confidenceText;
     updateSaveState();
-    if (recognition.stillChecking) confidenceText += " The guess may change in a moment. Wait a second before you save.";
+    if (recognition.stillChecking) confidenceText += " Still checking. Save opens when checking finishes.";
     $("recognitionConfidence").textContent = confidenceText;
     /* Announce a new guess (or the still-checking guess becoming
        final) once. Count/chip re-renders of the same guess stay
@@ -29594,7 +29594,7 @@ functions, live secret keys in Supabase secrets.
         "From your grams: " + manualGrams + "g total for " + generatedName +
         (estimateSource === "quick"
           ? ". Clear grams to go back to the regular portion. Check the name and numbers before you save."
-          : ". The camera guess is off while grams are in. Clear grams to go back to it. Check the name and numbers before you save."));
+          : ". The photo guess is off while grams are in. Clear grams to go back to it. Check the name and numbers before you save."));
       $("addError").classList.add("hidden");
       syncGramsBlock();
       return;
@@ -29726,12 +29726,12 @@ functions, live secret keys in Supabase secrets.
     $("mealGrams").placeholder = "Enter " + unit;
     $("gramsApplyBtn").textContent = "Use " + unit;
     $("gramsClearBtn").textContent = "Clear " + unit;
-    var gramsBackTo = estimateSource === "quick" ? "the regular portion" : "the camera guess";
+    var gramsBackTo = estimateSource === "quick" ? "the regular portion" : "the photo guess";
     $("mealGramsHelp").textContent = item && item.count > 1
       ? "Total " + unit + " for all of them together, not each one. " +
-        (estimateSource === "quick" ? "The regular portion" : "The camera guess") + " turns off while this is in."
+        (estimateSource === "quick" ? "The regular portion" : "The photo guess") + " turns off while this is in."
       : "Total " + unit + " for this meal. " +
-        (estimateSource === "quick" ? "The regular portion" : "The camera guess") + " turns off while this is in.";
+        (estimateSource === "quick" ? "The regular portion" : "The photo guess") + " turns off while this is in.";
     $("gramsStatus").textContent = manualGrams
       ? "Using " + manualGrams + (unit === "ml" ? "ml" : "g") + " total. Clear " + unit + " to go back to " + gramsBackTo + "." : "";
     $("gramsStatus").classList.toggle("hidden", !manualGrams);
@@ -42834,7 +42834,7 @@ functions, live secret keys in Supabase secrets.
           updateRecognitionEstimate();
           shiftNutritionBoxes(plateBoxes, plateOld);
           toast(RECOGNITION_FOODS[plateKey].label + " added. Tap its size if it looks bigger or smaller." +
-            (plateHadGrams ? (estimateSource === "quick" ? " Grams cleared. Back to the regular portion." : " Grams cleared. Back to the camera guess.") : ""));
+            (plateHadGrams ? (estimateSource === "quick" ? " Grams cleared. Back to the regular portion." : " Grams cleared. Back to the photo guess.") : ""));
         }
         return;
       }
@@ -43047,7 +43047,7 @@ functions, live secret keys in Supabase secrets.
       }, !!(recognition && recognition.stillChecking), hadManualGrams);
       if (!manualGrams) rescaleNutritionBoxes(altBoxes, altOldEstimate);
       if (hadManualGrams && !manualGrams)
-        toast(estimateSource === "quick" ? "Grams cleared. Back to the regular portion." : "Grams cleared. Back to the camera guess.");
+        toast(estimateSource === "quick" ? "Grams cleared. Back to the regular portion." : "Grams cleared. Back to the photo guess.");
       if (spreadSnapshot){
         toast("Swapped to " + RECOGNITION_FOODS[alt.key].label, "Undo", function(){
           var undoBoxes = captureNutritionBoxes();
@@ -43334,7 +43334,7 @@ functions, live secret keys in Supabase secrets.
         estimateSource = estimateSource === "quick" ? "quick" : "photo";
         updateRecognitionEstimate();
       }
-      toast(estimateSource === "quick" ? "Back to the regular portion" : "Back to the camera guess");
+      toast(estimateSource === "quick" ? "Back to the regular portion" : "Back to the photo guess");
     });
 
     $("mealType").addEventListener("change", function(){
@@ -43419,8 +43419,8 @@ functions, live secret keys in Supabase secrets.
         if (recognition) recognition.items.forEach(function(it){ it.portion = tapped; });
         if (recognition && (estimateSource === "photo" || estimateSource === "quick")) recognitionEdited = true;
         var hadGrams = !!manualGrams || !!$("mealGrams").value.trim();
-        clearManualGrams(); /* tapping a size means back to the camera guess */
-        if (hadGrams) toast(estimateSource === "quick" ? "Grams cleared. Back to the regular portion." : "Grams cleared. Back to the camera guess.");
+        clearManualGrams(); /* tapping a size means back to the photo guess */
+        if (hadGrams) toast(estimateSource === "quick" ? "Grams cleared. Back to the regular portion." : "Grams cleared. Back to the photo guess.");
         setPressed(portionBtns, b);
         if (recognition && (estimateSource === "photo" || estimateSource === "saved" || estimateSource === "quick")){
           recognition.saved = false;
@@ -44432,8 +44432,8 @@ functions, live secret keys in Supabase secrets.
     $("page-today").classList.remove("no-usuals");
     $("usualsEditBtn").classList.toggle("hidden", !items.length);
     $("usualsHint").textContent = items.length
-      ? (isPast ? "Quick add to that day" : "Quick add to today")
-      : "Star a meal below to keep it here.";
+      ? (isPast ? "Quick add to that day" : "Tap one to add it to today")
+      : "Tap the star on a meal to keep it here.";
     var box = $("usualsList");
     box.innerHTML = "";
     items.slice(0, 3).forEach(function(item){
@@ -44963,10 +44963,10 @@ functions, live secret keys in Supabase secrets.
     card.innerHTML = "";
     teaser.innerHTML = "";
     if (teaserCard){
-      teaser.setAttribute("aria-label", gap + "g protein to go today. Pro suggests what to eat to hit your protein. See Pro");
+      teaser.setAttribute("aria-label", gap + "g protein to go today. Pro suggests meals to help you reach your protein. See Pro");
       teaser.innerHTML =
         '<span class="pt-text"><strong>' + gap + 'g protein to go today</strong>' +
-        '<span>Pro suggests what to eat to hit your protein.</span></span>' +
+        '<span>Pro suggests meals to help you reach your protein.</span></span>' +
         '<span class="pt-go">See Pro</span>';
       return;
     }
@@ -45368,10 +45368,10 @@ functions, live secret keys in Supabase secrets.
         !!state.weeklyReportSeen || !!state.weeklyFullReportSeen;
       $("weeklyTitle").textContent = everLogged
         ? "No meals logged last week"
-        : "Your first weekly report is coming";
+        : "Your first weekly summary is coming";
       $("weeklySub").textContent = everLogged
-        ? "Nothing to average this time. Log a meal today and next Monday's report will have your week in it."
-        : "Log meals on a few days. Your first report comes Monday.";
+        ? "Nothing to average this time. Log a meal today and next Monday's summary will have your week in it."
+        : "Log meals on a few days. Your first summary comes Monday.";
       upgrade.classList.add("hidden");
       copyBtn.classList.add("hidden");
       return;
@@ -45383,7 +45383,7 @@ functions, live secret keys in Supabase secrets.
         '</div><div class="wr-name">' + name + "</div></div>";
     }
     if (!hasPro()){
-      $("weeklySub").textContent = range + ". Averages are over the days you logged.";
+      $("weeklySub").textContent = range + ". Averages count only the days you logged meals.";
       stats.innerHTML =
         stat(last.logged + " of 7", "", "Days logged") +
         stat(fmt(last.avgKcal), "cal", "Average a day");
@@ -45415,7 +45415,7 @@ functions, live secret keys in Supabase secrets.
        their goal: under when gaining, over when losing, both
        when keeping. The good side needs no softening. */
     if (state.target > 0 && Math.abs(last.avgKcal - state.target) <= state.target * 0.1)
-      summary = "Right around your goal.";
+      summary = "Close to your goal.";
     else if (state.target > 0 && last.avgKcal < state.target)
       summary = "Under your goal on average." +
         (weeklyGoal === "lose" ? "" : " One week is just one week.");
@@ -45476,7 +45476,7 @@ functions, live secret keys in Supabase secrets.
   }
   function copyWeeklyReport(){
     if (!weeklyReportText) return;
-    function done(){ toast("Report copied. Paste it anywhere."); }
+    function done(){ toast("Summary copied. Paste it anywhere."); }
     function fallback(){
       var ta = document.createElement("textarea");
       ta.value = weeklyReportText;
@@ -46112,7 +46112,7 @@ functions, live secret keys in Supabase secrets.
       brandEl.textContent = product.brand || "";
       brandEl.classList.toggle("hidden", !product.brand);
       $("barcodeSourceNote").textContent =
-        "Numbers from the product label database. Check the packet.";
+        "Numbers from the product list. Check the packet.";
       var mealName = product.name ? displayName : "";
       if (product.name && product.brand && displayName.toLowerCase().indexOf(product.brand.toLowerCase()) === -1)
         mealName = product.brand + " " + displayName;
@@ -46133,7 +46133,7 @@ functions, live secret keys in Supabase secrets.
       note.textContent = p.kcal != null
         ? "Check the numbers against the packet. Then tell us how much you ate." +
           (product.estimatedFrom
-            ? " The database had no protein, carbs or fat for this, so those numbers are estimated from " +
+            ? " The product list had no protein, carbs or fat for this, so those numbers are estimated from " +
               product.estimatedFrom + ". Fix them from the packet if you can."
             : "") +
           (product.perServingUsed
@@ -46143,11 +46143,11 @@ functions, live secret keys in Supabase secrets.
           ? "We found the product, but it has no calories listed. Copy the calories from the label, and check the other numbers." + missingText
           : "We found the product, but it has no nutrition numbers. Copy them from the label below, from the \u201Cper 100g\u201D column if there is one.";
     } else if (reason === "server"){
-      nameEl.textContent = "Lookup did not work";
+      nameEl.textContent = "Could not look it up";
       brandEl.classList.add("hidden");
       $("barcodeSourceNote").textContent = "Barcode " + code;
       $("barcodeName").value = "";
-      note.textContent = "The food database did not answer. That is not your connection. Type the name and copy the numbers from the label. Or try again in a bit.";
+      note.textContent = "We could not look it up, and it is not your internet. Type the name and copy the numbers from the label. Or try again in a bit.";
     } else if (reason === "offline"){
       nameEl.textContent = "No connection";
       brandEl.classList.add("hidden");
@@ -46155,7 +46155,7 @@ functions, live secret keys in Supabase secrets.
       $("barcodeName").value = "";
       note.textContent = "We could not look it up \u2014 you seem to be offline. Type the name and copy the numbers from the label. Or try again when you are back online.";
     } else {
-      nameEl.textContent = "Not in the database";
+      nameEl.textContent = "Not in the product list";
       brandEl.classList.add("hidden");
       $("barcodeSourceNote").textContent = "Barcode " + code;
       $("barcodeName").value = "";
@@ -46911,7 +46911,7 @@ functions, live secret keys in Supabase secrets.
           return '<div class="hist-day-block"><button type="button" ' +
             'class="hist-empty-row hist-plain" data-history-open-day="' + day.key +
             '" aria-label="' + esc(name) + ', no meals logged. ' +
-            (pro ? "Open that day" : "Adding forgotten meals is in Pro") + '">' +
+            (pro ? "Open that day" : "Adding a meal to an earlier day is in Pro") + '">' +
             '<span class="he-date">' + esc(name) + '</span>' +
             '<span class="he-none">' + none + ' \u203A</span></button></div>';
         if (day.isToday)
@@ -48214,7 +48214,7 @@ functions, live secret keys in Supabase secrets.
         a.click();
         document.body.removeChild(a);
         setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
-        toast("Saved as a Word file. Open it with Word.");
+        toast("Your Word file is downloading. Open it with Word.");
       } catch(e){
         toast("Could not save the file on this phone. Try again.");
       }
@@ -49173,7 +49173,7 @@ functions, live secret keys in Supabase secrets.
         ? "This is the old test Pro. No payment was taken."
         : "";
     } else if (active){
-      $("proStatus").textContent = "No card was taken. When the timer runs out you go back to Free and nothing is charged. Your meals stay.";
+      $("proStatus").textContent = "No card was taken. When the trial ends you go back to Free and nothing is charged. Your meals stay.";
     } else if (b && b.status === "disputed"){
       $("proStatus").textContent = "If your bank sorts this out, email us and we will help. You can buy Pro again, but if the bank later gives the first payment back to us, you will have paid twice for the same time. Your account and meals stay.";
     } else if (b && b.status === "refunded"){
