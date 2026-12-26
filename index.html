@@ -3786,14 +3786,10 @@ functions, live secret keys in Supabase secrets.
      Apple-inspired calm, not a copy. Profile/Pro = Phase 3.
      ============================================================ */
   #page-progress .prog-card,#page-history .history-week-card{margin-top:14px;padding:18px 20px}
-  .prog-insight{font-size:17px;font-weight:600;line-height:1.4;color:var(--text);margin:0 0 14px}
-  .prog-insight:empty{display:none}
   #page-progress .weekly-label{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--text-secondary)}
   #page-progress .weekly-num{font-size:42px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--text)}
   #page-progress .weekly-num small{font-size:17px;font-weight:500;color:var(--text-secondary)}
-  #page-progress .weekly-average-word{font-size:14px;color:var(--text-secondary)}
-  #page-progress .weekly-diff-pill{font-size:14px;font-weight:600;padding:6px 11px}
-  #page-progress .weekly-diff-pill.toolittle{background:var(--surface-secondary);color:var(--text-secondary)}
+  #page-progress .weekly-average-word{font-size:14px;color:var(--text-secondary);margin-top:6px}
   #page-progress .weekly-fill{transition:width .6s ease-out}
   .prog-week-nav,.history-week-nav{margin-top:18px}
   .progress-week-btn{width:44px;height:44px;min-height:44px;border:1px solid var(--separator);border-radius:50%;background:var(--surface);color:var(--text);box-shadow:var(--card-shadow)}
@@ -5207,16 +5203,11 @@ functions, live secret keys in Supabase secrets.
       <h1 class="page-title" tabindex="-1">Your Progress</h1>
 
       <div class="card prog-card prog-weekly">
-        <p class="prog-insight" id="progressInsight"></p>
-        <div class="prog-card-head">
-          <p class="weekly-label">WEEKLY AVERAGE</p>
-          <p class="prog-head-note" id="weeklyDaysLogged"></p>
-        </div>
+        <p class="weekly-label">WEEKLY AVERAGE</p>
         <div class="weekly-main">
           <div class="weekly-num"><span id="weeklyAvg">—</span> <small>cal</small></div>
-          <span class="weekly-diff-pill neutral hidden" id="weeklyDiffPill"></span>
         </div>
-        <p class="weekly-average-word" id="weeklyAverageWord">Daily average</p>
+        <p class="weekly-average-word" id="weeklyAverageWord"></p>
         <div class="weekly-track" aria-hidden="true">
           <div class="weekly-fill" id="weeklyBarFill" style="width:0%"></div>
           <span class="weekly-goal-marker" id="weeklyGoalMarker"></span>
@@ -19018,7 +19009,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.21";
+  var APP_VERSION = "1.11.22";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -22136,16 +22127,13 @@ functions, live secret keys in Supabase secrets.
       var el = $(id); if (el) el.innerHTML = "";
     });
     $("weeklyAvg").textContent = "\u2014";
-    $("weeklyDaysLogged").textContent = "";
-    $("weeklyDiffPill").textContent = "";
-    $("weeklyDiffPill").classList.add("hidden");
+    $("weeklyAverageWord").textContent = "";
     $("weeklyBarFill").style.width = "0%";
     $("weeklyGoalText").textContent = "";
     $("chartGoalLegend").textContent = "";
     $("weightHeroNum").textContent = "\u2014";
     $("weightLastLogged").textContent = "";
     $("logWeightRowValue").textContent = "";
-    $("progressInsight").textContent = "";
     $("progressChartNote").textContent = "";
     $("progressConsistency").innerHTML = "";
     $("progressMacros").innerHTML = "";
@@ -48447,92 +48435,50 @@ functions, live secret keys in Supabase secrets.
         requestAnimationFrame(function(){ requestAnimationFrame(function(){
           fill.style.width = targetW + "%"; }); });
     });
-    /* Weekly average over the days with meals logged. The pill says
-       how far that average sits from the goal; its colour follows
-       the person's goal (over is good for gaining, bad for losing). */
-    $("weeklyDaysLogged").textContent = ""; /* period stated once, in the average line */
-    var pill = $("weeklyDiffPill");
+    /* Weekly average over finished logged days. The top card
+       stays calm (Richard 2026-12-26: too many words fighting
+       for space): hero number, one short honest line, goal bar.
+       No insight sentence, no under/over pill, no long period
+       text here — the macro card below still names its period. */
+    var incompleteDays = finished.filter(function(d){
+      return (d.status && d.status.kind === "toolittle") || d.list.length <= 1; });
+    var finishedElapsed = days.filter(function(d){
+      return !d.isFuture && !d.isToday; }).length;
+    function shortRange(){
+      if (finished.length === 1)
+        return finished[0].date.toLocaleDateString("en-GB",
+          { weekday:"short", day:"numeric", month:"short" });
+      var a = finished[0].date, b = finished[finished.length - 1].date;
+      var sameMonth = a.getMonth() === b.getMonth() &&
+        a.getFullYear() === b.getFullYear();
+      return (sameMonth
+        ? a.getDate() + "\u2013" + periodDate(finished[finished.length - 1])
+        : periodDate(finished[0]) + " \u2013 " +
+          periodDate(finished[finished.length - 1])) +
+        " \u00B7 " + finished.length + " days";
+    }
     if (!finished.length){
       $("weeklyAvg").textContent = "\u2014";
-      $("weeklyAverageWord").textContent = "Daily average";
-      pill.textContent = todayLogged ? "Today is not finished yet"
-        : progressWeekOffset === 0 ? "No meals logged yet" : "No meals logged that week";
-      pill.className = "weekly-diff-pill neutral";
+      $("weeklyAverageWord").textContent = todayLogged
+        ? "Today joins your average tomorrow"
+        : progressWeekOffset === 0 ? "No meals logged yet"
+        : "No meals logged that week";
       $("weeklyBarFill").style.width = "0%";
       var markerPct = Math.max(0, Math.min(100, state.target > 0 ? state.target / Math.max(state.target * 1.16, 1) * 100 : 0)); $("weeklyGoalMarker").style.left = markerPct + "%"; $("weeklyGoalText").style.left = Math.max(12, Math.min(88, markerPct)) + "%";
     } else {
       var avg = Math.round(finished.reduce(function(sum, d){ return sum + d.eaten; }, 0) / finished.length);
-      var diff = avg - state.target;
       $("weeklyAvg").textContent = fmt(avg);
-      $("weeklyAverageWord").textContent = "Daily average \u00B7 " + periodText +
-        (state.target > 0 ? " \u00B7 " + Math.round(avg / state.target * 100) + "% of goal" : "") +
-        (todayLogged ? ". Today is not counted yet." : ".");
-      pill.classList.remove("hidden");
-      /* Same colour rules as the bars below (dayStatus), so the
-         pill can never praise a very low average green or call
-         a 26-cal miss far off. */
-      var avgStatus = dayStatus(avg, true, false);
-      if (isCloseToGoal(diff) && avgStatus.kind !== "toolittle"){
-        pill.textContent = diff === 0 ? "On goal" : "Close to goal";
-        pill.className = "weekly-diff-pill " + (diff === 0 ? "good" : "close");
-      } else if (diff < 0){
-        pill.textContent = "\u2193 " + fmt(-diff) + " cal under goal" +
-          (avgStatus.kind === "toolittle" ? " \u00B7 very low" : "");
-        pill.className = "weekly-diff-pill " +
-          avgStatus.kind;
-      } else {
-        pill.textContent = "\u2191 " + fmt(diff) + " cal over goal";
-        pill.className = "weekly-diff-pill " +
-          avgStatus.kind;
-      }
+      $("weeklyAverageWord").textContent = incompleteDays.length
+        ? "Some days incomplete \u00B7 averages may be low"
+        : (finished.length < 2 || finished.length * 2 < finishedElapsed)
+          ? "Only " + finished.length +
+            (finished.length === 1 ? " logged day \u00B7 " + shortRange()
+                                   : " logged days")
+          : shortRange();
       var barScale = Math.max(state.target * 1.16, avg * 1.04, 1);
       $("weeklyBarFill").style.width = Math.min(100, avg / barScale * 100) + "%";
       var markerPct2 = Math.max(0, Math.min(100, state.target / barScale * 100)); $("weeklyGoalMarker").style.left = markerPct2 + "%"; $("weeklyGoalText").style.left = Math.max(12, Math.min(88, markerPct2)) + "%";
     }
-
-    /* One insight sentence (Phase 2). Plain, from the same numbers:
-       logging consistency first, then where calories sit. */
-    (function(){
-      var el = $("progressInsight");
-      if (!el) return;
-      var pastDays = days.filter(function(d){ return !d.isFuture; }).length;
-      var incompleteDays = finished.filter(function(d){
-        return (d.status && d.status.kind === "toolittle") || d.list.length <= 1; });
-      var text;
-      if (!loggedElapsed.length)
-        text = progressWeekOffset === 0
-          ? "Nothing logged yet this week. Your first meal starts your progress."
-          : "No meals were logged that week.";
-      else if (!finished.length)
-        text = "You started logging today. Tomorrow it joins your weekly average.";
-      else if (finished.length < 2 || finished.length * 2 <
-          days.filter(function(d){ return !d.isFuture && !d.isToday; }).length)
-        text = "Only " + finished.length + " of " +
-          days.filter(function(d){ return !d.isFuture && !d.isToday; }).length +
-          " finished days logged, so this average may not show the whole week.";
-      else if (incompleteDays.length)
-        /* Existing very-low detection (dayStatus toolittle): no
-           confident judgement from partly logged days (item 9). */
-        text = "Some days look incomplete, so averages may be low. Average uses " +
-          finished.length + (finished.length===1?" logged day":" logged days") +
-          " (" + Math.max(0,finished.length-incompleteDays.length) + " complete).";
-      else {
-        var avg2 = Math.round(finished.reduce(function(sum, d){ return sum + d.eaten; }, 0) / finished.length);
-        var diff2 = avg2 - state.target;
-        var consistent = loggedElapsed.length >= Math.max(2, pastDays - 1);
-        var where = isCloseToGoal(diff2) ? "close to your goal"
-          : diff2 < 0 ? "under your goal" : "over your goal";
-        text = (consistent ? "Consistent logging" : "Logging is building") +
-          ", and your average is " + where + ".";
-        if (goal === "gain" && diff2 < -CLOSE_TO_GOAL_CAL)
-          text = (consistent ? "Consistent logging" : "Logging is building") +
-            ", but calories were low. Eating a bit more helps you gain.";
-        if (goal === "lose" && diff2 > CLOSE_TO_GOAL_CAL)
-          text = (consistent ? "Consistent logging" : "Logging is building") +
-            ", but calories were over your goal.";
-      }
-      el.textContent = text;
-    })();
 
     /* Bars grow up from the baseline; height is the day's calories.
        The scale always leaves headroom above the dashed goal line,
