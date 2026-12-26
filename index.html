@@ -3794,6 +3794,36 @@ functions, live secret keys in Supabase secrets.
   }
 
 
+
+  /* Visual Batch 1 (2026-12-26): Today + tab bar only */
+  .nav-btn{color:#6F6F73;font-size:11px;border-radius:16px}
+  html[data-theme="dark"] .nav-btn{color:#B8B8BC}
+  .nav-btn.active{color:var(--text)}
+  .streak-pill{font:inherit;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+  .streak-pill:active{opacity:.85;transform:scale(.98)}
+  .remaining-card{margin-top:14px}
+  .remaining-num{margin-top:6px}
+  .remaining-center .eaten-num.is-success{color:var(--success)}
+  .remaining-center .eaten-num.is-warning{color:var(--warning)}
+  .remaining-center .eaten-num.is-accent-dark{color:var(--accent-dark)}
+  .ring-fill.is-success{stroke:var(--success)}
+  .ring-fill.is-warning{stroke:var(--warning)}
+  .protein-coach.is-reached{background:var(--good-bg)}
+  .protein-coach.is-reached h2{font-weight:600;display:flex;align-items:center;gap:8px}
+  .pc-check{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--success);color:#fff;display:inline-flex;align-items:center;justify-content:center}
+  .pc-check svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .meal-thumb-empty{border-radius:16px}
+  .meal-menu.opens-up{top:auto;bottom:46px}
+  .meal-menu{z-index:60}
+  .weekly-report h2{font-size:20px;font-weight:600}
+  #page-today .install-card h2,#page-today .draft-card h2{font-size:17px;font-weight:600}
+  @media (hover:hover) and (pointer:fine){
+    #page-today .meal-card:hover,#page-today .today-action:not(.primary):hover,#page-today .protein-teaser:hover{background:var(--surface-secondary);border-color:transparent}
+    #page-today .today-action.primary:hover{opacity:.92}
+    .bottom-nav .nav-btn:hover{background:var(--surface-secondary);color:var(--text)}
+  }
+  #page-today :focus-visible,.bottom-nav :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
   /* ============================================================
      Phase 2 redesign (2026-12-26): Progress + History only.
      Same Phase 1 tokens/components, EatMyDay orange identity,
@@ -4586,8 +4616,8 @@ functions, live secret keys in Supabase secrets.
           <h1 class="page-title" id="todayTitle" tabindex="-1">Today</h1>
         </div>
         <div class="today-head-actions">
-          <p class="streak-pill hidden" id="streakPill" role="img" aria-label="Day streak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3-1.5 4.5-2.8 6C8 10.4 7 11.8 7 13.5a5 5 0 0 0 10 0c0-1.5-.7-2.8-1.6-4-.3 1-1 1.8-2 2.3.4-2.8-.3-6-1.4-8.8z"></path></svg><span id="streakText" aria-hidden="true"></span></p>
-          <button type="button" class="header-account" id="headerAccountBtn" aria-label="Your account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"></path></svg></button>
+          <button type="button" class="streak-pill hidden" id="streakPill" aria-haspopup="dialog" aria-label="Day streak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3-1.5 4.5-2.8 6C8 10.4 7 11.8 7 13.5a5 5 0 0 0 10 0c0-1.5-.7-2.8-1.6-4-.3 1-1 1.8-2 2.3.4-2.8-.3-6-1.4-8.8z"></path></svg><span id="streakText" aria-hidden="true"></span></button>
+          <button type="button" class="header-account" id="headerAccountBtn" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"></path></svg></button>
         </div>
       </div>
       <div class="week-strip" id="weekStrip" role="group" aria-label="Pick a day"></div>
@@ -4658,7 +4688,6 @@ functions, live secret keys in Supabase secrets.
       <div class="card remaining-card">
         <div class="remaining-side">
           <p class="remaining-label">CALORIES</p>
-          <p class="calorie-sentence" id="calorieSentence"></p>
           <div class="remaining-num"><span id="ringEaten">0</span><small> cal</small></div>
           <p class="remaining-meta" id="remainingMeta"></p>
         </div>
@@ -4700,8 +4729,8 @@ functions, live secret keys in Supabase secrets.
           <span>Scan barcode</span>
         </button>
         <button type="button" class="today-action" id="todayManualBtn">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-          <span>Add manually</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+          <span>Search foods</span>
         </button>
       </div>
 
@@ -5625,6 +5654,14 @@ functions, live secret keys in Supabase secrets.
       <button type="button" class="big-btn" id="goalReachedChangeBtn">Change goal weight</button>
       <button type="button" class="ghost-btn" id="goalReachedLaterBtn">Not now</button>
     </div>
+  </div>
+</div>
+
+<div class="unsubscribe-modal hidden" id="streakModal">
+  <div class="unsubscribe-card sheet-card" role="dialog" aria-modal="true" aria-labelledby="streakTitle">
+    <h2 id="streakTitle">Day streak</h2>
+    <p class="pc-sub" id="streakBody"></p>
+    <div class="btn-stack"><button type="button" class="ghost-btn" id="streakCloseBtn">Close</button></div>
   </div>
 </div>
 
@@ -18846,7 +18883,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.0";
+  var APP_VERSION = "1.11.1";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -26129,7 +26166,7 @@ functions, live secret keys in Supabase secrets.
   var MODAL_IDS = ["unsubscribeModal", "deleteConfirmWrap",
     "passwordPromptModal", "goalReachedModal", "macrosModal",
     "usualsModal", "confirmSentModal", "timePickerModal",
-    "logWeightModal", "weightHistoryModal"];
+    "logWeightModal", "weightHistoryModal", "streakModal"];
   function setModalInert(on){
     if (!("inert" in HTMLElement.prototype)) return;
     /* The toast too: an Undo bar must not stay tappable over a
@@ -27716,6 +27753,8 @@ functions, live secret keys in Supabase secrets.
       hideLogWeightSheet();
     } else if (id === "weightHistoryModal"){
       hideWeightHistorySheet();
+    } else if (id === "streakModal"){
+      hideStreakSheet();
     }
   }
   function backModalBlocked(id){
@@ -27747,6 +27786,7 @@ functions, live secret keys in Supabase secrets.
             entry.name === "timePickerModal" ||
             entry.name === "logWeightModal" ||
             entry.name === "weightHistoryModal" ||
+            entry.name === "streakModal" ||
             entry.name === "confirmSentModal"){
           document.body.classList.add("modal-open");
           $(entry.name).classList.remove("hidden");
@@ -27763,6 +27803,7 @@ functions, live secret keys in Supabase secrets.
             : entry.name === "confirmSentModal" ? $("confirmSentOkBtn")
             : entry.name === "logWeightModal" ? $("weightLogInput")
             : entry.name === "weightHistoryModal" ? $("weightHistoryCloseBtn")
+            : entry.name === "streakModal" ? $("streakCloseBtn")
             : $("goalReachedLaterBtn");
           if (firstBtn) firstBtn.focus({ preventScroll: true });
         } else if (forward && backTop() === entry){
@@ -28667,25 +28708,25 @@ functions, live secret keys in Supabase secrets.
     /* Words follow the goal: under on a finished day is just
        "under" (a good day when losing), and over when gaining
        is the goal reached, not a miss. */
-    var closeToGoal = state.target > 0 && Math.abs(left) <= Math.max(50, Math.round(state.target * 0.03));
-    $("calorieSentence").textContent = isPast
-      ? (left < 0 ? "You passed your goal" : left === 0 ? "You hit your goal" : "Under your goal")
-      : closeToGoal && left !== 0 ? "You are close to your goal"
-      : left < 0 ? "You passed your goal"
-      : left === 0 ? "You hit your goal"
-      : fmt(left) + " cal left";
+    /* Visual Batch 1: status said once, in the ring. Subtitle is
+       just the goal; ring centre/caption carry over/left. */
     $("remainingLabel").textContent = left < 0 ? "over goal"
-      : left === 0 ? "on goal" : isPast ? "under goal" : "left";
+      : left === 0 ? "on goal" : isPast ? "under goal" : "cal left";
     $("remainingNum").textContent = (left < 0 ? "+" : "") + fmt(Math.abs(left));
-    $("remainingMeta").textContent = "Goal " + fmt(state.target) +
-      (left < 0 ? " \u00B7 +" + fmt(-left) + " over"
-        : left > 0 ? " \u00B7 " + fmt(left) + (isPast ? " under" : " left") : " \u00B7 on goal");
+    $("remainingMeta").textContent = "Goal " + fmt(state.target);
+    var ringState = left < 0
+      ? (ringGoal === "gain" ? "is-accent-dark" : ringGoal === "lose" ? "is-warning" : "")
+      : (left === 0 || (ringGoal === "keep" &&
+          Math.abs(left) <= Math.max(50, Math.round(state.target * 0.03))))
+        ? "is-success" : "";
+    $("remainingNum").className = "eaten-num" + (ringState ? " " + ringState : "");
     $("mealsCount").textContent = list.length + (list.length === 1 ? " meal" : " meals");
     var C = 2 * Math.PI * 86;
     var ring = $("ringFill");
     ring.style.strokeDasharray = C;
     var frac = state.target > 0 ? Math.min(1, t.kcal / state.target) : 0;
     ring.style.strokeDashoffset = C * (1 - frac);
+    ring.setAttribute("class", "ring-fill" + (ringState ? " " + ringState : ""));
     $("ringBox").setAttribute("aria-label", fmt(t.kcal) + " calories eaten of " + fmt(state.target) +
       (isPast ? " that day, " : " today, ") + fmt(Math.abs(left)) +
       (left < 0 ? (ringGoal === "gain" ? " over, goal reached" : " over") : left === 0 ? " away, on goal" : isPast ? " under" : " remaining"));
@@ -28728,7 +28769,7 @@ functions, live secret keys in Supabase secrets.
     if (!list.length){
       box.innerHTML = isPast
         ? '<div class="empty-box">Nothing logged that day. Add a meal to this day above.</div>'
-        : '<div class="empty-box">No meals yet. Tap Photo meal, Scan barcode or Add manually to start.</div>';
+        : '<div class="empty-box">No meals yet. Tap Photo meal, Scan barcode or Search foods to start.</div>';
       return;
     }
     box.innerHTML = "";
@@ -28796,6 +28837,14 @@ functions, live secret keys in Supabase secrets.
           document.querySelectorAll(".meal-menu-btn").forEach(function(x){ x.setAttribute("aria-expanded", "false"); });
           if (open){
             menu.classList.remove("hidden");
+            /* Never hide behind the tab bar: open upward when
+               there is not room below (menu ~110px + nav). */
+            var btnRect = menuBtn.getBoundingClientRect();
+            var navEl = document.querySelector(".bottom-nav");
+            var navTop = navEl && window.innerWidth < 1024
+              ? navEl.getBoundingClientRect().top : window.innerHeight;
+            menu.classList.toggle("opens-up",
+              btnRect.bottom + 118 > navTop - 8);
             menuBtn.setAttribute("aria-expanded", "true");
             favBtn.focus({ preventScroll: true });
           }
@@ -28823,11 +28872,20 @@ functions, live secret keys in Supabase secrets.
       document.querySelectorAll(".meal-menu-btn").forEach(function(x){ x.setAttribute("aria-expanded", "false"); });
     });
     $("headerAccountBtn").addEventListener("click", function(){ accountReturnPage = lastMainPage || "today"; goTo("account"); });
+    $("streakPill").addEventListener("click", showStreakSheet);
+    $("streakCloseBtn").addEventListener("click", hideStreakSheet);
+    document.addEventListener("keydown", function(ev){
+      if (ev.key === "Escape" && !$("streakModal").classList.contains("hidden"))
+        hideStreakSheet();
+    });
+    $("streakModal").addEventListener("click", function(ev){
+      if (ev.target === this) hideStreakSheet();
+    });
     $("todayManualBtn").addEventListener("click", function(){
       if (mealDraftPromptBlocks()) return;
       if (unsavedMealInProgress()){ goToUnsavedMeal(); return; }
       resetAddForm(); goTo("add"); setManualFormOpen(true);
-      setTimeout(function(){ $("addTitle").scrollIntoView({ block:"start" }); $("mealName").focus({ preventScroll:true }); }, 60);
+      setTimeout(function(){ $("addTitle").scrollIntoView({ block:"start" }); $("quickSearchInput").focus({ preventScroll:true }); }, 60);
     });
     $("todayPhotoBtn").addEventListener("click", openPhotoMeal);
     $("todayBarcodeBtn").addEventListener("click", function(){
@@ -45748,6 +45806,7 @@ functions, live secret keys in Supabase secrets.
     proteinCoachCycle.lastArgs =
       { isPast: isPast, list: list, t: t, calLeft: calLeft };
     card.classList.toggle("hidden", !proCard);
+    card.classList.remove("is-reached");
     teaser.classList.toggle("hidden", !teaserCard);
     $("page-today").classList.toggle("no-coach", !proCard && !teaserCard);
     card.innerHTML = "";
@@ -45764,8 +45823,9 @@ functions, live secret keys in Supabase secrets.
     /* Phase 1: exactly one coach state. C reached, B over
        calories + under protein (no Add buttons), A otherwise. */
     if (gap <= 0){
+      card.classList.add("is-reached");
       card.innerHTML = '<p class="pc-label">Protein Coach</p>' +
-        '<h2>Protein goal reached</h2>' +
+        '<h2><span class="pc-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Protein goal reached</h2>' +
         '<p class="pc-sub">Nice work. You hit your protein target today, so no suggestions are needed.</p>';
       return;
     }
@@ -45906,6 +45966,25 @@ functions, live secret keys in Supabase secrets.
       pill.setAttribute("aria-label", label);
       pill.title = label;
     }
+  }
+
+  function showStreakSheet(){
+    var n = streakDays();
+    var loggedToday = state.meals.some(function(m){ return m.date === todayKey(); });
+    $("streakTitle").textContent = n + (n === 1 ? " day streak" : " day streak");
+    $("streakBody").textContent =
+      "Days in a row with at least one meal logged." +
+      (loggedToday ? " You have logged a meal today, so today counts."
+        : " Today does not break it yet. Log a meal today to keep it going.");
+    $("streakModal").classList.remove("hidden");
+    document.body.classList.add("modal-open");
+    modalOpened("streakModal");
+    $("streakCloseBtn").focus({ preventScroll: true });
+  }
+  function hideStreakSheet(){
+    modalClosed("streakModal", true);
+    $("streakModal").classList.add("hidden");
+    document.body.classList.remove("modal-open");
   }
 
   /* ---------------- weekly report (preview free, full in Pro) ----------------
