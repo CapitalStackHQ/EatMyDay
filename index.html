@@ -1966,6 +1966,9 @@ functions, live secret keys in Supabase secrets.
   .pc-note{font-size:13.5px;color:#8A8A8A;margin-top:10px;line-height:1.45}
   .pc-other{flex:0 0 auto;background:none;border:none;color:var(--ink-soft);font:inherit;font-size:15px;font-weight:800;line-height:1.2;padding:4px 0 4px 8px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
   .pc-other:active{color:var(--ink)}
+  .more-numbers-btn{display:block;margin:2px 0 0 auto;min-height:44px;padding:6px 2px;background:none;border:none;color:var(--ink-soft);font:inherit;font-size:15.5px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+  .more-numbers-btn:active{color:var(--ink)}
+  .nutri-edit-grid.more-numbers-grid{margin-top:2px}
   .protein-teaser{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:16px 18px;background:#FFFFFF;border:1px solid #E7E7E7;border-radius:18px;box-shadow:0 1px 6px rgba(0,0,0,.04);color:#111111;text-align:left;cursor:pointer;font:inherit}
   .protein-teaser .pt-text{flex:1;min-width:0}
   .protein-teaser .pt-text strong{display:block;font-size:17px;font-weight:800;line-height:1.25}
@@ -3009,7 +3012,6 @@ functions, live secret keys in Supabase secrets.
   #page-add.check-mode #manualMealForm{ margin-top:0 !important; }
   .check-name-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start; }
   .check-name-grid .field-label{ margin-bottom:8px; }
-  .check-name-help{ margin-top:8px; }
   .check-name-grid .form-block{ margin-bottom:0; min-width:0; }
   @media (max-width:380px){ .check-name-grid{ grid-template-columns:1fr; } }
   #page-add.check-mode .check-name-grid{ margin-top:12px; }
@@ -3043,7 +3045,6 @@ functions, live secret keys in Supabase secrets.
   #page-add.check-mode .nutri-edit-grid{ grid-template-columns:repeat(3,1fr); gap:10px; }
   #page-add.check-mode .nutri-edit-grid .text-input{ min-height:50px; font-size:17px; padding:10px 8px; text-align:center; font-weight:700; }
   #page-add.check-mode .nutri-edit-grid label{ font-size:13.5px; text-align:center; white-space:nowrap; }
-  #page-add.check-mode #estimateWrap .nutri-edit-grid > div:last-child{ grid-column:1 / -1; }
   @media (max-width:380px){
     .check-nutri-top{ gap:10px; } .check-ring{ flex-basis:102px; width:102px; height:102px; }
     .check-macro-row{ grid-template-columns:46px 40px 1fr; font-size:14px; }
@@ -4436,7 +4437,7 @@ functions, live secret keys in Supabase secrets.
             <div class="form-block hidden" id="barcodeDayBlock" style="margin-top:14px;">
               <label class="field-label" for="barcodeDate">Day</label>
               <input class="text-input" id="barcodeDate" type="date" aria-label="Day this meal was eaten" />
-              <p class="field-help" id="barcodeDayHelp">Wrong day? Pick the day you ate it.</p>
+              <p class="field-help hidden" id="barcodeDayHelp"></p>
             </div>
             <div class="btn-stack">
               <button type="button" class="big-btn" id="barcodeSaveBtn">Save this meal</button>
@@ -4452,8 +4453,7 @@ functions, live secret keys in Supabase secrets.
       <div id="manualMealForm" class="hidden">
       <div class="form-block quick-search hidden" id="quickSearchBlock">
         <label class="field-label" for="quickSearchInput">Search foods</label>
-        <input class="text-input" id="quickSearchInput" type="search" placeholder="Try doner, moussaka or burger" autocomplete="off" maxlength="60" aria-describedby="quickSearchHelp" />
-        <p class="field-help" id="quickSearchHelp">Tap a food and we fill in the numbers. You can change them.</p>
+        <input class="text-input" id="quickSearchInput" type="search" placeholder="Try doner, moussaka or burger" autocomplete="off" maxlength="60" />
         <div class="quick-results hidden" id="quickSearchResults"></div>
         <p class="quick-none hidden" id="quickSearchNone">No food with that name. Check the spelling, or type the meal and numbers yourself below.</p>
       </div>
@@ -4473,9 +4473,8 @@ functions, live secret keys in Supabase secrets.
       <div class="form-block hidden" id="mealDayBlock" style="margin-top:14px;">
         <label class="field-label" for="mealDate">Day</label>
         <input class="text-input" id="mealDate" type="date" aria-label="Day this meal was eaten" />
-        <p class="field-help" id="mealDayHelp">Wrong day? Pick the day you ate it.</p>
+        <p class="field-help hidden" id="mealDayHelp"></p>
       </div>
-      <p class="field-help check-name-help">A photo fills the name in for you. Wrong name? Just type over it.</p>
 
       <div class="form-block check-card hidden" id="portionBlock">
         <span class="field-label" id="portionLabel">How big is each portion?</span>
@@ -4516,7 +4515,7 @@ functions, live secret keys in Supabase secrets.
           <div class="estimate-head">
             <span class="e-name" id="estimateName">The numbers</span>
           </div>
-          <p class="small-note" id="estimateNote">Type the numbers in. Calories matter most. The rest are up to you.</p>
+          <p class="small-note hidden" id="estimateNote"></p>
           <div class="check-nutri-top" id="checkNutriTop">
             <div class="check-ring" aria-hidden="true">
               <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="ring-track" cx="60" cy="60" r="52" fill="none" stroke-width="11"></circle><circle class="check-ring-fill" id="checkRingFill" cx="60" cy="60" r="52" fill="none" stroke-width="11" stroke-linecap="round"></circle></svg>
@@ -4534,6 +4533,9 @@ functions, live secret keys in Supabase secrets.
             <div><label for="nProtein">Protein (g)</label><input class="text-input" id="nProtein" type="number" inputmode="decimal" min="0" max="2000" placeholder="Enter protein" /></div>
             <div><label for="nCarbs">Carbs (g)</label><input class="text-input" id="nCarbs" type="number" inputmode="decimal" min="0" max="2000" placeholder="Enter carbs" /></div>
             <div><label for="nFat">Fat (g)</label><input class="text-input" id="nFat" type="number" inputmode="decimal" min="0" max="2000" placeholder="Enter fat" /></div>
+          </div>
+          <button type="button" class="more-numbers-btn" id="moreNumbersBtn" aria-expanded="false" aria-controls="moreNumbersGrid">More numbers</button>
+          <div class="nutri-edit-grid more-numbers-grid hidden" id="moreNumbersGrid">
             <div><label for="nFiber">Fibre (g)</label><input class="text-input" id="nFiber" type="number" inputmode="decimal" min="0" max="500" placeholder="Enter fibre" /></div>
             <div><label for="nSugar">Sugar (g)</label><input class="text-input" id="nSugar" type="number" inputmode="decimal" min="0" max="2000" placeholder="Enter sugar" /></div>
             <div><label for="nSodium">Sodium (mg)</label><input class="text-input" id="nSodium" type="number" inputmode="numeric" min="0" max="100000" placeholder="Enter sodium" /></div>
@@ -18325,7 +18327,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.8.1";
+  var APP_VERSION = "1.8.2";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -27815,7 +27817,8 @@ functions, live secret keys in Supabase secrets.
       $("nFiber").value = cleanText(nut.fiber, 12); $("nSugar").value = cleanText(nut.sugar, 12);
       $("nSodium").value = cleanText(nut.sodium, 12);
       if (cleanText(draft.estimateName, 120)) $("estimateName").textContent = cleanText(draft.estimateName, 120);
-      if (cleanText(draft.estimateNote, 400)) $("estimateNote").textContent = cleanText(draft.estimateNote, 400);
+      setEstimateNote(cleanText(draft.estimateNote, 400) === "Type the numbers in. Calories matter most. The rest are up to you." ? "" : cleanText(draft.estimateNote, 400));
+      syncMoreNumbers();
       $("addIngredientInput").value = cleanText(draft.addIngredient, 60);
       $("quickSearchInput").value = cleanText(draft.quickQuery, 60);
       /* A grams value typed but not applied is still the person's
@@ -28423,7 +28426,7 @@ functions, live secret keys in Supabase secrets.
     $("photoPreviewWrap").classList.add("hidden");
     ["nKcal","nProtein","nCarbs","nFat","nFiber","nSugar","nSodium"].forEach(function(id){ $(id).value = ""; });
     $("estimateName").textContent = "The numbers";
-    $("estimateNote").textContent = "Type the numbers in. Calories matter most. The rest are up to you.";
+    setEstimateNote(""); syncMoreNumbers(false);
     $("addError").classList.add("hidden");
     $("saveMealBtn").textContent = "Save this meal";
     updateSaveState();
@@ -28557,11 +28560,33 @@ functions, live secret keys in Supabase secrets.
     syncUsualToggleBtn();
     scheduleMealDraftSave();
   }
+  /* Fibre/sugar/sodium hide behind "More numbers" so the form
+     stays short (Richard 2026-12-26). Filled values are never
+     hidden: any nonzero one opens the panel by itself, and
+     hiding never clears the boxes, so Save/draft keep them. */
+  var moreNumbersOpen = false;
+  function syncMoreNumbers(force){
+    var filled = ["nFiber","nSugar","nSodium"].some(function(id){
+      var v = parseFloat($(id).value); return isFinite(v) && v > 0;
+    });
+    if (typeof force === "boolean") moreNumbersOpen = force;
+    else if (filled) moreNumbersOpen = true;
+    $("moreNumbersGrid").classList.toggle("hidden", !moreNumbersOpen);
+    var btn = $("moreNumbersBtn");
+    btn.setAttribute("aria-expanded", moreNumbersOpen ? "true" : "false");
+    btn.textContent = moreNumbersOpen ? "Fewer numbers" : "More numbers";
+  }
+  function setEstimateNote(note){
+    var el = $("estimateNote");
+    el.textContent = note || "";
+    el.classList.toggle("hidden", !note);
+  }
   function fillEstimate(name, e, note){
     $("estimateName").textContent = name;
-    $("estimateNote").textContent = note || "Tap any number to fix it.";
+    setEstimateNote(note || "Tap any number to fix it.");
     $("nKcal").value = e.kcal; $("nProtein").value = e.protein; $("nCarbs").value = e.carbs;
     $("nFat").value = e.fat; $("nFiber").value = e.fiber; $("nSugar").value = e.sugar; $("nSodium").value = e.sodium;
+    syncMoreNumbers();
     setManualFormOpen(true);
     updateSaveState();
   }
@@ -28593,14 +28618,16 @@ functions, live secret keys in Supabase secrets.
        the form, not refused at Save pointing at a hidden field. */
     var show = hasPro() || input.value !== today;
     $("mealDayBlock").classList.toggle("hidden", !show);
+    /* No helper sentence in the normal case (form stays short);
+       the line only appears when the day needs a warning. */
     var help = input.value > today
       ? "This meal is dated in the future. Pick today or an earlier day to save it."
-      : hasPro()
-      ? "Wrong day? Pick the day you ate it."
+      : hasPro() ? ""
       : (editingMeal && editingMeal.date < today && !editingStartedLegit)
         ? "Changing past meals is in Pro. This meal cannot be changed on Free."
         : "Adding a meal to an earlier day is in Pro. Pick today to save this meal on Free.";
     $("mealDayHelp").textContent = help;
+    $("mealDayHelp").classList.toggle("hidden", !help);
     /* The hour guess must never label a past day: moving the
        Day back clears a type nobody picked, moving it back to
        today restores the guess. A type the person picked stays. */
@@ -28619,6 +28646,7 @@ functions, live secret keys in Supabase secrets.
       bInput.min = input.min;
       $("barcodeDayBlock").classList.toggle("hidden", !show);
       $("barcodeDayHelp").textContent = help;
+      $("barcodeDayHelp").classList.toggle("hidden", !help);
     }
     var bType = $("barcodeMealType");
     if (bType){
@@ -30254,7 +30282,7 @@ functions, live secret keys in Supabase secrets.
       $("mealName").value = "";
       ["nKcal","nProtein","nCarbs","nFat","nFiber","nSugar","nSodium"].forEach(function(id){ $(id).value = ""; });
       $("estimateName").textContent = "The numbers";
-      $("estimateNote").textContent = "Type the numbers in. Calories matter most. The rest are up to you.";
+      setEstimateNote(""); syncMoreNumbers(false);
       updateSaveState();
       if (!editingId) setManualFormOpen(false);
     }
@@ -43283,6 +43311,9 @@ functions, live secret keys in Supabase secrets.
       });
     });
 
+    $("moreNumbersBtn").addEventListener("click", function(){
+      syncMoreNumbers(!moreNumbersOpen);
+    });
     $("gramsToggleBtn").addEventListener("click", function(){
       var panel = $("gramsPanel");
       var open = panel.classList.contains("hidden");
@@ -43460,12 +43491,12 @@ functions, live secret keys in Supabase secrets.
         var v = parseFloat(raw);
         if (isNaN(v) || v < 0){
           toast(boxes[i][1] + " cannot be below 0. Check that number.");
-          $(boxes[i][0]).focus(); return true;
+          syncMoreNumbers(true); $(boxes[i][0]).focus(); return true;
         }
         if (v > boxes[i][2]){
           toast(boxes[i][1] + " is over " + boxes[i][2].toLocaleString("en-GB") +
             ", the most the app takes. Check that number.");
-          $(boxes[i][0]).focus(); return true;
+          syncMoreNumbers(true); $(boxes[i][0]).focus(); return true;
         }
       }
       return false;
@@ -43502,13 +43533,13 @@ functions, live secret keys in Supabase secrets.
       if (sugarNow > carbsNow && sugarHintKey !== sugarKey){
         sugarHintKey = sugarKey;
         toast("Sugar is usually part of carbs. Check the numbers, then tap Save again if they are right.");
-        $("nSugar").focus(); return;
+        syncMoreNumbers(true); $("nSugar").focus(); return;
       }
       var fiberKey = "f" + fiberNow + "/" + carbsNow;
       if (fiberNow > carbsNow && fiberHintKey !== fiberKey){
         fiberHintKey = fiberKey;
         toast("Fibre is usually counted in carbs. Check the numbers, then tap Save again if they are right.");
-        $("nFiber").focus(); return;
+        syncMoreNumbers(true); $("nFiber").focus(); return;
       }
       var combinedKey = "c" + sugarNow + "/" + fiberNow + "/" + carbsNow;
       if (sugarNow + fiberNow > carbsNow && sugarNow <= carbsNow &&
@@ -46321,13 +46352,13 @@ functions, live secret keys in Supabase secrets.
           var capVal = parseFloat(rawCap);
           if (isNaN(capVal) || capVal < 0){
             toast(capBoxes[ci][1] + " cannot be below 0. Check that number.");
-            $(capBoxes[ci][0]).focus(); return;
+            syncMoreNumbers(true); $(capBoxes[ci][0]).focus(); return;
           }
           if (capVal > capBoxes[ci][2]){
             toast(capBoxes[ci][1] + " is over " +
               capBoxes[ci][2].toLocaleString("en-GB") +
               ", the most the app takes. Check that number.");
-            $(capBoxes[ci][0]).focus(); return;
+            syncMoreNumbers(true); $(capBoxes[ci][0]).focus(); return;
           }
         }
         var uSugar = numVal("nSugar"), uCarbs = numVal("nCarbs"),
@@ -46336,13 +46367,13 @@ functions, live secret keys in Supabase secrets.
         if (uSugar > uCarbs && usualSugarHintKey !== uSugarKey){
           usualSugarHintKey = uSugarKey;
           toast("Sugar is usually part of carbs. Check the numbers, then tap again if they are right.");
-          $("nSugar").focus(); return;
+          syncMoreNumbers(true); $("nSugar").focus(); return;
         }
         var uFiberKey = "f" + uFiber + "/" + uCarbs;
         if (uFiber > uCarbs && usualFiberHintKey !== uFiberKey){
           usualFiberHintKey = uFiberKey;
           toast("Fibre is usually counted in carbs. Check the numbers, then tap again if they are right.");
-          $("nFiber").focus(); return;
+          syncMoreNumbers(true); $("nFiber").focus(); return;
         }
         var uCombinedKey = "c" + uSugar + "/" + uFiber + "/" + uCarbs;
         if (uSugar + uFiber > uCarbs && uSugar <= uCarbs &&
