@@ -4057,6 +4057,15 @@ functions, live secret keys in Supabase secrets.
   #page-account .account-legal{font-size:14px;color:var(--text-secondary);line-height:1.6;overflow-wrap:anywhere}
   #page-account .account-legal a{color:var(--text-secondary)}
   #page-account .account-delete{width:100%;margin-top:28px}
+  /* Account tidy (Richard 2026-12-26): grouped white rows, no floating legal/version, no grey pills in light mode */
+  #page-account .account-rows{background:var(--surface);border:1px solid var(--separator);border-radius:24px;box-shadow:var(--card-shadow);overflow:hidden;margin-top:14px}
+  #page-account .account-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:14px 18px;background:var(--surface);border:none;border-bottom:1px solid var(--separator);color:var(--text);font:inherit;font-size:16px;font-weight:500;text-align:left;text-decoration:none;cursor:pointer;box-sizing:border-box;margin:0;border-radius:0;box-shadow:none}
+  #page-account .account-row:last-child{border-bottom:none}
+  #page-account .account-row .row-chev{color:var(--text-secondary);font-size:20px;line-height:1;flex:0 0 auto}
+  #page-account .account-row .row-value{color:var(--text-secondary);font-size:14px;font-weight:500}
+  #page-account .account-version-row{cursor:default}
+  @media(hover:hover) and (pointer:fine){#page-account button.account-row:hover,#page-account a.account-row:hover{background:var(--surface-secondary)}}
+  #page-account .account-actions{margin:14px 0 0}
   @media(max-width:380px){
     .p3-sheet .calc-grid{grid-template-columns:1fr 1fr}
     .p3-sheet .goal-row{gap:8px}.p3-sheet .goal-choice{padding:14px 5px}
@@ -5519,11 +5528,12 @@ functions, live secret keys in Supabase secrets.
       <div class="card p3-status-card" id="accountSubCard"><p class="p3-status-title" id="accountSubTitle">Checking subscription</p><p class="p3-status-detail" id="accountSubDetail"></p></div>
       <div class="account-actions">
         <button type="button" class="big-btn" id="editProfileBtn">Edit profile</button>
-        <button type="button" class="ghost-btn" id="logoutBtn">Log out</button>
       </div>
-      <a class="ghost-btn support-btn" id="helpSupportBtn" href="mailto:support@eatmyday.com?subject=EatMyDay%20support&amp;body=What%20happened%3F%0A%0A">Help / Contact Support</a>
-      <button type="button" class="ghost-btn bug-btn" data-bug-report="account">Report a bug</button>
-      <button type="button" class="danger-btn account-delete" id="deleteAccountBtn">Delete account</button>
+      <div class="account-rows">
+        <button type="button" class="account-row" id="logoutBtn"><span>Log out</span><span class="row-chev" aria-hidden="true">&rsaquo;</span></button>
+        <button type="button" class="account-row" data-bug-report="account"><span>Report a bug</span><span class="row-chev" aria-hidden="true">&rsaquo;</span></button>
+        <a class="account-row" id="helpSupportBtn" href="mailto:support@eatmyday.com?subject=EatMyDay%20support&amp;body=What%20happened%3F%0A%0A"><span>Help / Contact Support</span><span class="row-chev" aria-hidden="true">&rsaquo;</span></a>
+      </div>
       <div class="theme-row" id="themeRow">
         <div class="theme-row-text">
           <p class="theme-row-title" id="themeLabel">Theme</p>
@@ -5552,8 +5562,13 @@ functions, live secret keys in Supabase secrets.
           <p class="notif-times-note">We check at these times, your time. Tap a time to change it.</p>
         </div>
       </div>
-      <p class="account-legal"><a href="?page=faq" id="accountFaqBtn">FAQ</a> &middot; <a href="?page=terms" id="accountTermsBtn">Terms of Service</a> &middot; <a href="?page=privacy" id="accountPrivacyBtn">Privacy Policy</a></p>
-      <p class="account-version" id="appVersionLine"></p>
+      <div class="account-rows account-legal-rows">
+        <a class="account-row" href="?page=faq" id="accountFaqBtn"><span>FAQ</span><span class="row-chev" aria-hidden="true">&rsaquo;</span></a>
+        <a class="account-row" href="?page=terms" id="accountTermsBtn"><span>Terms of Service</span><span class="row-chev" aria-hidden="true">&rsaquo;</span></a>
+        <a class="account-row" href="?page=privacy" id="accountPrivacyBtn"><span>Privacy Policy</span><span class="row-chev" aria-hidden="true">&rsaquo;</span></a>
+        <p class="account-row account-version-row"><span>Version</span><span class="row-value" id="appVersionLine"></span></p>
+      </div>
+      <button type="button" class="danger-btn account-delete" id="deleteAccountBtn">Delete account</button>
     </section>
 
     <!-- ===== REPORT A BUG (opened from Account or Add a meal) ===== -->
@@ -19010,7 +19025,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.10";
+  var APP_VERSION = "1.11.11";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -19068,7 +19083,7 @@ functions, live secret keys in Supabase secrets.
         btn.getAttribute("data-theme-choice") === themeChoice ? "true" : "false");
     });
     var versionLine = document.getElementById("appVersionLine");
-    if (versionLine) versionLine.textContent = "Version " + APP_VERSION;
+    if (versionLine) versionLine.textContent = APP_VERSION;
   }
   /* Phone theme flips while System is picked: follow it live.
      This only repaints; it never rewrites the saved choice or
@@ -23729,6 +23744,7 @@ functions, live secret keys in Supabase secrets.
     var st=subscriptionState();
     var pp=$("profileProState"); if(pp) pp.textContent=st.profile;
     var ap=$("accountPlan"); if(ap) ap.textContent=st.label;
+    var asc=$("accountSubCard"); if(asc) asc.classList.toggle("hidden",st.kind==="free");
     var at=$("accountSubTitle"); if(at) at.textContent=st.label;
     var ad=$("accountSubDetail"); if(ad) ad.textContent=st.detail;
     var ps=$("profileAccountSub"); if(ps) ps.textContent=st.label;
@@ -50047,15 +50063,8 @@ functions, live secret keys in Supabase secrets.
     prof.addEventListener("click",function(){setTimeout(syncProfileRows,0);});
     sheet.addEventListener("input",function(){setTimeout(syncProfileRows,0);});
     sheet.addEventListener("click",function(){setTimeout(syncProfileRows,0);});
-    /* Account order: identity, subscription, settings, help/legal, danger last */
-    var acct=$("page-account");
-    if(acct){
-      var legal=document.querySelector(".account-legal"), ver=$("appVersionLine"), del=$("deleteAccountBtn");
-      acct.appendChild($("helpSupportBtn")); acct.appendChild(document.querySelector(".bug-btn"));
-      if(legal)acct.appendChild(legal);
-      if(ver)acct.appendChild(ver);
-      acct.appendChild(del);
-    }
+    /* Account order is in the markup: identity, Edit profile, grouped
+       rows, Theme, reminders, legal/version card, Delete last. */
     syncProfileRows(); syncSubscriptionLabels();
   }
   function wireGoal(){
