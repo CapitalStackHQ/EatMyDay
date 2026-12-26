@@ -5755,6 +5755,7 @@ functions, live secret keys in Supabase secrets.
     <p id="confirmSentText"></p>
     <div class="btn-stack">
       <button type="button" class="big-btn" id="confirmSentOkBtn">Got it</button>
+      <button type="button" class="ghost-btn" id="confirmSentLoginBtn">Log in</button>
     </div>
   </div>
 </div>
@@ -19044,7 +19045,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.15";
+  var APP_VERSION = "1.11.16";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -19563,14 +19564,19 @@ functions, live secret keys in Supabase secrets.
   }
   /* "Nearly done" after sign-up: a popup, not a yellow box in the
      form (Richard's call, 2026-12-20). Same plain words. */
+  var confirmSentEmail = "";
   function showConfirmSentPopup(email){
     var modal = $("confirmSentModal");
     if (!modal) return;
+    confirmSentEmail = email || "";
+    /* Anti-enumeration wording (Richard, 2026-12-26): signing up
+       with an email that already has an account sends no email,
+       and we must never reveal that. Both cases read the same. */
     $("confirmSentText").textContent =
       "If that email is new here, we sent a link to " + email +
       ". Open it and tap the link. Check spam if you cannot find it. " +
-      "Then come back and log in. No email after a minute? " +
-      "Tap Send the confirmation link again.";
+      "Already have an account? Log in instead. " +
+      "No email after a minute? Tap Send the confirmation link again.";
     modal.classList.remove("hidden");
     modalOpened("confirmSentModal");
     var btn = $("confirmSentOkBtn");
@@ -23247,6 +23253,15 @@ functions, live secret keys in Supabase secrets.
     });
     $("googleAuthBtn").addEventListener("click", handleGoogleButtonTap);
     $("confirmSentOkBtn").addEventListener("click", hideConfirmSentPopup);
+    $("confirmSentLoginBtn").addEventListener("click", function(){
+      /* Land on Log in with the email they just typed already in
+         the box (it is their own address, so nothing leaks);
+         password stays empty. */
+      setAuthMode("login");
+      if (confirmSentEmail) $("lIdentifier").value = confirmSentEmail;
+      hideConfirmSentPopup();
+      $("lPassword").focus({ preventScroll: true });
+    });
     $("confirmSentModal").addEventListener("click", function(ev){
       if (ev.target === $("confirmSentModal")) hideConfirmSentPopup();
     });
