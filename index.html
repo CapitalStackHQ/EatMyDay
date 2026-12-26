@@ -3637,6 +3637,11 @@ functions, live secret keys in Supabase secrets.
   .today-action.primary svg{color:var(--btn-ink)}
   .today-pro-upsell{grid-column:1/-1;background:none;border:none;color:var(--text-secondary);font:inherit;font-size:14px;font-weight:400;min-height:44px;padding:8px;text-align:center;cursor:pointer}
   .today-pro-upsell:disabled{cursor:default;color:var(--text-secondary);opacity:1}
+  /* Free photo used: button itself goes grey (Richard 2026-12-26,
+     no "used · Unlimited with Pro" line). Still tappable: opens
+     Photo page with dark camera/gallery + bright Search foods. */
+  .today-action.primary.is-used{background:var(--surface-secondary);color:var(--text-secondary)}
+  .today-action.primary.is-used svg{color:var(--text-secondary)}
 
   /* usuals */
   .usuals-head{margin:28px 0 2px;align-items:baseline}
@@ -19005,7 +19010,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.9";
+  var APP_VERSION = "1.11.10";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -22056,14 +22061,18 @@ functions, live secret keys in Supabase secrets.
        teaser while the used line holds the slot. */
     var upsell = $("todayProUpsell");
     if (upsell){
-      upsell.classList.toggle("hidden", hasPro());
-      var weeklyUp = $("weeklyReport") && !$("weeklyReport").classList.contains("hidden")
-        && $("weeklyUpgrade") && !$("weeklyUpgrade").classList.contains("hidden");
-      upsell.textContent = used
-        ? (weeklyUp ? "Free photo meal used today"
-           : "Free photo meal used today \u00B7 Unlimited with Pro")
-        : "1 free photo meal left today";
-      upsell.disabled = !used || weeklyUp;
+      /* Used state has no line at all (Richard 2026-12-26): the
+         Photo meal button greys instead. Unused keeps the plain
+         "1 free photo meal left today" line. */
+      upsell.classList.toggle("hidden", hasPro() || used);
+      upsell.textContent = "1 free photo meal left today";
+      upsell.disabled = true;
+    }
+    var photoBtn = $("todayPhotoBtn");
+    if (photoBtn){
+      photoBtn.classList.toggle("is-used", blocked);
+      photoBtn.setAttribute("aria-label", blocked
+        ? "Photo meal. Free photo meal used today" : "Photo meal");
     }
     note.textContent = hasPro()
       ? ((trialActive() && !paidProActive() && !legacyProActive())
