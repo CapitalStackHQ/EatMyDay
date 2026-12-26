@@ -800,8 +800,6 @@ functions, live secret keys in Supabase secrets.
   .chart-day{ flex:1 1 0; min-width:0; text-align:center; font-size:13px; font-weight:700; color:var(--ink-soft); line-height:1.25; }
   .chart-day .d-num{ display:block; font-size:15px; color:var(--ink); }
   .chart-day.is-today{ color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
-  .legend{ display:flex; flex-direction:column; gap:9px; margin-top:14px; font-size:16px; }
-  .legend li{ display:flex; gap:10px; align-items:flex-start; }
   .prog-pill{ flex:0 0 auto; font-weight:800; font-size:16px; padding:6px 12px; border-radius:999px; white-space:nowrap; }
   .prog-pill.good{ background:var(--good-bg); color:var(--good); }
   .prog-pill.bad{ background:var(--bad-bg); color:var(--bad); }
@@ -989,13 +987,6 @@ functions, live secret keys in Supabase secrets.
   .hist-day{min-width:0}
   .hist-day-name{font-size:17px;font-weight:800;line-height:1.2;white-space:nowrap}
   .hist-day-sub{font-size:13px;color:var(--ink-soft);margin-top:2px;white-space:nowrap}
-  .hist-bar{height:5px;border-radius:999px;background:var(--track);overflow:hidden;min-width:28px}
-  .hist-bar-fill{height:100%;border-radius:999px;background:var(--ink)}
-  .hist-bar-fill.good{background:var(--good)}
-  .hist-bar-fill.close{background:var(--accent)}
-  .hist-bar-fill.warn{background:var(--warn)}
-  .hist-bar-fill.bad{background:var(--bad)}
-  .hist-bar-fill.neutral{background:var(--ink)}
   .hist-pill{font-size:13.5px;font-weight:800;padding:5px 9px;border-radius:999px;white-space:nowrap}
   .hist-pill.good{background:var(--good-bg);color:var(--good)}
   .hist-pill.close{background:var(--accent-bg);color:var(--warn)}
@@ -1033,7 +1024,6 @@ functions, live secret keys in Supabase secrets.
      day, pill, total and chevron always fit inside the card. */
   @media (max-width:350px){
     .hist-row{grid-template-columns:minmax(0,1fr) auto auto 12px;gap:4px}
-    .hist-bar{display:none}
     .hist-day-name{font-size:14px}
     .hist-day-sub{font-size:10.5px}
     .hist-pill{font-size:11.5px;padding:3px 5px}
@@ -2090,11 +2080,6 @@ functions, live secret keys in Supabase secrets.
   .goal-scale{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink-soft);margin-top:7px}
   .goal-pace-line{font-size:15.5px;color:var(--ink-soft);line-height:1.45;margin-top:12px}
   .pace-card .btn-stack{margin-top:16px}
-  .prog-legendbar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:14px;padding:15px 16px}
-  .legend-item{display:inline-flex;align-items:center;gap:7px;font-size:14.5px;font-weight:600;white-space:nowrap}
-  .legend-dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
-  .legend-dot.good{background:var(--good)} .legend-dot.warn{background:var(--accent)} .legend-dot.bad{background:var(--bad)} .legend-dot.close{background:var(--accent)}
-  .legend-dot.neutral{background:var(--neutral-bar,#9CA3AF)}
   @media (max-width:380px){
     .prog-card,.pace-card{padding:17px 15px}
     .prog-log-btn{padding:10px 18px}
@@ -2149,11 +2134,10 @@ functions, live secret keys in Supabase secrets.
     /* Progress: log weight and weekly average side by side */
     #page-progress.active{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:start}
     #page-progress .page-title,#page-progress .page-sub,
-    .prog-chart,.prog-weight,.prog-predict,.prog-legendbar{grid-column:1/-1}
+    .prog-chart,.prog-weight,.prog-predict{grid-column:1/-1}
     .prog-weekly{grid-column:1;margin-top:18px}
     .prog-log{grid-column:2;margin-top:18px}
     .chart-plot-area{height:216px}
-    .legend{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
 
     /* History: week days two across */
     #historyWeekList{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
@@ -2262,7 +2246,6 @@ functions, live secret keys in Supabase secrets.
     .prog-chart{grid-column:1}
     .prog-weight{grid-column:2}
     .prog-predict{grid-column:1/-1}
-    .prog-legendbar{grid-column:1/-1}
     .chart-plot-area{height:228px}
     .weight-line-wrap,.weight-days{max-width:620px}
 
@@ -3077,7 +3060,6 @@ functions, live secret keys in Supabase secrets.
   }
   /* Legend: grey is today so far; the no-meals stub needs a border
      to be visible on white. */
-  .legend-dot.empty{background:var(--track);border:1px solid var(--line-strong)}
   /* Check-meal nutrition boxes at 320px. */
   #page-add.check-mode .nutri-edit-grid label{overflow:hidden;text-overflow:ellipsis}
   @media (max-width:380px){
@@ -3420,7 +3402,6 @@ functions, live secret keys in Supabase secrets.
     .prog-chart{grid-column:1;grid-row:4}
     .prog-weight{grid-column:2;grid-row:4}
     .prog-predict{grid-column:1;grid-row:5}
-    .prog-legendbar{grid-column:2;grid-row:5}
 
     /* Add / manual / edit: title and back clear of the top bar,
        form uses the width in two columns where it helps. */
@@ -4114,6 +4095,39 @@ functions, live secret keys in Supabase secrets.
     .p3-row{flex-wrap:wrap}
   }
 
+
+  /* Small polish (2026-12-26): tokens, a11y, coach marker */
+  :root{--focus-ring:var(--accent);--accent-bar-soft:rgba(238,138,18,.38);--ring-track:#F0EDE8;--weight-line:var(--accent-dark);--nav-bg:rgba(250,249,246,.82)}
+  html[data-theme="dark"]{--accent-bar-soft:rgba(245,163,0,.42);--ring-track:var(--track);--nav-bg:rgba(16,16,18,.82)}
+  .ring-track{stroke:var(--ring-track)}
+  .macro-track{background:var(--track)}
+  .nav-btn{color:var(--text-secondary)}
+  html[data-theme="dark"] .nav-btn{color:var(--text-secondary)}
+  :focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+  #page-progress .chart-bar.good,#page-progress .chart-bar.close,#page-progress .chart-bar.warn{background:var(--accent-bar-soft)}
+  .weight-line{stroke:var(--weight-line)}
+  .weight-axis{stroke:var(--separator)} .weight-guide{stroke:var(--text-tertiary)}
+  .weight-point-btn::before{background:var(--weight-line);border-color:var(--surface)}
+  .weekly-diff-pill{white-space:normal;text-align:center;line-height:1.3;max-width:100%}
+  .weekly-main{flex-wrap:wrap}
+  @media(max-width:380px){.weekly-diff-pill{font-size:13px;padding:5px 9px}}
+  .hist-status-close{color:var(--accent-dark);font-weight:500}
+  html[data-theme="dark"] .hist-status-close{color:var(--accent)}
+  .hist-add-btn .pro-pill{margin-left:8px;vertical-align:2px}
+  .pc-state-icon{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--accent-dark);display:inline-flex;align-items:center;justify-content:center;vertical-align:-4px;margin-right:8px}
+  .pc-state-icon svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .protein-coach h2{display:flex;align-items:center}
+  @media (hover:hover) and (pointer:fine){
+    #page-progress .chart-col-btn:hover .chart-bar{filter:brightness(.97)}
+    #page-history .hist-row:hover,#page-history .hist-empty-row:hover{background:var(--surface-secondary)}
+    .p3-row:hover,.p3-account-row:hover{background:var(--surface-secondary)}
+  }
+  button:active{opacity:.85}
+  .bottom-nav{background:var(--nav-bg)}
+  #page-progress .progress-macro-track{background:var(--track)}
+  .pc-check{color:var(--btn-ink)}
+  @media (prefers-reduced-motion:reduce){.macro-fill,.progress-macro-fill,.weekly-fill,.goal-fill,.ring-fill{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -4702,7 +4716,7 @@ functions, live secret keys in Supabase secrets.
             <li>Tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li>
           </ol>
         </div>
-        <button type="button" class="install-add" id="installAddBtn">Add</button>
+        <button type="button" class="install-add" id="installAddBtn" aria-label="Add EatMyDay to your home screen">Add</button>
         <button type="button" class="install-dismiss" id="installDismissBtn" aria-label="Not now. Do not show this again">&times;</button>
       </div>
 
@@ -4750,10 +4764,10 @@ functions, live secret keys in Supabase secrets.
         <button type="button" class="wr-copy hidden" id="weeklyCopyBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>Copy my report</button>
       </div>
 
-      <div class="card remaining-card">
+      <div class="card remaining-card" id="remainingCard" aria-busy="true">
         <div class="remaining-side">
           <p class="remaining-label">CALORIES</p>
-          <div class="remaining-num"><span id="ringEaten">0</span><small> cal</small></div>
+          <div class="remaining-num"><span id="ringEaten">—</span><small> cal</small></div>
           <p class="remaining-meta" id="remainingMeta"></p>
         </div>
         <div class="remaining-ring" role="img" aria-label="Calories eaten today" id="ringBox">
@@ -4762,15 +4776,15 @@ functions, live secret keys in Supabase secrets.
             <circle class="ring-fill" id="ringFill" cx="100" cy="100" r="86" fill="none" stroke-width="19" stroke-linecap="round"></circle>
           </svg>
           <div class="remaining-center">
-            <div class="eaten-num" id="remainingNum">0</div>
-            <div class="eaten-label" id="remainingLabel">LEFT</div>
+            <div class="eaten-num" id="remainingNum">—</div>
+            <div class="eaten-label" id="remainingLabel"></div>
           </div>
         </div>
       </div>
 
-      <div class="card macros-card">
+      <div class="card macros-card" id="macrosCard" aria-busy="true">
         <div class="macros-head"><h2 id="macrosTitle">Today's macros</h2><button type="button" class="macros-see-more" id="macrosSeeMoreBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="macrosModal">Details <span aria-hidden="true">&rsaquo;</span></button></div>
-        <div class="macro-bars" id="macroBars" style="margin-top:6px;"></div>
+        <div class="macro-bars" id="macroBars" style="margin-top:6px;" aria-hidden="true"><div class="macro-row protein"><div class="macro-head"><span class="macro-name"><i class="macro-dot" aria-hidden="true"></i>Protein</span><span class="macro-diff">—</span></div><div class="macro-track"><div class="macro-fill" style="width:0%"></div></div><div class="macro-of">— of —g</div></div><div class="macro-row carbs"><div class="macro-head"><span class="macro-name"><i class="macro-dot" aria-hidden="true"></i>Carbs</span><span class="macro-diff">—</span></div><div class="macro-track"><div class="macro-fill" style="width:0%"></div></div><div class="macro-of">— of —g</div></div><div class="macro-row fat"><div class="macro-head"><span class="macro-name"><i class="macro-dot" aria-hidden="true"></i>Fat</span><span class="macro-diff">—</span></div><div class="macro-track"><div class="macro-fill" style="width:0%"></div></div><div class="macro-of">— of —g</div></div></div>
       </div>
 
       <!-- Protein-gap coach (Pro): when protein is well short today,
@@ -4790,7 +4804,7 @@ functions, live secret keys in Supabase secrets.
         </button>
         <button type="button" class="today-pro-upsell hidden" id="todayProUpsell" disabled>1 free photo meal left today</button>
         <button type="button" class="today-action" id="todayBarcodeBtn">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M18 6v12M21 6v12" stroke-width="2.4"></path></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M18 6v12M21 6v12" stroke-width="1.8"></path></svg>
           <span>Scan barcode</span>
         </button>
         <button type="button" class="today-action" id="todayManualBtn">
@@ -4831,7 +4845,7 @@ functions, live secret keys in Supabase secrets.
             <input type="file" id="galleryInput" class="picker-input" accept="image/*" aria-label="Choose a photo of your meal from your gallery" />
           </label>
           <button type="button" class="add-choice" id="barcodeBtn">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M18 6v12M21 6v12" stroke-width="2.4"></path></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M18 6v12M21 6v12" stroke-width="1.8"></path></svg>
             <span><span class="ac-title">Scan barcode</span><span class="ac-sub">For packets, tins and bottles</span></span>
           </button>
           <button type="button" class="add-choice" id="quickAddBtn" aria-controls="manualMealForm">
@@ -4901,7 +4915,7 @@ functions, live secret keys in Supabase secrets.
               </div>
               <div class="check-add-row">
                 <input class="text-input" id="addIngredientInput" type="text" placeholder="Add an ingredient" autocomplete="off" aria-label="Add a missing ingredient" maxlength="60" />
-                <button type="button" class="mini-btn" id="addIngredientBtn">Add</button>
+                <button type="button" class="mini-btn" id="addIngredientBtn" aria-label="Add this ingredient">Add</button>
               </div>
               <p class="recognition-note" id="recognitionIngredientsNote">A photo can miss things. Cheese under egg. Sauce. Oil. Ingredients with calories change the numbers by about that much when you add or remove them. Ones marked note only do not change the numbers. Maybe ingredients are not counted until you tap them.</p>
             </div>
@@ -5155,7 +5169,7 @@ functions, live secret keys in Supabase secrets.
         <p class="weekly-average-word" id="weeklyAverageWord">Daily average</p>
         <div class="weekly-track" aria-hidden="true">
           <div class="weekly-fill" id="weeklyBarFill" style="width:0%"></div>
-          <span class="weekly-goal-marker" id="weeklyGoalMarker" style="left:86%"></span>
+          <span class="weekly-goal-marker" id="weeklyGoalMarker"></span>
         </div>
         <div class="weekly-scale"><span>0</span><span id="weeklyGoalText"></span></div>
       </div>
@@ -5192,7 +5206,7 @@ functions, live secret keys in Supabase secrets.
       <div class="card prog-card prog-weight">
         <div class="prog-card-head">
           <h2>Weight · Last 7 days</h2>
-          <button type="button" class="weight-log-btn" id="logWeightRowBtn" aria-haspopup="dialog">Log</button>
+          <button type="button" class="weight-log-btn" id="logWeightRowBtn" aria-haspopup="dialog" aria-label="Log weight">Log</button>
         </div>
         <div class="weight-hero"><span id="weightHeroNum">—</span></div>
         <p class="weight-last-logged" id="weightLastLogged"></p>
@@ -5252,17 +5266,17 @@ functions, live secret keys in Supabase secrets.
       </button>
 
       <div class="card target-card profile-target-card">
-        <button type="button" class="profile-target-edit" id="profileTargetEditBtn" aria-label="Edit your details">
+        <button type="button" class="profile-target-edit" id="profileTargetEditBtn" aria-label="Daily target">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
         </button>
         <p class="target-label">YOUR DAILY TARGET</p>
-        <div class="target-num"><span id="goalNumber">0</span> <small>cal</small></div>
+        <div class="target-num"><span id="goalNumber">—</span> <small>cal</small></div>
         <p class="target-meta" id="targetMeta"></p>
         <p class="target-note hidden" id="targetNote" role="status"></p><p class="p3-preview hidden" id="profilePreviewLabel">Preview only. Not saved yet.</p>
         <div class="macro-boxes">
-          <div class="macro-box protein"><div class="mb-name">Protein</div><div class="mb-val" id="proteinBox">0<small>g</small></div></div>
-          <div class="macro-box carbs"><div class="mb-name">Carbs</div><div class="mb-val" id="carbsBox">0<small>g</small></div></div>
-          <div class="macro-box fat"><div class="mb-name">Fat</div><div class="mb-val" id="fatBox">0<small>g</small></div></div>
+          <div class="macro-box protein"><div class="mb-name">Protein</div><div class="mb-val" id="proteinBox">—<small>g</small></div></div>
+          <div class="macro-box carbs"><div class="mb-name">Carbs</div><div class="mb-val" id="carbsBox">—<small>g</small></div></div>
+          <div class="macro-box fat"><div class="mb-name">Fat</div><div class="mb-val" id="fatBox">—<small>g</small></div></div>
         </div>
       </div>
 
@@ -5737,7 +5751,7 @@ functions, live secret keys in Supabase secrets.
         <input class="text-input" id="weightLogInput" type="number" inputmode="decimal" min="0" placeholder="Weight" aria-label="Weight today" max="771" />
         <span class="weight-unit-suffix" id="weightUnitSuffix">kg</span>
       </div>
-      <button type="button" class="mini-btn solid prog-log-btn" id="logWeightBtn">Log</button>
+      <button type="button" class="mini-btn solid prog-log-btn" id="logWeightBtn" aria-label="Log weight">Log</button>
     </div>
     <div class="weight-edit-note hidden" id="weightEditNote">
       <span id="weightEditNoteText"></span>
@@ -18946,7 +18960,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.2";
+  var APP_VERSION = "1.11.3";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -26277,7 +26291,7 @@ functions, live secret keys in Supabase secrets.
   }
   function trapModalKeys(ev){
     if (ev.key !== "Tab") return;
-    var modal = document.querySelector(".unsubscribe-modal:not(.hidden)");
+    var modal = document.querySelector(".unsubscribe-modal:not(.hidden), .p3-sheet:not(.hidden)");
     if (!modal) return;
     var items = modalFocusables(modal);
     if (toastShownOverModal){
@@ -28779,8 +28793,7 @@ functions, live secret keys in Supabase secrets.
     $("remainingMeta").textContent = "Goal " + fmt(state.target);
     var ringState = left < 0
       ? (ringGoal === "gain" ? "is-accent-dark" : ringGoal === "lose" ? "is-warning" : "")
-      : (left === 0 || (ringGoal === "keep" &&
-          Math.abs(left) <= Math.max(50, Math.round(state.target * 0.03))))
+      : (left === 0 || (ringGoal === "keep" && Math.abs(left) <= 100))
         ? "is-success" : "";
     $("remainingNum").className = "eaten-num" + (ringState ? " " + ringState : "");
     $("mealsCount").textContent = list.length + (list.length === 1 ? " meal" : " meals");
@@ -28796,15 +28809,32 @@ functions, live secret keys in Supabase secrets.
 
     var mt = macroTargets(state.target || 0, state.profile);
     var macroRows = [["Protein", t.protein, mt.protein, "protein"], ["Carbs", t.carbs, mt.carbs, "carbs"], ["Fat", t.fat, mt.fat, "fat"]];
+    var prevMacroPct = {};
+    Array.prototype.forEach.call($("macroBars").querySelectorAll(".macro-row"), function(rowEl){
+      var fill = rowEl.querySelector(".macro-fill");
+      var key = ["protein","carbs","fat"].filter(function(k){ return rowEl.classList.contains(k); })[0];
+      if (key && fill) prevMacroPct[key] = parseFloat(fill.style.width) || 0;
+    });
     $("macroBars").innerHTML = macroRows.map(function(r){
       var pct = r[2] > 0 ? Math.min(100, Math.round(r[1] / r[2] * 100)) : 0;
       var diff = Math.round(r[2] - r[1]);
       return '<div class="macro-row ' + r[3] + '"><div class="macro-head"><span class="macro-name"><i class="macro-dot" aria-hidden="true"></i>' + r[0] + '</span>' +
         '<span class="macro-diff' + (diff === 0 ? " is-good" : "") + '">' + (diff < 0 ? fmt(-diff) + "g over"
           : diff === 0 ? "on goal" : fmt(diff) + (isPast ? "g under" : "g left")) + "</span></div>" +
-        '<div class="macro-track"><div class="macro-fill" style="width:' + pct + '%"></div></div>' +
+        '<div class="macro-track"><div class="macro-fill" data-macro-fill="' + r[3] +
+        '" data-target-width="' + pct + '" style="width:' +
+        (prevMacroPct[r[3]] != null ? prevMacroPct[r[3]] : pct) + '%"></div></div>' +
         '<div class="macro-of">' + fmt(r[1]) + " of " + fmt(r[2]) + "g</div></div>";
     }).join("");
+    Array.prototype.forEach.call($("macroBars").querySelectorAll("[data-macro-fill]"), function(fill){
+      var targetW = parseFloat(fill.getAttribute("data-target-width")) || 0;
+      if (Math.abs((parseFloat(fill.style.width) || 0) - targetW) > 0.01)
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){
+          fill.style.width = targetW + "%"; }); });
+    });
+    $("macroBars").removeAttribute("aria-hidden");
+    if ($("remainingCard")) $("remainingCard").removeAttribute("aria-busy");
+    if ($("macrosCard")) $("macrosCard").removeAttribute("aria-busy");
     /* See more popup: the three macros with their goals, then
        fibre, sugar and sodium totals. No goals invented for those
        three. Filled here so it always matches the day on screen. */
@@ -45356,7 +45386,7 @@ functions, live secret keys in Supabase secrets.
      only, and only when the gap is there. Past days never show it.
      Picks rotate by day (seeded, so they do not shuffle on every
      render) and avoid foods already eaten today where possible.
-     "Other ideas" swaps in the next 3 without adding anything:
+     "More ideas" swaps in the next 3 without adding anything:
      no food repeats until the whole pool has been shown, then it
      starts again avoiding the 3 just shown. That cycle lives in
      memory only and resets when the day, gap or meals change.
@@ -45713,7 +45743,7 @@ functions, live secret keys in Supabase secrets.
     }
     return chosen;
   }
-  /* "Other ideas" cycle: shownKeys are on screen now, seenKeys
+  /* "More ideas" cycle: shownKeys are on screen now, seenKeys
      were shown earlier in this cycle, avoidKeys is the last set
      of a finished cycle (kept out of the first set of the next
      one). lastArgs lets the button re-render just this card, so
@@ -45833,6 +45863,16 @@ functions, live secret keys in Supabase secrets.
       });
     });
   }
+  function coachStateIcon(state){
+    var paths = {
+      suggestions: '<circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle>',
+      over: '<path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"></path>',
+      close: '<path d="M5 12.5l4.5 4.5L19 7.5"></path>',
+      reached: '<path d="M5 12.5l4.5 4.5L19 7.5"></path>'
+    };
+    return '<span class="pc-state-icon" aria-hidden="true"><svg viewBox="0 0 24 24">' +
+      (paths[state] || paths.suggestions) + '</svg></span>';
+  }
   function renderProteinCoach(isPast, list, t, calLeft){
     var card = $("proteinCoach"), teaser = $("proteinTeaser");
     if (!card || !teaser) return;
@@ -45848,7 +45888,7 @@ functions, live secret keys in Supabase secrets.
        would fit the calories left (never at/over goal), and
        never stacked with the used-free-photo Pro line: that
        line holds Today's one upsell slot. */
-    var teaserCard = show && !hasPro() && gap >= 15
+    var teaserCard = show && !hasPro() && gap > 10
       && coachSuggestionFits(calLeft, personalFoods)
       && !freePhotoMealUsedToday();
     var cycleContext = proteinCoachContext(gap, calLeft, eatenNames, personalFoods);
@@ -45875,6 +45915,8 @@ functions, live secret keys in Supabase secrets.
     card.innerHTML = "";
     teaser.innerHTML = "";
     if (teaserCard){
+      teaser.setAttribute("data-coach-state", "suggestions");
+      card.removeAttribute("data-coach-state");
       teaser.setAttribute("aria-label", gap + "g protein left. Pro suggests meals to help you reach your protein. See Pro");
       teaser.innerHTML =
         '<span class="pt-text"><span class="pc-label">Protein Coach</span><strong>' + gap + 'g protein left</strong>' +
@@ -45882,33 +45924,37 @@ functions, live secret keys in Supabase secrets.
         '<span class="pt-go">See Pro <span aria-hidden="true">&rsaquo;</span></span>';
       return;
     }
-    if (!proCard) return;
+    if (!proCard){ card.removeAttribute("data-coach-state"); return; }
     /* Phase 1: exactly one coach state. C reached, B over
        calories + under protein (no Add buttons), A otherwise. */
     if (gap <= 0){
+      card.setAttribute("data-coach-state", "reached");
       card.classList.add("is-reached");
       card.innerHTML = '<p class="pc-label">Protein Coach</p>' +
         '<h2><span class="pc-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>Protein goal reached</h2>' +
         '<p class="pc-sub">Nice work. You hit your protein target today, so no suggestions are needed.</p>';
       return;
     }
-    if (calLeft <= 0){
+    if (gap <= 10){
+      card.setAttribute("data-coach-state", "close");
       card.innerHTML = '<p class="pc-label">Protein Coach</p>' +
-        '<h2>Protein is low today</h2>' +
+        '<h2>' + coachStateIcon("close") + gap + 'g protein left</h2>' +
+        '<p class="pc-sub">Almost there. A little more gets you to your target, so no suggestions are needed.</p>';
+      return;
+    }
+    if (calLeft <= 0){
+      card.setAttribute("data-coach-state", "over");
+      card.innerHTML = '<p class="pc-label">Protein Coach</p>' +
+        '<h2>' + coachStateIcon("over") + 'Protein is low today</h2>' +
         '<p class="pc-sub">No suggestions tonight because you passed your calorie goal. You do not need to chase protein tonight. Suggestions come back when you have calories left.</p>';
       return;
     }
     if (!coachSuggestionFits(calLeft, personalFoods)){
       proteinCoachCycle.shownKeys = [];
+      card.setAttribute("data-coach-state", "over");
       card.innerHTML = '<p class="pc-label">Protein Coach</p>' +
-        '<h2>Almost at your goal</h2>' +
+        '<h2>' + coachStateIcon("over") + 'Almost at your goal</h2>' +
         '<p class="pc-sub">You are close to your calorie goal. You do not need to chase protein tonight.</p>';
-      return;
-    }
-    if (gap < 15){
-      card.innerHTML = '<p class="pc-label">Protein Coach</p>' +
-        '<h2>' + gap + 'g protein left</h2>' +
-        '<p class="pc-sub">Almost there. A little more gets you to your target, so no suggestions are needed.</p>';
       return;
     }
     var excludedKeys = {};
@@ -45922,7 +45968,7 @@ functions, live secret keys in Supabase secrets.
        unseen in this cycle and it roughly fits the calories left;
        new easy foods fill the rest, and a favourite that blows
        the calories left competes by score instead of leading.
-       "Other ideas" moves to their next enjoyed meal, then to
+       "More ideas" moves to their next enjoyed meal, then to
        new foods, so it never feels random or repeats. */
     var wantPersonal = personalFoods.length > 0;
     var picks = proteinSuggestions(gap, calLeft, todayKey(),
@@ -45942,8 +45988,9 @@ functions, live secret keys in Supabase secrets.
     }
     if (!picks.length){
       proteinCoachCycle.shownKeys = [];
+      card.setAttribute("data-coach-state", "over");
       card.innerHTML = '<p class="pc-label">Protein Coach</p>' +
-        '<h2>Almost at your goal</h2>' +
+        '<h2>' + coachStateIcon("over") + 'Almost at your goal</h2>' +
         '<p class="pc-sub">You are close to your calorie goal. You do not need to chase protein tonight.</p>';
       return;
     }
@@ -45964,10 +46011,11 @@ functions, live secret keys in Supabase secrets.
     });
     if (coachAdded) save();
     var sub = "These fit the calories you have left.";
+    card.setAttribute("data-coach-state", "suggestions");
     card.innerHTML = '<div class="pc-head"><p class="pc-label">Protein Coach</p>' +
       '<button type="button" class="pc-other" id="proteinCoachOtherBtn" ' +
       'aria-label="Show more protein ideas">More ideas <span aria-hidden="true">&rsaquo;</span></button></div>' +
-      '<h2>' + gap + 'g protein left</h2>' +
+      '<h2>' + coachStateIcon("suggestions") + gap + 'g protein left</h2>' +
       '<p class="pc-sub">' + esc(sub) + '</p>' +
       '<div class="pc-list"></div>' +
       '<p class="pc-note">Estimates. Tap + Add to log it.</p>';
@@ -46034,7 +46082,7 @@ functions, live secret keys in Supabase secrets.
   function showStreakSheet(){
     var n = streakDays();
     var loggedToday = state.meals.some(function(m){ return m.date === todayKey(); });
-    $("streakTitle").textContent = n + (n === 1 ? " day streak" : " day streak");
+    $("streakTitle").textContent = n + (n === 1 ? " day streak" : " days in a row");
     $("streakBody").textContent =
       "Days in a row with at least one meal logged." +
       (loggedToday ? " You have logged a meal today, so today counts."
@@ -46047,7 +46095,7 @@ functions, live secret keys in Supabase secrets.
   function hideStreakSheet(){
     modalClosed("streakModal", true);
     $("streakModal").classList.add("hidden");
-    document.body.classList.remove("modal-open");
+    if (!anyModalOpen()) document.body.classList.remove("modal-open");
   }
 
   /* ---------------- weekly report (preview free, full in Pro) ----------------
@@ -47631,9 +47679,14 @@ functions, live secret keys in Supabase secrets.
      in History and Progress: a small miss is calm amber, a
      bigger miss is stronger amber, a far miss is red. Close to
      the goal never looks as bad as far from it. */
+  /* Shared status classification (Small polish): within 100 cal
+     of the goal is close, everywhere the same status is shown.
+     Percentage only fills rings/bars, never relabels close/far. */
+  var CLOSE_TO_GOAL_CAL = 100;
+  function isCloseToGoal(diff){ return Math.abs(diff) <= CLOSE_TO_GOAL_CAL; }
   function missKind(diff, target){
     var miss = Math.abs(diff);
-    if (miss <= Math.max(200, target * 0.08)) return "close";
+    if (isCloseToGoal(diff)) return "close";
     if (miss <= Math.max(500, target * 0.20)) return "warn";
     return "bad";
   }
@@ -47655,9 +47708,9 @@ functions, live secret keys in Supabase secrets.
         s.kind = missKind(diff, target); s.word = "Over your goal";
       } else if (goal === "lose" && eaten >= floor){
         s.kind = "good"; s.word = "Looking good";
-      } else if (goal === "keep" && Math.abs(diff) <= 150){
+      } else if (goal === "keep" && isCloseToGoal(diff)){
         s.kind = "good"; s.word = "Looking good";
-      } else if (goal === "keep" && diff > 150){
+      } else if (goal === "keep" && diff > CLOSE_TO_GOAL_CAL){
         s.kind = missKind(diff, target); s.word = "Over your goal";
       } else {
         s.kind = "neutral"; s.word = "Today so far";
@@ -47684,9 +47737,9 @@ functions, live secret keys in Supabase secrets.
         s.kind = "good"; s.word = diff === 0 ? "On your goal" : "Good day";
       }
     } else { /* keep */
-      if (Math.abs(diff) <= 150){
+      if (isCloseToGoal(diff)){
         s.kind = "good"; s.word = "On your goal";
-      } else if (diff > 150){
+      } else if (diff > CLOSE_TO_GOAL_CAL){
         s.kind = missKind(diff, target); s.word = "Over your goal";
       } else {
         s.kind = missKind(diff, target); s.word = "Under your goal";
@@ -47752,7 +47805,7 @@ functions, live secret keys in Supabase secrets.
     /* Not disabled at this week: keyboard and screen-reader users
        can still land on it and hear which week this is. Tapping
        it then does nothing. */
-    range.disabled = false;
+    range.disabled = offset === 0;
     var rangeDisabled = offset === 0 ? "true" : "false";
     if (range.getAttribute("aria-disabled") !== rangeDisabled)
       range.setAttribute("aria-disabled", rangeDisabled);
@@ -47763,6 +47816,14 @@ functions, live secret keys in Supabase secrets.
       range.setAttribute("aria-label", rangeLabel);
     $(prevId).disabled = offset <= -104;
     $(nextId).disabled = offset >= 0;
+    function shiftedRange(shift){
+      var a = new Date(days[0].date); a.setDate(a.getDate() + shift);
+      var b = new Date(days[6].date); b.setDate(b.getDate() + shift);
+      return a.toLocaleDateString("en-GB", { day:"numeric", month:"short" }) +
+        " to " + b.toLocaleDateString("en-GB", { day:"numeric", month:"short" });
+    }
+    $(prevId).setAttribute("aria-label", "Show the week before, " + shiftedRange(-7));
+    $(nextId).setAttribute("aria-label", "Show the next week, " + shiftedRange(7));
     return label;
   }
 
@@ -47907,7 +47968,7 @@ functions, live secret keys in Supabase secrets.
           var meta = [healedMealType(m), m.time].filter(Boolean).join(" \u00B7 ");
           var typeHtml = meta ? '<span class="dm-type">' + esc(meta) + " \u00B7 </span>" : "";
           return '<li style="display:block;padding:0;"><button type="button" class="dm-btn" data-edit-meal="' + esc(m.id) +
-            '" title="' + esc(healedSavedMealName(m)) + '"><span class="dm-name">' + typeHtml + esc(cleanMealName(healedSavedMealName(m))) +
+            '" aria-label="Change ' + esc(healedSavedMealName(m)) + ', ' + fmt(m.kcal) + ' calories" title="' + esc(healedSavedMealName(m)) + '"><span class="dm-name">' + typeHtml + esc(cleanMealName(healedSavedMealName(m))) +
             '<span class="dm-type" style="display:block">' + fmt(m.protein) + 'g protein \u00B7 ' + fmt(m.carbs) + 'g carbs \u00B7 ' + fmt(m.fat) + 'g fat</span>' +
             '</span><span class="dm-kcal">' + fmt(m.kcal) +
             ' cal <span class="dm-chev" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M17 3.5 20.5 7 9 18.5H5.5V15Z"/></svg></span></span></button></li>';
@@ -47917,27 +47978,46 @@ functions, live secret keys in Supabase secrets.
         detail = '<div class="hist-detail"><ul class="day-meals">' + items + "</ul>" +
           (day.isFuture ? ""
             : '<button type="button" class="hist-add-btn" data-history-add-day="' +
-              day.key + '"><span aria-hidden="true">+ </span>Add a meal to this day</button>') + "</div>";
+              day.key + '" aria-label="Add a meal to " + esc(name) + ' +
+              (!pro && !day.isToday ? ". Adding a meal to an earlier day is in Pro" : "") +
+              '"><span aria-hidden="true">+ </span>Add a meal to this day' +
+              (!pro && !day.isToday ? '<span class="pro-pill">Pro</span>' : "") +
+              '</button>') + "</div>";
       }
+      var ariaStatus = day.isFuture ? "planned, not counted yet"
+        : isCloseToGoal(diff) && day.status && day.status.kind !== "toolittle"
+          ? "close to goal"
+          : day.status && day.status.word ? day.status.word.toLowerCase() : "";
       var aria = day.isToday
-        ? "Today, " + fmt(day.eaten) + " calories, " + pillText + ". Go to Today"
-        : name + ", " + fmt(day.eaten) + " calories, " + pillText + ". " +
+        ? "Today, " + fmt(day.eaten) + " calories, " + pillText +
+          (ariaStatus ? ", " + ariaStatus : "") + ". Go to Today"
+        : name + ", " + fmt(day.eaten) + " calories, " + pillText +
+          (ariaStatus ? ", " + ariaStatus : "") + ". " +
           (isOpen ? "Hide meals" : "Show meals");
       /* Phase 2 grouped row: name + calm subtitle, calories right,
          chevron. No pill/bar on every row; small status text only
          when it matters (on goal / far off / very low). */
       var statusHtml = "";
-      if (!day.isFuture && !day.isToday && day.status &&
-          (day.status.kind === "good" || day.status.kind === "bad" ||
-           day.status.kind === "toolittle"))
-        statusHtml = ' \u00B7 <span class="' +
-          (day.status.kind === "good" ? "hist-status-good" : "hist-status-warn") +
-          '">' + esc(day.status.word) + "</span>";
+      if (!day.isFuture && day.status){
+        var statusWord = day.status.word;
+        if (isCloseToGoal(diff) && day.status.kind !== "toolittle" &&
+            day.status.kind !== "good")
+          statusWord = "Close to goal";
+        else if (day.status.kind === "warn" || day.status.kind === "close")
+          statusWord = diff < 0 ? "A bit under" : "A bit over";
+        else if (day.status.kind === "neutral")
+          statusWord = day.isToday ? "Today so far" : "";
+        if (statusWord)
+          statusHtml = ' \u00B7 <span class="' +
+            (day.status.kind === "good" ? "hist-status-good"
+              : isCloseToGoal(diff) ? "hist-status-close" : "hist-status-warn") +
+            '">' + esc(statusWord) + "</span>";
+      }
       return '<div class="hist-day-block"><button type="button" class="hist-row" data-history-day="' + day.key + '"' +
         (day.isToday ? "" : ' aria-expanded="' + (isOpen ? "true" : "false") + '"') +
         ' aria-label="' + esc(aria) + '"><span class="hist-day"><span class="hist-day-name">' + esc(name) + "</span>" +
         '<span class="hist-day-sub">' + esc(pillText) +
-        (pillText.indexOf("goal") < 0 && !day.isToday ? " goal" : "") +
+        (pillText.indexOf("goal") < 0 && pillText.indexOf("left") < 0 ? " goal" : "") +
         statusHtml + "</span></span>" +
         '<span class="hist-total"><span class="hist-total-num">' + fmt(day.eaten) + "</span>" +
         '<span class="hist-total-unit">cal</span></span>' +
@@ -48100,6 +48180,11 @@ functions, live secret keys in Supabase secrets.
     $("progressMacroNote").textContent = finished.length
       ? "Daily average \u00B7 " + rangeCaption
       : "No complete days in " + rangeStart + " to " + rangeEnd + ".";
+    var prevProgPct = {};
+    Array.prototype.forEach.call($("progressMacros").querySelectorAll(".progress-macro-fill"), function(fill){
+      var key = ["protein","carbs","fat"].filter(function(k){ return fill.classList.contains(k); })[0];
+      if (key) prevProgPct[key] = parseFloat(fill.style.width) || 0;
+    });
     $("progressMacros").innerHTML = !finished.length ? "" : macroRows.map(function(row){
       var avgMacro = finished.length ? Math.round(row[2] / finished.length) : 0;
       var pct = row[3] > 0 ? Math.min(100, Math.round(avgMacro / row[3] * 100)) : 0;
@@ -48107,11 +48192,18 @@ functions, live secret keys in Supabase secrets.
         '<span class="macro-dot" style="background:var(--' + row[1] + ')" aria-hidden="true"></span>' +
         row[0] + '</strong><span>' + fmt(avgMacro) + "g</span></div>" +
         '<div class="progress-macro-track" aria-hidden="true">' +
-        '<div class="progress-macro-fill ' + row[1] + '" style="width:' + pct +
+        '<div class="progress-macro-fill ' + row[1] + '" data-target-width="' + pct +
+        '" style="width:' + (prevProgPct[row[1]] != null ? prevProgPct[row[1]] : pct) +
         '%"></div></div><p class="progress-macro-of">' + fmt(avgMacro) +
         "g of " + fmt(row[3]) + "g goal</p></div>";
     }).join("");
 
+    Array.prototype.forEach.call($("progressMacros").querySelectorAll("[data-target-width]"), function(fill){
+      var targetW = parseFloat(fill.getAttribute("data-target-width")) || 0;
+      if (Math.abs((parseFloat(fill.style.width) || 0) - targetW) > 0.01)
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){
+          fill.style.width = targetW + "%"; }); });
+    });
     /* Weekly average over the days with meals logged. The pill says
        how far that average sits from the goal; its colour follows
        the person's goal (over is good for gaining, bad for losing). */
@@ -48124,7 +48216,7 @@ functions, live secret keys in Supabase secrets.
         : progressWeekOffset === 0 ? "No meals logged yet" : "No meals logged that week";
       pill.className = "weekly-diff-pill neutral";
       $("weeklyBarFill").style.width = "0%";
-      $("weeklyGoalMarker").style.left = "86%";
+      $("weeklyGoalMarker").style.left = Math.max(0, Math.min(100, state.target > 0 ? state.target / Math.max(state.target * 1.16, 1) * 100 : 0)) + "%";
     } else {
       var avg = Math.round(finished.reduce(function(sum, d){ return sum + d.eaten; }, 0) / finished.length);
       var diff = avg - state.target;
@@ -48139,8 +48231,8 @@ functions, live secret keys in Supabase secrets.
       if (incompleteCount){
         pill.textContent = "Averages may be low";
         pill.className = "weekly-diff-pill incomplete";
-      } else if (Math.abs(diff) <= 25 && avgStatus.kind !== "toolittle"){
-        pill.textContent = "On goal";
+      } else if (isCloseToGoal(diff) && avgStatus.kind !== "toolittle"){
+        pill.textContent = diff === 0 ? "On goal" : "Close to goal";
         pill.className = "weekly-diff-pill good";
       } else if (diff < 0){
         pill.textContent = "\u2193 " + fmt(-diff) + " cal under goal";
@@ -48153,7 +48245,7 @@ functions, live secret keys in Supabase secrets.
       }
       var barScale = Math.max(state.target * 1.16, avg * 1.04, 1);
       $("weeklyBarFill").style.width = Math.min(100, avg / barScale * 100) + "%";
-      $("weeklyGoalMarker").style.left = (state.target / barScale * 100) + "%";
+      $("weeklyGoalMarker").style.left = Math.max(0, Math.min(100, state.target / barScale * 100)) + "%";
     }
 
     /* One insight sentence (Phase 2). Plain, from the same numbers:
@@ -48179,14 +48271,14 @@ functions, live secret keys in Supabase secrets.
         var avg2 = Math.round(finished.reduce(function(sum, d){ return sum + d.eaten; }, 0) / finished.length);
         var diff2 = avg2 - state.target;
         var consistent = loggedElapsed.length >= Math.max(2, pastDays - 1);
-        var where = Math.abs(diff2) <= 100 ? "close to your goal"
+        var where = isCloseToGoal(diff2) ? "close to your goal"
           : diff2 < 0 ? "under your goal" : "over your goal";
         text = (consistent ? "Consistent logging" : "Logging is building") +
           ", and your average is " + where + ".";
-        if (goal === "gain" && diff2 < -100)
+        if (goal === "gain" && diff2 < -CLOSE_TO_GOAL_CAL)
           text = (consistent ? "Consistent logging" : "Logging is building") +
             ", but calories were low. Eating a bit more helps you gain.";
-        if (goal === "lose" && diff2 > 100)
+        if (goal === "lose" && diff2 > CLOSE_TO_GOAL_CAL)
           text = (consistent ? "Consistent logging" : "Logging is building") +
             ", but calories were over your goal.";
       }
@@ -48234,7 +48326,12 @@ functions, live secret keys in Supabase secrets.
       var selectable = day.hasMeals && !day.isFuture;
       var colLabel = day.date.toLocaleDateString("en-GB",
           { weekday:"short", day:"numeric", month:"short" }) + ", " +
-        fmt(day.eaten) + " calories";
+        fmt(day.eaten) + " calories" +
+        (day.isToday ? ", today" : "") +
+        (!day.isFuture && day.status && day.status.kind === "toolittle"
+          ? ", incomplete day"
+          : isCloseToGoal(day.eaten - state.target) ? ", close to goal"
+          : day.status && day.status.word ? ", " + day.status.word.toLowerCase() : "");
       plotCols.push(selectable
         ? '<div class="chart-col"><button type="button" class="chart-col-btn" ' +
           'data-chart-day="' + day.key + '" aria-pressed="' +
@@ -48251,7 +48348,7 @@ functions, live secret keys in Supabase secrets.
       '<span class="chart-goal-line-dash" style="bottom:' + goalPct + '%" aria-hidden="true"></span>' +
       '<span class="chart-goal-tag" style="bottom:' + goalPct + '%" aria-hidden="true">Goal</span>' +
       plotCols.join("") + "</div>" +
-      '<div class="chart-days">' + dayCols.join("") + "</div>";
+      '<div class="chart-days" aria-hidden="true">' + dayCols.join("") + "</div>";
     Array.prototype.forEach.call(
       $("progressChart").querySelectorAll("[data-chart-day]"), function(btn){
         btn.addEventListener("click", function(){
@@ -48414,8 +48511,10 @@ functions, live secret keys in Supabase secrets.
     document.body.classList.add("modal-open");
     $("logWeightModal").classList.remove("hidden");
     modalOpened("logWeightModal");
-    var input = $("weightLogInput");
-    if (input) input.focus({ preventScroll: true });
+    /* No autofocus on the field: keyboard must not cover the sheet
+       until the user taps it. Focus Close for keyboard users. */
+    var closeBtn = $("logWeightCloseBtn");
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
   }
   function hideLogWeightSheet(){
     modalClosed("logWeightModal", true);
@@ -48614,6 +48713,11 @@ functions, live secret keys in Supabase secrets.
       $("weightSelectedPill").classList.add("hidden");
     }
     weightPickedDate = rowDay ? rowDay.key : null;
+    if (rowDay){
+      var selLabel = historyDayLabel(rowDay.date) + ", " + formatWeightKg(rowDay.kg);
+      $("weightChangeBtn").setAttribute("aria-label", "Change weight for " + selLabel);
+      $("weightDeleteBtn").setAttribute("aria-label", "Delete weight for " + selLabel);
+    }
     $("weightPickedBtns").classList.toggle("hidden", !rowDay);
     var hasWeights = (state.weights || []).length > 0;
     var histRow = $("weightHistoryRowBtn");
@@ -48634,8 +48738,8 @@ functions, live secret keys in Supabase secrets.
         var label = historyDayLabel(new Date(w.date + "T12:00:00"));
         return '<div class="weight-older-row"><span>' + esc(label) + " \u00B7 " +
           esc(formatWeightKg(w.kg)) + '</span>' +
-          '<button type="button" class="mini-btn" data-weight-change="' + w.date + '">Change</button>' +
-          '<button type="button" class="mini-btn" data-weight-delete="' + w.date + '">Delete</button></div>';
+          '<button type="button" class="mini-btn" data-weight-change="' + w.date + '" aria-label="Change weight for ' + esc(label) + '">Change</button>' +
+          '<button type="button" class="mini-btn" data-weight-delete="' + w.date + '" aria-label="Delete weight for ' + esc(label) + '">Delete</button></div>';
       }).join("") + (older.length > weightOlderShown
         ? '<div class="btn-stack" style="margin-top:12px;"><button type="button" class="ghost-btn" id="weightOlderMoreBtn">Show more</button></div>'
         : "");
@@ -48679,8 +48783,7 @@ functions, live secret keys in Supabase secrets.
         { weekday:"long", day:"numeric", month:"long" }));
     if (!$("weightHistoryModal").classList.contains("hidden"))
       hideWeightHistorySheet();
-    showLogWeightSheet();
-    $("weightLogInput").select();
+    showLogWeightSheet(); /* no autofocus: tap the field to edit */
   }
   function deleteWeight(dateKey, fromOlder){
     var entry = (state.weights || []).filter(function(w){ return w.date === dateKey; })[0];
@@ -49658,14 +49761,25 @@ functions, live secret keys in Supabase secrets.
     var imp=(p.units==="imperial");
     set("p3BodyVal",p.age+" · "+(imp?Math.floor(p.height/30.48)+" ft "+Math.round((p.height/2.54)%12)+" in":Math.round(p.height)+" cm")+" · "+(imp?Math.round(p.weight*2.20462)+" lb":p.weight+" kg"));
     set("p3GoalWeightVal",p.goalWeightKg?(imp?Math.round(p.goalWeightKg*2.20462)+" lb":p.goalWeightKg+" kg"):"Not set");
+    var acctBtn=$("profileAccountBtn");
+    if(acctBtn){var an=$("profileAccountName"),as=$("profileAccountSub");
+      acctBtn.setAttribute("aria-label","Account"+(an&&an.textContent?", "+an.textContent:"")+(as&&as.textContent?", "+as.textContent:""));}
     var bar=$("profileNotSavedBar");
     if(bar) bar.classList.toggle("hidden",!profileHasUnsavedEdits());
     var prev=$("profilePreviewLabel");
     if(prev) prev.classList.toggle("hidden",!profileHasUnsavedEdits());
   }
-  function openProfileSheet(focusId){
+  var profileSheetReturnFocus=null;
+  function openProfileSheet(focusId,title){
     var sh=$("profileSheet"); if(!sh)return;
+    var active=document.activeElement;
+    if(active&&active!==document.body&&!sh.contains(active))profileSheetReturnFocus=active;
+    var titleEl=$("profileSheetTitle");
+    if(titleEl&&title)titleEl.textContent=title;
     sh.classList.remove("hidden"); document.body.classList.add("modal-open");
+    /* Focus the sheet (Close), never a field: no keyboard until tap. */
+    var closeBtn=$("profileSheetClose");
+    if(closeBtn)closeBtn.focus({preventScroll:true});
     if(focusId){var el=$(focusId); if(el)setTimeout(function(){el.scrollIntoView({block:"center"});},60);}
   }
   function closeProfileSheet(force){
@@ -49675,17 +49789,19 @@ functions, live secret keys in Supabase secrets.
     }
     var sh=$("profileSheet"); if(sh)sh.classList.add("hidden");
     document.body.classList.remove("modal-open"); syncProfileRows();
+    if(profileSheetReturnFocus&&document.contains(profileSheetReturnFocus))
+      profileSheetReturnFocus.focus({preventScroll:true});
   }
   var phase3InitDone=false;
   function initPhase3(){
     if(phase3InitDone)return; phase3InitDone=true;
     var prof=$("page-profile"), host=$("profileSettings"); if(!prof||!host)return;
-    function row(id,label,valId){return '<button type="button" class="p3-row" id="'+id+'"><span class="p3-row-label">'+label+'</span><span class="p3-row-value" id="'+valId+'"></span><span class="p3-chev" aria-hidden="true">&rsaquo;</span></button>';}
+    function row(id,label,valId){return '<button type="button" class="p3-row" aria-haspopup="dialog" id="'+id+'"><span class="p3-row-label">'+label+'</span><span class="p3-row-value" id="'+valId+'"></span><span class="p3-chev" aria-hidden="true">&rsaquo;</span></button>';}
     host.innerHTML=
       '<h2 class="section-head">Target</h2><div class="p3-group">'+row("p3TargetRow","Daily target","p3TargetVal")+row("p3GoalRow","Goal","p3GoalVal")+row("p3ActivityRow","Activity","p3ActivityVal")+'</div>'+
       '<h2 class="section-head">Body</h2><div class="p3-group">'+row("p3BodyRow","Body","p3BodyVal")+row("p3GoalWeightRow","Goal weight","p3GoalWeightVal")+'</div>'+
       '<h2 class="section-head">Preferences</h2><div class="p3-group" id="p3Prefs"></div>'+
-      '<h2 class="section-head">Advanced</h2><div class="p3-group"><button type="button" class="p3-row" id="p3AdvancedRow" aria-expanded="false"><span class="p3-row-label">Custom target and macros</span><span class="p3-chev" aria-hidden="true">&rsaquo;</span></button></div><div class="p3-advanced-body hidden" id="p3AdvancedBody"></div>'+
+      '<h2 class="section-head">Advanced</h2><div class="p3-group"><button type="button" class="p3-row" id="p3AdvancedRow" aria-expanded="false" aria-controls="p3AdvancedBody"><span class="p3-row-label">Custom target and macros</span><span class="p3-chev" aria-hidden="true">&rsaquo;</span></button></div><div class="p3-advanced-body hidden" id="p3AdvancedBody"></div>'+
       '<div class="p3-notsaved hidden" id="profileNotSavedBar" role="status"><span>Not saved yet</span><button type="button" class="p3-discard" id="profileDiscardBtn">Discard</button><button type="button" class="p3-save" id="profileBarSaveBtn">Save</button></div>';
     var prefs=$("p3Prefs");
     prefs.appendChild(document.querySelector(".profile-units-card"));
@@ -49710,11 +49826,11 @@ functions, live secret keys in Supabase secrets.
     body.appendChild(document.querySelector(".goal-row"));
     body.appendChild($("saveProfileBtn"));
     $("profileAccountBtn").addEventListener("click",function(){accountReturnPage="profile";goTo("account");});
-    $("p3TargetRow").addEventListener("click",function(){openProfileSheet("profileBodyHead");});
-    $("p3GoalRow").addEventListener("click",function(){openProfileSheet();document.querySelector(".goal-row").scrollIntoView({block:"center"});});
-    $("p3ActivityRow").addEventListener("click",function(){openProfileSheet();document.querySelector(".profile-activity-card").scrollIntoView({block:"center"});});
-    $("p3BodyRow").addEventListener("click",function(){openProfileSheet("editAge");});
-    $("p3GoalWeightRow").addEventListener("click",function(){openProfileSheet(isImperialProfile()?"editGoalWeightLbs":"editGoalWeightKg");});
+    $("p3TargetRow").addEventListener("click",function(){openProfileSheet("profileBodyHead","Daily target");});
+    $("p3GoalRow").addEventListener("click",function(){openProfileSheet(null,"Goal");document.querySelector(".goal-row").scrollIntoView({block:"center"});});
+    $("p3ActivityRow").addEventListener("click",function(){openProfileSheet(null,"Activity");document.querySelector(".profile-activity-card").scrollIntoView({block:"center"});});
+    $("p3BodyRow").addEventListener("click",function(){openProfileSheet("editAge","Body");});
+    $("p3GoalWeightRow").addEventListener("click",function(){openProfileSheet(isImperialProfile()?"editGoalWeightLbs":"editGoalWeightKg","Goal weight");});
     $("p3AdvancedRow").addEventListener("click",function(){var b=$("p3AdvancedBody");var open=b.classList.toggle("hidden");this.setAttribute("aria-expanded",open?"false":"true");});
     $("profileSheetClose").addEventListener("click",function(){closeProfileSheet(false);});
     sheet.addEventListener("click",function(ev){if(ev.target===sheet)closeProfileSheet(false);});
@@ -49739,7 +49855,7 @@ functions, live secret keys in Supabase secrets.
   function wireGoal(){
     initPhase3();
     $("profileTargetEditBtn").addEventListener("click", function(){
-      openProfileSheet("editAge");
+      openProfileSheet("profileBodyHead","Daily target");
     });
     $("saveTargetBtn").addEventListener("click", function(){
       var v = parseFloat($("manualTarget").value);
