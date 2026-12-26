@@ -4150,6 +4150,14 @@ functions, live secret keys in Supabase secrets.
   .hist-row-chev,.p3-chev{color:var(--text-secondary)}
   .goal-direction .goal-sub{color:var(--text-secondary)}
   a,.progress-week-return{color:var(--accent-dark)}
+
+  /* v1.11.6 contrast follow-up (light only, hues kept) */
+  :root{--accent-dark:#A85A00;--success:#1F7A43;--danger:#C23333}
+  .goal-direction .goal-sub,.auth-note,.legal-updated{color:#6F6F73}
+  .goal-direction[aria-pressed="true"] .goal-sub{color:#B8B8B8}
+  html[data-theme="dark"] .goal-direction .goal-sub{color:#9A9AA0}
+  html[data-theme="dark"] .goal-direction[aria-pressed="true"] .goal-sub{color:#666666}
+  input::placeholder,textarea::placeholder{color:#6F6F73;opacity:1}
 </style>
 </head>
 <body>
@@ -18981,7 +18989,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.5";
+  var APP_VERSION = "1.11.6";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -47466,7 +47474,7 @@ functions, live secret keys in Supabase secrets.
         state.weeklyReportSeen = mondayKeyOf(new Date());
       } else state.weeklyReportSeen = mondayKeyOf(new Date());
       save();
-      renderWeeklyReport(false);
+      renderToday();
       /* The button just tapped is gone; keep keyboard focus on
          the page instead of dropping it to the body. */
       $("todayTitle").focus({ preventScroll: true });
@@ -48329,6 +48337,11 @@ functions, live secret keys in Supabase secrets.
           : "No meals were logged that week.";
       else if (!finished.length)
         text = "You started logging today. Tomorrow it joins your weekly average.";
+      else if (finished.length < 2 || finished.length * 2 <
+          days.filter(function(d){ return !d.isFuture && !d.isToday; }).length)
+        text = "Only " + finished.length + " of " +
+          days.filter(function(d){ return !d.isFuture && !d.isToday; }).length +
+          " finished days logged, so this average may not show the whole week.";
       else if (incompleteDays.length)
         /* Existing very-low detection (dayStatus toolittle): no
            confident judgement from partly logged days (item 9). */
@@ -48384,7 +48397,9 @@ functions, live secret keys in Supabase secrets.
         /* Phase 2: only today's value is labelled; tap another
            bar to see its value. */
         var isSelected = day.key === selectedChartDayKey;
-        inner = '<span class="chart-bar ' + (day.isFuture ? "future-bar" : st.kind) + (day.isToday ? " today-bar" : "") +
+        inner = day.isFuture
+          ? '<span class="chart-bar future-bar" aria-hidden="true"></span>'
+          : '<span class="chart-bar ' + st.kind + (day.isToday ? " today-bar" : "") +
             (isSelected ? " is-selected" : "") +
             '" style="height:' + h + '%;" aria-hidden="true"></span>' +
           '<span class="chart-val' + (isSelected ? " is-shown" : "") +
@@ -49977,11 +49992,11 @@ functions, live secret keys in Supabase secrets.
       if(/Activity level|Goal/.test(h.textContent)&&h.parentNode===prof) body.appendChild(h);
     });
     body.appendChild(document.querySelector(".profile-activity-card"));
-    body.appendChild(document.querySelector(".goal-row"));
+    body.appendChild(prof.querySelector(".goal-row"));
     body.appendChild($("saveProfileBtn"));
     $("profileAccountBtn").addEventListener("click",function(){accountReturnPage="profile";goTo("account");});
     $("p3TargetRow").addEventListener("click",function(){openProfileSheet("profileBodyHead","Daily target");});
-    $("p3GoalRow").addEventListener("click",function(){openProfileSheet(null,"Goal");document.querySelector(".goal-row").scrollIntoView({block:"center"});});
+    $("p3GoalRow").addEventListener("click",function(){openProfileSheet(null,"Goal");prof.querySelector(".goal-row").scrollIntoView({block:"center"});});
     $("p3ActivityRow").addEventListener("click",function(){openProfileSheet(null,"Activity");document.querySelector(".profile-activity-card").scrollIntoView({block:"center"});});
     $("p3BodyRow").addEventListener("click",function(){openProfileSheet("editAge","Body");});
     $("p3GoalWeightRow").addEventListener("click",function(){openProfileSheet(isImperialProfile()?"editGoalWeightLbs":"editGoalWeightKg","Goal weight");});
