@@ -5532,7 +5532,7 @@ functions, live secret keys in Supabase secrets.
       <div class="account-rows">
         <button type="button" class="account-row" id="logoutBtn"><span>Log out</span><span class="row-chev" aria-hidden="true">&rsaquo;</span></button>
         <button type="button" class="account-row" data-bug-report="account"><span>Report a bug</span><span class="row-chev" aria-hidden="true">&rsaquo;</span></button>
-        <a class="account-row" id="helpSupportBtn" href="mailto:support@eatmyday.com?subject=EatMyDay%20support&amp;body=What%20happened%3F%0A%0A"><span>Help / Contact Support</span><span class="row-chev" aria-hidden="true">&rsaquo;</span></a>
+        <a class="account-row" id="helpSupportBtn" href="mailto:support@eatmyday.com?subject=EatMyDay%20support&amp;body=%0A%0A%0A---%0A"><span>Help / Contact Support</span><span class="row-chev" aria-hidden="true">&rsaquo;</span></a>
       </div>
       <div class="theme-row" id="themeRow">
         <div class="theme-row-text">
@@ -19025,7 +19025,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.11";
+  var APP_VERSION = "1.11.12";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -25116,11 +25116,12 @@ functions, live secret keys in Supabase secrets.
   }
   function wireAccount(){
     $("helpSupportBtn").addEventListener("click", function(){
-      /* Version + plan in the draft, so support need not ask.
-         The person sees and can edit it before sending. */
+      /* Blank lines first so the person just starts typing; version
+         + plan sit under a separator at the bottom, so support
+         need not ask. Nothing to delete before writing. */
       this.href = "mailto:support@eatmyday.com?subject=" +
         encodeURIComponent("EatMyDay support") + "&body=" +
-        encodeURIComponent("What happened?\n\n\nApp version: " + APP_VERSION +
+        encodeURIComponent("\n\n\n---\nApp version: " + APP_VERSION +
           "\nPlan: " + ((paidProActive() || legacyProActive()) ? "Pro" :
             (trialActive() ? "Pro trial" : "Free")));
     });
