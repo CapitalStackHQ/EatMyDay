@@ -33,7 +33,7 @@
    skipWaiting + clients.claim mean a new worker never waits behind
    open tabs; the page already running is never reloaded mid-meal,
    it just picks the new copy up on its next open. */
-var SHELL_CACHE = "eatmyday-shell-v46"; /* v1.11.27: Protein Coach rows rounded + inset */
+var SHELL_CACHE = "eatmyday-shell-v47"; /* v1.11.28: update actually lands on reopen */
 var LIB_CACHE = "eatmyday-libs-v4"; /* v1.3.5: evict again — tf arrived without loadLayersModel on Richard's phone */
 var SHELL_FILES = [
   "./index.html",
@@ -50,7 +50,7 @@ self.addEventListener("install", function (event) {
     caches.open(SHELL_CACHE).then(function (cache) {
       /* One file failing must not fail the whole install. */
       return Promise.all(SHELL_FILES.map(function (path) {
-        return fetch(path, { cache: "no-cache", credentials: "same-origin" })
+        return fetch(path, { cache: "reload", credentials: "same-origin" })
           .then(function (res) {
             if (res && res.ok && !res.redirected) return cache.put(path, res);
           })
@@ -136,14 +136,20 @@ self.addEventListener("fetch", function (event) {
               return cached || res;
             });
           }
-          caches.open(SHELL_CACHE)
+          /* v1.11.28: chain the store into this promise. It used
+             to be fire-and-forget, so when the 3.5s race served
+             the stored copy, waitUntil could finish and the
+             worker be killed before the 4MB write landed — the
+             background refresh silently never happened and
+             refresh kept showing the old version. */
+          return caches.open(SHELL_CACHE)
             .then(function (cache) {
               return cache.put("./index.html", new Response(text, {
                 headers: { "Content-Type": "text/html; charset=utf-8" }
               }));
             })
-            .catch(function () {});
-          return res;
+            .then(function () { return res; })
+            .catch(function () { return res; });
         }).catch(function () { return res; });
       });
     event.waitUntil(network.catch(function () {}));

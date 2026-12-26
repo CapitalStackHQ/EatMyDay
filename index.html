@@ -352,6 +352,25 @@ functions, live secret keys in Supabase secrets.
     window.EATMYDAY_INSTALL_PROMPT = null;
   });
   if ("serviceWorker" in navigator){
+    /* v1.11.28: a new worker (skipWaiting + claim) takes over
+       while this old copy is still running. If that happens in
+       the first two minutes after opening — the refresh/reopen
+       case — reload once so the new copy shows straight away
+       instead of looking stuck on the old version. Later than
+       that, never reload under the user (mid-meal): the new
+       copy is picked up on the next open as before. First-ever
+       install has no previous controller, so it never reloads. */
+    var hadController = !!navigator.serviceWorker.controller;
+    var pageOpenedAt = Date.now();
+    navigator.serviceWorker.addEventListener("controllerchange", function(){
+      if (!hadController) { hadController = true; return; }
+      if (Date.now() - pageOpenedAt > 120000) return;
+      try {
+        if (sessionStorage.getItem("eatmyday-sw-reloaded")) return;
+        sessionStorage.setItem("eatmyday-sw-reloaded", "1");
+      } catch(e){}
+      window.location.reload();
+    });
     window.addEventListener("load", function(){
       try {
         /* updateViaCache "none": never take sw.js itself from the
@@ -19073,7 +19092,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.27";
+  var APP_VERSION = "1.11.28";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
