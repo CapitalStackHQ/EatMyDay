@@ -18318,7 +18318,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.7.10";
+  var APP_VERSION = "1.7.11";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -18422,6 +18422,7 @@ functions, live secret keys in Supabase secrets.
   var portion = 1;
   var manualGrams = null; /* total grams typed by the person; null = camera estimate */
   var barcodeGramsValue = null; /* grams typed on the barcode panel, carried into the save */
+  var barcodeBlankMacroKey = ""; /* one plain warning before saving blank macros as 0 */
   var recognition = null;    /* {items, confidence, alternatives, countKnown} */
   var estimateSource = null; /* photo, manual, barcode, usual, saved, or quick (searched food list) */
   var recognitionToken = 0;  /* ignores results for a photo already replaced */
@@ -45847,18 +45848,44 @@ functions, live secret keys in Supabase secrets.
     var v = n ? Number(n[key]) : NaN;
     return isFinite(v) ? v : null;
   }
+  /* Open Food Facts rows are not all shaped the same: most carry
+     proteins_100g, some only proteins_value with
+     nutrition_data_per "100g" (or "serving"), prepared foods use
+     *_prepared_100g, and a few use singular protein/fibre keys.
+     Try every honest variant before calling a number missing.
+     added-sugars is NOT total sugar, so it is never used as such. */
+  function offFirst(n, keys){
+    for (var i = 0; i < keys.length; i++){
+      var v = offNum(n, keys[i]);
+      if (v != null) return v;
+    }
+    return null;
+  }
   function parseOffProduct(p){
     if (!p || typeof p !== "object") return null;
     var n = (p.nutriments && typeof p.nutriments === "object") ? p.nutriments : {};
-    var kcal = offNum(n, "energy-kcal_100g");
+    var est = (p.nutriments_estimated &&
+      typeof p.nutriments_estimated === "object") ? p.nutriments_estimated : {};
+    var dataPer = String(p.nutrition_data_per || "");
+    function per100Val(base, alt){
+      var v = offFirst(n, [base + "_100g", base + "_prepared_100g"]);
+      if (v == null && alt) v = offFirst(n, [alt + "_100g", alt + "_prepared_100g"]);
+      if (v == null && dataPer === "100g")
+        v = offFirst(n, [base + "_value", base]);
+      if (v == null && alt && dataPer === "100g")
+        v = offFirst(n, [alt + "_value", alt]);
+      if (v == null) v = offNum(est, base + "_100g");
+      return v;
+    }
+    var kcal = per100Val("energy-kcal");
     if (kcal == null){
-      var kj = offNum(n, "energy_100g");
+      var kj = per100Val("energy");
       if (kj != null) kcal = kj / 4.184;
     }
-    var sodium = offNum(n, "sodium_100g");
+    var sodium = per100Val("sodium");
     if (sodium != null) sodium = sodium * 1000; /* database stores grams */
     else {
-      var salt = offNum(n, "salt_100g");
+      var salt = per100Val("salt");
       if (salt != null) sodium = salt * 400; /* salt g -> sodium mg */
     }
     /* Boxes stay exactly as the packet/database shows them: EU
@@ -45867,11 +45894,11 @@ functions, live secret keys in Supabase secrets.
        happens once at barcode save, not here. */
     var per100 = {
       kcal: kcal,
-      protein: offNum(n, "proteins_100g"),
-      carbs: offNum(n, "carbohydrates_100g"),
-      fat: offNum(n, "fat_100g"),
-      fiber: offNum(n, "fiber_100g"),
-      sugar: offNum(n, "sugars_100g"),
+      protein: per100Val("proteins", "protein"),
+      carbs: per100Val("carbohydrates", "carbs"),
+      fat: per100Val("fat", "fats"),
+      fiber: per100Val("fiber", "fibre"),
+      sugar: per100Val("sugars", "sugar"),
       sodium: sodium
     };
     var caps = { kcal: 1000, protein: 100, carbs: 100, fat: 100, fiber: 100, sugar: 100, sodium: 40000 };
@@ -45910,24 +45937,34 @@ functions, live secret keys in Supabase secrets.
        The same caps apply; a typed correction still wins. */
     var perServingUsed = false;
     if (servingGrams != null && servingGrams >= 1 && servingGrams <= 5000){
-      var servingKcal = offNum(n, "energy-kcal_serving");
+      function servingVal(base, alt){
+        var v = offFirst(n, [base + "_serving", base + "_prepared_serving"]);
+        if (v == null && alt)
+          v = offFirst(n, [alt + "_serving", alt + "_prepared_serving"]);
+        if (v == null && dataPer === "serving")
+          v = offFirst(n, [base + "_value", base]);
+        if (v == null && alt && dataPer === "serving")
+          v = offFirst(n, [alt + "_value", alt]);
+        return v;
+      }
+      var servingKcal = servingVal("energy-kcal");
       if (servingKcal == null){
-        var servingKj = offNum(n, "energy_serving");
+        var servingKj = servingVal("energy");
         if (servingKj != null) servingKcal = servingKj / 4.184;
       }
-      var servingSodium = offNum(n, "sodium_serving");
+      var servingSodium = servingVal("sodium");
       if (servingSodium != null) servingSodium = servingSodium * 1000;
       else {
-        var servingSalt = offNum(n, "salt_serving");
+        var servingSalt = servingVal("salt");
         if (servingSalt != null) servingSodium = servingSalt * 400;
       }
       var perServing = {
         kcal: servingKcal,
-        protein: offNum(n, "proteins_serving"),
-        carbs: offNum(n, "carbohydrates_serving"),
-        fat: offNum(n, "fat_serving"),
-        fiber: offNum(n, "fiber_serving"),
-        sugar: offNum(n, "sugars_serving"),
+        protein: servingVal("proteins", "protein"),
+        carbs: servingVal("carbohydrates", "carbs"),
+        fat: servingVal("fat", "fats"),
+        fiber: servingVal("fiber", "fibre"),
+        sugar: servingVal("sugars", "sugar"),
         sodium: servingSodium
       };
       for (var sk in perServing){
@@ -45938,8 +45975,64 @@ functions, live secret keys in Supabase secrets.
         }
       }
     }
+    /* Some database rows truly have calories only (Richard's
+       kozunak, 2026-12-26: 355 kcal/100g, every macro missing).
+       Saving that as 0g protein/carbs/fat is a lie, so when the
+       product name clearly names a catalogue food, fill only the
+       missing numbers from that food, scaled to the packet
+       calories. The note in showBarcodeResult says these are
+       estimated and editable; packet numbers always win. No
+       clear match: boxes stay blank and Save warns first. */
+    var productName = cleanText(p.product_name || p.product_name_en ||
+      p.product_name_bg || p.generic_name || p.generic_name_bg, 120).trim();
+    var estimatedFrom = null;
+    var coreMissing = ["protein", "carbs", "fat"].some(function(k){
+      return per100[k] == null;
+    });
+    if (coreMissing && per100.kcal != null && per100.kcal > 0 && productName){
+      var tokens = quickNormalize(productName).split(" ")
+        .filter(function(t){ return t.length >= 3; });
+      /* Strongest single name word wins, not search rank: in
+         "...козунак... cake mania" the Bulgarian alias (900)
+         must beat the English word cake (880), or the estimate
+         comes from generic Cake instead of Kozunak. */
+      var strong = null, strongScore = 839;
+      buildQuickFoodIndex().forEach(function(entry){
+        tokens.forEach(function(t){
+          /* Longer matched word breaks ties: kozunak (7) over
+             cake (4), both exact-name hits. */
+          var sc = quickTokenScore(entry, t);
+          if (sc >= 840) sc += t.length;
+          if (sc > strongScore){ strongScore = sc; strong = entry; }
+        });
+      });
+      if (strong && strong.food && Array.isArray(strong.food.nutrition)){
+        var nut = strong.food.nutrition; /* kcal,P,C,F,fibre,sugar,sodium per portion; C includes fibre */
+        if (nut[0] > 0){
+          var ratio = per100.kcal / nut[0];
+          var fill = {
+            protein: nut[1] * ratio,
+            fiber: nut[4] * ratio,
+            /* Barcode boxes are EU-style: carbs exclude fibre. */
+            carbs: Math.max(0, (nut[2] - nut[4]) * ratio),
+            fat: nut[3] * ratio,
+            sugar: nut[5] * ratio,
+            sodium: nut[6] * ratio
+          };
+          var filledAny = false;
+          for (var fk in fill){
+            if (per100[fk] == null && isFinite(fill[fk])){
+              per100[fk] = Math.min(caps[fk], Math.max(0, fill[fk]));
+              filledAny = true;
+            }
+          }
+          if (filledAny) estimatedFrom = strong.food.label;
+        }
+      }
+    }
     return {
-      name: cleanText(p.product_name || p.product_name_en || p.generic_name, 120).trim(),
+      estimatedFrom: estimatedFrom,
+      name: productName,
       brand: cleanText(p.brands, 80).split(",")[0].trim(),
       per100: per100,
       perServingUsed: perServingUsed,
@@ -45955,7 +46048,7 @@ functions, live secret keys in Supabase secrets.
     $("barcodeResult").classList.add("hidden");
     $("barcodeLoading").textContent = "Looking it up\u2026";
     $("barcodeLoading").classList.remove("hidden");
-    var fields = "product_name,product_name_en,generic_name,brands,nutriments,serving_size,serving_quantity";
+    var fields = "product_name,product_name_en,product_name_bg,generic_name,generic_name_bg,brands,nutriments,nutriments_estimated,nutrition_data_per,serving_size,serving_quantity";
     var url = "https://world.openfoodfacts.org/api/v2/product/" +
       encodeURIComponent(code) + ".json?fields=" + fields;
     var controller = (window.AbortController) ? new AbortController() : null;
@@ -46032,6 +46125,10 @@ functions, live secret keys in Supabase secrets.
         .some(function(k){ return p[k] != null; });
       note.textContent = p.kcal != null
         ? "Check the numbers against the packet. Then tell us how much you ate." +
+          (product.estimatedFrom
+            ? " The database had no protein, carbs or fat for this, so those numbers are estimated from " +
+              product.estimatedFrom + ". Fix them from the packet if you can."
+            : "") +
           (product.perServingUsed
             ? " We worked out the per-100g numbers from one serving."
             : "") + missingText
@@ -46510,6 +46607,22 @@ functions, live secret keys in Supabase secrets.
             per100Boxes[bi][1] + " looks wrong. Check that number.");
           return;
         }
+      }
+      /* Never silently save 0 macros: if protein/carbs/fat boxes
+         are blank (database had none, no estimate, user typed
+         none), first Save tap says so plainly; second saves
+         calories only, as the person chose. */
+      var blankCore = [["bProtein","protein"],["bCarbs","carbs"],["bFat","fat"]]
+        .filter(function(pair){ return !$(pair[0]).value.trim(); })
+        .map(function(pair){ return pair[1]; });
+      var blankKey = name + "|" + kcal100 + "|" + blankCore.join(",");
+      if (blankCore.length && kcal100 > 0 &&
+          barcodeBlankMacroKey !== blankKey){
+        barcodeBlankMacroKey = blankKey;
+        barcodeShowError("No " + blankCore.join(", ") +
+          " numbers for this. Copy them from the packet above, or tap Save this meal again to save calories only.");
+        $("bProtein").focus({ preventScroll: true });
+        return;
       }
       var f = grams / 100;
       /* A 0-calorie packet (diet drink, water) saves as 0.
