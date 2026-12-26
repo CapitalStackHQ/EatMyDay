@@ -3649,17 +3649,17 @@ functions, live secret keys in Supabase secrets.
   .usuals-edit{color:var(--text-secondary);font-size:15px;font-weight:500;text-decoration:none}
   .usuals-hint{font-size:13px;color:var(--text-secondary);margin-bottom:10px}
   .usuals-list{gap:0;background:var(--surface);border:1px solid var(--separator);border-radius:24px;box-shadow:var(--card-shadow);overflow:hidden}
-  .usual-row{min-height:64px;padding:10px 16px;background:var(--surface);border:none;border-radius:0;box-shadow:none;gap:12px}
+  .usual-row{min-height:64px;padding:10px 16px;background:var(--surface);border:none;border-radius:0;box-shadow:none;gap:12px;cursor:default}
   .usual-row+.usual-row{border-top:1px solid var(--separator)}
   .usual-pic{flex:0 0 44px;width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent-dark);display:flex;align-items:center;justify-content:center;font-size:0}
   .usual-pic img{width:44px;height:44px;border-radius:12px}
   .usual-pic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .usual-text{flex:1;min-width:0}
+  .usual-text{flex:1;min-width:0;text-align:left}
   .usual-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:16px;font-weight:500;line-height:1.3;color:var(--text);overflow-wrap:normal;word-break:normal}
-  .usual-cal{display:block;margin-top:2px;font-size:14px;font-weight:400;color:var(--text-secondary);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .usual-cal{display:block;margin-top:2px;font-size:14px;font-weight:400;color:var(--text-secondary);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:left}
   .usual-protein{display:inline;font-size:14px;color:var(--text-secondary)}
   .usual-protein::before{content:" · "}
-  .usual-plus{flex:0 0 36px;width:36px;height:36px;background:var(--surface-secondary);color:var(--text);font-size:22px;font-weight:500}
+  .usual-plus{flex:0 0 44px;width:44px;height:44px;border:none;padding:0;cursor:pointer;font:inherit;background:var(--surface-secondary);color:var(--text);font-size:22px;font-weight:500}
   .usual-remove{background:var(--surface-secondary);color:var(--danger)}
   .usuals-show-all{min-height:48px;margin-top:4px;background:none;border:none;color:var(--text-secondary);font-size:15px;font-weight:500}
   .usuals-modal-list{gap:0}
@@ -4169,7 +4169,7 @@ functions, live secret keys in Supabase secrets.
   .remaining-center .eaten-num.is-warning{color:var(--accent-dark)}
   :focus-visible,#page-today :focus-visible,.bottom-nav :focus-visible{outline-color:var(--accent-dark)}
   .text-input:focus{outline-color:var(--accent-dark)}
-  @media (hover:hover) and (pointer:fine){.progress-week-btn:not(:disabled):hover,.progress-week-range:not(:disabled):hover,#exportBtn:hover,.hist-add-btn:hover,.weight-log-btn:hover,.usual-row:hover,.pc-add:hover,.meal-menu-item:hover{background:var(--surface-secondary)}}
+  @media (hover:hover) and (pointer:fine){.progress-week-btn:not(:disabled):hover,.progress-week-range:not(:disabled):hover,#exportBtn:hover,.hist-add-btn:hover,.weight-log-btn:hover,.usual-plus:hover,.pc-add:hover,.meal-menu-item:hover{background:var(--surface-secondary)}}
   @media (prefers-reduced-motion:reduce){.hist-row-chev,.notif-switch-knob,.check-ring-fill,#page-progress .chart-val{transition:none}button:active,.setup-skip:active,.account-back:active,.legal-back:active,.time-step:active,.streak-pill:active{transform:none!important}}
 
   #page-profile .profile-target-card,html[data-theme="dark"] #page-profile .profile-target-card{background:var(--surface)}
@@ -19025,7 +19025,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.12";
+  var APP_VERSION = "1.11.13";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -45321,15 +45321,12 @@ functions, live secret keys in Supabase secrets.
   }
   function buildUsualRow(item, editing, inPopup){
     var m = item.meal;
-    var row = document.createElement(editing ? "div" : "button");
-    if (!editing) row.type = "button";
+    /* The row/name does nothing when tapped; only the +
+       button adds the meal (same as Protein Coach). */
+    var row = document.createElement("div");
     row.className = "usual-row";
     row.title = healedSavedMealName(m);
     row.setAttribute("data-usual-key", usualKeyFor(m));
-    if (!editing)
-      row.setAttribute("aria-label", "Add " + healedSavedMealName(m) + ", " +
-        fmt(m.kcal) + " calories, " + fmt(m.protein) + "g protein, to " +
-        ((viewDayKey && hasPro()) ? "that day" : "today"));
     var pic = document.createElement("span");
     pic.className = "usual-pic";
     pic.setAttribute("aria-hidden", "true");
@@ -45372,12 +45369,15 @@ functions, live secret keys in Supabase secrets.
       });
       row.appendChild(remove);
     } else {
-      var plus = document.createElement("span");
+      var plus = document.createElement("button");
+      plus.type = "button";
       plus.className = "usual-plus";
-      plus.setAttribute("aria-hidden", "true");
       plus.textContent = "+";
+      plus.setAttribute("aria-label", "Add " + healedSavedMealName(m) + ", " +
+        fmt(m.kcal) + " calories, " + fmt(m.protein) + "g protein, to " +
+        ((viewDayKey && hasPro()) ? "that day" : "today"));
       row.appendChild(plus);
-      row.addEventListener("click", function(){
+      plus.addEventListener("click", function(){
         var rowHadFocus = inPopup && focusWasInside($("usualsModalList"));
         var returnTo = modalReturnFocus;
         if (inPopup) hideUsualsPopup(false);
@@ -45424,7 +45424,7 @@ functions, live secret keys in Supabase secrets.
     document.body.classList.add("modal-open");
     $("usualsModal").classList.remove("hidden");
     modalOpened("usualsModal");
-    var firstRow = $("usualsModalList").querySelector(".usual-row");
+    var firstRow = $("usualsModalList").querySelector(".usual-plus");
     var focusTarget = editing
       ? ($("usualsModalEditBtn").classList.contains("hidden")
         ? $("usualsCloseBtn") : $("usualsModalEditBtn"))
