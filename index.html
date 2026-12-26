@@ -4174,7 +4174,7 @@ functions, live secret keys in Supabase secrets.
   .sheet-card .ghost-btn:not(.sheet-danger-btn):active,
   .p3-sheet .ghost-btn:not(.sheet-danger-btn):active{opacity:.85}
   .p3-sheet-close{background:var(--surface-3);color:var(--text);border:1px solid var(--line-strong)}
-  /* v1.11.23: programmatic heading focus (tabindex=-1, never reached
+  /* v1.11.24: !important beats #page-today :focus-visible (ID specificity) which kept painting the yellow box in v1.11.23. Programmatic heading focus (tabindex=-1, never reached
      by Tab) must not paint the keyboard focus rectangle — Richard
      screenshot: yellow box around "Today". Later generic
      :focus-visible rules outranked the old .page-title:focus rule.
@@ -4185,7 +4185,8 @@ functions, live secret keys in Supabase secrets.
   .setup-count:focus,.setup-count:focus-visible,
   #resultSummary:focus,#resultSummary:focus-visible,
   #mealsTitle:focus,#mealsTitle:focus-visible,
-  #recognitionIngredients:focus,#recognitionIngredients:focus-visible{outline:none}
+  #recognitionIngredients:focus,#recognitionIngredients:focus-visible{outline:none !important;box-shadow:none !important}
+  h1:focus,h1:focus-visible,h2:focus,h2:focus-visible,.page-title:focus,.page-title:focus-visible{outline:none !important;box-shadow:none !important}
   /* v1.11.23: "Delete this weight" gets the same ghost button box as
      Change/Older/Close in the sheet, red text kept (was bare red
      text — the danger exclusion in the v1.11.14 sheet-button rule). */
@@ -19043,7 +19044,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.23";
+  var APP_VERSION = "1.11.24";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -28235,10 +28236,14 @@ functions, live secret keys in Supabase secrets.
     var focusLost = !activeEl || activeEl === document.body ||
       (activeEl.offsetParent === null && !inNav &&
        !(activeEl.closest && activeEl.closest("#toast")));
-    if (focusLost){
-      var pageTitle = document.querySelector(
-        "#page-" + displayPage + " .page-title");
-      if (pageTitle) pageTitle.focus({ preventScroll: true });
+    if (focusLost && document.activeElement &&
+        document.activeElement !== document.body){
+      /* v1.11.24: do not move focus to the page heading on a tab
+         switch — Android Chrome painted a yellow :focus-visible
+         box around "Today". Focus simply stays where it was /
+         drops to body; screen readers still get the new page
+         from the nav state. */
+      document.activeElement.blur();
     }
     backSyncPage(page);
   }
