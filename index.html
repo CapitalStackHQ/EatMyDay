@@ -19005,7 +19005,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.8";
+  var APP_VERSION = "1.11.9";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -47993,15 +47993,23 @@ functions, live secret keys in Supabase secrets.
            day. Today and future days are not missed yet. */
         var none = (day.isToday || day.isFuture)
           ? "No meals yet" : "No meals logged";
-        if (!day.isToday && !day.isFuture)
+        if (!day.isToday && !day.isFuture){
+          /* Free last-7 window is viewable: an empty day in it is
+             just empty, never Pro-locked looking (no pill/chevron,
+             Richard screenshot 2026-12-26). Pro pill belongs only
+             on add/edit/export/earlier actions. Pro keeps the
+             open-that-day row so adding there stays reachable. */
+          if (!pro)
+            return '<div class="hist-day-block"><div class="hist-empty-row hist-plain">' +
+              '<span class="hist-day"><span class="hist-day-name">' + esc(name) + '</span>' +
+              '<span class="hist-day-sub">' + none + '</span></span></div></div>';
           return '<div class="hist-day-block"><button type="button" ' +
             'class="hist-empty-row hist-plain" data-history-open-day="' + day.key +
-            '" aria-label="' + esc(name) + ', no meals logged. ' +
-            (pro ? "Open that day" : "Adding a meal to an earlier day is in Pro") + '">' +
+            '" aria-label="' + esc(name) + ', no meals logged. Open that day">' +
             '<span class="hist-day"><span class="hist-day-name">' + esc(name) + '</span>' +
             '<span class="hist-day-sub">' + none + '</span></span>' +
-            (pro ? "" : '<span class="pro-pill">Pro</span>') +
             '<span class="hist-row-chev" aria-hidden="true">\u203A</span></button></div>';
+        }
         if (day.isToday)
           return '<div class="hist-day-block"><button type="button" ' +
             'class="hist-empty-row hist-plain" data-history-today="1" ' +
@@ -48041,14 +48049,21 @@ functions, live secret keys in Supabase secrets.
       var isOpen = !day.isToday && historyOpenDay === day.key;
       var detail = "";
       if (isOpen){
+        var viewOnly = !pro && !day.isToday;
         var items = mealsByTime(mealsOn(day.key), true).map(function(m){
           var meta = [healedMealType(m), m.time].filter(Boolean).join(" \u00B7 ");
           var typeHtml = meta ? '<span class="dm-type">' + esc(meta) + " \u00B7 </span>" : "";
-          return '<li style="display:block;padding:0;"><button type="button" class="dm-btn" data-edit-meal="' + esc(m.id) +
-            '" aria-label="Change ' + esc(healedSavedMealName(m)) + ', ' + fmt(m.kcal) + ' calories" title="' + esc(healedSavedMealName(m)) + '"><span class="dm-name">' + typeHtml + esc(cleanMealName(healedSavedMealName(m))) +
+          var inner = '<span class="dm-name">' + typeHtml + esc(cleanMealName(healedSavedMealName(m))) +
             '<span class="dm-type" style="display:block">' + fmt(m.protein) + 'g protein \u00B7 ' + fmt(m.carbs) + 'g carbs \u00B7 ' + fmt(m.fat) + 'g fat</span>' +
-            '</span><span class="dm-kcal">' + fmt(m.kcal) +
-            ' cal <span class="dm-chev" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M17 3.5 20.5 7 9 18.5H5.5V15Z"/></svg></span></span></button></li>';
+            '</span><span class="dm-kcal">' + fmt(m.kcal) + ' cal';
+          /* Free last-7 is view-only: plain rows, no edit pencil
+             promising a change that then refuses. Changing past
+             meals stays Pro (startEdit guard unchanged). */
+          if (viewOnly)
+            return '<li>' + inner + '</span></li>';
+          return '<li style="display:block;padding:0;"><button type="button" class="dm-btn" data-edit-meal="' + esc(m.id) +
+            '" aria-label="Change ' + esc(healedSavedMealName(m)) + ', ' + fmt(m.kcal) + ' calories" title="' + esc(healedSavedMealName(m)) + '">' + inner +
+            ' <span class="dm-chev" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M17 3.5 20.5 7 9 18.5H5.5V15Z"/></svg></span></span></button></li>';
         }).join("");
         /* A future day can be opened to fix its meals, but
            adding to it would only refuse at Save: no add path. */
