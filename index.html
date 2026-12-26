@@ -19045,7 +19045,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.16";
+  var APP_VERSION = "1.11.17";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -46238,10 +46238,12 @@ functions, live secret keys in Supabase secrets.
   }
 
   /* ---------------- weekly report (preview free, full in Pro) ----------------
-     Shows on Today once a week: Monday, or the first open of a new
-     week, until closed — for every setup-complete account, even
-     with no meals logged last week (that shows the honest empty
-     state below, free and Pro alike). Averages are over the days
+     Shows on Today once a week until closed. Monday always shows
+     it, even with no meals logged last week (honest empty state
+     below, free and Pro alike). Later in the week it only catches
+     up when last week actually has meals to summarise — an empty
+     "no meals last week" card appearing on a Saturday first open
+     just confused people (Richard's gf, 2026-12-26). Averages are over the days
      actually logged, and the card says so. Free sees days logged
      and average calories; Pro also gets protein and its change,
      the best day, and a copyable report. No blurred or invented
@@ -46462,7 +46464,9 @@ functions, live secret keys in Supabase secrets.
        closing the short one must not hide the full one after
        starting the trial or buying Pro later that week. */
     var seenKey = hasPro() ? state.weeklyFullReportSeen : state.weeklyReportSeen;
-    var due = !isPast && setupComplete && seenKey !== thisMonday;
+    var isMonday = todayKey() === thisMonday;
+    var due = !isPast && setupComplete && seenKey !== thisMonday &&
+      (isMonday || last.logged > 0);
     card.classList.toggle("hidden", !due);
     if (!due) return;
     var start = new Date(last.monday + "T12:00:00");
