@@ -3922,6 +3922,103 @@ functions, live secret keys in Supabase secrets.
     #page-progress .weekly-fill,#page-progress .progress-macro-fill,.goal-fill{transition:none}
   }
 
+  /* Phase 3 (2026-12-26): Profile, Pro, Account. Same tokens as
+     Phase 1/2, Apple-inspired calm, EatMyDay identity kept. */
+  #page-profile,#page-pro,#page-account,#page-editprofile{max-width:640px;margin:0 auto}
+  @media(min-width:700px){
+    #page-profile.active,#page-pro.active,#page-account.active,#page-editprofile.active{display:block;max-width:640px;margin:0 auto}
+    #page-profile .card,#page-pro .card,#page-account .card{padding:20px}
+  }
+  #page-profile .page-title,#page-pro .page-title,#page-account .page-title{font-size:34px;font-weight:700;letter-spacing:-.02em}
+  #page-profile .section-head,#page-pro .section-head,#page-account .section-head{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:28px 0 10px}
+  #page-profile .card,#page-pro .card,#page-account .card{border-radius:24px;border:1px solid var(--separator);box-shadow:var(--card-shadow);background:var(--surface)}
+  #page-profile .big-btn,#page-pro .big-btn,#page-account .big-btn{min-height:54px;border-radius:999px;background:var(--btn-bg);color:var(--btn-ink);font-size:16px;font-weight:600;box-shadow:none}
+  #page-profile .ghost-btn,#page-pro .ghost-btn,#page-account .ghost-btn{min-height:48px;border-radius:16px;background:var(--surface-secondary);border:none;color:var(--text);font-size:16px;font-weight:600;box-shadow:none}
+  #page-profile .small-note,#page-pro .small-note,#page-account .small-note,#page-profile .field-help,#page-pro .field-help{color:var(--text-secondary);font-size:14px}
+  .p3-account-row{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 16px;margin:14px 0;border:1px solid var(--separator);border-radius:24px;background:var(--surface);box-shadow:var(--card-shadow);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+  .p3-avatar{width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:var(--surface-secondary);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .p3-avatar img{width:100%;height:100%;object-fit:cover}
+  .p3-avatar svg{width:56%;height:56%;fill:none;stroke:var(--text);stroke-width:1.8;stroke-linecap:round}
+  .p3-account-main{flex:1;min-width:0}
+  .p3-account-name{display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .p3-account-sub{display:block;font-size:14px;color:var(--text-secondary);margin-top:2px}
+  .p3-chev{color:var(--text-tertiary);font-size:22px}
+  .p3-group{background:var(--surface);border:1px solid var(--separator);border-radius:24px;box-shadow:var(--card-shadow);overflow:hidden}
+  .p3-row{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:10px 16px;background:none;border:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+  .p3-row+.p3-row{border-top:1px solid var(--separator)}
+  .p3-row-label{flex:1;font-size:16px;font-weight:500;min-width:0}
+  .p3-row-value{font-size:15px;color:var(--text-secondary);text-align:right;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
+  #page-profile .profile-pro-row,#page-profile .profile-units-card{border:none;box-shadow:none;border-radius:0;margin:0}
+  #page-profile .profile-units-card{padding:10px 16px;border-top:1px solid var(--separator)}
+  #page-profile .settings-row{min-height:56px;padding:10px 16px;background:var(--surface);color:var(--text)}
+  .p3-preview{display:inline-block;margin-top:8px;background:var(--accent-soft);color:var(--accent-dark);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+  .p3-notsaved{position:sticky;bottom:calc(var(--nav-h) + 10px);z-index:5;display:flex;align-items:center;gap:10px;margin-top:16px;padding:12px 14px;border-radius:20px;background:var(--surface);border:1px solid var(--separator);box-shadow:var(--card-shadow)}
+  .p3-notsaved span{flex:1;font-size:15px;font-weight:600}
+  .p3-notsaved button{min-height:44px;border-radius:999px;border:none;padding:0 16px;font:inherit;font-weight:600;cursor:pointer}
+  .p3-notsaved .p3-save{background:var(--btn-bg);color:var(--btn-ink)}
+  .p3-notsaved .p3-discard{background:var(--surface-secondary);color:var(--text)}
+  #page-profile .target-num{font-size:42px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  #page-profile .target-label{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--text-secondary)}
+  #page-profile .macro-box{border-radius:16px;border:none;box-shadow:none}
+  #page-profile .macro-box.protein{background:var(--protein-bg)} #page-profile .macro-box.carbs{background:var(--carbs-bg)} #page-profile .macro-box.fat{background:var(--fat-bg)}
+  #page-profile .units-toggle{background:var(--surface-secondary);border:none;border-radius:999px;padding:3px;display:flex;gap:2px}
+  #page-profile .units-toggle button{border:none;background:transparent;color:var(--text-secondary);border-radius:999px;min-height:40px;padding:0 14px;font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+  #page-profile .units-toggle button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 4px rgba(20,20,20,.12)}
+  .p3-sheet{position:fixed;inset:0;z-index:80;background:rgba(20,20,20,.38);display:flex;align-items:flex-end;justify-content:center}
+  .p3-sheet-card{background:var(--bg);color:var(--text);width:100%;max-width:640px;max-height:92dvh;overflow:auto;border-radius:28px 28px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+  .p3-sheet-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .p3-sheet-head h2{flex:1;font-size:24px;font-weight:700;letter-spacing:-.02em;margin:0}
+  .p3-sheet-close{width:44px;height:44px;border-radius:50%;border:none;background:var(--surface-secondary);color:var(--text);font-size:20px;cursor:pointer}
+  .p3-sheet .section-head{font-size:20px;font-weight:600;margin:24px 0 10px}
+  .p3-sheet .card{border-radius:24px;border:1px solid var(--separator);box-shadow:var(--card-shadow);background:var(--surface);padding:18px}
+  .p3-sheet .big-btn{position:sticky;bottom:0;width:100%;min-height:54px;border-radius:999px;background:var(--btn-bg);color:var(--btn-ink);border:none;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+  .p3-sheet .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .p3-sheet .profile-field{min-width:0}
+  .p3-sheet .text-input{width:100%;min-width:0}
+  .p3-sheet .goal-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .p3-sheet .goal-choice{background:var(--surface);border:1.5px solid var(--separator);border-radius:20px;color:var(--text);box-shadow:none;padding:16px 8px;min-height:104px}
+  .p3-sheet .goal-choice[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--text)}
+  .p3-sheet .goal-label{display:block;font-size:16px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+  .p3-sheet .goal-sub{color:var(--text-secondary);font-size:14px}
+  .p3-sheet .activity-choice{background:var(--surface);border:none;border-radius:16px;color:var(--text);width:100%;text-align:left}
+  .p3-sheet .activity-choice[aria-pressed="true"]{background:var(--accent-soft)}
+  .p3-sheet .activity-radio{color:var(--accent-dark);font-weight:700}
+  .p3-advanced-body{margin-top:12px;display:grid;gap:14px}
+  #page-profile .manual-macros-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  #page-profile .danger-btn,#page-account .danger-btn{background:var(--surface);border:1px solid var(--separator);color:var(--danger);border-radius:20px;min-height:56px;box-shadow:none;font-weight:600}
+  /* Pro calm */
+  #page-pro .pro-badges,#page-pro .pc-best{display:none!important}
+  #page-pro .price-card{background:var(--surface);border:1.5px solid var(--separator);border-radius:20px;box-shadow:none;color:var(--text);min-height:84px}
+  #page-pro .price-card[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+  #page-pro .price-card:disabled{opacity:1;cursor:default}
+  #page-pro .price-card.is-locked-other{opacity:.55}
+  #page-pro .pc-save{background:var(--surface);color:var(--accent-dark);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600}
+  #page-pro .feature-list .tick{color:var(--accent-dark);font-weight:700}
+  #page-pro .buy-pro-btn{position:sticky;bottom:calc(var(--nav-h) + 12px);z-index:4}
+  .p3-status-card{padding:20px;margin:14px 0}
+  .p3-status-title{font-size:20px;font-weight:600;margin:0}
+  .p3-status-detail{font-size:15px;color:var(--text-secondary);margin:6px 0 0;line-height:1.45}
+  /* Account */
+  #page-account .account-head .avatar-preview{width:64px;height:64px;flex-basis:64px;font-size:24px}
+  #page-account .account-actions{display:grid;gap:10px;margin:14px 0}
+  #page-account .theme-row,#page-account .notif-row{background:var(--surface);border:1px solid var(--separator);border-radius:24px;box-shadow:var(--card-shadow);padding:18px;margin-top:14px}
+  #page-account .theme-choice{border:none;background:var(--surface-secondary);color:var(--text-secondary);border-radius:999px;min-height:44px;padding:0 14px;font:inherit;font-weight:500;cursor:pointer}
+  #page-account .theme-choice[aria-pressed="true"]{background:var(--accent-soft);color:var(--text);box-shadow:inset 0 0 0 1.5px var(--accent)}
+  #page-account .account-legal{font-size:14px;color:var(--text-secondary);line-height:1.6;overflow-wrap:anywhere}
+  #page-account .account-legal a{color:var(--text-secondary)}
+  #page-account .account-delete{width:100%;margin-top:28px}
+  @media(max-width:380px){
+    .p3-sheet .calc-grid{grid-template-columns:1fr 1fr}
+    .p3-sheet .goal-row{gap:8px}.p3-sheet .goal-choice{padding:14px 5px}
+    #page-profile .manual-macros-grid{gap:8px}
+  }
+  @media(max-width:340px){
+    .p3-sheet .calc-grid{grid-template-columns:1fr}
+    .p3-sheet .goal-row{grid-template-columns:1fr}
+    #page-profile .units-row{flex-wrap:wrap;gap:10px}
+    .p3-row{flex-wrap:wrap}
+  }
+
 </style>
 </head>
 <body>
@@ -4292,7 +4389,7 @@ functions, live secret keys in Supabase secrets.
         <div class="setup-step current" data-step="0">
           <label class="setup-question" for="fAge">How old are you?</label>
           <p class="setup-help">In years.</p>
-          <input class="text-input" id="fAge" type="number" inputmode="numeric" min="13" max="110" placeholder="Enter your age" autocomplete="off" />
+          <input class="text-input" id="fAge" type="number" inputmode="numeric" min="13" max="110" placeholder="Age" autocomplete="off" />
         </div>
 
         <!-- 3: sex -->
@@ -4338,17 +4435,17 @@ functions, live secret keys in Supabase secrets.
           <label class="setup-question" for="fHeight" id="heightQuestion">How tall are you?</label>
           <p class="setup-help" id="heightHelp">Your height in centimetres.</p>
           <div id="heightMetric">
-            <input class="text-input" id="fHeight" type="number" inputmode="decimal" min="100" max="230" placeholder="Enter your height" autocomplete="off" aria-label="Height in centimetres" />
+            <input class="text-input" id="fHeight" type="number" inputmode="decimal" min="100" max="230" placeholder="Height" autocomplete="off" aria-label="Height in centimetres" />
           </div>
           <div id="heightImperial" class="hidden">
             <div class="unit-pair">
               <div class="unit-field">
                 <label for="fHeightFt">Feet</label>
-                <input class="text-input" id="fHeightFt" type="number" inputmode="numeric" min="3" max="7" placeholder="Enter feet" autocomplete="off" />
+                <input class="text-input" id="fHeightFt" type="number" inputmode="numeric" min="3" max="7" placeholder="Feet" autocomplete="off" />
               </div>
               <div class="unit-field">
                 <label for="fHeightIn">Inches</label>
-                <input class="text-input" id="fHeightIn" type="number" inputmode="decimal" min="0" max="11" placeholder="Enter inches" autocomplete="off" />
+                <input class="text-input" id="fHeightIn" type="number" inputmode="decimal" min="0" max="11" placeholder="Inches" autocomplete="off" />
               </div>
             </div>
           </div>
@@ -4358,7 +4455,7 @@ functions, live secret keys in Supabase secrets.
         <div class="setup-step" data-step="4">
           <label class="setup-question" for="fWeight">How much do you weigh?</label>
           <p class="setup-help" id="weightHelp">Your weight in kilograms.</p>
-          <input class="text-input" id="fWeight" type="number" inputmode="decimal" min="25" max="350" placeholder="Enter your weight" autocomplete="off" />
+          <input class="text-input" id="fWeight" type="number" inputmode="decimal" min="25" max="350" placeholder="Weight" autocomplete="off" />
         </div>
 
         <!-- 6: activity -->
@@ -5057,6 +5154,11 @@ functions, live secret keys in Supabase secrets.
     <!-- ===== PROFILE ===== -->
     <section class="page" id="page-profile" aria-label="Profile">
       <h1 class="page-title" tabindex="-1">Profile</h1>
+      <button type="button" class="p3-account-row" id="profileAccountBtn">
+        <span class="p3-avatar" id="profileAccountAvatar" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"></path></svg></span>
+        <span class="p3-account-main"><span class="p3-account-name" id="profileAccountName">Account</span><span class="p3-account-sub" id="profileAccountSub"></span></span>
+        <span class="p3-chev" aria-hidden="true">&rsaquo;</span>
+      </button>
 
       <div class="card target-card profile-target-card">
         <button type="button" class="profile-target-edit" id="profileTargetEditBtn" aria-label="Edit your details">
@@ -5065,7 +5167,7 @@ functions, live secret keys in Supabase secrets.
         <p class="target-label">YOUR DAILY TARGET</p>
         <div class="target-num"><span id="goalNumber">0</span> <small>cal</small></div>
         <p class="target-meta" id="targetMeta"></p>
-        <p class="target-note hidden" id="targetNote" role="status"></p>
+        <p class="target-note hidden" id="targetNote" role="status"></p><p class="p3-preview hidden" id="profilePreviewLabel">Preview only. Not saved yet.</p>
         <div class="macro-boxes">
           <div class="macro-box protein"><div class="mb-name">Protein</div><div class="mb-val" id="proteinBox">0<small>g</small></div></div>
           <div class="macro-box carbs"><div class="mb-name">Carbs</div><div class="mb-val" id="carbsBox">0<small>g</small></div></div>
@@ -5073,6 +5175,7 @@ functions, live secret keys in Supabase secrets.
         </div>
       </div>
 
+      <div id="profileSettings"></div>
       <button type="button" class="settings-row profile-pro-row" id="profileProBtn">
         <span class="settings-row-label">EatMyDay Pro</span>
         <span class="settings-row-value" id="profileProState">Upgrade</span>
@@ -5092,14 +5195,14 @@ functions, live secret keys in Supabase secrets.
 
       <h2 class="section-head" id="profileBodyHead">Your body</h2>
       <div class="calc-grid">
-        <div class="profile-field"><label for="editAge">Age</label><input class="text-input" id="editAge" type="number" inputmode="numeric" min="13" max="110" placeholder="Enter your age" /></div>
+        <div class="profile-field"><label for="editAge">Age</label><input class="text-input" id="editAge" type="number" inputmode="numeric" min="13" max="110" placeholder="Age" /></div>
         <div class="profile-field"><label for="editSex">Sex</label><select class="text-input" id="editSex"><option value="male">Male</option><option value="female">Female</option></select></div>
-        <div id="editHeightMetric" class="profile-field"><label for="editHeightCm">Height (cm)</label><input class="text-input" id="editHeightCm" type="number" inputmode="decimal" max="230" placeholder="Enter your height" /></div>
-        <div id="editWeightMetric" class="profile-field"><label for="editWeightKg">Weight (kg)</label><input class="text-input" id="editWeightKg" type="number" inputmode="decimal" max="350" placeholder="Enter your weight" /></div>
-        <div id="editHeightImperial" class="profile-field hidden"><label>Height (ft / in)</label><div class="profile-unit-pair"><input class="text-input" id="editFeet" type="number" inputmode="numeric" aria-label="Feet" placeholder="Enter feet" max="7" /><input class="text-input" id="editInches" type="number" inputmode="decimal" aria-label="Inches" placeholder="Enter inches" max="11" /></div></div>
-        <div id="editWeightImperial" class="profile-field hidden"><label for="editWeightLbs">Weight (lb)</label><input class="text-input" id="editWeightLbs" type="number" inputmode="decimal" min="56" max="771" placeholder="Enter your weight" /></div>
-        <div id="editGoalWeightMetric" class="profile-field goal-field"><div class="goal-label-row"><label class="goal-label" for="editGoalWeightKg">Goal weight (kg)</label><button type="button" class="info-dot" data-goal-info aria-label="About saving your goal weight" aria-expanded="false">i</button></div><input class="text-input" id="editGoalWeightKg" type="number" inputmode="decimal" min="25" max="350" placeholder="Enter your goal weight" /><div class="info-pop hidden" id="goalWeightInfo" role="status"><span>Tap &ldquo;Save profile&rdquo; below, or your goal weight won&rsquo;t save.</span><button type="button" class="info-pop-close" id="goalWeightInfoClose" aria-label="Close">&times;</button></div></div>
-        <div id="editGoalWeightImperial" class="profile-field goal-field hidden"><div class="goal-label-row"><label class="goal-label" for="editGoalWeightLbs">Goal weight (lb)</label><button type="button" class="info-dot" data-goal-info aria-label="About saving your goal weight" aria-expanded="false">i</button></div><input class="text-input" id="editGoalWeightLbs" type="number" inputmode="decimal" min="56" max="771" placeholder="Enter your goal weight" /></div>
+        <div id="editHeightMetric" class="profile-field"><label for="editHeightCm">Height (cm)</label><input class="text-input" id="editHeightCm" type="number" inputmode="decimal" max="230" placeholder="Height" /></div>
+        <div id="editWeightMetric" class="profile-field"><label for="editWeightKg">Weight (kg)</label><input class="text-input" id="editWeightKg" type="number" inputmode="decimal" max="350" placeholder="Weight" /></div>
+        <div id="editHeightImperial" class="profile-field hidden"><label>Height (ft / in)</label><div class="profile-unit-pair"><input class="text-input" id="editFeet" type="number" inputmode="numeric" aria-label="Feet" placeholder="Feet" max="7" /><input class="text-input" id="editInches" type="number" inputmode="decimal" aria-label="Inches" placeholder="Inches" max="11" /></div></div>
+        <div id="editWeightImperial" class="profile-field hidden"><label for="editWeightLbs">Weight (lb)</label><input class="text-input" id="editWeightLbs" type="number" inputmode="decimal" min="56" max="771" placeholder="Weight" /></div>
+        <div id="editGoalWeightMetric" class="profile-field goal-field"><div class="goal-label-row"><label class="goal-label" for="editGoalWeightKg">Goal weight (kg)</label><button type="button" class="info-dot" data-goal-info aria-label="About saving your goal weight" aria-expanded="false">i</button></div><input class="text-input" id="editGoalWeightKg" type="number" inputmode="decimal" min="25" max="350" placeholder="Goal weight" /><div class="info-pop hidden" id="goalWeightInfo" role="status"><span>Tap &ldquo;Save profile&rdquo; below, or your goal weight won&rsquo;t save.</span><button type="button" class="info-pop-close" id="goalWeightInfoClose" aria-label="Close">&times;</button></div></div>
+        <div id="editGoalWeightImperial" class="profile-field goal-field hidden"><div class="goal-label-row"><label class="goal-label" for="editGoalWeightLbs">Goal weight (lb)</label><button type="button" class="info-dot" data-goal-info aria-label="About saving your goal weight" aria-expanded="false">i</button></div><input class="text-input" id="editGoalWeightLbs" type="number" inputmode="decimal" min="56" max="771" placeholder="Goal weight" /></div>
       </div>
 
       <div id="profileLifeStage" class="hidden">
@@ -5168,7 +5271,7 @@ functions, live secret keys in Supabase secrets.
 
       <div class="card manual-target-card">
         <label class="field-label" for="manualTarget">Change the target yourself</label>
-        <input class="text-input" id="manualTarget" type="number" inputmode="numeric" min="1200" max="6000" placeholder="Enter your calorie target" />
+        <input class="text-input" id="manualTarget" type="number" inputmode="numeric" min="1200" max="6000" placeholder="Calories" />
         <div class="btn-stack" style="margin-top:14px;">
           <button type="button" class="big-btn" id="saveTargetBtn">Save new target</button>
         </div>
@@ -5184,6 +5287,7 @@ functions, live secret keys in Supabase secrets.
       <h1 class="page-title" tabindex="-1">Pro</h1>
 
       <p class="pro-notice hidden" id="proNotice" role="status"></p>
+      <div class="card p3-status-card hidden" id="proStatusCard"><p class="p3-status-title" id="proStatusTitle"></p><p class="p3-status-detail" id="proStatusDetail"></p></div>
       <div class="pro-banner hidden" id="proBanner"></div>
 
       <div class="card pro-pricing" style="margin-top:16px;padding:22px 20px;">
@@ -5257,6 +5361,7 @@ functions, live secret keys in Supabase secrets.
           </div>
         </div>
       </div>
+      <div class="card p3-status-card" id="accountSubCard"><p class="p3-status-title" id="accountSubTitle">Checking subscription</p><p class="p3-status-detail" id="accountSubDetail"></p></div>
       <div class="account-actions">
         <button type="button" class="big-btn" id="editProfileBtn">Edit profile</button>
         <button type="button" class="ghost-btn" id="logoutBtn">Log out</button>
@@ -5529,7 +5634,7 @@ functions, live secret keys in Supabase secrets.
     <h2 id="logWeightTitle">Log weight</h2>
     <div class="prog-log-row">
       <div class="weight-input-wrap">
-        <input class="text-input" id="weightLogInput" type="number" inputmode="decimal" min="0" placeholder="Enter your weight" aria-label="Weight today" max="771" />
+        <input class="text-input" id="weightLogInput" type="number" inputmode="decimal" min="0" placeholder="Weight" aria-label="Weight today" max="771" />
         <span class="weight-unit-suffix" id="weightUnitSuffix">kg</span>
       </div>
       <button type="button" class="mini-btn solid prog-log-btn" id="logWeightBtn">Log</button>
@@ -18741,7 +18846,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.10.2";
+  var APP_VERSION = "1.11.0";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -23413,6 +23518,26 @@ functions, live secret keys in Supabase secrets.
     $("emailGoogleNote").classList.toggle("hidden", !changed || !noPassword);
     $("emailTypeWrap").classList.toggle("hidden", !changed || !noPassword);
   }
+
+  function subscriptionState(){
+    var b=billingInfo(), end=proEndDateText();
+    if(ownerAccount()) return {kind:"owner",label:"Pro active · Owner account",profile:"Owner",detail:"No payment, no renewal, nothing to cancel."};
+    if(paymentFailedSubscription()) return {kind:"failed",label:"Fix payment",profile:"Fix payment",detail:"Your last payment did not go through. Fix your card so Pro can stay on."};
+    if(liveSubscription()&&b&&b.cancelAtPeriodEnd) return {kind:"cancelling",label:"Pro · Ends "+(end||"at the end of the paid time"),profile:"Pro · Ends "+(end||"soon"),detail:"Pro stays on until "+(end||"the end of the time you paid for")+". It will not renew."};
+    if(paidSubscriptionActive()||legacyProActive()) return {kind:"paid",label:"Pro active",profile:"Pro active",detail:(b&&b.plan?(b.plan==="yearly"?"Yearly":"Monthly")+" plan. ":"")+(end?"Renews on "+end+".":"")};
+    if(trialActive()){var d=Math.max(1,Math.ceil(trialMsLeft()/86400000));var td=new Date(state.proTrialEndsAt).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});return {kind:"trial",label:"Trial · "+d+(d===1?" day":" days")+" left",profile:"Trial · "+d+(d===1?" day":" days")+" left",detail:"Trial ends "+td+". No card was taken. Nothing is charged when it ends."};}
+    if(currentAccount&&isCloudAccount()&&!billingFetched&&!state.paidBilling) return {kind:"loading",label:"Checking subscription",profile:"Checking…",detail:"One moment while we check your subscription."};
+    return {kind:"free",label:"Free",profile:"Upgrade",detail:"You are on Free. Track one meal with a photo each day."};
+  }
+  function syncSubscriptionLabels(){
+    var st=subscriptionState();
+    var pp=$("profileProState"); if(pp) pp.textContent=st.profile;
+    var ap=$("accountPlan"); if(ap) ap.textContent=st.label;
+    var at=$("accountSubTitle"); if(at) at.textContent=st.label;
+    var ad=$("accountSubDetail"); if(ad) ad.textContent=st.detail;
+    var ps=$("profileAccountSub"); if(ps) ps.textContent=st.label;
+    return st;
+  }
   function renderAccount(preserveTyped){
     if (!currentAccount) return;
     setAvatar($("accountAvatar"), currentAccount);
@@ -23421,8 +23546,9 @@ functions, live secret keys in Supabase secrets.
        Full address stays available as the title. */
     $("accountEmail").textContent = currentAccount.email;
     $("accountEmail").title = currentAccount.email;
-    $("accountPlan").textContent = (paidProActive() || legacyProActive())
-      ? "Pro" : (trialActive() ? "Pro trial" : "Free plan");
+    syncSubscriptionLabels();
+    var pan=$("profileAccountName"); if(pan) pan.textContent=currentAccount.email||"Account";
+    setAvatar($("profileAccountAvatar"),currentAccount);
     applyTheme(themeChoice); /* picked System/Light/Dark button + version line */
     refreshReminderCard();
     $("removeAccountPhotoBtn").classList.toggle("hidden", !currentAccount.photo);
@@ -27849,7 +27975,7 @@ functions, live secret keys in Supabase secrets.
        later and typing today's weight must not overwrite the
        old day the box was still pointed at. */
     if (page !== "progress" && weightEditDate) cancelWeightChange();
-    if (page === "profile") renderGoal();
+    if (page === "profile") renderGoal(profileHasUnsavedEdits());
     if (page === "pro"){ renderPro(); refreshBillingIfStale(); }
     if (page === "account" || page === "editprofile") renderAccount();
     updateHeaderAvatar();
@@ -48856,7 +48982,7 @@ functions, live secret keys in Supabase secrets.
     });
     $("goalReachedChangeBtn").addEventListener("click", function(){
       hideGoalReached(false);
-      goTo("profile");
+      goTo("profile"); openProfileSheet(isImperialProfile()?"editGoalWeightLbs":"editGoalWeightKg");
       /* land right on the goal weight box, ready to type the new one */
       setTimeout(function(){
         var box = isImperialProfile() ? $("editGoalWeightLbs") : $("editGoalWeightKg");
@@ -49240,8 +49366,7 @@ functions, live secret keys in Supabase secrets.
     var keepEdits = !!(fromBackgroundRefresh && profileHasUnsavedEdits());
     $("goalNumber").textContent = fmt(state.target);
     var proState = $("profileProState");
-    if (proState) proState.textContent = (paidProActive() || legacyProActive())
-      ? "Active" : (trialActive() ? "Trial on" : "Upgrade");
+    if (proState) syncSubscriptionLabels(); syncProfileRows();
     if (!keepEdits) $("manualTarget").value = state.target > 6000 ? "" : state.target;
     var mt2 = macroTargets(state.target || 0, state.profile);
     var goalName = state.profile ? (GOAL_TEXT[state.profile.goal] || "") : "";
@@ -49317,10 +49442,99 @@ functions, live secret keys in Supabase secrets.
       pregnancyStage: profileLifeStageSel.pregnancyStage
     });
   }
+
+  function syncProfileRows(){
+    var p=state.profile; if(!p) return;
+    var set=function(id,v){var e=$(id); if(e)e.textContent=v;};
+    set("p3TargetVal",fmt(state.target)+" cal");
+    set("p3GoalVal",GOAL_TEXT[p.goal]||"");
+    var acts={sedentary:"Not active",light:"Light",moderate:"Moderate",active:"Active",very:"Very active"};
+    set("p3ActivityVal",acts[p.activity]||p.activity||"");
+    var imp=(p.units==="imperial");
+    set("p3BodyVal",p.age+" · "+(imp?Math.floor(p.height/30.48)+" ft "+Math.round((p.height/2.54)%12)+" in":Math.round(p.height)+" cm")+" · "+(imp?Math.round(p.weight*2.20462)+" lb":p.weight+" kg"));
+    set("p3GoalWeightVal",p.goalWeightKg?(imp?Math.round(p.goalWeightKg*2.20462)+" lb":p.goalWeightKg+" kg"):"Not set");
+    var bar=$("profileNotSavedBar");
+    if(bar) bar.classList.toggle("hidden",!profileHasUnsavedEdits());
+    var prev=$("profilePreviewLabel");
+    if(prev) prev.classList.toggle("hidden",!profileHasUnsavedEdits());
+  }
+  function openProfileSheet(focusId){
+    var sh=$("profileSheet"); if(!sh)return;
+    sh.classList.remove("hidden"); document.body.classList.add("modal-open");
+    if(focusId){var el=$(focusId); if(el)setTimeout(function(){el.scrollIntoView({block:"center"});},60);}
+  }
+  function closeProfileSheet(force){
+    if(!force&&profileHasUnsavedEdits()){
+      if(!window.confirm("You have unsaved changes. Discard changes?")) return;
+      renderGoal(); /* discard back to saved */
+    }
+    var sh=$("profileSheet"); if(sh)sh.classList.add("hidden");
+    document.body.classList.remove("modal-open"); syncProfileRows();
+  }
+  var phase3InitDone=false;
+  function initPhase3(){
+    if(phase3InitDone)return; phase3InitDone=true;
+    var prof=$("page-profile"), host=$("profileSettings"); if(!prof||!host)return;
+    function row(id,label,valId){return '<button type="button" class="p3-row" id="'+id+'"><span class="p3-row-label">'+label+'</span><span class="p3-row-value" id="'+valId+'"></span><span class="p3-chev" aria-hidden="true">&rsaquo;</span></button>';}
+    host.innerHTML=
+      '<h2 class="section-head">Target</h2><div class="p3-group">'+row("p3TargetRow","Daily target","p3TargetVal")+row("p3GoalRow","Goal","p3GoalVal")+row("p3ActivityRow","Activity","p3ActivityVal")+'</div>'+
+      '<h2 class="section-head">Body</h2><div class="p3-group">'+row("p3BodyRow","Body","p3BodyVal")+row("p3GoalWeightRow","Goal weight","p3GoalWeightVal")+'</div>'+
+      '<h2 class="section-head">Preferences</h2><div class="p3-group" id="p3Prefs"></div>'+
+      '<h2 class="section-head">Advanced</h2><div class="p3-group"><button type="button" class="p3-row" id="p3AdvancedRow" aria-expanded="false"><span class="p3-row-label">Custom target and macros</span><span class="p3-chev" aria-hidden="true">&rsaquo;</span></button></div><div class="p3-advanced-body hidden" id="p3AdvancedBody"></div>'+
+      '<div class="p3-notsaved hidden" id="profileNotSavedBar" role="status"><span>Not saved yet</span><button type="button" class="p3-discard" id="profileDiscardBtn">Discard</button><button type="button" class="p3-save" id="profileBarSaveBtn">Save</button></div>';
+    var prefs=$("p3Prefs");
+    prefs.appendChild(document.querySelector(".profile-units-card"));
+    prefs.appendChild($("profileProBtn"));
+    var adv=$("p3AdvancedBody");
+    adv.appendChild(document.querySelector(".manual-macros-card"));
+    adv.appendChild(document.querySelector(".manual-target-card"));
+    var moreHead=document.querySelector(".profile-more-head"); if(moreHead)moreHead.remove();
+    /* Sheet holds existing editors, ids/logic unchanged */
+    var sheet=document.createElement("div");
+    sheet.className="p3-sheet hidden"; sheet.id="profileSheet";
+    sheet.innerHTML='<div class="p3-sheet-card" role="dialog" aria-modal="true" aria-labelledby="profileSheetTitle"><div class="p3-sheet-head"><h2 id="profileSheetTitle">Edit profile</h2><button type="button" class="p3-sheet-close" id="profileSheetClose" aria-label="Close">&times;</button></div><div id="profileSheetBody"></div></div>';
+    document.body.appendChild(sheet);
+    var body=$("profileSheetBody");
+    ["profileBodyHead"].forEach(function(id){var e=$(id); if(e)body.appendChild(e);});
+    body.appendChild(document.querySelector(".calc-grid"));
+    body.appendChild($("profileLifeStage"));
+    Array.prototype.slice.call(prof.querySelectorAll(".section-head")).forEach(function(h){
+      if(/Activity level|Goal/.test(h.textContent)&&h.parentNode===prof) body.appendChild(h);
+    });
+    body.appendChild(document.querySelector(".profile-activity-card"));
+    body.appendChild(document.querySelector(".goal-row"));
+    body.appendChild($("saveProfileBtn"));
+    $("profileAccountBtn").addEventListener("click",function(){accountReturnPage="profile";goTo("account");});
+    $("p3TargetRow").addEventListener("click",function(){openProfileSheet("profileBodyHead");});
+    $("p3GoalRow").addEventListener("click",function(){openProfileSheet();document.querySelector(".goal-row").scrollIntoView({block:"center"});});
+    $("p3ActivityRow").addEventListener("click",function(){openProfileSheet();document.querySelector(".profile-activity-card").scrollIntoView({block:"center"});});
+    $("p3BodyRow").addEventListener("click",function(){openProfileSheet("editAge");});
+    $("p3GoalWeightRow").addEventListener("click",function(){openProfileSheet(isImperialProfile()?"editGoalWeightLbs":"editGoalWeightKg");});
+    $("p3AdvancedRow").addEventListener("click",function(){var b=$("p3AdvancedBody");var open=b.classList.toggle("hidden");this.setAttribute("aria-expanded",open?"false":"true");});
+    $("profileSheetClose").addEventListener("click",function(){closeProfileSheet(false);});
+    sheet.addEventListener("click",function(ev){if(ev.target===sheet)closeProfileSheet(false);});
+    document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&!sheet.classList.contains("hidden"))closeProfileSheet(false);});
+    $("profileDiscardBtn").addEventListener("click",function(){renderGoal();syncProfileRows();toast("Changes discarded");});
+    $("profileBarSaveBtn").addEventListener("click",function(){if(saveCalculator())syncProfileRows();});
+    prof.addEventListener("input",function(){setTimeout(syncProfileRows,0);});
+    prof.addEventListener("click",function(){setTimeout(syncProfileRows,0);});
+    sheet.addEventListener("input",function(){setTimeout(syncProfileRows,0);});
+    sheet.addEventListener("click",function(){setTimeout(syncProfileRows,0);});
+    /* Account order: identity, subscription, settings, help/legal, danger last */
+    var acct=$("page-account");
+    if(acct){
+      var legal=document.querySelector(".account-legal"), ver=$("appVersionLine"), del=$("deleteAccountBtn");
+      acct.appendChild($("helpSupportBtn")); acct.appendChild(document.querySelector(".bug-btn"));
+      if(legal)acct.appendChild(legal);
+      acct.appendChild(del);
+      if(ver)acct.appendChild(ver);
+    }
+    syncProfileRows(); syncSubscriptionLabels();
+  }
   function wireGoal(){
+    initPhase3();
     $("profileTargetEditBtn").addEventListener("click", function(){
-      $("profileBodyHead").scrollIntoView({ behavior:"smooth", block:"start" });
-      setTimeout(function(){ $("editAge").focus({ preventScroll:true }); }, 350);
+      openProfileSheet("editAge");
     });
     $("saveTargetBtn").addEventListener("click", function(){
       var v = parseFloat($("manualTarget").value);
@@ -49514,7 +49728,7 @@ functions, live secret keys in Supabase secrets.
       $(id).addEventListener("input", previewTarget);
       $(id).addEventListener("change", previewTarget);
     });
-    $("saveProfileBtn").addEventListener("click", function(){ if (saveCalculator()) goTo("today"); });
+    $("saveProfileBtn").addEventListener("click", function(){ if (saveCalculator()){ closeProfileSheet(true); syncProfileRows(); goTo("today"); } });
     /* The little grey "i" beside the goal weight box: the goal only
        saves when the Save button below is tapped. */
     function setGoalInfo(open){
@@ -49812,6 +50026,9 @@ functions, live secret keys in Supabase secrets.
     $("carbsBox").innerHTML = mt.carbs + "<small>g</small>";
     $("fatBox").innerHTML = mt.fat + "<small>g</small>";
   }
+  /* preview label */
+  var _previewTargetOrig=previewTarget;
+  previewTarget=function(){_previewTargetOrig();syncProfileRows();};
   /* The one place Profile answers are saved: the "Save profile"
      button under the goal cards. */
   function saveCalculator(){
@@ -49901,8 +50118,11 @@ functions, live secret keys in Supabase secrets.
       } else if (checkoutInFlight){
         btn.textContent = "Opening payment...";
         btn.disabled = true;
+      } else if (paymentFailedSubscription()){
+        btn.textContent = "Fix payment";
+        btn.disabled = false;
       } else if (paidSubscriptionActive() || liveSubscription()){
-        btn.textContent = "Manage Pro";
+        btn.textContent = "Manage subscription";
         btn.disabled = false;
       } else if (paid){
         btn.textContent = "Pro is on";
@@ -49977,8 +50197,9 @@ functions, live secret keys in Supabase secrets.
       $("billingNote").textContent = "";
       /* Yearly stays shown as the picked plan, same as a new
          user sees it pre-picked. */
-      $("pillYearly").setAttribute("aria-pressed", "true");
+      $("pillYearly").setAttribute("aria-pressed", "false");
       $("pillMonthly").setAttribute("aria-pressed", "false");
+      $("pillYearly").disabled=true; $("pillMonthly").disabled=true;
       [["pillMonthly"], ["pillYearly"]].forEach(function(pair){
         $(pair[0]).classList.remove("is-locked-other");
       });
@@ -49998,8 +50219,7 @@ functions, live secret keys in Supabase secrets.
         : "You are on " + planName +
           (endText ? ". It renews on " + endText + "." : ".");
     } else if (planLocked){
-      $("billingNote").textContent = "You picked " + planName +
-        ". To pick the other plan, unsubscribe first.";
+      $("billingNote").textContent = "Trial active. Manage or cancel in subscription settings.";
     } else {
       $("billingNote").textContent = "";
     }
@@ -50031,15 +50251,15 @@ functions, live secret keys in Supabase secrets.
       $("proStatus").textContent = "Owner account. No payment, no renewal, nothing to cancel.";
     } else if (paymentFailedSubscription()){
       $("proStatus").textContent = (b && b.status === "incomplete")
-        ? "Tap Manage Pro to finish the payment. Do not buy Pro again, that would charge you twice."
+        ? "Tap Fix payment to finish the payment. Do not buy Pro again, that would charge you twice."
         : (paid
-          ? "Tap Manage Pro to fix your card before Pro turns off."
-          : "Tap Manage Pro to fix your card. Do not buy Pro again, that would charge you twice.");
+          ? "Tap Fix payment to fix your card before Pro turns off."
+          : "Tap Fix payment to fix your card. Do not buy Pro again, that would charge you twice.");
     } else if (liveSub && b && b.cancelAtPeriodEnd){
       $("proStatus").textContent = (endText
         ? "After " + endText + " you go back to Free."
         : "When the time you paid for ends, you go back to Free.") +
-        " Your account and meals stay. Changed your mind? Tap Manage Pro before then.";
+        " Your account and meals stay. Changed your mind? Tap Manage subscription before then.";
     } else if (liveSub){
       $("proStatus").textContent = "Switching from Monthly to Yearly happens right away, and you only pay the difference. Yearly to Monthly starts when your paid year ends.";
     } else if (paid){
@@ -50061,7 +50281,11 @@ functions, live secret keys in Supabase secrets.
     notice.classList.toggle("hidden", !notice.textContent);
     updatePhotoAllowanceUI();
     renderUpgradeButtons();
-    $("changePlanBtn").classList.toggle("hidden", owner || !liveSub);
+    $("changePlanBtn").classList.add("hidden"); /* one Manage CTA only */
+    var subSt=syncSubscriptionLabels();
+    var sc=$("proStatusCard"); if(sc){var showCard=subSt.kind!=="free"; sc.classList.toggle("hidden",!showCard); $("proStatusTitle").textContent=subSt.label; $("proStatusDetail").textContent=subSt.detail;}
+    $("buyProBtn").classList.toggle("hidden",owner||(active&&!liveSub));
+    $("trialBtn").classList.toggle("hidden",owner||active);
     /* Unsubscribe shows whenever there is something to stop: Pro
        on, a trial, or a live subscription whose payment failed
        (Pro off, but Stripe may still charge). Once it is already
@@ -50404,7 +50628,7 @@ functions, live secret keys in Supabase secrets.
       $("unsubscribeModal").classList.add("hidden");
       document.body.classList.remove("modal-open");
       resetUnsubscribePopup();
-      $("accountPlan").textContent = "Free plan";
+      syncSubscriptionLabels();
       renderPro();
       var activeUnsub = document.activeElement;
       if (!activeUnsub || activeUnsub === document.body ||
