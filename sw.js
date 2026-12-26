@@ -33,14 +33,12 @@
    skipWaiting + clients.claim mean a new worker never waits behind
    open tabs; the page already running is never reloaded mid-meal,
    it just picks the new copy up on its next open. */
-var SHELL_CACHE = "eatmyday-shell-v11"; /* v1.8.3: drop stale shell so cleared-food info fix lands */
+var SHELL_CACHE = "eatmyday-shell-v12"; /* v1.8.4: new logo everywhere, drop stale shell/icons */
 var LIB_CACHE = "eatmyday-libs-v4"; /* v1.3.5: evict again — tf arrived without loadLayersModel on Richard's phone */
 var SHELL_FILES = [
   "./index.html",
   "./pro.html",
   "./manifest.json",
-  "./icon-192.png",
-  "./icon-512.png",
   "./favicon.svg"
 ];
 var LIB_HOSTS = ["cdn.jsdelivr.net", "unpkg.com"];
@@ -96,7 +94,7 @@ function looksLikeApp(text) {
 }
 function isShellFile(url) {
   if (url.origin !== self.location.origin) return false;
-  return /\/(manifest\.json|icon-192\.png|icon-512\.png|favicon\.svg|pro\.html)$/
+  return /\/(manifest\.json|favicon\.svg|pro\.html)$/
     .test(url.pathname);
 }
 function isLibraryFile(url) {
@@ -207,10 +205,10 @@ self.addEventListener("fetch", function (event) {
 
 /* Meal reminders: the server only sends when that meal is not
    logged yet. Tapping opens EatMyDay on Today. */
-/* Notification artwork. The shipped logo is a cream square tile,
+/* Notification artwork. The shipped logo is a black square tile,
    which Android draws as a plain square, and as the badge (alpha
    channel only) it became a solid white square. So the worker
-   cuts the round plate out of icon-512.png on a transparent
+   cuts the round plate out of favicon.svg on a transparent
    canvas for the icon, and lifts the amber fork out as a white
    silhouette for the badge. Generated once per worker life;
    any failure falls back to the plain icon, never to silence. */
@@ -220,24 +218,24 @@ function makeNotifArtwork() {
   /* The shell cache already holds the icon: read it from there
      first instead of the network, so a stalled connection can
      never eat the reminder. Network is only the fallback. */
-  notifArtwork = caches.match("./icon-512.png")
+  notifArtwork = caches.match("./favicon.svg")
     .then(function (cached) {
       if (cached) return cached.blob();
-      return fetch("./icon-512.png").then(function (res) { return res.blob(); });
+      return fetch("./favicon.svg").then(function (res) { return res.blob(); });
     })
     .then(function (blob) { return createImageBitmap(blob); })
     .then(function (img) {
-      /* Plate circle in the 512 source: centre ~256,258 r~162. */
+      /* New logo plate ring in the 512 source: centre ~256,256 r~189. */
       var icon = new OffscreenCanvas(256, 256);
       var ictx = icon.getContext("2d");
       ictx.beginPath();
       ictx.arc(128, 128, 126, 0, Math.PI * 2);
       ictx.clip();
-      ictx.drawImage(img, 88, 90, 336, 336, 0, 0, 256, 256);
-      /* Fork in the source: x 230-282, y 146-370. */
+      ictx.drawImage(img, 0, 0, 512, 512, 0, 0, 256, 256);
+      /* Fork in the source: x 216-296, y 166-446. */
       var badge = new OffscreenCanvas(96, 96);
       var bctx = badge.getContext("2d");
-      bctx.drawImage(img, 207, 128, 98, 259, 24, 4, 48, 88);
+      bctx.drawImage(img, 207, 150, 98, 310, 24, 4, 48, 88);
       var px = bctx.getImageData(0, 0, 96, 96);
       var d = px.data;
       for (var i = 0; i < d.length; i += 4) {
@@ -259,7 +257,7 @@ function makeNotifArtwork() {
     })
     .catch(function () {
       notifArtwork = null;
-      return { icon: "./icon-192.png", badge: undefined };
+      return { icon: "./favicon.svg", badge: undefined };
     });
   return notifArtwork;
 }
@@ -270,7 +268,7 @@ self.addEventListener("push", function (event) {
   var title = data.title || "EatMyDay";
   var options = {
     body: data.body || "Time to log your meal.",
-    icon: "./icon-192.png",
+    icon: "./favicon.svg",
     tag: data.tag || "eatmyday-reminder",
     data: { url: data.url || "./" }
   };
@@ -281,7 +279,7 @@ self.addEventListener("push", function (event) {
     makeNotifArtwork(),
     new Promise(function (resolve) {
       setTimeout(function () {
-        resolve({ icon: "./icon-192.png", badge: undefined });
+        resolve({ icon: "./favicon.svg", badge: undefined });
       }, 2000);
     })
   ]);
@@ -295,9 +293,9 @@ self.addEventListener("push", function (event) {
          with the plain icon, and if even that is refused
          (permission revoked mid-push) swallow it instead of
          retrying the identical call into an unhandled rejection. */
-      if (!options.badge && options.icon === "./icon-192.png") return null;
+      if (!options.badge && options.icon === "./favicon.svg") return null;
       delete options.badge;
-      options.icon = "./icon-192.png";
+      options.icon = "./favicon.svg";
       return self.registration.showNotification(title, options)
         .catch(function () { return null; });
     })

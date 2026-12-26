@@ -70,8 +70,7 @@
 </script>
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#FAFAF9" />
-<!-- Add to home screen: manifest.json, sw.js, icon-192.png and
-     icon-512.png sit next to this file on the site (same folder).
+<!-- Add to home screen: manifest.json, sw.js and favicon.svg sit next to this file on the site (same folder).
      Until they are uploaded the app works exactly as before: the
      manifest link just finds nothing and the service worker
      registration below fails quietly. -->
@@ -94,8 +93,7 @@
      so clickjacking headers would need a custom domain host. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://challenges.cloudflare.com https://accounts.google.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https://*.googleusercontent.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://unpkg.com https://storage.googleapis.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://world.openfoodfacts.org https://challenges.cloudflare.com https://accounts.google.com https://cloudflareinsights.com; worker-src 'self' blob:; child-src 'self' blob:; media-src 'self' blob: data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' https://checkout.stripe.com https://billing.stripe.com; frame-src https://challenges.cloudflare.com https://accounts.google.com; manifest-src 'self'" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
-<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png" />
+<link rel="apple-touch-icon" href="favicon.svg" />
 <meta name="description" content="EatMyDay. Take a photo of your meal to get a calorie guess. Add it to your day." />
 <link rel="canonical" href="https://eatmyday.com/" />
 <meta name="p:domain_verify" content="70e4efaf8dd1fcc9e7ac6a5f18995716"/>
@@ -408,7 +406,7 @@ functions, live secret keys in Supabase secrets.
     --neutral-bar:#BDBDBD;
     --radius:18px;
     --nav-h:76px;
-    --logo:url("icon-512.png");
+    --logo:url("favicon.svg");
   }
   *,*::before,*::after{ box-sizing:border-box; }
   html{ -webkit-text-size-adjust:100%; }
@@ -1365,7 +1363,7 @@ functions, live secret keys in Supabase secrets.
   #bootLoading{position:fixed;inset:0;z-index:80;background:#FAFAF9;color:#111111;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
   #bootLoading.hidden{display:none !important}
   .boot-inner{display:flex;flex-direction:column;align-items:center;text-align:center}
-  .boot-logo{width:104px;height:104px;border-radius:26px;background-color:#F7F1E7;background-image:var(--logo);background-size:cover;background-position:center;box-shadow:0 8px 24px rgba(17,17,17,.10)}
+  .boot-logo{width:104px;height:104px;border-radius:26px;background-color:#171717;background-image:var(--logo);background-size:cover;background-position:center;box-shadow:0 8px 24px rgba(17,17,17,.10)}
   .boot-brand{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:22px}
   .boot-brand span{color:#B45309}
   .boot-spinner{width:30px;height:30px;margin-top:24px;border-radius:50%;border:4px solid #E7E7E7;border-top-color:#111111;animation:recognition-spin .8s linear infinite}
@@ -1465,7 +1463,7 @@ functions, live secret keys in Supabase secrets.
   .pw-toggle[aria-pressed="true"]{color:#111111}
   .header-account{background:#111111;border-color:#111111}
   .avatar-preview{background:#111111}
-  .app-logo{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background-color:#F7F1E7;background-image:var(--logo);background-size:cover;background-position:center}
+  .app-logo{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background-color:#171717;background-image:var(--logo);background-size:cover;background-position:center}
   .app-brand{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:#111111;white-space:nowrap}
   .app-brand span{color:var(--accent-dark)}
 
@@ -18327,7 +18325,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.8.3";
+  var APP_VERSION = "1.8.4";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
