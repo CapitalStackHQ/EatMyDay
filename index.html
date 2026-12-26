@@ -388,15 +388,10 @@ functions, live secret keys in Supabase secrets.
     --ink-faint:#6B6B6B;
     --line:#E7E7E7;
     --line-strong:#D4D4D4;
-    --primary:#111111;
-    --forest:#111111;
-    --primary-soft:#F5F5F4;
     --btn-bg:#111111;
     --btn-ink:#FFFFFF;
     --track:#E7E7E7;
     --danger:#D92D20;
-    --charcoal:#111111;
-    --charcoal-ink:#FFFFFF;
     --protein:#E5484D; --protein-bg:#FFF1F1; --accent:#F5A300; --accent-dark:#B45309; --accent-bg:#FFF7E6;
     --carbs:#F59E0B; --carbs-bg:#FFF7E6;
     --fat:#7C5CFC; --fat-bg:#F3EFFF;
@@ -1514,13 +1509,10 @@ functions, live secret keys in Supabase secrets.
   .macro-row.protein .macro-dot{background:#E5484D}
   .macro-row.carbs .macro-dot{background:#F59E0B}
   .macro-row.fat .macro-dot{background:#7C5CFC}
-  .macro-val{font-size:clamp(22px,6.5vw,28px);font-weight:800;line-height:1.15;color:#111111;white-space:nowrap;margin-top:6px}
-  .macro-val span{font-size:14px;font-weight:600;color:#6B6B6B}
   .macro-track{height:6px;background:#F0F0F0;border-radius:999px;margin-top:10px}
   .macro-row.protein .macro-fill{background:#E5484D}
   .macro-row.carbs .macro-fill{background:#F59E0B}
   .macro-row.fat .macro-fill{background:#7C5CFC}
-  .macro-left{font-size:13.5px;color:#8A8A8A;margin-top:8px;white-space:nowrap}
   .macros-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
   .macros-head h2{min-width:0}
   .macros-see-more{background:none;border:none;color:#6B6B6B;font-size:16px;font-weight:800;padding:8px 2px;margin:-8px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;flex:0 0 auto}
@@ -1602,9 +1594,6 @@ functions, live secret keys in Supabase secrets.
   }
   @media (max-width:360px){
     .macro-row{padding:10px 7px}
-    .macro-val{font-size:19px}
-    .macro-val span{font-size:12.5px}
-    .macro-left{font-size:12px}
     .goal-stat{padding:0 3px}
   }
   @media (max-width:340px){
@@ -2117,7 +2106,6 @@ functions, live secret keys in Supabase secrets.
     .remaining-meta{font-size:17px}
     .macro-bars{gap:14px}
     .macro-row{padding:18px 16px}
-    .macro-val{font-size:30px}
     .today-actions{gap:14px}
     .today-action{min-height:118px;font-size:18px}
     .meal-row .meal-card{padding:12px 54px 12px 14px}
@@ -2398,15 +2386,10 @@ functions, live secret keys in Supabase secrets.
     --ink-faint:#9A9AA0;
     --line:#2E2E33;
     --line-strong:#45454C;
-    --primary:#F5F5F4;
-    --forest:#F5F5F4;
-    --primary-soft:#26262A;
     --btn-bg:#F5F5F4;
     --btn-ink:#111111;
     --track:#333338;
     --danger:#FF6B61;
-    --charcoal:#F5F5F4;
-    --charcoal-ink:#111111;
     --protein:#FF7A7E; --protein-bg:#3A1F22; --accent:#F5A300; --accent-dark:#FBBF24; --accent-bg:#33270F;
     --carbs:#FBBF24; --carbs-bg:#33270F;
     --fat:#A78BFA; --fat-bg:#2A2340;
@@ -2559,7 +2542,6 @@ functions, live secret keys in Supabase secrets.
   html[data-theme="dark"] .goal-weight-big,
   html[data-theme="dark"] .remaining-num,
   html[data-theme="dark"] .remaining-center .eaten-num,
-  html[data-theme="dark"] .macro-val,
   html[data-theme="dark"] .macro-box .mb-val,
   html[data-theme="dark"] .meal-name,
   html[data-theme="dark"] .meal-kcal,
@@ -2593,7 +2575,6 @@ functions, live secret keys in Supabase secrets.
   html[data-theme="dark"] .account-legal a,
   html[data-theme="dark"] .welcome-legal a,
   html[data-theme="dark"] .legal-inner .faq-a p,
-  html[data-theme="dark"] .macro-left,
   html[data-theme="dark"] .meal-sub,
   html[data-theme="dark"] .meal-meta,
   html[data-theme="dark"] .usuals-hint,
@@ -2615,7 +2596,6 @@ functions, live secret keys in Supabase secrets.
   html[data-theme="dark"] .remaining-meta,
   html[data-theme="dark"] .remaining-meta strong,
   html[data-theme="dark"] .remaining-center .eaten-label,
-  html[data-theme="dark"] .macro-val span,
   html[data-theme="dark"] .meal-kcal small,
   html[data-theme="dark"] .nav-btn,
   html[data-theme="dark"] .auth-note,
@@ -4127,6 +4107,25 @@ functions, live secret keys in Supabase secrets.
   #page-progress .progress-macro-track{background:var(--track)}
   .pc-check{color:var(--btn-ink)}
   @media (prefers-reduced-motion:reduce){.macro-fill,.progress-macro-fill,.weekly-fill,.goal-fill,.ring-fill{transition:none!important}}
+
+
+  .macro-row.protein .macro-head span:first-child{color:var(--protein)}
+  .macro-row.carbs .macro-head span:first-child{color:var(--carbs)}
+  .macro-row.fat .macro-head span:first-child{color:var(--fat)}
+  .macros-more-row.protein .macro-dot{background:var(--protein)}
+  .macros-more-row.carbs .macro-dot{background:var(--carbs)}
+  .macros-more-row.fat .macro-dot{background:var(--fat)}
+  html[data-theme="dark"] .nav-btn.active{background:transparent}
+  #page-progress .chart-bar{background:var(--accent-bar-soft)}
+  .weight-point-btn.is-selected::before{background:var(--accent);border-color:var(--text)}
+  .weight-tip{background:var(--btn-bg);color:var(--btn-ink)}
+  .weight-day.is-today{color:var(--text)}
+  .weight-grad-stop{stop-color:var(--accent)}
+  .add-choice svg{stroke:currentColor}
+  .progress-week-btn svg{stroke-width:1.8}
+  .weekly-scale{position:relative}
+  #weeklyGoalText{position:absolute;transform:translateX(-50%);white-space:nowrap}
+  @media (prefers-reduced-motion:reduce){.add-choice:active,.quick-result:active{transform:none}}
 
 </style>
 </head>
@@ -18960,7 +18959,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.3";
+  var APP_VERSION = "1.11.4";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -28790,11 +28789,12 @@ functions, live secret keys in Supabase secrets.
     $("remainingLabel").textContent = left < 0 ? "over goal"
       : left === 0 ? "on goal" : isPast ? "under goal" : "cal left";
     $("remainingNum").textContent = (left < 0 ? "+" : "") + fmt(Math.abs(left));
-    $("remainingMeta").textContent = "Goal " + fmt(state.target);
-    var ringState = left < 0
-      ? (ringGoal === "gain" ? "is-accent-dark" : ringGoal === "lose" ? "is-warning" : "")
-      : (left === 0 || (ringGoal === "keep" && Math.abs(left) <= 100))
-        ? "is-success" : "";
+    $("remainingMeta").textContent = "Goal " + fmt(state.target) + " cal";
+    var ringState = (ringGoal === "keep" && isCloseToGoal(left)) || left === 0
+      ? "is-success"
+      : left < 0
+        ? (ringGoal === "gain" ? "is-accent-dark" : ringGoal === "lose" ? "is-warning" : "")
+        : "";
     $("remainingNum").className = "eaten-num" + (ringState ? " " + ringState : "");
     $("mealsCount").textContent = list.length + (list.length === 1 ? " meal" : " meals");
     var C = 2 * Math.PI * 86;
@@ -45867,7 +45867,7 @@ functions, live secret keys in Supabase secrets.
     var paths = {
       suggestions: '<circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle>',
       over: '<path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"></path>',
-      close: '<path d="M5 12.5l4.5 4.5L19 7.5"></path>',
+      close: '<circle cx="12" cy="12" r="8"></circle><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"></path>',
       reached: '<path d="M5 12.5l4.5 4.5L19 7.5"></path>'
     };
     return '<span class="pc-state-icon" aria-hidden="true"><svg viewBox="0 0 24 24">' +
@@ -45990,8 +45990,8 @@ functions, live secret keys in Supabase secrets.
       proteinCoachCycle.shownKeys = [];
       card.setAttribute("data-coach-state", "over");
       card.innerHTML = '<p class="pc-label">Protein Coach</p>' +
-        '<h2>' + coachStateIcon("over") + 'Almost at your goal</h2>' +
-        '<p class="pc-sub">You are close to your calorie goal. You do not need to chase protein tonight.</p>';
+        '<h2>' + coachStateIcon("over") + 'No ideas fit today</h2>' +
+        '<p class="pc-sub">No suggestion fits the calories you have left. You do not need to chase protein tonight.</p>';
       return;
     }
     proteinCoachCycle.shownKeys = picks.map(function(pick){
@@ -46393,7 +46393,7 @@ functions, live secret keys in Supabase secrets.
     /* The softening line goes on whichever side is the miss for
        their goal: under when gaining, over when losing, both
        when keeping. The good side needs no softening. */
-    if (state.target > 0 && Math.abs(last.avgKcal - state.target) <= state.target * 0.1)
+    if (state.target > 0 && isCloseToGoal(last.avgKcal - state.target))
       summary = "Close to your goal.";
     else if (state.target > 0 && last.avgKcal < state.target)
       summary = "Under your goal on average." +
@@ -48000,9 +48000,12 @@ functions, live secret keys in Supabase secrets.
       var statusHtml = "";
       if (!day.isFuture && day.status){
         var statusWord = day.status.word;
-        if (isCloseToGoal(diff) && day.status.kind !== "toolittle" &&
-            day.status.kind !== "good")
-          statusWord = "Close to goal";
+        if (diff === 0) statusWord = "";
+        else if (isCloseToGoal(diff) && day.status.kind !== "toolittle")
+          statusWord = day.status.kind === "good" && day.isToday
+            ? day.status.word : "Close to goal";
+        else if (day.status.kind === "bad")
+          statusWord = "Far from goal";
         else if (day.status.kind === "warn" || day.status.kind === "close")
           statusWord = diff < 0 ? "A bit under" : "A bit over";
         else if (day.status.kind === "neutral")
@@ -48216,7 +48219,7 @@ functions, live secret keys in Supabase secrets.
         : progressWeekOffset === 0 ? "No meals logged yet" : "No meals logged that week";
       pill.className = "weekly-diff-pill neutral";
       $("weeklyBarFill").style.width = "0%";
-      $("weeklyGoalMarker").style.left = Math.max(0, Math.min(100, state.target > 0 ? state.target / Math.max(state.target * 1.16, 1) * 100 : 0)) + "%";
+      var markerPct = Math.max(0, Math.min(100, state.target > 0 ? state.target / Math.max(state.target * 1.16, 1) * 100 : 0)); $("weeklyGoalMarker").style.left = markerPct + "%"; $("weeklyGoalText").style.left = Math.max(12, Math.min(88, markerPct)) + "%";
     } else {
       var avg = Math.round(finished.reduce(function(sum, d){ return sum + d.eaten; }, 0) / finished.length);
       var diff = avg - state.target;
@@ -48233,19 +48236,19 @@ functions, live secret keys in Supabase secrets.
         pill.className = "weekly-diff-pill incomplete";
       } else if (isCloseToGoal(diff) && avgStatus.kind !== "toolittle"){
         pill.textContent = diff === 0 ? "On goal" : "Close to goal";
-        pill.className = "weekly-diff-pill good";
+        pill.className = "weekly-diff-pill " + (diff === 0 ? "good" : "close");
       } else if (diff < 0){
         pill.textContent = "\u2193 " + fmt(-diff) + " cal under goal";
         pill.className = "weekly-diff-pill " +
-          (avgStatus.kind === "good" || avgStatus.kind === "close" ? avgStatus.kind : "warn");
+          avgStatus.kind;
       } else {
         pill.textContent = "\u2191 " + fmt(diff) + " cal over goal";
         pill.className = "weekly-diff-pill " +
-          (avgStatus.kind === "good" || avgStatus.kind === "close" ? avgStatus.kind : "warn");
+          avgStatus.kind;
       }
       var barScale = Math.max(state.target * 1.16, avg * 1.04, 1);
       $("weeklyBarFill").style.width = Math.min(100, avg / barScale * 100) + "%";
-      $("weeklyGoalMarker").style.left = Math.max(0, Math.min(100, state.target / barScale * 100)) + "%";
+      var markerPct2 = Math.max(0, Math.min(100, state.target / barScale * 100)); $("weeklyGoalMarker").style.left = markerPct2 + "%"; $("weeklyGoalText").style.left = Math.max(12, Math.min(88, markerPct2)) + "%";
     }
 
     /* One insight sentence (Phase 2). Plain, from the same numbers:
@@ -48572,8 +48575,8 @@ functions, live secret keys in Supabase secrets.
     var pickedIndex = picked ? days.indexOf(picked) : -1;
     var svg = '<svg class="weight-line-svg" viewBox="0 0 700 240" aria-hidden="true" focusable="false">' +
       '<defs><linearGradient id="weightAreaFade" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0%" stop-color="#F5A300" stop-opacity="0.28"/>' +
-      '<stop offset="100%" stop-color="#F5A300" stop-opacity="0.03"/>' +
+      '<stop class="weight-grad-stop" offset="0%" stop-opacity="0.28"/>' +
+      '<stop class="weight-grad-stop" offset="100%" stop-opacity="0.03"/>' +
       "</linearGradient></defs>";
     /* soft fill under the curve, then the curve itself. Even one
        logged day draws the full flat line at that weight, with its
