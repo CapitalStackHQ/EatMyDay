@@ -33,7 +33,7 @@
    skipWaiting + clients.claim mean a new worker never waits behind
    open tabs; the page already running is never reloaded mid-meal,
    it just picks the new copy up on its next open. */
-var SHELL_CACHE = "eatmyday-shell-v32"; /* v1.11.13: usuals plus-only */
+var SHELL_CACHE = "eatmyday-shell-v33"; /* v1.11.14: dark/light sheet buttons */
 var LIB_CACHE = "eatmyday-libs-v4"; /* v1.3.5: evict again — tf arrived without loadLayersModel on Richard's phone */
 var SHELL_FILES = [
   "./index.html",

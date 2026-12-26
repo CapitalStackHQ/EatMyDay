@@ -4188,6 +4188,25 @@ functions, live secret keys in Supabase secrets.
   .p3-sheet .choice[aria-pressed="true"],html[data-theme="dark"] .p3-sheet .goal-choice[aria-pressed="true"],html[data-theme="dark"] .p3-sheet .choice[aria-pressed="true"]{background:var(--accent-soft);color:var(--text);border-color:var(--accent)}
   #page-account .avatar-preview{background:var(--surface-secondary);color:var(--text)}
   .faq-chev,.goal-icon,.pw-toggle svg,.target-edit svg{stroke-width:1.8}
+  /* v1.11.14: sheet/modal secondary buttons must read as buttons in dark
+     mode too (Richard screenshot: streak Close was invisible — surface-
+     secondary on the dark card with no border). Stronger fill + border
+     from tokens, every modal/sheet, danger text buttons excluded. */
+  .unsubscribe-card .ghost-btn:not(.sheet-danger-btn),
+  .sheet-card .ghost-btn:not(.sheet-danger-btn),
+  .p3-sheet .ghost-btn:not(.sheet-danger-btn),
+  .p3-sheet-card .ghost-btn:not(.sheet-danger-btn){
+    background:var(--surface-3);color:var(--text);font-weight:600;
+    border:1.5px solid rgba(20,20,20,.22);box-shadow:none}
+  html[data-theme="dark"] .unsubscribe-card .ghost-btn:not(.sheet-danger-btn),
+  html[data-theme="dark"] .sheet-card .ghost-btn:not(.sheet-danger-btn),
+  html[data-theme="dark"] .p3-sheet .ghost-btn:not(.sheet-danger-btn),
+  html[data-theme="dark"] .p3-sheet-card .ghost-btn:not(.sheet-danger-btn){
+    border-color:rgba(255,255,255,.28)}
+  .unsubscribe-card .ghost-btn:not(.sheet-danger-btn):active,
+  .sheet-card .ghost-btn:not(.sheet-danger-btn):active,
+  .p3-sheet .ghost-btn:not(.sheet-danger-btn):active{opacity:.85}
+  .p3-sheet-close{background:var(--surface-3);color:var(--text);border:1px solid var(--line-strong)}
 </style>
 </head>
 <body>
@@ -19025,7 +19044,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.13";
+  var APP_VERSION = "1.11.14";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
