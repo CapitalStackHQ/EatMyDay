@@ -850,6 +850,8 @@ functions, live secret keys in Supabase secrets.
   .weight-day.no-weight{color:var(--ink-faint);font-weight:600}
   @media (prefers-reduced-motion: reduce){ .weight-point-btn::before{transition:none} }
   .feature-list li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:17px;align-items:flex-start}
+  .plan-intro{font-size:17px;font-weight:700;margin:0 0 6px}
+  .plan-plus{font-size:16px;color:var(--ink-soft);margin:0 0 10px}
   .feature-list li:last-child{border-bottom:none}
   .feature-list .tick{font-weight:900;flex:0 0 auto}
   .day-meals button.dm-btn{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;background:none;border:none;padding:10px 0;font-size:17px;text-align:left;color:var(--ink);cursor:pointer}
@@ -3645,7 +3647,7 @@ functions, live secret keys in Supabase secrets.
         </div>
         <p class="auth-info hidden" id="loginInfo" role="status"></p>
         <p class="error-text hidden" id="loginError" role="alert"></p>
-        <p class="forgot-row hidden" id="resendConfirmRow"><button type="button" class="forgot-link" id="resendConfirmBtn">Send the link again</button></p>
+        <p class="forgot-row hidden" id="resendConfirmRow"><button type="button" class="forgot-link" id="resendConfirmBtn">Send the confirmation link again</button></p>
         <button type="submit" class="continue-btn" id="loginSubmitBtn">Log in</button>
       </form>
 
@@ -3672,28 +3674,28 @@ functions, live secret keys in Supabase secrets.
     <article id="legalTerms" aria-labelledby="legalTermsTitle">
       <h1 id="legalTermsTitle" tabindex="-1">Terms of Service</h1>
       <p class="legal-updated">Last updated: 24 December 2026</p>
-      <p class="legal-lead">These are the rules for EatMyDay. Use the app and you agree to them.</p>
+      <p class="legal-lead">Use EatMyDay and you agree to these rules.</p>
 
       <h2>What EatMyDay does</h2>
-      <p>EatMyDay keeps track of what you eat. Snap a photo of a meal. Or scan a barcode. Or type it in. Meals you eat a lot can be saved as usuals and added with one tap. The app shows your calories for the day, plus protein, carbs and fat. Your daily target comes from the answers you gave at setup. Pro suggests food to help you hit your protein. It also shows a goal date, a rough guess at when you might reach your goal weight.</p>
+      <p>EatMyDay keeps track of what you eat. Snap a photo of a meal. Or scan a barcode. Or type it in. Meals you eat often can be saved and added again with one tap. The app shows your calories for the day, plus protein, carbs and fat. Your daily target comes from the answers you gave at setup. Pro suggests food to help you reach your protein target. It also shows an estimated goal date, a rough guess at when you might reach your goal weight.</p>
 
       <h2>The numbers are estimates</h2>
       <p>Calorie and macro numbers in EatMyDay are <strong>estimates, and they can be wrong</strong>. A photo cannot see everything on the plate. Barcode numbers come from a product database and can be out of date or wrong for your packet. Typed-in meals depend on the numbers you type. Portions and recipes change things too. Labels can be wrong.</p>
-      <p>Protein suggestions use rough numbers for typical foods. The goal date is a rough guess from the weights you logged. Neither is a promise. Need the exact number? Check the label on the food. EatMyDay is not medical advice and does not replace a doctor or a dietitian. Talk to a doctor before making big changes to how you eat, and never use the app to eat dangerously little. If you are pregnant or breastfeeding, ask your doctor or midwife what target is right for you.</p>
+      <p>Protein suggestions use estimated numbers for typical foods. The estimated goal date is a rough guess from the weights you logged. Neither is a promise. Need the exact number? Check the label on the food. EatMyDay is not medical advice and does not replace a doctor or a dietitian. Talk to a doctor before making big changes to how you eat, and never use the app to eat dangerously little. If you are pregnant or breastfeeding, ask your doctor or midwife what target is right for you.</p>
 
       <h2>Your account</h2>
       <ul>
         <li>Your account is for you only. One person per account.</li>
         <li>Keep your password to yourself. Anything done with your account is treated as done by you.</li>
-        <li>Use an email address that is really yours, so password reset emails can reach you.</li>
+        <li>Use your own email address, so password reset emails can reach you.</li>
         <li>If you think someone else has got into your account, change your password straight away.</li>
       </ul>
 
       <h2>The free plan</h2>
-      <p>The free account is yours to keep. Free gives you the Today, Add a meal, History, Profile and Account pages and <strong>1 saved photo meal a day</strong>. Typed-in meals, food search and barcode scans have no limit. Your usual meals and your streak are free. So is a short weekly report, and meal reminders if you turn them on. History shows your last 7 days to look at. Progress is Pro. So are History back up to 2 years, changing or adding meals on past days, the full weekly report, the protein coach, the goal date and downloading your meals as a file.</p>
+      <p>The free account is yours to keep. Free gives you the Today, Add a meal, Meal History, Profile and Account pages and <strong>1 saved photo meal a day</strong>. Typed-in meals, food search and barcode scans have no limit. Your usual meals and your streak are free. So is a quick summary of your week, and meal reminders if you turn them on. Meal History lets you look back at your last 7 days. Your Progress is Pro. So is Meal History back up to 2 years, changing or adding meals on past days, a detailed report every week, meal suggestions to help you reach your daily protein target, an estimated goal date and downloading your meal history.</p>
 
       <h2>Pro and the free trial</h2>
-      <p>Pro takes the daily limit off photo meals. It opens Progress and History back up to 2 years too, so you can change past meals and add forgotten meals to past days. The full weekly report, the protein coach on Today, the goal date in Progress and downloading your meals as a file are Pro as well. Pro costs <strong>$4.99/mo</strong> or <strong>$24.99/yr ($2.08/mo)</strong>. These are <strong>launch prices</strong>. They may go up later for new subscribers. If you are already subscribed, your price stays the same while you stay subscribed. There is a <strong>7-day free trial</strong>, once per account and once per device.</p>
+      <p>Pro takes the daily limit off photo meals. It opens Your Progress and Meal History back up to 2 years too, so you can change past meals and add forgotten meals to past days. A detailed report every week, meal suggestions on Today to help you reach your daily protein target, the estimated goal date in Your Progress and downloading your meals as a file are Pro as well. Pro costs <strong>$4.99/mo</strong> or <strong>$24.99/yr ($2.08/mo)</strong>. These are <strong>launch prices</strong>. They may go up later for new subscribers. If you are already subscribed, your price stays the same while you stay subscribed. There is a <strong>7-day free trial</strong>, once per account and once per device.</p>
       <div class="legal-note"><p>The free trial asks for no card and charges nothing when it ends.</p></div>
       <p>Card payments are taken by Stripe. The price is shown before you buy, and tax is included in it. A paid plan renews on its own until you cancel. Cancelling stops the next payment, and Pro stays on until the end of the time you already paid for. You can unsubscribe inside the app, on the Pro page. Switching from Monthly to Yearly happens straight away, with credit for the unused part of the month. Switching from Yearly to Monthly happens at the end of the paid year.</p>
 
@@ -3719,7 +3721,7 @@ functions, live secret keys in Supabase secrets.
       <h2>If something goes wrong</h2>
       <p>We try to keep EatMyDay working. We cannot promise it will always be up, or always right. What you eat is your call. As far as the law allows, we are not responsible for losses that come from using the app or trusting its estimates.</p>
 
-      <h2>Which country's law</h2>
+      <h2>Law that applies</h2>
       <p>Bulgarian law applies to these terms.</p>
 
       <h2>Talk to us</h2>
@@ -3734,19 +3736,19 @@ functions, live secret keys in Supabase secrets.
       <p class="legal-lead">This page says what EatMyDay collects, why, and what you can do about it.</p>
 
       <h2>The short version</h2>
-      <p>We collect what the app needs to work. Your account. Your setup answers. The meals you save. <strong>We do not sell your personal data. There are no ads.</strong> Meal photos are checked on your own device. A small copy of the photo is saved with the meal in your account, so you can see it on your other devices.</p>
+      <p>We collect your account, setup answers and saved meals — what the app needs to work. <strong>We do not sell your personal data. There are no ads.</strong> Meal photos are checked on your own device. A small copy of the photo is saved with the meal in your account, so you can see it on your other devices.</p>
 
       <h2>What we collect</h2>
       <ul>
         <li><strong>Your email address</strong>, so you can log in and reset your password.</li>
         <li><strong>Basic profile details from Google</strong> (your email, name and profile picture), only if you choose Sign in with Google.</li>
-        <li><strong>Your setup answers</strong>: age, sex, height, weight, your goal weight if you set one, how active you are, your goal, and pregnancy, breastfeeding or menopause if you choose to tell us. These work out your daily calorie target.</li>
+        <li><strong>Your setup answers</strong>: age, sex, height, weight, your goal weight if you set one, how active you are, your goal, and pregnancy, breastfeeding or menopause if you choose to tell us. These are used to work out your daily calorie target.</li>
         <li><strong>Your meals</strong>: what you saved — name, meal type and time, calories and nutrition numbers (protein, carbs, fat, fibre, sugar and sodium), ingredients, and any weight entries you add. Your usual meals and your streak are saved too. A small copy of a meal photo is saved with that meal.</li>
         <li><strong>Your profile picture</strong>, if you add one, or your Google profile picture if you sign in with Google.</li>
         <li><strong>Your plan</strong>: Free, Pro or free trial, and how many free photo meals you used today.</li>
         <li><strong>Bug reports</strong>, only if you send one. See "If you report a bug" below.</li>
         <li><strong>Visitor counts</strong>: Cloudflare Web Analytics counts how many people visit, which pages they open, and where they came from (for example Pinterest or Google). It uses no cookies and does not track individual visitors. The counts are not linked to your account or your meals.</li>
-        <li><strong>Meal reminders</strong>, only if you turn them on in Account. Your phone gives us a code for sending the reminders, plus your time zone and the reminder times you picked, so they arrive at the right time. We keep a short record of which reminders were already sent, so you never get the same one twice. At each picked time our server checks whether that meal is logged today, and only then sends the reminder. The reminder itself is delivered by your phone or browser maker's push service, which sees that a reminder was sent and when, but not your meals. That is only used for reminders. Turn the switch off and we delete the code. Logging out deletes this phone's code too, so reminders cannot arrive for the wrong account; your on/off choice and times stay saved to your account, and logging back in reconnects this phone if notifications are already allowed. If you are offline at that moment, we delete it when you are back online, and the app tells you.</li>
+        <li><strong>Meal reminders</strong>, only if you turn them on in Account. Your phone gives us a code for sending the reminders, plus your time zone and the reminder times you picked, so they arrive at the right time. We keep a short record of which reminders were already sent, so you never get the same one twice. At each time you picked, our server checks whether that meal is logged today, and only then sends the reminder. The reminder itself is delivered by your phone or browser maker's push service, which sees that a reminder was sent and when, but not your meals. Turn the switch off and we delete the code. Logging out deletes this phone's code too, so reminders cannot arrive for the wrong account; your on/off choice and times stay saved to your account, and logging back in reconnects this phone if notifications are already allowed. If you are offline at that moment, we delete it when you are back online, and the app tells you.</li>
       </ul>
 
       <h2>Your password</h2>
@@ -3756,10 +3758,10 @@ functions, live secret keys in Supabase secrets.
       <p>When you snap a meal, the photo is checked <strong>in your browser, on your device</strong>. That is how the app guesses the food and the portion size. If you save the meal, a small copy of the photo is saved with it in your account, so the meal looks the same on your other devices. Delete the meal and the photo goes too, unless you also saved that meal as a usual: the usual keeps its own copy until you take it off your usuals. A small deletion record stays in your account data — just the meal's code and when you deleted it, with none of the meal in it — so an old copy on another device cannot bring the meal back. If you do not save the meal yet, a draft stays only on your phone, so a refresh does not lose it. Save the meal or throw the draft away and it goes. The draft is never sent to your account. It stays on this phone if you log out, so it is there when you log back in. Only your account on this phone can open it. A profile picture works the same way: if you add one, it is saved to your account so it shows on every device. If you sign in with Google, your Google profile picture is used as your EatMyDay picture unless you remove or replace it. While it shows, your device loads it from Google, so Google can see your device's internet address then, like loading any picture on a website.</p>
 
       <h2>If you report a bug</h2>
-      <p>Tapping Send on Report a bug emails us your words, any photos you attached (up to 3 — from Add a meal, your meal photo is attached for you, and you can remove it before sending), the meal guess and numbers shown on screen, your account email, your plan, where you opened it from, the app version, and your phone and browser type. That last part helps us recreate the problem. Reports stay in our support inbox until the problem is fixed and we no longer need them. Deleting your account does not delete a report you already sent — email us and we will delete it.</p>
+      <p>When you tap Send on Report a bug, we get your words, any photos you attached (up to 3 — from Add a meal, your meal photo is attached for you, and you can remove it before sending), the meal guess and numbers shown on screen, your account email, your plan, where you opened it from, the app version, and your phone and browser type. This helps us find the problem. Reports stay in our support inbox until the problem is fixed and we no longer need them. Deleting your account does not delete a report you already sent — email us and we will delete it.</p>
 
       <h2>Where your data lives</h2>
-      <p>Your account and saved data live with <strong>Supabase</strong>. Log in on another phone or computer and everything comes back. When you scan a barcode, only the barcode number is sent to <strong>Open Food Facts</strong>, a public product database, to look the product up. No account details go with it.</p>
+      <p>Your account and saved data live with <strong>Supabase</strong>. Log in on another phone or computer and your saved data comes back. When you scan a barcode, only the barcode number is sent to <strong>Open Food Facts</strong>, a public product database, to look the product up. No account details go with it.</p>
       <p>The app itself is hosted on <strong>GitHub Pages</strong>. <strong>Google</strong> comes into it around Sign in with Google, and on some phones as the push service that delivers meal reminders (see above): Google sign-in code is loaded from Google on the Sign up and Log in screens, so Google can see your device's internet address when those screens open, and your basic profile details if you sign in that way. Card payments go through <strong>Stripe</strong>. Your card details go to Stripe, never to us. We keep whether Pro is paid for, until when, and Stripe's codes for your subscription, so we can run it and cancel it when you ask. A security check by <strong>Cloudflare</strong> helps stop fake accounts: when you log in or sign up, ask for a password reset or confirmation link, or prove it is you before a sensitive change, it sees your device's internet address and basic browser details to judge the check. Account emails, like the confirmation and password reset links, and bug reports you send are delivered for us by <strong>Resend</strong>, which sees the email address they go to and, for a bug report, everything in it. These services only get your data to run EatMyDay. The login code, photo checker and barcode scanner also download their code from public file hosts — <strong>jsDelivr</strong>, <strong>unpkg</strong>, <strong>Google</strong> storage and <strong>Hugging Face</strong>. They only send files to your device. Your photos, meals and account details are never sent to them. Like any website, they can see your device's internet address when a file downloads.</p>
 
       <h2>On your device</h2>
@@ -3797,17 +3799,17 @@ functions, live secret keys in Supabase secrets.
       <div class="faq-list">
         <div class="faq-item">
           <button type="button" class="faq-q" id="faqQ1" aria-expanded="false" aria-controls="faqA1"><span>Is Free really free forever?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-          <div class="faq-a" id="faqA1" role="region" aria-labelledby="faqQ1"><div class="faq-a-inner"><p>Yes. No card needed. You get your calorie target and 1 photo meal a day. Food search, barcode scans and typed-in meals have no limit. Your usual meals are free too, and History shows your last 7 days to look at. Pro is up to you.</p></div></div>
+          <div class="faq-a" id="faqA1" role="region" aria-labelledby="faqQ1"><div class="faq-a-inner"><p>Yes. No card needed. You get your daily calorie target and can track one meal with a photo each day. Food search, barcode scans and typed-in meals have no limit. Your usual meals are free too, and Meal History lets you look back at your last 7 days. Pro is up to you.</p></div></div>
         </div>
 
         <div class="faq-item">
-          <button type="button" class="faq-q" id="faqQ2" aria-expanded="false" aria-controls="faqA2"><span>How is my calorie target calculated?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-          <div class="faq-a" id="faqA2" role="region" aria-labelledby="faqQ2"><div class="faq-a-inner"><p>From your age, sex, height, weight, how active you are, and your goal. If you tell us you are pregnant or breastfeeding, we add calories and never cut them for weight loss. If you tell us menopause, any weight-loss cut is gentler and protein is a little higher. It is a starting point, not an exact number. Weight not moving after 2 weeks? Nudge your target a little in Profile. You can also change protein, carbs and fat yourself there, under More options. Saving sets your daily target to what they add up to.</p></div></div>
+          <button type="button" class="faq-q" id="faqQ2" aria-expanded="false" aria-controls="faqA2"><span>How is my daily calorie target worked out?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
+          <div class="faq-a" id="faqA2" role="region" aria-labelledby="faqQ2"><div class="faq-a-inner"><p>From your age, sex, height, weight, how active you are, and your goal. If you tell us you are pregnant or breastfeeding, we add calories and never cut them for weight loss. If you tell us you are in menopause, any weight-loss reduction is gentler and protein is a little higher. It is a starting point, not an exact number. Weight not moving after 2 weeks? Change your target a little in Profile. You can also change protein, carbs and fat yourself there, under More options. Saving sets your daily target to what they add up to.</p></div></div>
         </div>
 
         <div class="faq-item">
           <button type="button" class="faq-q" id="faqQ3" aria-expanded="false" aria-controls="faqA3"><span>How accurate are photo meals?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-          <div class="faq-a" id="faqA3" role="region" aria-labelledby="faqQ3"><div class="faq-a-inner"><p>They are guesses. Good ones, most of the time, but not exact, and you can change anything before you save. You do not need to weigh your food. Want it exact? Scan the barcode, type it in, or use “I know the grams”.</p></div></div>
+          <div class="faq-a" id="faqA3" role="region" aria-labelledby="faqQ3"><div class="faq-a-inner"><p>They are estimates, not exact numbers, and you can change anything before you save. You do not need to weigh your food. Want a closer number? Scan the barcode, type it in, or use “I know the grams”.</p></div></div>
         </div>
 
         <div class="faq-item">
@@ -3817,7 +3819,7 @@ functions, live secret keys in Supabase secrets.
 
         <div class="faq-item">
           <button type="button" class="faq-q" id="faqQ5" aria-expanded="false" aria-controls="faqA5"><span>If I cancel Pro, do I lose my meals?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-          <div class="faq-a" id="faqA5" role="region" aria-labelledby="faqQ5"><div class="faq-a-inner"><p>No. Your account stays. So does everything you logged. If you paid for Pro, it stays on until the end of the time you paid for. After that you go back to the Free limits, so photo meals go back to 1 a day, Progress locks again, and History goes back to your last 7 days to look at.</p></div></div>
+          <div class="faq-a" id="faqA5" role="region" aria-labelledby="faqQ5"><div class="faq-a-inner"><p>No. Your account stays. So does everything you logged. If you paid for Pro, it stays on until the end of the time you paid for. After that you go back to the Free limits, so photo meals go back to 1 a day, Your Progress locks again, and Meal History goes back to your last 7 days.</p></div></div>
         </div>
 
         <div class="faq-item">
@@ -3832,7 +3834,7 @@ functions, live secret keys in Supabase secrets.
 
         <div class="faq-item">
           <button type="button" class="faq-q" id="faqQ8" aria-expanded="false" aria-controls="faqA8"><span>Can I download my meals?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-          <div class="faq-a" id="faqA8" role="region" aria-labelledby="faqQ8"><div class="faq-a-inner"><p>Yes, with Pro. Open History, pick the week, and tap “Download my meals”. You get a file with that week's meals and numbers.</p></div></div>
+          <div class="faq-a" id="faqA8" role="region" aria-labelledby="faqQ8"><div class="faq-a-inner"><p>Yes, with Pro. Open Meal History, pick the week, and tap “Download my meals”. You get a file with that week's meals and numbers.</p></div></div>
         </div>
       </div>
     </article>
@@ -3859,7 +3861,7 @@ functions, live secret keys in Supabase secrets.
         </div>
       </div>
       <div class="form-block">
-        <label class="field-label" for="recoveryConfirmPassword">Type the new password again</label>
+        <label class="field-label" for="recoveryConfirmPassword">Confirm your new password</label>
         <div class="pw-row">
           <input class="text-input" id="recoveryConfirmPassword" type="password" placeholder="Enter your password again" autocomplete="new-password" maxlength="128" />
           <button type="button" class="pw-toggle" data-pw-toggle="recoveryConfirmPassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button>
@@ -3876,7 +3878,7 @@ functions, live secret keys in Supabase secrets.
       </div>
       <p class="auth-info hidden" id="recoveryInfo" role="status"></p>
       <p class="error-text hidden" id="recoveryExpiredError" role="alert"></p>
-      <button type="submit" class="continue-btn" id="recoveryResendBtn" data-label="Email me a new link">Email me a new link</button>
+      <button type="submit" class="continue-btn" id="recoveryResendBtn" data-label="Email me a new reset link">Email me a new reset link</button>
     </form>
 
     <p class="recovery-back"><button type="button" id="recoveryBackBtn">Back to log in</button></p>
@@ -3909,13 +3911,13 @@ functions, live secret keys in Supabase secrets.
         <!-- 3: sex -->
         <div class="setup-step" data-step="2">
           <span class="setup-question" id="genderLabel">What is your sex?</span>
-          <p class="setup-help">We use this for the calorie maths. Nothing else.</p>
+          <p class="setup-help">Only used to work out your daily target.</p>
           <div class="setup-choices side-by-side" role="group" aria-labelledby="genderLabel">
             <button type="button" class="choice" id="gFemale" aria-pressed="false">Female</button>
             <button type="button" class="choice" id="gMale" aria-pressed="false">Male</button>
           </div>
           <div class="life-stage hidden" id="setupLifeStage">
-            <p class="life-stage-label" id="setupLifeStageLabel">Optional: does one of these apply?</p>
+            <p class="life-stage-label" id="setupLifeStageLabel">Optional: do any of these apply?</p>
             <p class="life-stage-help">Only if you want to tell us. Tap it again to clear it.</p>
             <div class="life-stage-choices" role="group" aria-labelledby="setupLifeStageLabel">
               <button type="button" class="choice" data-life-stage="pregnant" aria-pressed="false">Pregnant</button>
@@ -3975,7 +3977,7 @@ functions, live secret keys in Supabase secrets.
         <!-- 6: activity -->
         <div class="setup-step" data-step="5">
           <span class="setup-question" id="activityLabel">How active are you on a normal day?</span>
-          <p class="setup-help">Pick the closest one. No need to be exact.</p>
+          <p class="setup-help">Choose the closest. It does not need to be exact.</p>
           <div class="setup-choices" role="group" aria-labelledby="activityLabel">
             <button type="button" class="choice" data-activity="sedentary" aria-pressed="false">Not active<span class="choice-desc">Desk job. Hardly any exercise</span></button>
             <button type="button" class="choice" data-activity="light" aria-pressed="false">Light<span class="choice-desc">Light exercise 1–3 days a week</span></button>
@@ -3999,7 +4001,7 @@ functions, live secret keys in Supabase secrets.
         <!-- 8: goal weight, picked with a slider -->
         <div class="setup-step" data-step="7">
           <span class="setup-question" id="goalWeightLabel">What weight do you want to reach?</span>
-          <p class="setup-help">Slide the dot to pick. You can change this later in Profile.</p>
+          <p class="setup-help">You can change this later in Profile.</p>
           <div class="goal-weight-big"><span id="goalWeightValue">70</span> <small id="goalWeightUnit">kg</small></div>
           <p class="goal-weight-delta" id="goalWeightDelta"></p>
           <input type="range" class="goal-slider" id="goalWeightSlider" min="40" max="100" step="0.5" value="70" aria-labelledby="goalWeightLabel" />
@@ -4155,8 +4157,8 @@ functions, live secret keys in Supabase secrets.
            of a new week) until it is closed. Free sees a short version;
            the full report is Pro. Filled in by renderWeeklyReport(). -->
       <div class="weekly-report hidden" id="weeklyReport">
-        <button type="button" class="wr-dismiss" id="weeklyDismissBtn" aria-label="Close the weekly report">&times;</button>
-        <p class="wr-label">Weekly report</p>
+        <button type="button" class="wr-dismiss" id="weeklyDismissBtn" aria-label="Close your weekly summary">&times;</button>
+        <p class="wr-label">Your Weekly Summary</p>
         <h2 id="weeklyTitle">Last week</h2>
         <p class="wr-sub" id="weeklySub"></p>
         <div class="wr-stats" id="weeklyStats"></div>
@@ -4555,8 +4557,8 @@ functions, live secret keys in Supabase secrets.
     </section>
 
     <!-- ===== PROGRESS ===== -->
-    <section class="page" id="page-progress" aria-label="Progress">
-      <h1 class="page-title" tabindex="-1">Progress</h1>
+    <section class="page" id="page-progress" aria-label="Your Progress">
+      <h1 class="page-title" tabindex="-1">Your Progress</h1>
 
       <div class="card prog-card prog-weekly">
         <div class="prog-card-head">
@@ -4645,8 +4647,8 @@ functions, live secret keys in Supabase secrets.
     </section>
 
 <!-- ===== HISTORY (real logged days only) ===== -->
-    <section class="page" id="page-history" aria-label="History">
-      <h1 class="page-title" tabindex="-1">History</h1>
+    <section class="page" id="page-history" aria-label="Meal History">
+      <h1 class="page-title" tabindex="-1">Meal History</h1>
       <div class="card history-week-card">
         <div class="progress-week-nav history-week-nav">
           <button type="button" class="progress-week-btn" id="historyPrevWeekBtn" aria-label="Show the week before"><svg class="week-arrow-left" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M4 12h22"></path><path d="m18 4 8 8-8 8"></path></svg></button>
@@ -4654,7 +4656,7 @@ functions, live secret keys in Supabase secrets.
           <button type="button" class="progress-week-btn" id="historyNextWeekBtn" aria-label="Show the next week" disabled><svg viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M4 12h22"></path><path d="m18 4 8 8-8 8"></path></svg></button>
         </div>
         <div id="historyWeekList"></div>
-        <p class="small-note hidden" id="historyFreeNote" style="margin:12px 0 10px;">Free shows your last 7 days to look at. Changing past meals, adding forgotten meals and going back up to 2 years are in Pro.</p>
+        <p class="small-note hidden" id="historyFreeNote" style="margin:12px 0 10px;">Free lets you look back at your last 7 days. With Pro you can look back up to 2 years, change past meals, and add a meal to an earlier day.</p>
       </div>
       <div class="btn-stack hidden" id="exportWrap">
         <button type="button" class="ghost-btn" id="exportBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M4 21h16"></path></svg><span>Download my meals</span></button>
@@ -4663,13 +4665,13 @@ functions, live secret keys in Supabase secrets.
 
     <!-- ===== LOCKED (Progress / History on Free) ===== -->
     <section class="page" id="page-locked" aria-label="Pro page">
-      <h1 class="page-title" id="lockedTitle" tabindex="-1">Progress</h1>
+      <h1 class="page-title" id="lockedTitle" tabindex="-1">Your Progress</h1>
       <div class="card locked-card">
         <div class="locked-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
         </div>
-        <h2 id="lockedHeading">Progress is in Pro</h2>
-        <p id="lockedText">Go back up to 2 years, week by week. See your average, consistency and goal date. Pro also opens History back up to 2 years, where past meals can be changed and forgotten meals can be added, the full weekly report, the protein coach on Today and downloading your meals as a file.</p>
+        <h2 id="lockedHeading">Your Progress is in Pro</h2>
+        <p id="lockedText">See how your eating habits change over time, going back up to 2 years. Pro also lets you look through your meal history for up to 2 years, add a meal to an earlier day, get a detailed report every week, get meal suggestions for your protein, see an estimated date for reaching your goal, and download your meal history.</p>
         <div class="btn-stack">
           <button type="button" class="big-btn buy-pro-btn" id="lockedBuyProBtn">Buy Pro</button>
           <button type="button" class="ghost-btn trial-btn" id="lockedTrialBtn">Start 7-day free trial</button>
@@ -4826,31 +4828,36 @@ functions, live secret keys in Supabase secrets.
           <button type="button" class="ghost-btn hidden" id="cancelTrialBtn">Unsubscribe</button>
         </div>
         <p class="field-help" id="trialNote">No card for the trial. After 7 days nothing is charged.</p>
-        <p class="small-note" id="proStatus" style="margin-top:14px;">You are on Free. 1 photo meal a day.</p>
+        <p class="small-note" id="proStatus" style="margin-top:14px;">You are on Free. Track one meal with a photo each day.</p>
       </div>
 
-      <h2 class="section-head pro-includes-head">Pro includes</h2>
-      <div class="card pro-includes"><ul class="feature-list">
-        <li><span class="tick">✓</span><span>Photo meals, as many as you want</span></li>
-        <li><span class="tick">✓</span><span>Progress page, go back up to 2 years</span></li>
-        <li><span class="tick">✓</span><span>History page, go back up to 2 years</span></li>
-        <li><span class="tick">✓</span><span>Add forgotten meals to past days</span></li>
-        <li><span class="tick">✓</span><span>Full weekly report each week</span></li>
-        <li><span class="tick">✓</span><span>Protein coach: what to eat to hit your protein</span></li>
-        <li><span class="tick">✓</span><span>Your goal date: when you might hit your goal weight</span></li>
-        <li><span class="tick">✓</span><span>Download my meals as a file</span></li>
-        <li><span class="tick">✓</span><span>Everything in Free</span></li>
+      <h2 class="section-head pro-includes-head">EatMyDay Pro</h2>
+      <div class="card pro-includes">
+        <p class="plan-intro">More insights, more flexibility, more control.</p>
+        <p class="plan-plus">Everything in Free, plus:</p>
+        <ul class="feature-list">
+        <li><span class="tick">✓</span><span>Track as many meals with photos as you like.</span></li>
+        <li><span class="tick">✓</span><span>See your progress from up to 2 years ago.</span></li>
+        <li><span class="tick">✓</span><span>Look back through your meal history for up to 2 years.</span></li>
+        <li><span class="tick">✓</span><span>Forgot to log a meal? Add it to an earlier day.</span></li>
+        <li><span class="tick">✓</span><span>Get a detailed report every week.</span></li>
+        <li><span class="tick">✓</span><span>Get meal suggestions to help you reach your daily protein target.</span></li>
+        <li><span class="tick">✓</span><span>See an estimated date for reaching your goal.</span></li>
+        <li><span class="tick">✓</span><span>Download your meal history whenever you want.</span></li>
+        <li><span class="tick">✓</span><span>Everything in Free, included.</span></li>
       </ul></div>
 
-      <h2 class="section-head pro-free-head">Free plan</h2>
-      <div class="card pro-free"><ul class="feature-list">
-        <li><span class="tick">✓</span><span>1 photo meal a day</span></li>
-        <li><span class="tick">✓</span><span>Type in as many meals as you want</span></li>
-        <li><span class="tick">✓</span><span>Search foods and scan barcodes, no limit</span></li>
-        <li><span class="tick">✓</span><span>Your usual meals, one tap to add</span></li>
-        <li><span class="tick">✓</span><span>See your last 7 days</span></li>
-        <li><span class="tick">✓</span><span>Short weekly report</span></li>
-        <li><span class="tick">✓</span><span>Calorie target</span></li>
+      <h2 class="section-head pro-free-head">Free</h2>
+      <div class="card pro-free">
+        <p class="plan-intro">Everything you need to get started.</p>
+        <ul class="feature-list">
+        <li><span class="tick">✓</span><span>Track one meal with a photo each day.</span></li>
+        <li><span class="tick">✓</span><span>Add as many meals as you want by typing.</span></li>
+        <li><span class="tick">✓</span><span>Search for foods and scan barcodes, anytime.</span></li>
+        <li><span class="tick">✓</span><span>Save your favorite meals and add them with one tap.</span></li>
+        <li><span class="tick">✓</span><span>Look back at your last 7 days.</span></li>
+        <li><span class="tick">✓</span><span>Get a quick summary of your week.</span></li>
+        <li><span class="tick">✓</span><span>See your daily calorie target.</span></li>
       </ul></div>
 
       <p class="pro-help">You have questions? Check out <a href="?page=faq" id="proFaqBtn">FAQ</a> or <a href="mailto:support@eatmyday.com?subject=EatMyDay%20support">Email us</a></p>
@@ -4997,7 +5004,7 @@ functions, live secret keys in Supabase secrets.
             </div>
           </div>
           <div class="form-block">
-            <label class="field-label" for="confirmNewPassword" id="confirmNewPasswordLabel">Type the new password again</label>
+            <label class="field-label" for="confirmNewPassword" id="confirmNewPasswordLabel">Confirm your new password</label>
             <div class="pw-row">
               <input class="text-input" id="confirmNewPassword" type="password" autocomplete="new-password" maxlength="128" placeholder="Enter your password again" />
               <button type="button" class="pw-toggle" data-pw-toggle="confirmNewPassword" aria-pressed="false" aria-label="Show password"><svg class="eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 11 7 11 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s4 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg></button>
@@ -5041,7 +5048,7 @@ functions, live secret keys in Supabase secrets.
 <div class="unsubscribe-modal hidden" id="unsubscribeModal">
   <div class="unsubscribe-card" role="dialog" aria-modal="true" aria-labelledby="unsubscribeTitle">
     <h2 id="unsubscribeTitle">Are you sure you want to unsubscribe?</h2>
-    <p id="unsubscribeText">If you unsubscribe, you lose the Pro features. Photo meals go back to 1 a day. Progress locks again, and History goes back to your last 7 days to look at.</p>
+    <p id="unsubscribeText">If you unsubscribe, you lose the Pro features. Photo meals go back to 1 a day. Your Progress locks again, and Meal History goes back to your last 7 days.</p>
     <p id="unsubscribeTrialNote" class="hidden">Your free trial will end now. It will not start again.</p>
     <p>Your account and your meals stay. Nothing gets deleted.</p>
     <div class="form-block" id="unsubscribePasswordWrap">
@@ -18318,7 +18325,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.7.14";
+  var APP_VERSION = "1.8.0";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -18844,7 +18851,7 @@ functions, live secret keys in Supabase secrets.
       "If that email is new here, we sent a link to " + email +
       ". Open it and tap the link. Check spam if you cannot find it. " +
       "Then come back and log in. No email after a minute? " +
-      "Tap Send the link again.";
+      "Tap Send the confirmation link again.";
     modal.classList.remove("hidden");
     modalOpened("confirmSentModal");
     var btn = $("confirmSentOkBtn");
@@ -20852,7 +20859,7 @@ functions, live secret keys in Supabase secrets.
   }
   function pastDayProToast(kind){
     toast(kind === "add"
-      ? "Adding forgotten meals to past days is in Pro"
+      ? "Adding a meal to an earlier day is in Pro"
       : kind === "earlier"
       ? "Free shows your last 7 days. Pro goes back up to 2 years"
       : "Changing past meals is in Pro. You can look at them on Free");
@@ -21387,12 +21394,12 @@ functions, live secret keys in Supabase secrets.
   function renderLocked(page){
     lockedReturnPage = page;
     var isProgress = page === "progress";
-    $("lockedTitle").textContent = isProgress ? "Progress" : "History";
+    $("lockedTitle").textContent = isProgress ? "Your Progress" : "Meal History";
     $("lockedHeading").textContent = isProgress
-      ? "Progress is in Pro" : "History back to 2 years is in Pro";
+      ? "Your Progress is in Pro" : "Meal History back to 2 years is in Pro";
     $("lockedText").textContent = isProgress
-      ? "Go back up to 2 years, week by week. See your average, consistency and goal date. Pro also opens History back up to 2 years, where past meals can be changed and forgotten meals can be added, the full weekly report, the protein coach on Today and downloading your meals as a file."
-      : "Free shows your last 7 days to look at. Pro goes back up to 2 years, lets you change past meals and add forgotten meals to them, and lets you download your meals as a file. Pro also opens Progress, the full weekly report, the protein coach and your goal date.";
+      ? "See how your eating habits change over time, going back up to 2 years. Pro also lets you look through your meal history for up to 2 years, add a meal to an earlier day, get a detailed report every week, get meal suggestions for your protein, see an estimated date for reaching your goal, and download your meal history."
+      : "Free lets you look back at your last 7 days. With Pro you can look through your meal history for up to 2 years, add a meal to an earlier day, and download your meal history whenever you want. Pro also opens Your Progress, a detailed report every week, meal suggestions for your protein, and an estimated date for reaching your goal.";
     /* Do not leave the person's progress/history sitting in the page
        behind the paywall; Pro renders it all again when unlocked. */
     ["progressChart", "weightChart", "paceCard"].forEach(function(id){
@@ -22529,7 +22536,7 @@ functions, live secret keys in Supabase secrets.
       if (authEntryInFlight) return;
       var email = $("lIdentifier").value.trim();
       if (!validEmail(email)){
-        fieldMsg("lIdentifierMsg", "Type your email first. Then tap Send the link again.", "error");
+        fieldMsg("lIdentifierMsg", "Type your email first. Then tap Send the confirmation link again.", "error");
         $("lIdentifier").focus();
         return;
       }
@@ -23020,7 +23027,7 @@ functions, live secret keys in Supabase secrets.
     $("curPasswordWrap").classList.toggle("hidden", setMode);
     $("newPasswordLabel").textContent = setMode ? "Password" : "New password";
     $("confirmNewPasswordLabel").textContent = setMode
-      ? "Type the password again" : "Type the new password again";
+      ? "Type the password again" : "Confirm your new password";
     var btn = $("changePasswordBtn");
     if (btn && !passwordInFlight)
       btn.textContent = setMode ? "Set password" : "Change password";
@@ -28072,7 +28079,7 @@ functions, live secret keys in Supabase secrets.
           b.setAttribute("aria-label", (isToday ? "Today, " : "") +
             dd.toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long" }) +
             (isFuture ? ". Not yet."
-              : (!isToday && !hasPro() ? ". See that day in History. Changing past days is in Pro." : "")));
+              : (!isToday && !hasPro() ? ". See that day in Meal History. Changing past days is in Pro." : "")));
           b.innerHTML = '<span class="wd-name">' + dd.toLocaleDateString("en-GB", { weekday:"short" }) +
             '</span><span class="wd-num">' + dd.getDate() + "</span>";
           b.addEventListener("click", function(){ pickViewDay(key, isToday); });
@@ -28592,7 +28599,7 @@ functions, live secret keys in Supabase secrets.
       ? "Wrong day? Pick the day you ate it."
       : (editingMeal && editingMeal.date < today && !editingStartedLegit)
         ? "Changing past meals is in Pro. This meal cannot be changed on Free."
-        : "Adding forgotten meals to past days is in Pro. Pick today to save this meal on Free.";
+        : "Adding a meal to an earlier day is in Pro. Pick today to save this meal on Free.";
     $("mealDayHelp").textContent = help;
     /* The hour guess must never label a past day: moving the
        Day back clears a type nobody picked, moving it back to
@@ -28637,7 +28644,7 @@ functions, live secret keys in Supabase secrets.
     if (!day || day > today)
       return refuse("Pick the day you ate it. It cannot be in the future.");
     if (day < today && !hasPro())
-      return refuse("Adding forgotten meals to past days is in Pro. Pick today to save this meal on Free.");
+      return refuse("Adding a meal to an earlier day is in Pro. Pick today to save this meal on Free.");
     var originalMeal = editingId
       ? state.meals.filter(function(x){ return x.id === editingId; })[0] : null;
     if (day < oldestMealDay() &&
@@ -47775,33 +47782,33 @@ functions, live secret keys in Supabase secrets.
 
     var line = "", button = "";
     if (profile.gender === "female" && profile.lifeStage === "pregnant"){
-      line = "Your goal date: paused while you are pregnant. Your doctor or midwife can tell you what weight change is right for you.";
+      line = "Estimated goal date: paused while you are pregnant. Your doctor or midwife can tell you what weight change is right for you.";
     } else if (pred.state === "no-goal"){
-      line = "Your goal date: set a goal weight in Profile to see roughly when you might get there.";
+      line = "Estimated goal date: set a goal weight in Profile to see roughly when you might get there.";
       button = "Set goal weight";
     } else if (pred.state === "stale"){
-      line = "Your goal date: your last weigh-in was a while ago. Log your weight again and the date comes back.";
+      line = "Estimated goal date: your last weigh-in was a while ago. Log your weight again and the date comes back.";
     } else if (pred.state === "at-goal"){
-      line = "Your goal date: you are already at your goal weight. Nice work. Keep logging now and then.";
+      line = "Estimated goal date: you are already at your goal weight. Nice work. Keep logging now and then.";
     } else if (pred.state === "passed"){
-      line = "Your goal date: you have passed your goal weight. Time for a new goal?";
+      line = "Estimated goal date: you have passed your goal weight. Time for a new goal?";
       button = "Change goal weight";
     } else if (pred.state === "flat"){
-      line = "Your goal date: your weight is holding steady, so there is no honest date yet. Keep logging your weight.";
+      line = "Estimated goal date: your weight is holding steady, so there is no honest date yet. Keep logging your weight.";
     } else if (pred.state === "wrong-way"){
-      line = "Your goal date: you are moving away from your goal right now, so no date yet. Keep logging. Your pace updates as you go.";
+      line = "Estimated goal date: you are moving away from your goal right now, so no date yet. Keep logging. Your pace updates as you go.";
     } else if (pred.state === "too-fast"){
-      line = "Your goal date: your weight is moving very fast. Check the numbers are right. A steadier pace gives a date worth trusting.";
+      line = "Estimated goal date: your weight is moving very fast. Check the numbers are right. A steadier pace gives a date worth trusting.";
     } else if (pred.state === "long-way"){
-      line = "Your goal date: at " + paceAmountText(pred.paceWeek) + " a week, " + goalWeightText(goalKg) +
+      line = "Estimated goal date: at " + paceAmountText(pred.paceWeek) + " a week, " + goalWeightText(goalKg) +
         " is years away. Small changes move it.";
     } else if (pred.state === "date"){
       var monthYear = pred.date.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
-      line = "Your goal date: around " + monthYear + ". At this pace you hit " +
+      line = "Estimated goal date: around " + monthYear + ". At this pace you hit " +
         goalWeightText(goalKg) + " then (" + (pred.paceWeek < 0 ? "losing" : "gaining") +
         " about " + paceAmountText(pred.paceWeek) + " a week). A rough guess, not a promise.";
     } else {
-      line = "Your goal date: log your weight 3 times over 10 days to see it.";
+      line = "Estimated goal date: log your weight 3 times over 10 days to see it.";
     }
 
     var paceHtml =
@@ -48021,7 +48028,7 @@ functions, live secret keys in Supabase secrets.
 
     $("exportBtn").addEventListener("click", function(){
       if (!hasPro()){
-        toast("Downloading your meals as a file is in Pro"); return;
+        toast("Downloading your meal history is in Pro"); return;
       }
       /* Only the week on screen: the arrows choose what downloads. */
       var exportWeek = weekDays(historyWeekOffset);
@@ -49446,7 +49453,7 @@ functions, live secret keys in Supabase secrets.
             " Your free trial stays on until it ends, or unsubscribe again to end it.";
       } else {
         $("unsubscribeText").textContent =
-          "If you unsubscribe, you lose the Pro features. Photo meals go back to 1 a day. Progress locks again, and History goes back to your last 7 days to look at.";
+          "If you unsubscribe, you lose the Pro features. Photo meals go back to 1 a day. Your Progress locks again, and Meal History goes back to your last 7 days.";
       }
       /* Ending a trial early uses it up, so say so before they tap. */
       $("unsubscribeTrialNote").classList.toggle("hidden",
