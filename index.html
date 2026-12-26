@@ -982,12 +982,6 @@ functions, live secret keys in Supabase secrets.
   .hist-day{min-width:0}
   .hist-day-name{font-size:17px;font-weight:800;line-height:1.2;white-space:nowrap}
   .hist-day-sub{font-size:13px;color:var(--ink-soft);margin-top:2px;white-space:nowrap}
-  .hist-pill{font-size:13.5px;font-weight:800;padding:5px 9px;border-radius:999px;white-space:nowrap}
-  .hist-pill.good{background:var(--good-bg);color:var(--good)}
-  .hist-pill.close{background:var(--accent-bg);color:var(--warn)}
-  .hist-pill.warn{background:var(--warn-bg);color:var(--warn)}
-  .hist-pill.bad,.hist-pill.toolittle{background:var(--bad-bg);color:var(--bad)}
-  .hist-pill.neutral{background:var(--surface-2);color:var(--ink-soft)}
   .hist-total{text-align:right;min-width:52px}
   .hist-total-num{font-size:24px;font-weight:800;line-height:1.05;white-space:nowrap}
   .hist-total-unit{font-size:13px;color:var(--ink-soft);font-weight:600;line-height:1.1}
@@ -1009,7 +1003,6 @@ functions, live secret keys in Supabase secrets.
     .hist-row-chev{font-size:17px}
     .hist-day-name{font-size:15.5px}
     .hist-day-sub{font-size:11.5px}
-    .hist-pill{font-size:12.5px;padding:4px 6px}
     .hist-total{min-width:42px}
     .hist-total-num{font-size:20px}
     .progress-week-range{font-size:15px}
@@ -1021,7 +1014,6 @@ functions, live secret keys in Supabase secrets.
     .hist-row{grid-template-columns:minmax(0,1fr) auto auto 12px;gap:4px}
     .hist-day-name{font-size:14px}
     .hist-day-sub{font-size:10.5px}
-    .hist-pill{font-size:11.5px;padding:3px 5px}
     .hist-total{min-width:34px}
     .hist-total-num{font-size:17px}
   }
@@ -4170,6 +4162,18 @@ functions, live secret keys in Supabase secrets.
   .avatar-preview{width:64px;height:64px;flex-basis:64px;font-size:26px}
   #page-profile .choice[aria-pressed="true"],.profile-sheet .choice[aria-pressed="true"],.sheet .choice[aria-pressed="true"]{background:var(--accent-soft,var(--accent-bg));border-color:var(--accent);color:var(--text,var(--ink))}
   html[data-theme="dark"] .sheet input,html[data-theme="dark"] .sheet select,html[data-theme="dark"] .profile-sheet input{background:var(--surface-secondary,var(--surface-2));color:var(--text,var(--ink));border-color:var(--separator,var(--line))}
+
+  :root{--ink-faint:#6F6F73;--focus-ring:var(--accent-dark)}
+  html[data-theme="dark"]{--ink-faint:#B8B4AC;--focus-ring:var(--accent)}
+  .goal-direction[aria-pressed="true"] .goal-sub{color:var(--text-secondary)}
+  html[data-theme="dark"] .goal-direction[aria-pressed="true"] .goal-sub{color:#D8D2C8}
+  .p3-sheet .profile-field{min-width:0;min-height:78px;padding:11px 16px 10px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink)}
+  .p3-sheet .profile-field:focus-within{outline:3px solid var(--focus-ring);outline-offset:1px}
+  .p3-sheet .calc-grid label{display:flex;align-items:center;gap:7px;min-height:22px;margin:0;color:var(--ink-soft);font-size:14.5px;font-weight:650}
+  .p3-sheet .activity-radio{flex:0 0 27px;width:27px;height:27px;display:flex;align-items:center;justify-content:center;border:2px solid var(--line-strong);border-radius:50%;font-size:15px;font-weight:900}
+  .p3-sheet .choice[aria-pressed="true"],html[data-theme="dark"] .p3-sheet .goal-choice[aria-pressed="true"],html[data-theme="dark"] .p3-sheet .choice[aria-pressed="true"]{background:var(--accent-soft);color:var(--text);border-color:var(--accent)}
+  #page-account .avatar-preview{background:var(--surface-secondary);color:var(--text)}
+  .faq-chev,.goal-icon,.pw-toggle svg,.target-edit svg{stroke-width:1.8}
 </style>
 </head>
 <body>
@@ -19001,7 +19005,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.7";
+  var APP_VERSION = "1.11.8";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -50025,8 +50029,8 @@ functions, live secret keys in Supabase secrets.
       var legal=document.querySelector(".account-legal"), ver=$("appVersionLine"), del=$("deleteAccountBtn");
       acct.appendChild($("helpSupportBtn")); acct.appendChild(document.querySelector(".bug-btn"));
       if(legal)acct.appendChild(legal);
-      acct.appendChild(del);
       if(ver)acct.appendChild(ver);
+      acct.appendChild(del);
     }
     syncProfileRows(); syncSubscriptionLabels();
   }
