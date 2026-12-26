@@ -3663,10 +3663,13 @@ functions, live secret keys in Supabase secrets.
   .pc-item{min-height:56px;padding:10px 0;background:transparent;border:none;border-radius:0;color:var(--text)}
   .pc-item+.pc-item{border-top:1px solid var(--separator)}
   .pc-item.is-mine{background:transparent;border:none;margin-top:0}
-  .pc-mine-pill{position:static;transform:none;background:var(--accent-soft);color:var(--accent-dark);border-radius:999px;padding:3px 8px;font-size:12px;font-weight:600;flex:0 0 auto}
-  .pc-item-name{font-size:16px;font-weight:500;overflow-wrap:normal;word-break:normal}
+  .pc-item{cursor:default}
+  .pc-item:active{transform:none}
+  .pc-item-text{flex:1;min-width:0}
+  .pc-mine-pill{position:static;transform:none;display:block;width:fit-content;margin-bottom:4px;background:var(--accent-soft);color:var(--accent-dark);border-radius:999px;padding:3px 8px;font-size:12px;font-weight:600}
+  .pc-item-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:16px;font-weight:500;line-height:1.3;overflow-wrap:normal;word-break:normal}
   .pc-item-sub{font-size:13px;font-weight:400;color:var(--text-secondary);font-variant-numeric:tabular-nums}
-  .pc-add{background:var(--surface-secondary);color:var(--text);border-radius:999px;padding:0 14px;height:36px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;white-space:nowrap}
+  .pc-add{flex:0 0 auto;border:none;cursor:pointer;font:inherit;background:var(--surface-secondary);color:var(--text);border-radius:999px;padding:0 16px;height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;white-space:nowrap}
   .pc-note{font-size:13px;color:var(--text-secondary);margin-top:10px}
   .protein-teaser{margin-top:14px;padding:16px 20px;background:var(--surface);border:1px solid var(--separator);border-radius:24px;box-shadow:var(--card-shadow);color:var(--text)}
   .protein-teaser .pt-text .pc-label{font-size:11px;font-weight:600;letter-spacing:.08em;margin:0 0 3px}
@@ -3680,7 +3683,8 @@ functions, live secret keys in Supabase secrets.
   .today-action svg{width:21px;height:21px;stroke-width:1.8;color:var(--text)}
   .today-action.primary{grid-column:1/-1;min-height:54px;border-radius:999px;background:var(--btn-bg);color:var(--btn-ink);font-size:17px}
   .today-action.primary svg{color:var(--btn-ink)}
-  .today-pro-upsell{grid-column:1/-1;background:none;border:none;color:var(--text-secondary);font-size:14px;font-weight:400;min-height:44px;padding:8px;text-align:center;cursor:pointer}
+  .today-pro-upsell{grid-column:1/-1;background:none;border:none;color:var(--text-secondary);font:inherit;font-size:14px;font-weight:400;min-height:44px;padding:8px;text-align:center;cursor:pointer}
+  .today-pro-upsell:disabled{cursor:default;color:var(--text-secondary);opacity:1}
 
   /* usuals */
   .usuals-head{margin:28px 0 2px;align-items:baseline}
@@ -3693,8 +3697,9 @@ functions, live secret keys in Supabase secrets.
   .usual-pic{flex:0 0 44px;width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent-dark);display:flex;align-items:center;justify-content:center;font-size:0}
   .usual-pic img{width:44px;height:44px;border-radius:12px}
   .usual-pic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .usual-name{font-size:16px;font-weight:500;color:var(--text)}
-  .usual-cal{font-size:14px;font-weight:400;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+  .usual-text{flex:1;min-width:0}
+  .usual-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:16px;font-weight:500;line-height:1.3;color:var(--text);overflow-wrap:normal;word-break:normal}
+  .usual-cal{display:block;margin-top:2px;font-size:14px;font-weight:400;color:var(--text-secondary);font-variant-numeric:tabular-nums;white-space:nowrap}
   .usual-protein{display:inline;font-size:14px;color:var(--text-secondary)}
   .usual-protein::before{content:" · "}
   .usual-plus{flex:0 0 36px;width:36px;height:36px;background:var(--surface-secondary);color:var(--text);font-size:22px;font-weight:500}
@@ -3719,10 +3724,10 @@ functions, live secret keys in Supabase secrets.
   .meal-card img,.meal-thumb-empty{width:52px;height:52px;flex:0 0 52px;border-radius:14px;background:var(--accent-soft);object-fit:cover}
   .meal-thumb-empty{display:flex;align-items:center;justify-content:center;color:var(--accent-dark)}
   .meal-thumb-empty svg{width:24px;height:24px;stroke:currentColor}
-  .meal-name{display:block;font-size:16px;font-weight:500;color:var(--text);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .meal-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;font-size:16px;font-weight:500;color:var(--text);line-height:1.3;white-space:normal;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;word-break:normal}
   .meal-meta{font-size:13px;font-weight:400;color:var(--text-secondary);margin-top:2px}
   .meal-macros{display:block;font-size:12px;color:var(--text-secondary);margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .meal-side{margin-left:auto}
+  .meal-side{margin-left:auto;align-self:flex-start;padding-top:1px}
   .meal-kcal{font-size:17px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
   .meal-kcal small{display:inline;font-size:12px;font-weight:400;color:var(--text-secondary);margin-left:3px}
   .meal-menu-wrap{position:absolute;right:6px;top:50%;transform:translateY(-50%)}
@@ -4587,6 +4592,7 @@ functions, live secret keys in Supabase secrets.
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
           <span>Photo meal</span><span class="today-action-sub hidden" id="todayPhotoSub"></span>
         </button>
+        <button type="button" class="today-pro-upsell hidden" id="todayProUpsell" disabled>1 free photo meal left today</button>
         <button type="button" class="today-action" id="todayBarcodeBtn">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M18 6v12M21 6v12" stroke-width="2.4"></path></svg>
           <span>Scan barcode</span>
@@ -4595,7 +4601,6 @@ functions, live secret keys in Supabase secrets.
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
           <span>Add manually</span>
         </button>
-        <button type="button" class="today-pro-upsell hidden" id="todayProUpsell">Unlimited photo meals with Pro <span aria-hidden="true">&rsaquo;</span></button>
       </div>
 
       <div id="usualsSection" class="hidden">
@@ -18729,7 +18734,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.10.0";
+  var APP_VERSION = "1.10.1";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -21761,8 +21766,19 @@ functions, live secret keys in Supabase secrets.
     var used = freePhotoMealUsedToday();
     var blocked = !hasPro() && used;
     sub.textContent = "";
+    /* One photo state line under Photo meal, and it is Today's
+       only Pro upsell slot: unused is plain information (not
+       tappable, not an upsell), used may open Pro, Pro sees
+       nothing. renderProteinCoach suppresses the free protein
+       teaser while the used line holds the slot. */
     var upsell = $("todayProUpsell");
-    if (upsell) upsell.classList.toggle("hidden", hasPro());
+    if (upsell){
+      upsell.classList.toggle("hidden", hasPro());
+      upsell.textContent = used
+        ? "Free photo meal used today \u00B7 Unlimited with Pro"
+        : "1 free photo meal left today";
+      upsell.disabled = !used;
+    }
     note.textContent = hasPro()
       ? ((trialActive() && !paidProActive() && !legacyProActive())
         ? "Free trial is on. Photo meals have no daily limit."
@@ -44950,9 +44966,12 @@ functions, live secret keys in Supabase secrets.
     prot.className = "usual-protein";
     prot.textContent = fmt(m.protein) + "g protein";
     cal.appendChild(prot);
+    var usualText = document.createElement("span");
+    usualText.className = "usual-text";
+    usualText.appendChild(name);
+    usualText.appendChild(cal);
     row.appendChild(pic);
-    row.appendChild(name);
-    row.appendChild(cal);
+    row.appendChild(usualText);
     if (editing){
       var remove = document.createElement("button");
       remove.type = "button";
@@ -45036,8 +45055,10 @@ functions, live secret keys in Supabase secrets.
   function renderUsuals(isPast){
     var section = $("usualsSection");
     var items = usualItems();
-    section.classList.remove("hidden");
-    $("page-today").classList.remove("no-usuals");
+    /* No usuals: no section at all — no header, Edit, hint,
+       empty card or Show all on Today. */
+    section.classList.toggle("hidden", !items.length);
+    $("page-today").classList.toggle("no-usuals", !items.length);
     $("usualsEditBtn").classList.toggle("hidden", !items.length);
     $("usualsHint").textContent = items.length
       ? (isPast ? "Tap + to add it to that day" : "Tap + to add it to today")
@@ -45185,6 +45206,10 @@ functions, live secret keys in Supabase secrets.
       if (mult > food.maxMult + 0.001) return;
       var protein = food.protein * mult;
       var kcal = food.kcal * mult;
+      /* Only a portion that fits the calories left may be
+         suggested (Critical Batch 1): a smaller portion of the
+         same food can still qualify and show. */
+      if (calLeft > 0 && Math.round(kcal) > calLeft) return;
       /* Firm floor: no weak new ideas, whatever the score says. */
       if (!coachPortionQualifies(Math.round(protein), Math.round(kcal)))
         return;
@@ -45371,6 +45396,7 @@ functions, live secret keys in Supabase secrets.
       return pick;
     }).filter(function(pick){ return !!pick; });
     var personal = (personalFoods || []).filter(function(food){
+      if (calLeft > 0 && food.kcal > calLeft) return false;
       return !(excludedKeys && excludedKeys[food.key]);
     }).map(function(food){
       return personalProteinPick(food, gap, calLeft,
@@ -45536,6 +45562,22 @@ functions, live secret keys in Supabase secrets.
       renderToday();
     });
   }
+  /* Could Pro show at least one suggestion inside these
+     calories? Same floors as the real picks: a qualifying
+     generic portion, or one of their own protein meals. */
+  function coachSuggestionFits(calLeft, personalFoods){
+    if (!(calLeft > 0)) return false;
+    if ((personalFoods || []).some(function(f){ return f.kcal <= calLeft; }))
+      return true;
+    return PROTEIN_FOODS.some(function(food){
+      return coachMults(food).some(function(mult){
+        return mult <= food.maxMult + 0.001
+          && Math.round(food.kcal * mult) <= calLeft
+          && coachPortionQualifies(Math.round(food.protein * mult),
+               Math.round(food.kcal * mult));
+      });
+    });
+  }
   function renderProteinCoach(isPast, list, t, calLeft){
     var card = $("proteinCoach"), teaser = $("proteinTeaser");
     if (!card || !teaser) return;
@@ -45545,9 +45587,15 @@ functions, live secret keys in Supabase secrets.
        coach waits for the first meal instead of nagging at 0. */
     var show = !isPast && state.target > 0 && mt.protein > 0 && list.length > 0;
     var proCard = show && hasPro();
-    var teaserCard = show && !hasPro() && gap >= 15;
     var eatenNames = list.map(function(m){ return healedSavedMealName(m); });
     var personalFoods = personalProteinFoods(eatenNames);
+    /* Free teaser only when protein is needed AND a suggestion
+       would fit the calories left (never at/over goal), and
+       never stacked with the used-free-photo Pro line: that
+       line holds Today's one upsell slot. */
+    var teaserCard = show && !hasPro() && gap >= 15
+      && coachSuggestionFits(calLeft, personalFoods)
+      && !freePhotoMealUsedToday();
     var cycleContext = proteinCoachContext(gap, calLeft, eatenNames, personalFoods);
     if (proteinCoachCycle.context !== cycleContext){
       proteinCoachCycle.context = cycleContext;
@@ -45593,6 +45641,13 @@ functions, live secret keys in Supabase secrets.
         '<p class="pc-sub">No suggestions tonight because you passed your calorie goal. You do not need to chase protein tonight. Suggestions come back when you have calories left.</p>';
       return;
     }
+    if (!coachSuggestionFits(calLeft, personalFoods)){
+      proteinCoachCycle.shownKeys = [];
+      card.innerHTML = '<p class="pc-label">Protein Coach</p>' +
+        '<h2>Almost at your goal</h2>' +
+        '<p class="pc-sub">You are close to your calorie goal. You do not need to chase protein tonight.</p>';
+      return;
+    }
     if (gap < 15){
       card.innerHTML = '<p class="pc-label">Protein Coach</p>' +
         '<h2>' + gap + 'g protein left</h2>' +
@@ -45628,6 +45683,13 @@ functions, live secret keys in Supabase secrets.
         eatenNames, fillExcluded, personalFoods, false);
       picks = picks.concat(fillers.slice(0, 3 - picks.length));
     }
+    if (!picks.length){
+      proteinCoachCycle.shownKeys = [];
+      card.innerHTML = '<p class="pc-label">Protein Coach</p>' +
+        '<h2>Almost at your goal</h2>' +
+        '<p class="pc-sub">You are close to your calorie goal. You do not need to chase protein tonight.</p>';
+      return;
+    }
     proteinCoachCycle.shownKeys = picks.map(function(pick){
       return pick.food.key;
     });
@@ -45644,33 +45706,36 @@ functions, live secret keys in Supabase secrets.
       else if (found.date < coachToday){ found.date = coachToday; coachAdded = true; }
     });
     if (coachAdded) save();
-    var sub = picks.length && picks.every(function(pick){ return pick.kcal <= calLeft; })
-      ? "These fit the calories you have left."
-      : "These get you closer. The numbers are on each one.";
+    var sub = "These fit the calories you have left.";
     card.innerHTML = '<div class="pc-head"><p class="pc-label">Protein Coach</p>' +
       '<button type="button" class="pc-other" id="proteinCoachOtherBtn" ' +
       'aria-label="Show more protein ideas">More ideas <span aria-hidden="true">&rsaquo;</span></button></div>' +
       '<h2>' + gap + 'g protein left</h2>' +
       '<p class="pc-sub">' + esc(sub) + '</p>' +
       '<div class="pc-list"></div>' +
-      '<p class="pc-note">Estimates. Tap a food to edit.</p>';
+      '<p class="pc-note">Estimates. Tap + Add to log it.</p>';
     var listBox = card.querySelector(".pc-list");
     picks.forEach(function(pick){
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "pc-item" + (pick.personal ? " is-mine" : "");
-      btn.setAttribute("data-coach-key", pick.food.key);
-      btn.setAttribute("aria-label", "Add " + pick.label + ", " + pick.protein +
-        "g protein, " + pick.kcal + " calories, to today" +
-        (pick.personal ? ". You may like this one, you have had it before" : ""));
-      btn.innerHTML = (pick.personal ? '<span class="pc-mine-pill">You may like</span>' : '') +
-        '<span class="pc-item-text">' +
+      /* The row itself does nothing when tapped; only the
+         + Add button logs the food. */
+      var row = document.createElement("div");
+      row.className = "pc-item" + (pick.personal ? " is-mine" : "");
+      row.setAttribute("data-coach-key", pick.food.key);
+      row.innerHTML = '<span class="pc-item-text">' +
+        (pick.personal ? '<span class="pc-mine-pill">You may like</span>' : '') +
         '<span class="pc-item-name">' +
         esc(pick.label) + '</span><span class="pc-item-sub">' + pick.protein +
-        'g protein &middot; ' + fmt(pick.kcal) + ' cal</span></span>' +
-        '<span class="pc-add">+ Add</span>';
-      btn.addEventListener("click", function(){ addProteinSuggestion(pick); });
-      listBox.appendChild(btn);
+        'g protein &middot; ' + fmt(pick.kcal) + ' cal</span></span>';
+      var addBtn = document.createElement("button");
+      addBtn.type = "button";
+      addBtn.className = "pc-add";
+      addBtn.textContent = "+ Add";
+      addBtn.setAttribute("aria-label", "Add " + pick.label + ", " + pick.protein +
+        "g protein, " + pick.kcal + " calories, to today" +
+        (pick.personal ? ". You may like this one, you have had it before" : ""));
+      addBtn.addEventListener("click", function(){ addProteinSuggestion(pick); });
+      row.appendChild(addBtn);
+      listBox.appendChild(row);
     });
     var otherBtn = card.querySelector(".pc-other");
     if (otherBtn) otherBtn.addEventListener("click", advanceProteinCoach);
