@@ -3580,7 +3580,6 @@ functions, live secret keys in Supabase secrets.
   /* calorie card */
   .remaining-card{margin-top:18px;padding:20px;gap:14px;align-items:center}
   .remaining-label{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--text-secondary)}
-  .calorie-sentence{font-size:17px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.3}
   .remaining-num{font-size:42px;font-weight:600;letter-spacing:-.02em;color:var(--text);font-variant-numeric:tabular-nums;margin-top:2px}
   .remaining-num small{font-size:17px;font-weight:500;color:var(--text-secondary)}
   .remaining-meta{font-size:14px;color:var(--text-secondary);margin-top:4px;font-variant-numeric:tabular-nums}
@@ -3723,7 +3722,6 @@ functions, live secret keys in Supabase secrets.
     .remaining-card{padding:18px 16px;gap:10px}
     .remaining-ring{width:96px;height:96px;flex-basis:96px}
     .remaining-num{font-size:38px}
-    .calorie-sentence{font-size:16px}
     .today-action{font-size:15px;padding:12px 6px}
     .usual-row{padding:10px 12px;gap:10px}
     .meal-row .meal-card{padding:12px 48px 12px 12px;gap:10px}
@@ -4158,6 +4156,20 @@ functions, live secret keys in Supabase secrets.
   html[data-theme="dark"] .goal-direction .goal-sub{color:#9A9AA0}
   html[data-theme="dark"] .goal-direction[aria-pressed="true"] .goal-sub{color:#666666}
   input::placeholder,textarea::placeholder{color:#6F6F73;opacity:1}
+
+  /* One-pass remaining audit */
+  .hist-detail .day-meals{border-top:none}
+  .text-input,.choice,.mini-btn,.install-add,.reminder-notnow,.draft-card .draft-btns button,.notif-time,.time-step,.time-num,.grams-btn,.barcode-product,.welcome-note,.info-pop,.goal-warning,.bug-photo img,.check-photo-slot .photo-preview,.turnstile-label,.turnstile-wrap iframe,.install-card .app-logo,.onboard-tag,.first-meal-tag,.first-meal-card svg,.wr-copy,#page-add.check-mode #portionBlock .choice-row{border-radius:16px}
+  .remaining-center .eaten-num.is-warning{color:var(--accent-dark)}
+  :focus-visible,#page-today :focus-visible,.bottom-nav :focus-visible{outline-color:var(--accent-dark)}
+  .text-input:focus{outline-color:var(--accent-dark)}
+  @media (hover:hover) and (pointer:fine){.progress-week-btn:not(:disabled):hover,.progress-week-range:not(:disabled):hover,#exportBtn:hover,.hist-add-btn:hover,.weight-log-btn:hover,.usual-row:hover,.pc-add:hover,.meal-menu-item:hover{background:var(--surface-secondary)}}
+  @media (prefers-reduced-motion:reduce){.hist-row-chev,.notif-switch-knob,.check-ring-fill,#page-progress .chart-val{transition:none}button:active,.setup-skip:active,.account-back:active,.legal-back:active,.time-step:active,.streak-pill:active{transform:none!important}}
+
+  #page-profile .profile-target-card,html[data-theme="dark"] #page-profile .profile-target-card{background:var(--surface)}
+  .avatar-preview{width:64px;height:64px;flex-basis:64px;font-size:26px}
+  #page-profile .choice[aria-pressed="true"],.profile-sheet .choice[aria-pressed="true"],.sheet .choice[aria-pressed="true"]{background:var(--accent-soft,var(--accent-bg));border-color:var(--accent);color:var(--text,var(--ink))}
+  html[data-theme="dark"] .sheet input,html[data-theme="dark"] .sheet select,html[data-theme="dark"] .profile-sheet input{background:var(--surface-secondary,var(--surface-2));color:var(--text,var(--ink));border-color:var(--separator,var(--line))}
 </style>
 </head>
 <body>
@@ -5209,7 +5221,7 @@ functions, live secret keys in Supabase secrets.
         <button type="button" class="progress-week-range" id="progressWeekRange" aria-live="polite" aria-disabled="true"></button>
         <button type="button" class="progress-week-btn" id="progressNextWeekBtn" aria-label="Show the next week" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"></path></svg></button>
       </div>
-      <p class="prog-scope-note">Applies to calories and macros</p>
+      <p class="prog-scope-note">Changes the average above, consistency, calories and macros. Weight and Your goal stay as they are.</p>
 
       <div class="card prog-card prog-consistency-card">
         <div class="consistency" id="progressConsistency"></div>
@@ -18989,7 +19001,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.6";
+  var APP_VERSION = "1.11.7";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -47907,8 +47919,6 @@ functions, live secret keys in Supabase secrets.
       weekDaysList = week.days;
       renderWeekNav("historyWeekRange", "historyPrevWeekBtn",
         "historyNextWeekBtn", historyWeekOffset, week.days);
-      $("historyPrevWeekBtn").setAttribute("aria-label", "Show the week before");
-      $("historyNextWeekBtn").setAttribute("aria-label", "Show the next week");
     } else {
       /* Free: rolling last 7 days (today-6..today) to look at.
          No week paging past that window. */
@@ -48248,11 +48258,10 @@ functions, live secret keys in Supabase secrets.
       : "";
     var incompleteCount = finished.filter(function(d){
       return (d.status && d.status.kind === "toolittle") || d.list.length <= 1; }).length;
-    var rangeCaption = rangeStart + " to " + rangeEnd + " \u00B7 " +
-      finished.length + (finished.length === 1 ? " logged day" : " logged days") +
+    var rangeCaption = periodText +
       (incompleteCount ? " \u00B7 some incomplete" : "");
     $("progressMacroNote").textContent = finished.length
-      ? "Daily average \u00B7 " + rangeCaption
+      ? "Daily average"
       : "No complete days in " + rangeStart + " to " + rangeEnd + ".";
     var prevProgPct = {};
     Array.prototype.forEach.call($("progressMacros").querySelectorAll(".progress-macro-fill"), function(fill){
@@ -49184,7 +49193,7 @@ functions, live secret keys in Supabase secrets.
     var paceHtml =
       '<div class="goal-card-head"><h2>Your goal</h2>' +
       '<span class="goal-direction-note">' + esc(goalLabel) + "</span></div>" +
-      '<p class="goal-scope">Current pace</p>' +
+      '<p class="goal-scope">From your logged weights</p>' +
       '<div class="goal-stats">' +
       '<div class="goal-stat"><div class="goal-stat-val">' +
         goalValHtml(current) +
@@ -49194,7 +49203,7 @@ functions, live secret keys in Supabase secrets.
         '</div><div class="goal-stat-name">Goal</div></div>' +
       '<div class="goal-stat"><div class="goal-stat-val to-go">' + toGoVal +
         '</div><div class="goal-stat-name">' + toGoName + "</div></div></div>" +
-      '<div class="goal-track" aria-hidden="true"><div class="goal-fill" style="width:' +
+      '<div class="goal-track" role="progressbar" aria-label="Progress to goal weight" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '"><div class="goal-fill" style="width:' +
         Math.round(pct) + '%"></div></div>' +
       '<p class="goal-pace-line">' + esc(line) + "</p>" +
       (button ? '<div class="btn-stack"><button type="button" class="ghost-btn" id="paceGoalBtn">' +

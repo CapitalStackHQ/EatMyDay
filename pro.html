@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://eatmyday.com/og-image.svg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FAF8F5">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <style>
   *{box-sizing:border-box}
   body{margin:0;background:#FAF9F6;color:#141414;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
@@ -81,6 +81,8 @@
     main{max-width:640px}
     h1{font-size:34px}
   }
+  @media (max-width:360px){main{padding:22px 14px 48px}h1{font-size:30px}.card{padding:18px 16px}.price{padding:14px}.price .amount{font-size:24px}.price .note{font-size:14px}li{font-size:15.5px}}
+  @media (prefers-color-scheme:dark){body{background:#141414;color:#F5F3EF}.lead,.small,footer{color:#B8B4AC}.card,.price{background:#1E1E20;border-color:rgba(255,255,255,.08)}.price.yearly{background:#2A2118}.price .amount small{color:#B8B4AC}.badge.light,.save{background:#2A2118;color:#F0A84A}li::before,.best,.brand .day{color:#F0A84A}a{color:#F5F3EF}.open{background:#F5F3EF;color:#141414}}
 </style>
 </head>
 <body>
