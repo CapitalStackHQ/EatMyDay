@@ -2007,6 +2007,36 @@ functions, live secret keys in Supabase secrets.
   .code-row .text-input{flex:1;min-width:0}
   .code-row .mini-btn{flex:0 0 auto;min-height:56px;padding:10px 20px;border-radius:14px}
 
+  /* Live barcode scanner (2026-12-26): native camera app killed the
+     app for low memory on Richard's phone even with models freed, so
+     scanning is a small in-page camera. One framed view, corner
+     marks, a scan line, one hint, quiet actions under it. */
+  #barcodePanel h2{font-size:26px;font-weight:800;letter-spacing:-.02em}
+  .scan-frame{position:relative;margin-top:14px;border-radius:20px;overflow:hidden;background:#111111;aspect-ratio:4/3;max-height:min(52dvh,430px);width:100%}
+  .scan-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .scan-frame .scan-shade{position:absolute;inset:0;background:radial-gradient(ellipse 78% 58% at 50% 50%,transparent 62%,rgba(0,0,0,.42) 100%);pointer-events:none}
+  .scan-guide{position:absolute;left:11%;right:11%;top:24%;bottom:24%;pointer-events:none}
+  .scan-guide i{position:absolute;width:34px;height:34px;border:4px solid #FFFFFF}
+  .scan-guide i:nth-child(1){left:0;top:0;border-right:none;border-bottom:none;border-top-left-radius:14px}
+  .scan-guide i:nth-child(2){right:0;top:0;border-left:none;border-bottom:none;border-top-right-radius:14px}
+  .scan-guide i:nth-child(3){left:0;bottom:0;border-right:none;border-top:none;border-bottom-left-radius:14px}
+  .scan-guide i:nth-child(4){right:0;bottom:0;border-left:none;border-top:none;border-bottom-right-radius:14px}
+  .scan-line{position:absolute;left:5%;right:5%;top:50%;height:3px;border-radius:3px;background:var(--accent);box-shadow:0 0 12px rgba(245,163,0,.85);animation:scan-line-move 2.2s ease-in-out infinite alternate}
+  @keyframes scan-line-move{from{top:12%}to{top:86%}}
+  @media (prefers-reduced-motion: reduce){.scan-line{animation:none;top:50%}}
+  .scan-frame.is-idle video,.scan-frame.is-idle .scan-guide,.scan-frame.is-idle .scan-shade{display:none}
+  .scan-frame.is-idle{background:var(--surface-2);border:1.5px dashed var(--line-strong)}
+  .scan-start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
+  .scan-start svg{width:52px;height:52px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .scan-start .big-btn{width:auto;min-width:min(280px,82%);border-radius:16px}
+  .scan-frame:not(.is-idle) .scan-start{display:none}
+  .scan-hint{margin-top:12px;text-align:center;font-size:16.5px;font-weight:600;color:var(--ink-soft)}
+  .scan-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .scan-actions .ghost-btn{min-height:52px;border-radius:16px;font-size:17px;padding:10px 12px}
+  .scan-gallery-row{margin-top:10px;text-align:center}
+  .scan-gallery-row label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:6px 10px;font-size:16px;font-weight:700;color:var(--ink-soft);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+  #barcodeResult .btn-stack .ghost-btn{border-radius:16px}
+
   /* ---------- Pro coach: protein gap (Today) + weight pace (Progress) ---------- */
   .protein-coach{margin-top:14px;padding:20px}
   .pc-label{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:#E5484D;text-transform:uppercase}
@@ -2216,7 +2246,7 @@ functions, live secret keys in Supabase secrets.
     .add-choice{min-height:92px;padding:18px}
     .photo-preview img{max-height:440px}
     .nutri-edit-grid{grid-template-columns:repeat(3,1fr);gap:14px}
-    #barcodeStartWrap .btn-stack{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .scan-frame{aspect-ratio:16/10}
     .wr-stats{grid-template-columns:repeat(4,1fr)}
 
     /* Progress: log weight and weekly average side by side */
@@ -4453,14 +4483,24 @@ functions, live secret keys in Supabase secrets.
         <div id="barcodePanel" class="card scan-panel hidden">
           <h2>Scan the barcode</h2>
           <p class="small-note hidden" id="barcodeDayNote" style="font-weight:700;"></p>
-          <p class="small-note">Take a close photo of the barcode on the packet. We look the product up and fill in the numbers. Then tell us how much you ate.</p>
-
           <div id="barcodeStartWrap">
-            <div class="btn-stack" style="margin-top:14px;">
-              <label class="big-btn" for="barcodeCameraInput">Scan with camera<input type="file" id="barcodeCameraInput" class="picker-input" accept="image/*" capture="environment" aria-label="Take a photo of the barcode on the food packet" /></label>
-              <label class="ghost-btn" for="barcodeGalleryInput">Choose a barcode photo<input type="file" id="barcodeGalleryInput" class="picker-input" accept="image/*" aria-label="Choose a picture of a barcode from your gallery" /></label>
-              <button type="button" class="ghost-btn" id="barcodeTypeBtn">Type the barcode numbers</button>
+            <div class="scan-frame is-idle" id="barcodeScanFrame">
+              <video id="barcodeVideo" playsinline muted aria-label="Camera view for scanning a barcode"></video>
+              <div class="scan-shade" aria-hidden="true"></div>
+              <div class="scan-guide" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="scan-line"></span></div>
+              <div class="scan-start" id="barcodeScanStart">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10.5 8v8M13.5 8v8M17 8v8"/></svg>
+                <button type="button" class="big-btn" id="barcodeLiveBtn">Scan with camera</button>
+              </div>
+            </div>
+            <p class="scan-hint" id="barcodeScanHint" aria-live="polite">Point the camera at the barcode on the packet. It reads by itself.</p>
+            <div class="scan-actions">
+              <button type="button" class="ghost-btn hidden" id="barcodeStopBtn">Stop camera</button>
+              <button type="button" class="ghost-btn" id="barcodeTypeBtn">Type the numbers</button>
               <button type="button" class="ghost-btn" id="barcodeCloseBtn">Close</button>
+            </div>
+            <div class="scan-gallery-row">
+              <label for="barcodeGalleryInput">Use a barcode photo instead<input type="file" id="barcodeGalleryInput" class="picker-input" accept="image/*" aria-label="Choose a picture of a barcode from your gallery" /></label>
             </div>
             <div id="barcodeCodeWrap" class="hidden" style="margin-top:16px;">
               <label class="field-label" for="barcodeCodeInput">Barcode numbers</label>
@@ -4524,6 +4564,7 @@ functions, live secret keys in Supabase secrets.
             </div>
             <div class="btn-stack">
               <button type="button" class="big-btn" id="barcodeSaveBtn">Save this meal</button>
+              <button type="button" class="ghost-btn" id="barcodeResultCloseBtn">Close</button>
             </div>
           </div>
         </div>
@@ -18403,7 +18444,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.7.7";
+  var APP_VERSION = "1.7.8";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -27460,6 +27501,7 @@ functions, live secret keys in Supabase secrets.
        Add a meal has its normal Back to Today. While the flow is
        open the header and tabs are hidden, so no tab tap can end
        it by accident; this keeps that in step on every page. */
+    if (page !== "add") stopBarcodeLive();
     if (page !== "add" && page !== "bugreport") firstMealFlowActive = false; /* a bug report from Add a meal returns to Add, flow intact */
     document.body.classList.toggle("first-meal-open", firstMealFlowActive);
     /* Progress is Pro: Free sees the locked screen instead, with
@@ -27853,6 +27895,7 @@ functions, live secret keys in Supabase secrets.
         $("barcodeCodeInput").value = cleanText(bc.code, 24);
         $("barcodeCodeWrap").classList.toggle("hidden", !bc.codeWrapOpen);
         if (bc.resultOpen){
+          $("barcodeStartWrap").classList.add("hidden");
           $("barcodeResult").classList.remove("hidden");
           $("barcodeProductName").textContent = cleanText(bc.productName, 160);
           $("barcodeProductBrand").textContent = cleanText(bc.brand, 80);
@@ -28472,7 +28515,9 @@ functions, live secret keys in Supabase secrets.
       ? "This meal goes on " + historyDayLabel(new Date(viewDayKey + "T12:00:00")) + ". "
       : "") +
       "Take a photo of your food and we guess the calories. Or search a food by name, or scan a barcode. Check everything before you save it.";
+    stopBarcodeLive();
     $("barcodePanel").classList.add("hidden");
+    $("barcodeStartWrap").classList.remove("hidden");
     $("barcodeResult").classList.add("hidden");
     $("barcodeError").classList.add("hidden");
     $("barcodeLoading").classList.add("hidden");
@@ -45590,7 +45635,9 @@ functions, live secret keys in Supabase secrets.
   var barcodeLookupToken = 0;
   var barcodeServingGrams = null;
   function clearBarcodeFields(){
+    stopBarcodeLive();
     barcodeLookupToken++;
+    $("barcodeStartWrap").classList.remove("hidden");
     barcodeServingGrams = null;
     $("barcodeResult").classList.add("hidden");
     $("barcodeLoading").classList.add("hidden");
@@ -45615,7 +45662,8 @@ functions, live secret keys in Supabase secrets.
   }
   function openBarcodePanel(){
     syncMealDayField();
-    if ($("barcodePanel").classList.contains("hidden")) clearBarcodeFields();
+    var wasHidden = $("barcodePanel").classList.contains("hidden");
+    if (wasHidden) clearBarcodeFields();
     $("barcodePanel").classList.remove("hidden");
     $("barcodeError").classList.add("hidden");
     /* One path at a time: the photo/manual choices step aside
@@ -45623,6 +45671,9 @@ functions, live secret keys in Supabase secrets.
        never mix with a photo meal. */
     $("photoEmpty").classList.add("hidden");
     $("barcodePanel").scrollIntoView({ block: "start" });
+    /* Camera starts by itself when permission is already granted;
+       otherwise the Scan button in the frame asks for it. */
+    if (wasHidden) maybeAutoStartBarcodeLive();
   }
   function barcodeShowError(msg){
     var err = $("barcodeError");
@@ -45630,12 +45681,15 @@ functions, live secret keys in Supabase secrets.
     err.classList.remove("hidden");
   }
   /* Memory guard (2026-12-26): opening the phone camera app for a
-     full-size barcode photo while the ~60 MB photo checker sat in
-     memory made Android kill the app ("Unable to complete previous
-     operation due to low memory", Richard's phone). The old barcode
-     buttons stay; before any native camera/gallery tap the checker
-     models are freed (they reload from the saved copy on the next
-     photo meal), and barcode photos decode downscaled to 1280px. */
+     full-size barcode photo made Android kill the app ("Unable to
+     complete previous operation due to low memory", Richard's
+     phone) — twice, even with every checker model freed first.
+     The native camera flow is gone for barcodes: a small in-page
+     camera stream (max 1280x720, 15fps) reads the code instead.
+     Models are still freed before the stream starts and before
+     any native camera/gallery tap; gallery barcode photos decode
+     downscaled to 1280px. REGRESSION GUARD: never bring back a
+     native-camera barcode photo. */
   function releaseRecognitionMemory(full){
     /* full=true (barcode): free every checker. Otherwise (native
        camera/gallery about to open for a meal photo): free only
@@ -45664,6 +45718,131 @@ functions, live secret keys in Supabase secrets.
         try { if (models && models.coco && models.coco.dispose) models.coco.dispose(); } catch(e){}
       }, function(){});
     }
+  }
+
+  /* ---------------- live barcode camera ----------------
+     One small stream, read by the phone's own BarcodeDetector.
+     No BarcodeDetector (older browser / iPhone Safari): plain
+     message, type-the-numbers opens, gallery photo still works
+     through the decoder library. */
+  var barcodeLiveStream = null;
+  var barcodeLiveStarting = false;
+  var barcodeLiveTimer = null;
+  var barcodeLiveDeadline = null;
+  var barcodeLiveToken = 0;
+  function syncBarcodeLiveUI(){
+    var live = !!barcodeLiveStream || barcodeLiveStarting;
+    $("barcodeScanFrame").classList.toggle("is-idle", !live);
+    $("barcodeStopBtn").classList.toggle("hidden", !live);
+    /* Two quiet actions under the frame, never three stacked:
+       Stop + Type while live, Type + Close while idle. */
+    $("barcodeCloseBtn").classList.toggle("hidden", live);
+    $("barcodeLiveBtn").disabled = barcodeLiveStarting;
+    $("barcodeLiveBtn").textContent = barcodeLiveStarting
+      ? "Starting camera\u2026" : "Scan with camera";
+    if (!live) $("barcodeScanHint").textContent =
+      "Point the camera at the barcode on the packet. It reads by itself.";
+  }
+  function stopBarcodeLive(){
+    barcodeLiveToken++;
+    barcodeLiveStarting = false;
+    if (barcodeLiveTimer){ clearInterval(barcodeLiveTimer); barcodeLiveTimer = null; }
+    if (barcodeLiveDeadline){ clearTimeout(barcodeLiveDeadline); barcodeLiveDeadline = null; }
+    if (barcodeLiveStream){
+      barcodeLiveStream.getTracks().forEach(function(t){ try { t.stop(); } catch(e){} });
+      barcodeLiveStream = null;
+    }
+    var video = $("barcodeVideo");
+    if (video) video.srcObject = null;
+    if ($("barcodeScanFrame")) syncBarcodeLiveUI();
+  }
+  function barcodeLiveFail(msg){
+    stopBarcodeLive();
+    barcodeShowError(msg);
+    $("barcodeCodeWrap").classList.remove("hidden");
+  }
+  function startBarcodeLive(){
+    if (barcodeLiveStream || barcodeLiveStarting) return; /* one stream only */
+    if ($("barcodePanel").classList.contains("hidden")) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      barcodeLiveFail("This browser cannot use the camera here. Type the barcode numbers, or use a barcode photo instead.");
+      return;
+    }
+    var detector = makeBarcodeDetector();
+    if (!detector){
+      barcodeLiveFail("This browser cannot read barcodes with the camera. Type the barcode numbers, or use a barcode photo instead.");
+      return;
+    }
+    releaseRecognitionMemory(true);
+    $("barcodeError").classList.add("hidden");
+    barcodeLiveStarting = true;
+    syncBarcodeLiveUI();
+    var token = ++barcodeLiveToken;
+    navigator.mediaDevices.getUserMedia({
+      audio: false,
+      video: {
+        facingMode: { ideal: "environment" },
+        width: { ideal: 1280, max: 1280 },
+        height: { ideal: 720, max: 720 },
+        frameRate: { ideal: 15, max: 15 }
+      }
+    }).then(function(stream){
+      if (token !== barcodeLiveToken ||
+          $("barcodePanel").classList.contains("hidden")){
+        stream.getTracks().forEach(function(t){ try { t.stop(); } catch(e){} });
+        return;
+      }
+      barcodeLiveStarting = false;
+      barcodeLiveStream = stream;
+      var video = $("barcodeVideo");
+      video.srcObject = stream;
+      var playP = video.play();
+      if (playP && playP.catch) playP.catch(function(){});
+      syncBarcodeLiveUI();
+      $("barcodeScanHint").textContent =
+        "Hold the barcode lines inside the frame, close and straight.";
+      var busy = false;
+      barcodeLiveTimer = setInterval(function(){
+        if (busy || !barcodeLiveStream || video.readyState < 2) return;
+        busy = true;
+        detector.detect(video).then(function(codes){
+          busy = false;
+          if (!barcodeLiveStream) return;
+          var clean = pickBarcodeCode(codes);
+          if (clean){
+            stopBarcodeLive();
+            lookupBarcode(clean);
+          }
+        }).catch(function(){ busy = false; });
+      }, 250);
+      /* Never leave the camera running forever. */
+      barcodeLiveDeadline = setTimeout(function(){
+        if (!barcodeLiveStream) return;
+        stopBarcodeLive();
+        barcodeShowError("Still no barcode read. Try again closer and straight, or type the numbers under the barcode.");
+        $("barcodeCodeWrap").classList.remove("hidden");
+      }, 180000);
+    }).catch(function(err){
+      if (token !== barcodeLiveToken) return;
+      barcodeLiveStarting = false;
+      var denied = err && (err.name === "NotAllowedError" ||
+        err.name === "SecurityError");
+      barcodeLiveFail(denied
+        ? "Camera is blocked for EatMyDay. Allow it in your browser settings, or type the barcode numbers."
+        : "The camera would not start. Type the barcode numbers, or use a barcode photo instead.");
+    });
+  }
+  function maybeAutoStartBarcodeLive(){
+    if (!navigator.permissions || !navigator.permissions.query) return;
+    try {
+      navigator.permissions.query({ name: "camera" }).then(function(st){
+        if (st.state === "granted" &&
+            !$("barcodePanel").classList.contains("hidden") &&
+            $("barcodeResult").classList.contains("hidden") &&
+            $("barcodeCodeWrap").classList.contains("hidden"))
+          startBarcodeLive();
+      }).catch(function(){});
+    } catch(e){}
   }
   function barcodeCheckOk(raw){
     var sum = 0;
@@ -45755,6 +45934,7 @@ functions, live secret keys in Supabase secrets.
     }).catch(function(){ return null; });
   }
   function decodeBarcodeImageFile(file){
+    stopBarcodeLive();
     releaseRecognitionMemory(true);
     var decodeToken = ++barcodeLookupToken;
     var url = URL.createObjectURL(file);
@@ -45775,7 +45955,7 @@ functions, live secret keys in Supabase secrets.
           if (clean){ lookupBarcode(clean); return; }
         }
         $("barcodeLoading").classList.add("hidden");
-        barcodeShowError("No barcode found in that picture. Take a closer, straight-on photo of the barcode lines. Or type the numbers under the barcode.");
+        barcodeShowError("No barcode found in that picture. Use a closer, straight-on photo of the barcode lines. Or type the numbers under the barcode.");
         $("barcodeCodeWrap").classList.remove("hidden");
       }
       var detector = makeBarcodeDetector();
@@ -45906,6 +46086,8 @@ functions, live secret keys in Supabase secrets.
     };
   }
   function lookupBarcode(code){
+    stopBarcodeLive();
+    $("barcodeStartWrap").classList.add("hidden");
     var token = ++barcodeLookupToken;
     $("barcodeError").classList.add("hidden");
     $("barcodeResult").classList.add("hidden");
@@ -46294,7 +46476,17 @@ functions, live secret keys in Supabase secrets.
     $("weeklyTrialBtn").addEventListener("click", function(){ startTrial("weekly"); });
     /* Barcode */
     $("barcodeBtn").addEventListener("click", openBarcodePanel);
-    $("barcodeCloseBtn").addEventListener("click", function(){
+    $("barcodeLiveBtn").addEventListener("click", startBarcodeLive);
+    $("barcodeStopBtn").addEventListener("click", function(){
+      stopBarcodeLive();
+      $("barcodeLiveBtn").focus({ preventScroll: true });
+    });
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden) stopBarcodeLive();
+    });
+    window.addEventListener("pagehide", stopBarcodeLive);
+    ["barcodeCloseBtn","barcodeResultCloseBtn"].forEach(function(id){
+    $(id).addEventListener("click", function(){
       var hadWork = barcodeFormHasWork();
       var manualOpen = manualFormIsOpen();
       closeBarcodePanel();
@@ -46310,6 +46502,7 @@ functions, live secret keys in Supabase secrets.
         : "Barcode meal thrown away");
       (manualOpen ? $("mealName") : $("barcodeBtn"))
         .focus({ preventScroll: true });
+    });
     });
     ["barcodeCodeInput","barcodeName","barcodeGrams","barcodeServings",
      "bKcal","bProtein","bCarbs","bFat","bFiber","bSugar","bSodium"].forEach(function(id){
@@ -46328,7 +46521,7 @@ functions, live secret keys in Supabase secrets.
        only the big checker. A quick double-tap on a barcode picker
        is ignored so two camera opens cannot stack. */
     var barcodePickerTapAt = 0;
-    ["barcodeCameraInput","barcodeGalleryInput"].forEach(function(id){
+    ["barcodeGalleryInput"].forEach(function(id){
       var el = $(id);
       if (el) el.addEventListener("click", function(ev){
         var now = Date.now();
@@ -46344,6 +46537,7 @@ functions, live secret keys in Supabase secrets.
       });
     });
     $("barcodeTypeBtn").addEventListener("click", function(){
+      stopBarcodeLive();
       $("barcodeCodeWrap").classList.remove("hidden");
       $("barcodeCodeInput").focus();
     });
@@ -46360,7 +46554,7 @@ functions, live secret keys in Supabase secrets.
     $("barcodeCodeInput").addEventListener("keydown", function(ev){
       if (ev.key === "Enter"){ ev.preventDefault(); lookupTypedCode(); }
     });
-    ["barcodeCameraInput", "barcodeGalleryInput"].forEach(function(id){
+    ["barcodeGalleryInput"].forEach(function(id){
       $(id).addEventListener("change", function(){
         var picked = this.files && this.files[0];
         var file = picked;
