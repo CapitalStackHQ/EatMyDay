@@ -3534,6 +3534,263 @@ functions, live secret keys in Supabase secrets.
     #page-bugreport .account-card .btn-stack{grid-column:1/-1}
   }
 
+  /* ============================================================
+     Phase 1 redesign (2026-12-26): design tokens, 4-tab bar,
+     shared components, Today screen only. Appended last.
+     Progress/History/Profile/Pro screens are NOT redesigned
+     here (Phase 2/3 wait for Richard's approval); they only
+     inherit the calmer tokens + tab bar. Restore: v1.8.5.
+     ============================================================ */
+  :root{
+    --bg:#FAF9F6; --surface:#FFFFFF; --surface-secondary:#F4F3F0;
+    --surface-2:#F4F3F0; --surface-3:#ECEAE5;
+    --text:#141414; --text-secondary:#6F6F73; --text-tertiary:#9A9AA0;
+    --ink:#141414; --ink-soft:#6F6F73; --ink-faint:#9A9AA0;
+    --separator:rgba(20,20,20,.06); --line:rgba(20,20,20,.08); --line-strong:rgba(20,20,20,.14);
+    --accent:#EE8A12; --accent-dark:#C96A00; --accent-soft:#FFF3E2; --accent-bg:#FFF3E2;
+    --success:#2E9E5B; --good:#2E9E5B; --good-bg:#E7F6EC;
+    --warning:#D98A16; --warn:#C96A00; --warn-bg:#FFF3E2;
+    --danger:#D64545; --bad:#D64545; --bad-bg:#FDECEA;
+    --protein:#DE6B5E; --protein-bg:#FBEDEA;
+    --carbs:#E3A13C; --carbs-bg:#FBF1DE;
+    --fat:#8E84D8; --fat-bg:#EFEDFA;
+    --track:#EEEEEC; --btn-bg:#141414; --btn-ink:#FFFFFF;
+    --radius:24px; --nav-h:64px;
+    --card-shadow:0 1px 2px rgba(20,20,20,.04),0 8px 24px rgba(20,20,20,.04);
+  }
+  html[data-theme="dark"]{
+    --bg:#101012; --surface:#1C1C1F; --surface-secondary:#26262A;
+    --surface-2:#26262A; --surface-3:#333338;
+    --text:#F5F5F4; --text-secondary:#B8B8BC; --text-tertiary:#9A9AA0;
+    --ink:#F5F5F4; --ink-soft:#B8B8BC; --ink-faint:#9A9AA0;
+    --separator:rgba(255,255,255,.08); --line:rgba(255,255,255,.10); --line-strong:rgba(255,255,255,.18);
+    --accent:#F5A300; --accent-dark:#FBBF24; --accent-soft:#33270F; --accent-bg:#33270F;
+    --success:#4ADE80; --good:#4ADE80; --good-bg:#17301F;
+    --warning:#FBBF24; --warn:#FBBF24; --warn-bg:#33270F;
+    --danger:#FF6B61; --bad:#FF6B61; --bad-bg:#3A1F1D;
+    --protein:#E8837A; --protein-bg:#3A2422;
+    --carbs:#E8B45C; --carbs-bg:#33270F;
+    --fat:#A79BDE; --fat-bg:#2A2340;
+    --track:#333338; --btn-bg:#F5F5F4; --btn-ink:#141414;
+    --card-shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  }
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif;font-size:16px;background:var(--bg);color:var(--text)}
+  .card{background:var(--surface);border:1px solid var(--separator);border-radius:24px;box-shadow:var(--card-shadow)}
+  .wrap{max-width:430px;padding-left:20px;padding-right:20px}
+  main.wrap{padding-bottom:calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 28px)}
+  .page-title{font-size:34px;font-weight:700;letter-spacing:-.02em}
+  button{transition:opacity .2s ease-out,transform .2s ease-out}
+  button:active{opacity:.85}
+  :focus-visible{outline:3px solid rgba(238,138,18,.55);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){button{transition:none}.macro-fill,.ring-fill{transition:none!important}}
+
+  /* tab bar: 4 tabs, blur, hairline */
+  .bottom-nav{background:rgba(250,249,246,.82);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-top:1px solid var(--separator)}
+  html[data-theme="dark"] .bottom-nav{background:rgba(16,16,18,.82)}
+  .bottom-nav-inner{grid-template-columns:repeat(4,1fr);max-width:430px}
+  .nav-btn{color:#8A8A8E;font-size:10.5px;font-weight:500;min-height:56px;margin:2px 2px 4px;padding:6px 1px 4px;border-radius:14px;gap:2px}
+  .nav-btn svg{width:24px;height:24px;stroke-width:1.8}
+  .nav-btn.active{background:transparent;color:var(--text)}
+  .nav-btn.active svg{fill:currentColor;fill-opacity:.14}
+
+  /* Today header */
+  .app-header{display:none!important}
+  .today-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-top:6px}
+  .today-head-text{min-width:0}
+  .date-line{font-size:14px;font-weight:400;color:var(--text-secondary)}
+  #todayTitle{margin-top:2px}
+  .today-head-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto;padding-top:10px}
+  .streak-pill{background:var(--surface);border:1px solid var(--separator);box-shadow:var(--card-shadow);color:var(--text);font-size:15px;font-weight:600;padding:7px 12px 7px 9px}
+  .streak-pill svg{fill:var(--accent);stroke:var(--accent-dark);width:17px;height:17px;flex-basis:17px}
+  .streak-pill.is-waiting{background:var(--surface-secondary);border-color:var(--separator);color:var(--text-secondary)}
+  .streak-pill.is-waiting svg{fill:var(--text-tertiary);stroke:var(--text-secondary)}
+  .header-account{width:44px;height:44px;min-height:44px;flex-basis:44px;border:none;background:var(--surface-secondary);color:var(--text);font-size:16px;font-weight:600}
+  .header-account svg{stroke:var(--text)}
+  html[data-theme="dark"] .header-account{background:var(--surface-secondary);color:var(--text)}
+  html[data-theme="dark"] .header-account svg{stroke:var(--text)}
+
+  /* week strip */
+  .week-strip{gap:2px;margin:14px 0 2px;min-height:56px}
+  .week-day{gap:3px;min-height:56px;justify-content:flex-start;padding-top:2px}
+  .week-day .wd-name{font-size:12px;font-weight:400;color:var(--text-secondary)}
+  .week-day .wd-num{width:36px;max-width:36px;height:36px;border-radius:50%;background:transparent;color:var(--text);font-size:16px;font-weight:500;font-variant-numeric:tabular-nums}
+  .week-day.is-selected .wd-name{color:var(--text);font-weight:600}
+  .week-day.is-selected .wd-num{background:var(--text);color:var(--bg)}
+  .week-day.is-today::after{background:var(--accent)}
+  .week-day:not(.is-today)::after{background:transparent}
+  .week-day.is-selected.is-today::after{background:var(--accent)}
+
+  /* calorie card */
+  .remaining-card{margin-top:18px;padding:20px;gap:14px;align-items:center}
+  .remaining-label{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--text-secondary)}
+  .calorie-sentence{font-size:17px;font-weight:600;color:var(--text);margin-top:6px;line-height:1.3}
+  .remaining-num{font-size:42px;font-weight:600;letter-spacing:-.02em;color:var(--text);font-variant-numeric:tabular-nums;margin-top:2px}
+  .remaining-num small{font-size:17px;font-weight:500;color:var(--text-secondary)}
+  .remaining-meta{font-size:14px;color:var(--text-secondary);margin-top:4px;font-variant-numeric:tabular-nums}
+  .remaining-ring{width:104px;height:104px;flex:0 0 104px}
+  .ring-track{stroke:#F0EDE8}
+  html[data-theme="dark"] .ring-track{stroke:var(--track)}
+  .ring-fill{stroke:var(--accent);transition:stroke-dashoffset .6s ease-out}
+  .remaining-center .eaten-num{font-size:20px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+  .remaining-center .eaten-label{font-size:11px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--text-secondary);margin-top:2px}
+
+  /* macros rows */
+  .macros-card{background:var(--surface);border:1px solid var(--separator);box-shadow:var(--card-shadow);border-radius:24px;padding:18px 20px;margin-top:14px}
+  .macros-head h2{font-size:17px;font-weight:600;color:var(--text)}
+  .macros-see-more{color:var(--text-secondary);font-size:15px;font-weight:500;text-decoration:none;padding:8px 0 8px 10px;margin:-8px 0}
+  .macro-bars{display:block;margin-top:6px}
+  .macro-row{background:transparent;border:none;border-radius:0;box-shadow:none;padding:13px 0;margin:0}
+  .macro-row+.macro-row{border-top:1px solid var(--separator)}
+  .macro-row .macro-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--text)}
+  .macro-name{display:inline-flex;align-items:center;gap:8px}
+  .macro-dot{width:8px;height:8px;margin:0}
+  .macro-row.protein .macro-dot{background:var(--protein)}
+  .macro-row.carbs .macro-dot{background:var(--carbs)}
+  .macro-row.fat .macro-dot{background:var(--fat)}
+  .macro-diff{font-size:16px;font-weight:600;color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .macro-diff.is-good{color:var(--success)}
+  .macro-track{height:6px;background:#EEEEEC;border-radius:999px;margin-top:9px;overflow:hidden}
+  html[data-theme="dark"] .macro-track{background:var(--track)}
+  .macro-fill{height:100%;border-radius:999px;transition:width .6s ease-out}
+  .macro-row.protein .macro-fill{background:var(--protein)}
+  .macro-row.carbs .macro-fill{background:var(--carbs)}
+  .macro-row.fat .macro-fill{background:var(--fat)}
+  .macro-of{font-size:13px;color:var(--text-secondary);margin-top:6px;font-variant-numeric:tabular-nums}
+
+  /* protein coach */
+  .protein-coach{margin-top:14px;padding:18px 20px}
+  .pc-label{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--text-secondary)}
+  .protein-coach h2{font-size:20px;font-weight:600;color:var(--text);margin-top:5px}
+  .pc-sub{font-size:15px;color:var(--text-secondary);margin-top:4px;line-height:1.45}
+  .pc-other{color:var(--text-secondary);font-size:15px;font-weight:500;text-decoration:none;padding:8px 0 8px 10px;margin:-6px 0}
+  .pc-list{gap:0;margin-top:10px}
+  .pc-item{min-height:56px;padding:10px 0;background:transparent;border:none;border-radius:0;color:var(--text)}
+  .pc-item+.pc-item{border-top:1px solid var(--separator)}
+  .pc-item.is-mine{background:transparent;border:none;margin-top:0}
+  .pc-mine-pill{position:static;transform:none;background:var(--accent-soft);color:var(--accent-dark);border-radius:999px;padding:3px 8px;font-size:12px;font-weight:600;flex:0 0 auto}
+  .pc-item-name{font-size:16px;font-weight:500;overflow-wrap:normal;word-break:normal}
+  .pc-item-sub{font-size:13px;font-weight:400;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+  .pc-add{background:var(--surface-secondary);color:var(--text);border-radius:999px;padding:0 14px;height:36px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;white-space:nowrap}
+  .pc-note{font-size:13px;color:var(--text-secondary);margin-top:10px}
+  .protein-teaser{margin-top:14px;padding:16px 20px;background:var(--surface);border:1px solid var(--separator);border-radius:24px;box-shadow:var(--card-shadow);color:var(--text)}
+  .protein-teaser .pt-text strong{font-size:17px;font-weight:600}
+  .protein-teaser .pt-text span{font-size:14px;font-weight:400;color:var(--text-secondary)}
+  .protein-teaser .pt-go{background:transparent;color:var(--text-secondary);padding:8px 0 8px 10px;font-size:15px;font-weight:500}
+
+  /* add actions */
+  .today-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+  .today-action{flex-direction:row;min-height:48px;padding:12px 10px;border:none;border-radius:16px;background:var(--surface-secondary);color:var(--text);font-size:16px;font-weight:600;gap:8px}
+  .today-action svg{width:21px;height:21px;stroke-width:1.8;color:var(--text)}
+  .today-action.primary{grid-column:1/-1;min-height:54px;border-radius:999px;background:var(--btn-bg);color:var(--btn-ink);font-size:17px}
+  .today-action.primary svg{color:var(--btn-ink)}
+  .today-pro-upsell{grid-column:1/-1;background:none;border:none;color:var(--text-secondary);font-size:14px;font-weight:400;min-height:44px;padding:8px;text-align:center;cursor:pointer}
+
+  /* usuals */
+  .usuals-head{margin:28px 0 2px;align-items:baseline}
+  .usuals-head h2{font-size:20px;font-weight:600;color:var(--text)}
+  .usuals-edit{color:var(--text-secondary);font-size:15px;font-weight:500;text-decoration:none}
+  .usuals-hint{font-size:13px;color:var(--text-secondary);margin-bottom:10px}
+  .usuals-list{gap:0;background:var(--surface);border:1px solid var(--separator);border-radius:24px;box-shadow:var(--card-shadow);overflow:hidden}
+  .usual-row{min-height:64px;padding:10px 16px;background:var(--surface);border:none;border-radius:0;box-shadow:none;gap:12px}
+  .usual-row+.usual-row{border-top:1px solid var(--separator)}
+  .usual-pic{flex:0 0 44px;width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent-dark);display:flex;align-items:center;justify-content:center;font-size:0}
+  .usual-pic img{width:44px;height:44px;border-radius:12px}
+  .usual-pic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .usual-name{font-size:16px;font-weight:500;color:var(--text)}
+  .usual-cal{font-size:14px;font-weight:400;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+  .usual-protein{display:inline;font-size:14px;color:var(--text-secondary)}
+  .usual-protein::before{content:" · "}
+  .usual-plus{flex:0 0 36px;width:36px;height:36px;background:var(--surface-secondary);color:var(--text);font-size:22px;font-weight:500}
+  .usual-remove{background:var(--surface-secondary);color:var(--danger)}
+  .usuals-show-all{min-height:48px;margin-top:4px;background:none;border:none;color:var(--text-secondary);font-size:15px;font-weight:500}
+  .usuals-modal-list{gap:0}
+  .usuals-modal-list .usual-row{border:1px solid var(--separator)}
+
+  /* today's food */
+  .meals-head{margin:28px 0 10px;align-items:baseline}
+  .meals-head h2{font-size:20px;font-weight:600;color:var(--text)}
+  .meals-count{font-size:14px;font-weight:400;color:var(--text-secondary)}
+  #todayMeals{background:var(--surface);border:1px solid var(--separator);border-radius:24px;box-shadow:var(--card-shadow);overflow:visible}
+  .meal-row:first-child .meal-card{border-radius:24px 24px 0 0}
+  .meal-row:last-child .meal-card{border-radius:0 0 24px 24px}
+  .meal-row:only-child .meal-card{border-radius:24px}
+  .meal-row:focus-within{z-index:6}
+  #todayMeals:has(.empty-box){background:transparent;border:none;box-shadow:none;overflow:visible}
+  .meal-row{margin:0}
+  .meal-row+.meal-row{border-top:1px solid var(--separator)}
+  .meal-row .meal-card{width:100%;display:flex;align-items:center;gap:12px;padding:12px 52px 12px 16px;min-height:76px;background:var(--surface);border:none;border-radius:0;box-shadow:none;text-align:left}
+  .meal-card img,.meal-thumb-empty{width:52px;height:52px;flex:0 0 52px;border-radius:14px;background:var(--accent-soft);object-fit:cover}
+  .meal-thumb-empty{display:flex;align-items:center;justify-content:center;color:var(--accent-dark)}
+  .meal-thumb-empty svg{width:24px;height:24px;stroke:currentColor}
+  .meal-name{display:block;font-size:16px;font-weight:500;color:var(--text);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .meal-meta{font-size:13px;font-weight:400;color:var(--text-secondary);margin-top:2px}
+  .meal-macros{display:block;font-size:12px;color:var(--text-secondary);margin-top:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .meal-side{margin-left:auto}
+  .meal-kcal{font-size:17px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .meal-kcal small{display:inline;font-size:12px;font-weight:400;color:var(--text-secondary);margin-left:3px}
+  .meal-menu-wrap{position:absolute;right:6px;top:50%;transform:translateY(-50%)}
+  .meal-menu-btn{width:44px;height:44px;min-height:44px;border:none;background:transparent;color:var(--text-secondary);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+  .meal-menu-btn svg{width:22px;height:22px;fill:currentColor}
+  .meal-menu{position:absolute;right:4px;top:46px;z-index:40;min-width:190px;background:var(--surface);border:1px solid var(--separator);border-radius:16px;box-shadow:0 12px 32px rgba(20,20,20,.16);padding:6px;display:flex;flex-direction:column}
+  .meal-menu-item{background:none;border:none;text-align:left;font:inherit;font-size:16px;font-weight:500;color:var(--text);min-height:48px;padding:10px 12px;border-radius:10px;cursor:pointer;white-space:nowrap}
+  .meal-menu-item:active{background:var(--surface-secondary)}
+  .meal-menu-item.is-danger{color:var(--danger)}
+  .empty-box{background:var(--surface);border:1px solid var(--separator);border-radius:24px;box-shadow:var(--card-shadow);color:var(--text-secondary);font-size:16px;padding:24px 20px}
+
+  .weekly-report{background:var(--surface);border:1px solid var(--separator);color:var(--text);border-radius:24px;box-shadow:var(--card-shadow)}
+  .weekly-report .wr-label{color:var(--text-secondary)}
+  .weekly-report .wr-sub,.wr-stat .wr-name{color:var(--text-secondary)}
+  .weekly-report .big-btn{background:var(--btn-bg);color:var(--btn-ink);border-color:var(--btn-bg);border-radius:999px}
+  .weekly-report .ghost-btn{color:var(--text);border-color:var(--line-strong);border-radius:999px}
+  .weekly-report .wr-copy{color:var(--text);border-color:var(--line-strong)}
+  /* install/reminder/draft/weekly/past-day: calm tokens only */
+  .install-card,.draft-card{border-radius:24px;border:1px solid var(--separator);box-shadow:var(--card-shadow);margin-top:14px}
+  .past-day-bar{background:var(--accent-soft);border:1px solid var(--separator);border-radius:20px}
+  .past-day-bar p{color:var(--text);font-weight:500;font-size:15px}
+
+  /* Profile Pro row (access only; Profile redesign is Phase 3) */
+  .settings-row{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;margin-top:14px;padding:12px 18px;background:var(--surface);border:1px solid var(--separator);border-radius:20px;box-shadow:var(--card-shadow);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+  .settings-row-label{flex:1;min-width:0;font-size:16px;font-weight:500}
+  .settings-row-value{font-size:15px;color:var(--text-secondary);white-space:nowrap}
+  .settings-row-chev{color:var(--text-tertiary);font-size:20px;line-height:1}
+
+  /* small phones */
+  @media (max-width:380px){
+    .wrap{padding-left:16px;padding-right:16px}
+    .remaining-card{padding:18px 16px;gap:10px}
+    .remaining-ring{width:96px;height:96px;flex-basis:96px}
+    .remaining-num{font-size:38px}
+    .calorie-sentence{font-size:16px}
+    .today-action{font-size:15px;padding:12px 6px}
+    .usual-row{padding:10px 12px;gap:10px}
+    .meal-row .meal-card{padding:12px 48px 12px 12px;gap:10px}
+    .meal-card img,.meal-thumb-empty{width:48px;height:48px;flex-basis:48px}
+  }
+  @media (max-width:340px){
+    .remaining-ring{width:88px;height:88px;flex-basis:88px}
+    .remaining-num{font-size:34px}
+    .remaining-center .eaten-num{font-size:17px}
+    .streak-pill{padding:6px 9px 6px 7px;font-size:14px}
+  }
+
+  /* bigger screens: keep working, calmer; Today stays readable */
+  @media (min-width:700px){
+    .wrap{max-width:640px}
+    .bottom-nav-inner{max-width:560px}
+    .remaining-ring{width:120px;height:120px;flex-basis:120px}
+    .remaining-num{font-size:48px}
+  }
+  @media (min-width:1024px){
+    .wrap{max-width:960px}
+    main.wrap{padding-top:96px}
+    .bottom-nav{top:0;bottom:auto;height:64px;border-top:none;border-bottom:1px solid var(--separator);padding-bottom:0}
+    .bottom-nav-inner{max-width:560px;height:64px;padding:0}
+    .nav-btn{flex-direction:row;gap:8px;min-height:48px;margin:8px 4px;font-size:15px}
+    .nav-btn svg{width:22px;height:22px}
+    #page-today.active{display:block;max-width:640px;margin:0 auto}
+    #page-today .today-head{margin-top:0}
+  }
+
 </style>
 </head>
 <body>
@@ -4091,19 +4348,20 @@ functions, live secret keys in Supabase secrets.
 <div id="app" class="hidden">
   <main class="wrap">
 
-    <header class="app-header">
-      <span class="app-logo" aria-hidden="true"></span>
-      <p class="app-brand">EatMy<span>Day</span></p>
-      <p class="streak-pill hidden" id="streakPill" role="img" aria-label="Day streak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3-1.5 4.5-2.8 6C8 10.4 7 11.8 7 13.5a5 5 0 0 0 10 0c0-1.5-.7-2.8-1.6-4-.3 1-1 1.8-2 2.3.4-2.8-.3-6-1.4-8.8z"></path></svg><span id="streakText" aria-hidden="true"></span></p>
-      <button type="button" class="header-account" id="headerAccountBtn" aria-label="Your account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"></path></svg></button>
-    </header>
+    <header class="app-header hidden" aria-hidden="true"></header>
 
     <!-- ===== TODAY ===== -->
     <section class="page" id="page-today" aria-label="Today">
-      <div class="today-top">
-        <p class="date-line" id="todayDate"></p>
+      <div class="today-head">
+        <div class="today-head-text">
+          <p class="date-line" id="todayDate"></p>
+          <h1 class="page-title" id="todayTitle" tabindex="-1">Today</h1>
+        </div>
+        <div class="today-head-actions">
+          <p class="streak-pill hidden" id="streakPill" role="img" aria-label="Day streak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3-1.5 4.5-2.8 6C8 10.4 7 11.8 7 13.5a5 5 0 0 0 10 0c0-1.5-.7-2.8-1.6-4-.3 1-1 1.8-2 2.3.4-2.8-.3-6-1.4-8.8z"></path></svg><span id="streakText" aria-hidden="true"></span></p>
+          <button type="button" class="header-account" id="headerAccountBtn" aria-label="Your account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"></path></svg></button>
+        </div>
       </div>
-      <h1 class="page-title" id="todayTitle" tabindex="-1">Today</h1>
       <div class="week-strip" id="weekStrip" role="group" aria-label="Pick a day"></div>
 
       <!-- Add to home screen: shows once the first meal is saved,
@@ -4172,13 +4430,14 @@ functions, live secret keys in Supabase secrets.
       <div class="card remaining-card">
         <div class="remaining-side">
           <p class="remaining-label">CALORIES</p>
-          <div class="remaining-num" id="ringEaten">0</div>
+          <p class="calorie-sentence" id="calorieSentence"></p>
+          <div class="remaining-num"><span id="ringEaten">0</span><small> cal</small></div>
           <p class="remaining-meta" id="remainingMeta"></p>
         </div>
         <div class="remaining-ring" role="img" aria-label="Calories eaten today" id="ringBox">
           <svg viewBox="0 0 200 200" aria-hidden="true">
-            <circle class="ring-track" cx="100" cy="100" r="86" fill="none" stroke-width="17"></circle>
-            <circle class="ring-fill" id="ringFill" cx="100" cy="100" r="86" fill="none" stroke-width="17" stroke-linecap="round"></circle>
+            <circle class="ring-track" cx="100" cy="100" r="86" fill="none" stroke-width="19"></circle>
+            <circle class="ring-fill" id="ringFill" cx="100" cy="100" r="86" fill="none" stroke-width="19" stroke-linecap="round"></circle>
           </svg>
           <div class="remaining-center">
             <div class="eaten-num" id="remainingNum">0</div>
@@ -4188,7 +4447,7 @@ functions, live secret keys in Supabase secrets.
       </div>
 
       <div class="card macros-card">
-        <div class="macros-head"><h2 id="macrosTitle">Today's macros</h2><button type="button" class="macros-see-more" id="macrosSeeMoreBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="macrosModal">See more</button></div>
+        <div class="macros-head"><h2 id="macrosTitle">Today's macros</h2><button type="button" class="macros-see-more" id="macrosSeeMoreBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="macrosModal">Details <span aria-hidden="true">&rsaquo;</span></button></div>
         <div class="macro-bars" id="macroBars" style="margin-top:6px;"></div>
       </div>
 
@@ -4205,21 +4464,22 @@ functions, live secret keys in Supabase secrets.
       <div class="today-actions" id="todayActions">
         <button type="button" class="today-action primary" id="todayPhotoBtn">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-          <span>Photo<br />meal<span class="today-action-sub" id="todayPhotoSub">1 free photo meal today</span></span>
+          <span>Photo meal</span><span class="today-action-sub hidden" id="todayPhotoSub"></span>
         </button>
         <button type="button" class="today-action" id="todayBarcodeBtn">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M18 6v12M21 6v12" stroke-width="2.4"></path></svg>
-          <span>Scan<br />barcode</span>
+          <span>Scan barcode</span>
         </button>
         <button type="button" class="today-action" id="todayManualBtn">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-          <span>Add<br />manually</span>
+          <span>Add manually</span>
         </button>
+        <button type="button" class="today-pro-upsell hidden" id="todayProUpsell">Unlimited photo meals with Pro <span aria-hidden="true">&rsaquo;</span></button>
       </div>
 
       <div id="usualsSection" class="hidden">
         <div class="usuals-head"><h2>Your usuals</h2><button type="button" class="usuals-edit" id="usualsEditBtn" aria-haspopup="dialog">Edit</button></div>
-        <p class="usuals-hint" id="usualsHint">Tap one to add it to today</p>
+        <p class="usuals-hint" id="usualsHint">Tap + to add it to today</p>
         <div class="usuals-list" id="usualsList"></div>
         <button type="button" class="usuals-show-all hidden" id="usualsShowAllBtn" aria-haspopup="dialog">Show all</button>
       </div>
@@ -4699,6 +4959,12 @@ functions, live secret keys in Supabase secrets.
         </div>
       </div>
 
+      <button type="button" class="settings-row profile-pro-row" id="profileProBtn">
+        <span class="settings-row-label">EatMyDay Pro</span>
+        <span class="settings-row-value" id="profileProState">Upgrade</span>
+        <span class="settings-row-chev" aria-hidden="true">&rsaquo;</span>
+      </button>
+
       <div class="card profile-units-card">
         <div class="units-row">
           <span class="u-text"><span class="u-title" style="display:block;">Units</span><span class="u-sub" id="unitsSub">cm · kg</span></span>
@@ -5033,12 +5299,8 @@ functions, live secret keys in Supabase secrets.
         <span class="nav-label">History</span>
       </button>
       <button type="button" class="nav-btn" data-page="profile">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"></path></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"></path></svg>
         <span class="nav-label">Profile</span>
-      </button>
-      <button type="button" class="nav-btn" data-page="pro">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M4 18L2.5 8l5.5 4L12 5l4 7 5.5-4L20 18"></path></svg>
-        <span class="nav-label">Pro</span>
       </button>
     </div>
   </nav>
@@ -18325,7 +18587,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.8.5";
+  var APP_VERSION = "1.9.0";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -21356,7 +21618,9 @@ functions, live secret keys in Supabase secrets.
     if (!sub || !note) return;
     var used = freePhotoMealUsedToday();
     var blocked = !hasPro() && used;
-    sub.textContent = hasPro() ? "No limit with Pro" : (used ? "Free photo used" : "1 free photo meal today");
+    sub.textContent = "";
+    var upsell = $("todayProUpsell");
+    if (upsell) upsell.classList.toggle("hidden", hasPro());
     note.textContent = hasPro()
       ? ((trialActive() && !paidProActive() && !legacyProActive())
         ? "Free trial is on. Photo meals have no daily limit."
@@ -28043,7 +28307,7 @@ functions, live secret keys in Supabase secrets.
     if (viewDayKey && (viewDayKey >= tKey || !hasPro())) viewDayKey = null;
     var isPast = !!viewDayKey;
     var viewDate = isPast ? new Date(viewDayKey + "T12:00:00") : now;
-    $("todayDate").textContent = viewDate.toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long", year:"numeric" });
+    $("todayDate").textContent = viewDate.toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long" });
     $("todayTitle").textContent = isPast ? viewDate.toLocaleDateString("en-GB", { weekday:"long" }) : "Today";
     $("macrosTitle").textContent = isPast ? "That day's macros" : "Today's macros";
     $("macrosMoreTitle").textContent = isPast ? "That day's macros" : "Today's macros";
@@ -28096,14 +28360,20 @@ functions, live secret keys in Supabase secrets.
     /* Words follow the goal: under on a finished day is just
        "under" (a good day when losing), and over when gaining
        is the goal reached, not a miss. */
-    $("remainingLabel").textContent = left < 0
-      ? (ringGoal === "gain" ? "REACHED" : "OVER")
-      : left === 0 ? "ON GOAL" : isPast ? "UNDER" : "LEFT";
-    $("remainingNum").textContent = fmt(Math.abs(left));
-    $("remainingMeta").innerHTML = "of <strong>" + fmt(state.target) + "</strong> eaten";
-    $("mealsCount").textContent = isPast
-      ? list.length + (list.length === 1 ? " meal" : " meals")
-      : list.length + " today";
+    var closeToGoal = state.target > 0 && Math.abs(left) <= Math.max(50, Math.round(state.target * 0.03));
+    $("calorieSentence").textContent = isPast
+      ? (left < 0 ? "You passed your goal" : left === 0 ? "You hit your goal" : "Under your goal")
+      : closeToGoal && left !== 0 ? "You are close to your goal"
+      : left < 0 ? "You passed your goal"
+      : left === 0 ? "You hit your goal"
+      : fmt(left) + " cal left";
+    $("remainingLabel").textContent = left < 0 ? "over goal"
+      : left === 0 ? "on goal" : isPast ? "under goal" : "left";
+    $("remainingNum").textContent = (left < 0 ? "+" : "") + fmt(Math.abs(left));
+    $("remainingMeta").textContent = "Goal " + fmt(state.target) +
+      (left < 0 ? " \u00B7 +" + fmt(-left) + " over"
+        : left > 0 ? " \u00B7 " + fmt(left) + (isPast ? " under" : " left") : " \u00B7 on goal");
+    $("mealsCount").textContent = list.length + (list.length === 1 ? " meal" : " meals");
     var C = 2 * Math.PI * 86;
     var ring = $("ringFill");
     ring.style.strokeDasharray = C;
@@ -28118,11 +28388,11 @@ functions, live secret keys in Supabase secrets.
     $("macroBars").innerHTML = macroRows.map(function(r){
       var pct = r[2] > 0 ? Math.min(100, Math.round(r[1] / r[2] * 100)) : 0;
       var diff = Math.round(r[2] - r[1]);
-      return '<div class="macro-row ' + r[3] + '"><div class="macro-head"><span><i class="macro-dot" aria-hidden="true"></i>' + r[0] + '</span></div>' +
-        '<div class="macro-val">' + fmt(r[1]) + '<span>/' + fmt(r[2]) + 'g</span></div>' +
+      return '<div class="macro-row ' + r[3] + '"><div class="macro-head"><span class="macro-name"><i class="macro-dot" aria-hidden="true"></i>' + r[0] + '</span>' +
+        '<span class="macro-diff' + (diff === 0 ? " is-good" : "") + '">' + (diff < 0 ? fmt(-diff) + "g over"
+          : diff === 0 ? "on goal" : fmt(diff) + (isPast ? "g under" : "g left")) + "</span></div>" +
         '<div class="macro-track"><div class="macro-fill" style="width:' + pct + '%"></div></div>' +
-        '<div class="macro-left">' + (diff < 0 ? fmt(-diff) + "g over"
-          : diff === 0 ? "on goal" : fmt(diff) + (isPast ? "g under" : "g left")) + "</div></div>";
+        '<div class="macro-of">' + fmt(r[1]) + " of " + fmt(r[2]) + "g</div></div>";
     }).join("");
     /* See more popup: the three macros with their goals, then
        fibre, sugar and sodium totals. No goals invented for those
@@ -28165,15 +28435,12 @@ functions, live secret keys in Supabase secrets.
       var mealPhoto = safePhotoUrl(m.photo);
       var thumb = mealPhoto
         ? '<img src="' + esc(mealPhoto) + '" alt="" />'
-        : '<span class="meal-thumb-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg></span>';
+        : '<span class="meal-thumb-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3"></path><path d="M9 3v18"></path><path d="M17 3c-1.7 1.2-2.5 3.4-2.5 6 0 2 1 3 2.5 3v9"></path></svg></span>';
       btn.innerHTML = thumb +
         '<span class="meal-info"><span class="meal-name" title="' + esc(healedSavedMealName(m)) + '">' + esc(cleanMealName(healedSavedMealName(m))) + '</span>' +
         '<span class="meal-meta">' + esc(healedMealType(m) +
           (m.time ? " \u00B7 " + m.time : "")) + "</span>" +
-        '<span class="meal-pills"><span class="meal-pill">P ' + fmt(m.protein) + 'g</span><span class="meal-pill">C ' + fmt(m.carbs) + 'g</span><span class="meal-pill">F ' + fmt(m.fat) + 'g</span></span>' +
-        (Array.isArray(m.ingredients) && m.ingredients.length
-          ? '<span class="meal-sub" title="' + esc(m.ingredients.join(", ")) + '">' + esc(m.ingredients.join(", ")) + "</span>"
-          : "") + "</span>" +
+        '<span class="meal-macros">P ' + fmt(m.protein) + 'g \u00B7 C ' + fmt(m.carbs) + 'g \u00B7 F ' + fmt(m.fat) + 'g</span></span>' +
         '<span class="meal-side">' +
         '<span class="meal-kcal">' + fmt(m.kcal) + "<small>cal</small></span></span>";
       row.appendChild(btn);
@@ -28183,26 +28450,59 @@ functions, live secret keys in Supabase secrets.
           if (mealTapJustDeleted(m.id)) return; /* second tap of a delete double-tap */
           startEdit(m.id, "today");
         });
-        var star = document.createElement("button");
-        star.type = "button";
+        var menuWrap = document.createElement("span");
+        menuWrap.className = "meal-menu-wrap";
+        var menuBtn = document.createElement("button");
+        menuBtn.type = "button";
+        menuBtn.className = "meal-menu-btn";
+        menuBtn.setAttribute("data-meal-id", m.id);
+        menuBtn.setAttribute("aria-haspopup", "menu");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "More for " + healedSavedMealName(m));
+        menuBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg>';
+        var menu = document.createElement("span");
+        menu.className = "meal-menu hidden";
+        menu.setAttribute("role", "menu");
         var isUsual = !!findUsualForMeal(m);
-        star.className = "meal-star" + (isUsual ? " is-usual" : "");
-        star.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"></path></svg>';
-        star.setAttribute("data-meal-id", m.id);
-        star.setAttribute("aria-pressed", isUsual ? "true" : "false");
-        star.setAttribute("aria-label", (isUsual ? "Remove " : "Save ") + healedSavedMealName(m) + (isUsual ? " from your usuals" : " as a usual meal"));
-        star.addEventListener("click", function(){ toggleUsualForMeal(m); });
-        row.appendChild(star);
-        var del = document.createElement("button");
-        del.type = "button";
-        del.className = "meal-delete";
-        del.setAttribute("data-meal-id", m.id);
-        del.textContent = "\u00D7";
-        del.setAttribute("aria-label", "Delete " + healedSavedMealName(m));
-        del.addEventListener("click", function(){
+        var favBtn = document.createElement("button");
+        favBtn.type = "button";
+        favBtn.className = "meal-menu-item";
+        favBtn.setAttribute("role", "menuitem");
+        favBtn.setAttribute("data-meal-id", m.id);
+        favBtn.textContent = isUsual ? "Remove from usuals" : "Save as a usual";
+        favBtn.addEventListener("click", function(){ toggleUsualForMeal(m); });
+        var delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "meal-menu-item is-danger";
+        delBtn.setAttribute("role", "menuitem");
+        delBtn.setAttribute("data-meal-id", m.id);
+        delBtn.textContent = "Delete meal";
+        delBtn.addEventListener("click", function(){
           deleteMealWithUndo(m.id, renderToday);
         });
-        row.appendChild(del);
+        menu.appendChild(favBtn);
+        menu.appendChild(delBtn);
+        menuBtn.addEventListener("click", function(ev){
+          ev.stopPropagation();
+          var open = menu.classList.contains("hidden");
+          document.querySelectorAll(".meal-menu").forEach(function(x){ x.classList.add("hidden"); });
+          document.querySelectorAll(".meal-menu-btn").forEach(function(x){ x.setAttribute("aria-expanded", "false"); });
+          if (open){
+            menu.classList.remove("hidden");
+            menuBtn.setAttribute("aria-expanded", "true");
+            favBtn.focus({ preventScroll: true });
+          }
+        });
+        menu.addEventListener("keydown", function(ev){
+          if (ev.key === "Escape"){
+            menu.classList.add("hidden");
+            menuBtn.setAttribute("aria-expanded", "false");
+            menuBtn.focus({ preventScroll: true });
+          }
+        });
+        menuWrap.appendChild(menuBtn);
+        menuWrap.appendChild(menu);
+        row.appendChild(menuWrap);
       }
       box.appendChild(row);
     });
@@ -28210,6 +28510,11 @@ functions, live secret keys in Supabase secrets.
 
 
   function wireToday(){
+    document.addEventListener("click", function(ev){
+      if (ev.target.closest && ev.target.closest(".meal-menu-wrap")) return;
+      document.querySelectorAll(".meal-menu").forEach(function(x){ x.classList.add("hidden"); });
+      document.querySelectorAll(".meal-menu-btn").forEach(function(x){ x.setAttribute("aria-expanded", "false"); });
+    });
     $("headerAccountBtn").addEventListener("click", function(){ accountReturnPage = lastMainPage || "today"; goTo("account"); });
     $("todayManualBtn").addEventListener("click", function(){
       if (mealDraftPromptBlocks()) return;
@@ -28242,6 +28547,10 @@ functions, live secret keys in Supabase secrets.
     });
     $("lockedTodayBtn").addEventListener("click", function(){ goTo("today"); });
     $("proteinTeaser").addEventListener("click", function(){ goTo("pro"); });
+    var upsellBtn = $("todayProUpsell");
+    if (upsellBtn) upsellBtn.addEventListener("click", function(){ goTo("pro"); });
+    var profileProBtn = $("profileProBtn");
+    if (profileProBtn) profileProBtn.addEventListener("click", function(){ goTo("pro"); });
   }
 
   /* ---------------- add / edit meal ---------------- */
@@ -44472,7 +44781,7 @@ functions, live secret keys in Supabase secrets.
       img.alt = "";
       pic.appendChild(img);
     } else {
-      pic.textContent = usualEmoji(m.name);
+      pic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3"></path><path d="M9 3v18"></path><path d="M17 3c-1.7 1.2-2.5 3.4-2.5 6 0 2 1 3 2.5 3v9"></path></svg>';
     }
     var name = document.createElement("span");
     name.className = "usual-name";
@@ -44532,14 +44841,14 @@ functions, live secret keys in Supabase secrets.
     $("usualsModalHint").textContent = usualsManageMode
       ? "Tap the \u2212 on a meal to take it off this list. Your saved meals stay."
       : ((viewDayKey && hasPro())
-        ? "Tap one to add it to that day. Meals you eat often show here too."
-        : "Tap one to add it to today. Meals you eat often show here too.");
+        ? "Tap + to add it to that day. Meals you eat often show here too."
+        : "Tap + to add it to today. Meals you eat often show here too.");
     var box = $("usualsModalList");
     box.innerHTML = "";
     if (!items.length){
       var empty = document.createElement("p");
       empty.className = "usuals-modal-hint";
-      empty.textContent = "No usuals yet. Star a meal on Today to keep it here.";
+      empty.textContent = "No usuals yet. Use the ... menu on a meal on Today to keep it here.";
       box.appendChild(empty);
       return;
     }
@@ -44574,8 +44883,8 @@ functions, live secret keys in Supabase secrets.
     $("page-today").classList.remove("no-usuals");
     $("usualsEditBtn").classList.toggle("hidden", !items.length);
     $("usualsHint").textContent = items.length
-      ? (isPast ? "Quick add to that day" : "Tap one to add it to today")
-      : "Tap the star on a meal to keep it here.";
+      ? (isPast ? "Tap + to add it to that day" : "Tap + to add it to today")
+      : "Use the ... menu on a meal to keep it here.";
     var box = $("usualsList");
     box.innerHTML = "";
     items.slice(0, 3).forEach(function(item){
@@ -45105,21 +45414,32 @@ functions, live secret keys in Supabase secrets.
     card.innerHTML = "";
     teaser.innerHTML = "";
     if (teaserCard){
-      teaser.setAttribute("aria-label", gap + "g protein to go today. Pro suggests meals to help you reach your protein. See Pro");
+      teaser.setAttribute("aria-label", gap + "g protein left. Pro suggests meals to help you reach your protein. See Pro");
       teaser.innerHTML =
-        '<span class="pt-text"><strong>' + gap + 'g protein to go today</strong>' +
+        '<span class="pt-text"><strong>' + gap + 'g protein left</strong>' +
         '<span>Pro suggests meals to help you reach your protein.</span></span>' +
-        '<span class="pt-go">See Pro</span>';
+        '<span class="pt-go">See Pro <span aria-hidden="true">&rsaquo;</span></span>';
       return;
     }
     if (!proCard) return;
+    /* Phase 1: exactly one coach state. C reached, B over
+       calories + under protein (no Add buttons), A otherwise. */
+    if (gap <= 0){
+      card.innerHTML = '<p class="pc-label">Protein coach</p>' +
+        '<h2>Protein goal reached</h2>' +
+        '<p class="pc-sub">Nice work. You hit your protein target today.</p>';
+      return;
+    }
+    if (calLeft <= 0){
+      card.innerHTML = '<p class="pc-label">Protein coach</p>' +
+        '<h2>Protein is low today</h2>' +
+        '<p class="pc-sub">You passed your calorie goal. You do not need to chase protein tonight.</p>';
+      return;
+    }
     if (gap < 15){
       card.innerHTML = '<p class="pc-label">Protein coach</p>' +
-        (gap > 0
-          ? '<h2>Nearly there. ' + gap + 'g protein to go</h2>' +
-            '<p class="pc-sub">A little more gets you there. Or leave it. Close counts.</p>'
-          : '<h2>Protein target hit. Nice work.</h2>' +
-            '<p class="pc-sub">You are at ' + fmt(t.protein) + 'g of ' + fmt(mt.protein) + 'g today.</p>');
+        '<h2>' + gap + 'g protein left</h2>' +
+        '<p class="pc-sub">Almost there. A little more gets you to your target.</p>';
       return;
     }
     var excludedKeys = {};
@@ -45167,45 +45487,16 @@ functions, live secret keys in Supabase secrets.
       else if (found.date < coachToday){ found.date = coachToday; coachAdded = true; }
     });
     if (coachAdded) save();
-    var sub;
-    var overPicks = picks.filter(function(pick){
-      return pick.kcal > calLeft + Math.max(50, Math.round(calLeft * 0.15));
-    });
-    /* "except X" is only true when X is the one pick over the
-       calories left and every other pick really fits. */
-    var overPick = (overPicks.length === 1 && picks.every(function(pick){
-      return pick === overPicks[0] || pick.kcal <= calLeft;
-    })) ? overPicks[0] : null;
-    if (calLeft <= 0)
-      sub = "You are at your calories today. Protein can wait until tomorrow. Still hungry? The numbers are on each one.";
-    else if (picks.length && picks[0].kcal > calLeft + Math.max(50, Math.round(calLeft * 0.15)))
-      sub = picks[0].food.short + (picks[0].protein >= gap ? " gets you there" : " gets you closest") + ", but it is about " +
-        fmt(picks[0].kcal - calLeft) + " calories over what is left today. Tap one to add it, or pick a lighter one.";
-    else if (overPick)
-      sub = "These fit your " + fmt(calLeft) + " calories left, except " +
-        overPick.food.short + ". Its numbers are on it. Tap one to add it to today.";
-    else if (overPicks.length)
-      sub = (overPicks.length === picks.length
-        ? "These go over your " : "Some of these go over your ") +
-        fmt(calLeft) + " calories left. The numbers are on each one. Tap one to add it to today.";
-    else if (calLeft < 250)
-      sub = "Only " + fmt(calLeft) + " calories left. These fit best. No need to squeeze protein in.";
-    else if (picks.length && picks[0].protein >= gap)
-      sub = picks[0].food.short + " gets you there. Tap one to add it to today.";
-    else if (picks.every(function(pick){ return pick.kcal <= calLeft; }))
-      sub = "These get you closer and fit your " + fmt(calLeft) + " calories left. Tap one to add it to today.";
-    else
-      sub = "Tap one to add it to today. You can fix the numbers after.";
+    var sub = picks.length && picks.every(function(pick){ return pick.kcal <= calLeft; })
+      ? "These fit your remaining calories."
+      : "These get you closer. The numbers are on each one.";
     card.innerHTML = '<div class="pc-head"><p class="pc-label">Protein coach</p>' +
       '<button type="button" class="pc-other" id="proteinCoachOtherBtn" ' +
-      'aria-label="Show other protein ideas">Other ideas</button></div>' +
-      '<h2>' + gap + 'g protein to go today</h2>' +
+      'aria-label="Show more protein ideas">More ideas <span aria-hidden="true">&rsaquo;</span></button></div>' +
+      '<h2>' + gap + 'g protein left</h2>' +
       '<p class="pc-sub">' + esc(sub) + '</p>' +
       '<div class="pc-list"></div>' +
-      '<p class="pc-note">' + (picks.some(function(pick){ return pick.personal; })
-        ? '“You may like” is a meal you saved or ate before, with its own numbers. The rest are rough numbers for typical foods.'
-        : 'Rough numbers for typical foods. Check the packet if you have one.')
-      + '</p>';
+      '<p class="pc-note">Estimates. Tap a food to edit.</p>';
     var listBox = card.querySelector(".pc-list");
     picks.forEach(function(pick){
       var btn = document.createElement("button");
@@ -48510,6 +48801,9 @@ functions, live secret keys in Supabase secrets.
        count. The target card numbers still refresh. */
     var keepEdits = !!(fromBackgroundRefresh && profileHasUnsavedEdits());
     $("goalNumber").textContent = fmt(state.target);
+    var proState = $("profileProState");
+    if (proState) proState.textContent = (paidProActive() || legacyProActive())
+      ? "Active" : (trialActive() ? "Trial on" : "Upgrade");
     if (!keepEdits) $("manualTarget").value = state.target > 6000 ? "" : state.target;
     var mt2 = macroTargets(state.target || 0, state.profile);
     var goalName = state.profile ? (GOAL_TEXT[state.profile.goal] || "") : "";
