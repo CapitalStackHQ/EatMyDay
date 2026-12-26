@@ -48,15 +48,15 @@
   .price .side{margin-left:auto;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
   .price .note{font-size:16px;font-weight:800;white-space:nowrap}
   .save{display:inline-block;background:#FFF1D6;color:#B45309;font-weight:800;border-radius:999px;padding:3px 10px;font-size:14px;white-space:nowrap}
-  .best{position:absolute;top:-13px;right:14px;background:#F5A300;color:#111;font-size:12px;font-weight:900;letter-spacing:.06em;padding:5px 12px;border-radius:999px}
+  .best{position:static;background:none;color:#B45309;font-size:12px;font-weight:700;letter-spacing:.04em;padding:0}
   .badges{margin-bottom:14px}
   .badge{display:inline-block;background:#111;color:#fff;font-weight:800;border-radius:999px;padding:4px 13px;font-size:13.5px;margin-right:8px}
-  .badge.light{background:#FFF7E6;color:#B45309}
+  .badge.light{background:#FFF3E2;color:#B45309;font-weight:600;font-size:13px;padding:4px 10px}
   p{font-size:16.5px;margin:10px 0}
   .open{display:block;text-align:center;background:#141414;color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:16px;border-radius:999px;margin:22px 0 6px}
-  .small{font-size:14.5px;color:#555;text-align:center}
+  .small{font-size:14.5px;color:#6F6F73;text-align:center}
   a{color:#111;font-weight:700}
-  footer{margin-top:30px;text-align:center;color:#555;font-size:15px}
+  footer{margin-top:30px;text-align:center;color:#6F6F73;font-size:15px}
   footer a{display:inline-block;padding:12px 10px;margin:-12px 0}
   .card p a{display:inline-block;padding:10px 2px;margin:-10px 0}
   @media (max-width:480px){h1{font-size:32px}.price .amount{font-size:28px}}
@@ -91,11 +91,10 @@
   <p class="lead">Take a photo of your meal and let EatMyDay do the work. More insights, more flexibility, more control.</p>
 
   <section class="card">
-    
+    <div class="badges"><span class="badge light">Launch price</span></div>
     <div class="prices">
       <div class="price yearly">
-        
-        <div class="main"><div class="name">Yearly</div><div class="amount">$24.99<small>/yr</small></div></div>
+        <div class="main"><div class="name">Yearly <span class="best">BEST VALUE</span></div><div class="amount">$24.99<small>/yr</small></div></div>
         <div class="side"><div class="note">$2.08/mo</div><span class="save">Save 58%</span></div>
       </div>
       <div class="price">

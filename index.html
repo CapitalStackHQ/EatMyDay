@@ -4043,7 +4043,6 @@ functions, live secret keys in Supabase secrets.
   #page-profile .manual-macros-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
   #page-profile .danger-btn,#page-account .danger-btn{background:var(--surface);border:1px solid var(--separator);color:var(--danger);border-radius:20px;min-height:56px;box-shadow:none;font-weight:600}
   /* Pro calm */
-  #page-pro .pro-badges,#page-pro .pc-best{display:none!important}
   #page-pro .price-card{background:var(--surface);border:1.5px solid var(--separator);border-radius:20px;box-shadow:none;color:var(--text);min-height:84px}
   #page-pro .price-card[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
   #page-pro .price-card:disabled{opacity:1;cursor:default}
@@ -4127,6 +4126,30 @@ functions, live secret keys in Supabase secrets.
   #weeklyGoalText{position:absolute;transform:translateX(-50%);white-space:nowrap}
   @media (prefers-reduced-motion:reduce){.add-choice:active,.quick-result:active{transform:none}}
 
+
+  /* Final Critical Fix Batch v1.11.5 */
+  .goal-direction .goal-label{white-space:normal;overflow-wrap:break-word;line-height:1.25}
+  .goal-direction{min-height:140px}
+  .p3-sheet .goal-choice{min-height:118px}
+  .profile-unit-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .profile-unit-pair .unit-field{display:block;min-width:0}
+  .profile-unit-pair .unit-field label{display:block;font-size:13px;font-weight:600;color:var(--text-secondary);margin:0 0 6px}
+  .profile-unit-pair .text-input{width:100%;min-width:0}
+  @media(max-width:340px){.profile-unit-pair{grid-template-columns:1fr}}
+  .header-initial{font-size:19px;font-weight:700;line-height:1}
+  #page-pro .price-card[aria-pressed="true"]{box-shadow:none;background:var(--accent-soft);border-color:var(--accent)}
+  #page-pro .pro-badges{margin-bottom:12px}
+  #page-pro .launch-badge{background:var(--accent-soft);border:none;color:var(--accent-dark);font-weight:600;font-size:13px;padding:4px 10px}
+  #page-pro .pc-best{position:static;background:none;color:var(--accent-dark);font-size:12px;font-weight:700;letter-spacing:.04em;padding:0}
+  .prog-chart-detail.is-good{color:var(--success)}
+  .prog-chart-detail.is-warn,.prog-chart-detail.is-bad{color:var(--accent-dark)}
+  html[data-theme="dark"] .prog-chart-detail.is-warn,html[data-theme="dark"] .prog-chart-detail.is-bad{color:var(--accent)}
+  .prog-chart-detail.is-toolittle,.prog-chart-detail.is-neutral,.prog-chart-detail.is-close{color:var(--text-secondary)}
+  /* contrast: essential small text at least #6F6F73 light */
+  :root{--text-secondary:#6F6F73;--text-tertiary:#6F6F73}
+  .hist-row-chev,.p3-chev{color:var(--text-secondary)}
+  .goal-direction .goal-sub{color:var(--text-secondary)}
+  a,.progress-week-return{color:var(--accent-dark)}
 </style>
 </head>
 <body>
@@ -4553,7 +4576,7 @@ functions, live secret keys in Supabase secrets.
               </div>
               <div class="unit-field">
                 <label for="fHeightIn">Inches</label>
-                <input class="text-input" id="fHeightIn" type="number" inputmode="decimal" min="0" max="11" placeholder="Inches" autocomplete="off" />
+                <input class="text-input" id="fHeightIn" type="number" inputmode="decimal" min="0" max="11" placeholder="11" autocomplete="off" />
               </div>
             </div>
           </div>
@@ -5204,7 +5227,7 @@ functions, live secret keys in Supabase secrets.
 
       <div class="card prog-card prog-weight">
         <div class="prog-card-head">
-          <h2>Weight · Last 7 days</h2>
+          <h2>Weight</h2>
           <button type="button" class="weight-log-btn" id="logWeightRowBtn" aria-haspopup="dialog" aria-label="Log weight">Log</button>
         </div>
         <div class="weight-hero"><span id="weightHeroNum">—</span></div>
@@ -5303,7 +5326,7 @@ functions, live secret keys in Supabase secrets.
         <div class="profile-field"><label for="editSex">Sex</label><select class="text-input" id="editSex"><option value="male">Male</option><option value="female">Female</option></select></div>
         <div id="editHeightMetric" class="profile-field"><label for="editHeightCm">Height (cm)</label><input class="text-input" id="editHeightCm" type="number" inputmode="decimal" max="230" placeholder="Height" /></div>
         <div id="editWeightMetric" class="profile-field"><label for="editWeightKg">Weight (kg)</label><input class="text-input" id="editWeightKg" type="number" inputmode="decimal" max="350" placeholder="Weight" /></div>
-        <div id="editHeightImperial" class="profile-field hidden"><label>Height (ft / in)</label><div class="profile-unit-pair"><input class="text-input" id="editFeet" type="number" inputmode="numeric" aria-label="Feet" placeholder="Feet" max="7" /><input class="text-input" id="editInches" type="number" inputmode="decimal" aria-label="Inches" placeholder="Inches" max="11" /></div></div>
+        <div id="editHeightImperial" class="profile-field hidden"><label>Height</label><div class="profile-unit-pair"><span class="unit-field"><label for="editFeet">Feet</label><input class="text-input" id="editFeet" type="number" inputmode="numeric" placeholder="5" max="7" /></span><span class="unit-field"><label for="editInches">Inches</label><input class="text-input" id="editInches" type="number" inputmode="decimal" placeholder="11" max="11" /></span></div></div>
         <div id="editWeightImperial" class="profile-field hidden"><label for="editWeightLbs">Weight (lb)</label><input class="text-input" id="editWeightLbs" type="number" inputmode="decimal" min="56" max="771" placeholder="Weight" /></div>
         <div id="editGoalWeightMetric" class="profile-field goal-field"><div class="goal-label-row"><label class="goal-label" for="editGoalWeightKg">Goal weight (kg)</label><button type="button" class="info-dot" data-goal-info aria-label="About saving your goal weight" aria-expanded="false">i</button></div><input class="text-input" id="editGoalWeightKg" type="number" inputmode="decimal" min="25" max="350" placeholder="Goal weight" /><div class="info-pop hidden" id="goalWeightInfo" role="status"><span>Tap &ldquo;Save profile&rdquo; below, or your goal weight won&rsquo;t save.</span><button type="button" class="info-pop-close" id="goalWeightInfoClose" aria-label="Close">&times;</button></div></div>
         <div id="editGoalWeightImperial" class="profile-field goal-field hidden"><div class="goal-label-row"><label class="goal-label" for="editGoalWeightLbs">Goal weight (lb)</label><button type="button" class="info-dot" data-goal-info aria-label="About saving your goal weight" aria-expanded="false">i</button></div><input class="text-input" id="editGoalWeightLbs" type="number" inputmode="decimal" min="56" max="771" placeholder="Goal weight" /></div>
@@ -5391,16 +5414,15 @@ functions, live secret keys in Supabase secrets.
       <h1 class="page-title" tabindex="-1">Pro</h1>
 
       <p class="pro-notice hidden" id="proNotice" role="status"></p>
-      <div class="card p3-status-card hidden" id="proStatusCard"><p class="p3-status-title" id="proStatusTitle"></p><p class="p3-status-detail" id="proStatusDetail"></p></div>
+      <div class="card p3-status-card hidden" id="proStatusCard"><p class="p3-status-title" id="proStatusTitle"></p><p class="p3-status-detail" id="proStatusDetail"></p><button type="button" class="ghost-btn hidden" id="subRetryBtn" style="margin-top:12px">Retry</button></div>
       <div class="pro-banner hidden" id="proBanner"></div>
 
       <div class="card pro-pricing" style="margin-top:16px;padding:22px 20px;">
         <div class="pro-badges"><span class="launch-badge">Launch price</span></div>
         <div class="pricing-grid" role="group" aria-label="Billing period">
           <button type="button" class="price-card" id="pillYearly" aria-pressed="true">
-            <span class="pc-best">BEST VALUE</span>
             <span class="pc-radio" aria-hidden="true"></span>
-            <span class="pc-main"><span class="pc-name">Yearly</span><span class="pc-price">$24.99<small>/yr</small></span></span>
+            <span class="pc-main"><span class="pc-name">Yearly <span class="pc-best">BEST VALUE</span></span><span class="pc-price">$24.99<small>/yr</small></span></span>
             <span class="pc-side"><span class="pc-equiv">$2.08/mo</span><span class="pc-save">Save 58%</span></span>
           </button>
           <button type="button" class="price-card" id="pillMonthly" aria-pressed="false">
@@ -18959,7 +18981,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.4";
+  var APP_VERSION = "1.11.5";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -21370,7 +21392,7 @@ functions, live secret keys in Supabase secrets.
        Forget the last account's row and fetch this one's. The
        cached copy in the account data covers offline starts. */
     billingRow = null;
-    billingFetched = false;
+    billingFetched = false; billingCheckingSince = 0;
     disputeRebuyArmedFor = null; /* a new session/account sees the double-pay warning afresh */
     billingFetchFor = null;
     billingLastSuccessAt = 0;
@@ -21532,6 +21554,8 @@ functions, live secret keys in Supabase secrets.
   var billingLastSuccessAt = 0;  /* last fetch that really landed */
   var billingRetryTimer = null;
   var billingRetryCount = 0;
+  var billingCheckingSince = 0;
+  var billingCheckRepaintTimer = null;
   /* A failed fetch must not strand the app on the cached copy
      (for example a subscription view from before the account was
      marked owner in Supabase). Retry a few times on its own, then
@@ -21549,7 +21573,15 @@ functions, live secret keys in Supabase secrets.
     }, delay);
   }
   function fetchBilling(){
-    if (!isCloudAccount() || !isCloudMode()) return Promise.resolve(false);
+    if (!isCloudAccount()) return Promise.resolve(false);
+    if (!billingFetched && !state.paidBilling && !billingCheckingSince){
+      billingCheckingSince = Date.now();
+      if (billingCheckRepaintTimer) clearTimeout(billingCheckRepaintTimer);
+      billingCheckRepaintTimer = setTimeout(function(){
+        syncSubscriptionLabels(); if (typeof renderPro==="function") renderPro();
+      }, 20500);
+    }
+    if (!isCloudMode()){ syncSubscriptionLabels(); return Promise.resolve(false); }
     var acctId = currentAccount.id;
     if (billingFetchPromise && billingFetchPromiseFor === acctId)
       return billingFetchPromise;
@@ -21606,8 +21638,10 @@ functions, live secret keys in Supabase secrets.
            can be out of date (owner switched on since), and one
            swallowed failure used to leave the old view up until
            the app was reopened. */
-        if (currentAccount && currentAccount.id === acctId)
-          scheduleBillingRetry(acctId);
+        if (currentAccount && currentAccount.id === acctId){
+          scheduleBillingRetry(acctId); syncSubscriptionLabels();
+          if (typeof renderPro==="function") renderPro();
+        }
         return false;
       });
     billingFetchPromise = promise;
@@ -21999,10 +22033,13 @@ functions, live secret keys in Supabase secrets.
     var upsell = $("todayProUpsell");
     if (upsell){
       upsell.classList.toggle("hidden", hasPro());
+      var weeklyUp = $("weeklyReport") && !$("weeklyReport").classList.contains("hidden")
+        && $("weeklyUpgrade") && !$("weeklyUpgrade").classList.contains("hidden");
       upsell.textContent = used
-        ? "Free photo meal used today \u00B7 Unlimited with Pro"
+        ? (weeklyUp ? "Free photo meal used today"
+           : "Free photo meal used today \u00B7 Unlimited with Pro")
         : "1 free photo meal left today";
-      upsell.disabled = !used;
+      upsell.disabled = !used || weeklyUp;
     }
     note.textContent = hasPro()
       ? ((trialActive() && !paidProActive() && !legacyProActive())
@@ -22088,8 +22125,14 @@ functions, live secret keys in Supabase secrets.
     var btn = $("headerAccountBtn");
     if (!btn) return;
     renderStreak(); /* header fire stays right on every page */
-    setAvatar(btn, currentAccount);
-    btn.setAttribute("aria-label", "Your account");
+    var photo = currentAccount ? safePhotoUrl(currentAccount.photo) : null;
+    if (photo) btn.innerHTML = '<img src="' + esc(photo) + '" alt="" referrerpolicy="no-referrer" />';
+    else {
+      var em = currentAccount && currentAccount.email ? String(currentAccount.email) : "";
+      var initial = em ? em.charAt(0).toUpperCase() : "?";
+      btn.innerHTML = '<span class="header-initial" aria-hidden="true">' + esc(initial) + '</span>';
+    }
+    btn.setAttribute("aria-label", "Account");
   }
   function validEmail(v){
     var t = String(v || "").trim();
@@ -23636,10 +23679,17 @@ functions, live secret keys in Supabase secrets.
     var b=billingInfo(), end=proEndDateText();
     if(ownerAccount()) return {kind:"owner",label:"Pro active · Owner account",profile:"Owner",detail:"No payment, no renewal, nothing to cancel."};
     if(paymentFailedSubscription()) return {kind:"failed",label:"Fix payment",profile:"Fix payment",detail:"Your last payment did not go through. Fix your card so Pro can stay on."};
-    if(liveSubscription()&&b&&b.cancelAtPeriodEnd) return {kind:"cancelling",label:"Pro · Ends "+(end||"at the end of the paid time"),profile:"Pro · Ends "+(end||"soon"),detail:"Pro stays on until "+(end||"the end of the time you paid for")+". It will not renew."};
+    if(liveSubscription()&&paidProActive()&&b&&b.cancelAtPeriodEnd) return {kind:"cancelling",label:"Pro · Ends "+(end||"at the end of the paid time"),profile:"Pro · Ends "+(end||"soon"),detail:"Pro stays on until "+(end||"the end of the time you paid for")+". It will not renew."};
     if(paidSubscriptionActive()||legacyProActive()) return {kind:"paid",label:"Pro active",profile:"Pro active",detail:(b&&b.plan?(b.plan==="yearly"?"Yearly":"Monthly")+" plan. ":"")+(end?"Renews on "+end+".":"")};
     if(trialActive()){var d=Math.max(1,Math.ceil(trialMsLeft()/86400000));var td=new Date(state.proTrialEndsAt).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});return {kind:"trial",label:"Trial · "+d+(d===1?" day":" days")+" left",profile:"Trial · "+d+(d===1?" day":" days")+" left",detail:"Trial ends "+td+". No card was taken. Nothing is charged when it ends."};}
-    if(currentAccount&&isCloudAccount()&&!billingFetched&&!state.paidBilling) return {kind:"loading",label:"Checking subscription",profile:"Checking…",detail:"One moment while we check your subscription."};
+    if(b&&b.status==="disputed") return {kind:"disputed",label:"Payment disputed",profile:"Payment disputed",detail:"Your bank took the payment back, so Pro is off for now."};
+    if(b&&b.status==="refunded") return {kind:"refunded",label:"Refunded",profile:"Refunded",detail:"Your payment was refunded, so Pro is off."};
+    if(b&&b.hasSubscription&&!paidProActive()&&(["canceled","incomplete_expired"].indexOf(b.status)!==-1||((b.status==="active"||b.status==="trialing")&&b.currentPeriodEnd&&b.currentPeriodEnd<=Date.now()&&!renewalGraceActive(b)))) return {kind:"ended",label:"Pro ended",profile:"Upgrade",detail:"Your Pro time has ended. You are back on Free. Your account and meals stay."};
+    if(currentAccount&&isCloudAccount()&&!billingFetched&&!state.paidBilling){
+      var checkingMs=billingCheckingSince?Date.now()-billingCheckingSince:0;
+      if(isCloudMode()&&checkingMs<20000) return {kind:"loading",label:"Checking subscription",profile:"Checking…",detail:"One moment while we check your subscription."};
+      return {kind:"unknown",label:"Subscription status unavailable",profile:"Status unavailable",detail:"We could not check your subscription. Check your internet, then tap Retry."};
+    }
     return {kind:"free",label:"Free",profile:"Upgrade",detail:"You are on Free. Track one meal with a photo each day."};
   }
   function syncSubscriptionLabels(){
@@ -28744,6 +28794,7 @@ functions, live secret keys in Supabase secrets.
     renderInstallCard(isPast);
     renderReminderCard(isPast);
     renderWeeklyReport(isPast);
+    updatePhotoAllowanceUI(); /* weekly upsell known now: photo line neutral if it holds the slot */
     renderUsuals(isPast);
     $("pastDayBar").classList.toggle("hidden", !isPast);
     if (isPast) $("pastDayBar").querySelector("p").textContent =
@@ -28819,8 +28870,8 @@ functions, live secret keys in Supabase secrets.
       var pct = r[2] > 0 ? Math.min(100, Math.round(r[1] / r[2] * 100)) : 0;
       var diff = Math.round(r[2] - r[1]);
       return '<div class="macro-row ' + r[3] + '"><div class="macro-head"><span class="macro-name"><i class="macro-dot" aria-hidden="true"></i>' + r[0] + '</span>' +
-        '<span class="macro-diff' + (diff === 0 ? " is-good" : "") + '">' + (diff < 0 ? fmt(-diff) + "g over"
-          : diff === 0 ? "on goal" : fmt(diff) + (isPast ? "g under" : "g left")) + "</span></div>" +
+        '<span class="macro-diff' + (diff === 0 ? " is-good" : "") + '">' + (diff < 0 ? fmt(-diff) + "g over target"
+          : diff === 0 ? "on goal" : fmt(diff) + (isPast ? "g under target" : "g left")) + "</span></div>" +
         '<div class="macro-track"><div class="macro-fill" data-macro-fill="' + r[3] +
         '" data-target-width="' + pct + '" style="width:' +
         (prevMacroPct[r[3]] != null ? prevMacroPct[r[3]] : pct) + '%"></div></div>' +
@@ -28841,15 +28892,15 @@ functions, live secret keys in Supabase secrets.
     $("macrosMoreRows").innerHTML =
       '<div class="macros-more-row"><span class="mmr-name">Calories</span>' +
       '<span class="mmr-val">' + fmt(t.kcal) + " / " + fmt(state.target) + " cal" +
-      '<span class="mmr-sub">' + (left < 0 ? fmt(-left) + " cal over"
-        : left === 0 ? "on goal" : fmt(left) + (isPast ? " cal short" : " cal left")) +
+      '<span class="mmr-sub">' + (left < 0 ? fmt(-left) + " cal over target"
+        : left === 0 ? "on goal" : fmt(left) + (isPast ? " cal under target" : " cal left")) +
       "</span></span></div>" +
       macroRows.map(function(r){
       var diff = Math.round(r[2] - r[1]);
       return '<div class="macros-more-row ' + r[3] + '"><span class="mmr-name"><i class="macro-dot" aria-hidden="true"></i>' + r[0] + "</span>" +
         '<span class="mmr-val">' + fmt(r[1]) + " / " + fmt(r[2]) + "g" +
-        '<span class="mmr-sub">' + (diff < 0 ? fmt(-diff) + "g over"
-          : diff === 0 ? "on goal" : fmt(diff) + (isPast ? "g under" : "g left")) +
+        '<span class="mmr-sub">' + (diff < 0 ? fmt(-diff) + "g over target"
+          : diff === 0 ? "on goal" : fmt(diff) + (isPast ? "g under target" : "g left")) +
         "</span></span></div>";
     }).join("") + [["Fibre", t.fiber, "g"], ["Sugar", t.sugar, "g"],
       ["Sodium", t.sodium, "mg"]].map(function(n){
@@ -45888,9 +45939,11 @@ functions, live secret keys in Supabase secrets.
        would fit the calories left (never at/over goal), and
        never stacked with the used-free-photo Pro line: that
        line holds Today's one upsell slot. */
+    var weeklyUpsell = $("weeklyReport") && !$("weeklyReport").classList.contains("hidden")
+      && $("weeklyUpgrade") && !$("weeklyUpgrade").classList.contains("hidden");
     var teaserCard = show && !hasPro() && gap > 10
       && coachSuggestionFits(calLeft, personalFoods)
-      && !freePhotoMealUsedToday();
+      && !freePhotoMealUsedToday() && !weeklyUpsell;
     var cycleContext = proteinCoachContext(gap, calLeft, eatenNames, personalFoods);
     if (proteinCoachCycle.context !== cycleContext){
       proteinCoachCycle.context = cycleContext;
@@ -45939,7 +45992,9 @@ functions, live secret keys in Supabase secrets.
       card.setAttribute("data-coach-state", "close");
       card.innerHTML = '<p class="pc-label">Protein Coach</p>' +
         '<h2>' + coachStateIcon("close") + gap + 'g protein left</h2>' +
-        '<p class="pc-sub">Almost there. A little more gets you to your target, so no suggestions are needed.</p>';
+        '<p class="pc-sub">' + (calLeft <= 0
+          ? "Almost there on protein. You are over calories, so no need to add more tonight."
+          : "Almost there. A little more gets you to your target, so no suggestions are needed.") + '</p>';
       return;
     }
     if (calLeft <= 0){
@@ -47703,7 +47758,7 @@ functions, live secret keys in Supabase secrets.
     }
     if (isToday){
       if (goal === "gain" && diff >= 0){
-        s.kind = "good"; s.word = "Goal reached";
+        s.kind = "good"; s.word = ""; /* +N over goal says it; no duplicate */
       } else if (goal === "lose" && diff > 0){
         s.kind = missKind(diff, target); s.word = "Over your goal";
       } else if (goal === "lose" && eaten >= floor){
@@ -47896,7 +47951,7 @@ functions, live secret keys in Supabase secrets.
     });
     /* Download only when this week has a meal (Batch 2 item 13):
        no dead disabled button on an empty week, one calm line. */
-    var weekHasMeals = weekDaysList.some(function(day){ return day.hasMeals; });
+    var weekHasMeals = weekDaysList.some(function(day){ return day.hasMeals && !day.isFuture; });
     $("exportWrap").classList.toggle("hidden", !weekHasMeals);
     var emptyNote = $("historyEmptyNote");
     if (emptyNote){
@@ -47941,11 +47996,11 @@ functions, live secret keys in Supabase secrets.
       var pillText, pillKind, barKind;
       if (day.isFuture){
         /* Not happened yet: plain numbers, no verdict colours. */
-        pillText = diff === 0 ? "On goal"
+        pillText = diff === 0 ? "On your goal"
           : diff < 0 ? fmt(-diff) + " left" : "+" + fmt(diff) + " over";
         pillKind = "neutral"; barKind = "neutral";
       } else if (diff === 0){
-        pillText = "On goal"; pillKind = day.status.kind; barKind = day.status.kind;
+        pillText = "On your goal"; pillKind = day.status.kind; barKind = day.status.kind;
       } else if (diff < 0){
         /* Today still has room to eat: "left". A finished day
            under the goal is just "under" - a good day when
@@ -48002,8 +48057,11 @@ functions, live secret keys in Supabase secrets.
         var statusWord = day.status.word;
         if (diff === 0) statusWord = "";
         else if (isCloseToGoal(diff) && day.status.kind !== "toolittle")
-          statusWord = day.status.kind === "good" && day.isToday
-            ? day.status.word : "Close to goal";
+          statusWord = (goal === "keep" && !day.isToday) ? "On your goal"
+            : diff < 0 ? "Close to goal \u00B7 " + fmt(-diff) + " cal left"
+            : (goal === "lose" || goal === "keep")
+              ? "Close to goal \u00B7 +" + fmt(diff) + " over" : "";
+        else if (goal === "gain" && diff > 0) statusWord = "";
         else if (day.status.kind === "bad")
           statusWord = "Far from goal";
         else if (day.status.kind === "warn" || day.status.kind === "close")
@@ -48011,7 +48069,7 @@ functions, live secret keys in Supabase secrets.
         else if (day.status.kind === "neutral")
           statusWord = day.isToday ? "Today so far" : "";
         if (statusWord)
-          statusHtml = ' \u00B7 <span class="' +
+          statusHtml = ((diff !== 0 && isCloseToGoal(diff) && statusWord) ? "" : ' \u00B7 ') + '<span class="' +
             (day.status.kind === "good" ? "hist-status-good"
               : isCloseToGoal(diff) ? "hist-status-close" : "hist-status-warn") +
             '">' + esc(statusWord) + "</span>";
@@ -48019,8 +48077,13 @@ functions, live secret keys in Supabase secrets.
       return '<div class="hist-day-block"><button type="button" class="hist-row" data-history-day="' + day.key + '"' +
         (day.isToday ? "" : ' aria-expanded="' + (isOpen ? "true" : "false") + '"') +
         ' aria-label="' + esc(aria) + '"><span class="hist-day"><span class="hist-day-name">' + esc(name) + "</span>" +
-        '<span class="hist-day-sub">' + esc(pillText) +
-        (pillText.indexOf("goal") < 0 && pillText.indexOf("left") < 0 ? " goal" : "") +
+        '<span class="hist-day-sub">' + esc(
+          (!day.isFuture && diff !== 0 && isCloseToGoal(diff) &&
+           day.status && day.status.kind !== "toolittle" && statusWord)
+            ? "" : pillText) +
+        ((!day.isFuture && diff !== 0 && isCloseToGoal(diff) &&
+          day.status && day.status.kind !== "toolittle" && statusWord)
+          ? "" : (pillText.indexOf("goal") < 0 && pillText.indexOf("left") < 0 ? " goal" : "")) +
         statusHtml + "</span></span>" +
         '<span class="hist-total"><span class="hist-total-num">' + fmt(day.eaten) + "</span>" +
         '<span class="hist-total-unit">cal</span></span>' +
@@ -48176,7 +48239,7 @@ functions, live secret keys in Supabase secrets.
         " \u00B7 " + finished.length + (finished.length === 1 ? " logged day" : " logged days")
       : "";
     var incompleteCount = finished.filter(function(d){
-      return d.status && d.status.kind === "toolittle"; }).length;
+      return (d.status && d.status.kind === "toolittle") || d.list.length <= 1; }).length;
     var rangeCaption = rangeStart + " to " + rangeEnd + " \u00B7 " +
       finished.length + (finished.length === 1 ? " logged day" : " logged days") +
       (incompleteCount ? " \u00B7 some incomplete" : "");
@@ -48258,7 +48321,7 @@ functions, live secret keys in Supabase secrets.
       if (!el) return;
       var pastDays = days.filter(function(d){ return !d.isFuture; }).length;
       var incompleteDays = finished.filter(function(d){
-        return d.status && d.status.kind === "toolittle"; });
+        return (d.status && d.status.kind === "toolittle") || d.list.length <= 1; });
       var text;
       if (!loggedElapsed.length)
         text = progressWeekOffset === 0
@@ -48269,7 +48332,9 @@ functions, live secret keys in Supabase secrets.
       else if (incompleteDays.length)
         /* Existing very-low detection (dayStatus toolittle): no
            confident judgement from partly logged days (item 9). */
-        text = "Some days look incomplete, so averages may be low.";
+        text = "Some days look incomplete, so averages may be low. Average uses " +
+          finished.length + (finished.length===1?" logged day":" logged days") +
+          " (" + Math.max(0,finished.length-incompleteDays.length) + " complete).";
       else {
         var avg2 = Math.round(finished.reduce(function(sum, d){ return sum + d.eaten; }, 0) / finished.length);
         var diff2 = avg2 - state.target;
@@ -48293,7 +48358,7 @@ functions, live secret keys in Supabase secrets.
        and a huge day stretches the scale instead of clipping, so
        the number on top of a bar never covers the dates below. */
     var maxEaten = 0;
-    days.forEach(function(day){ if (day.hasMeals) maxEaten = Math.max(maxEaten, day.eaten); });
+    days.forEach(function(day){ if (day.hasMeals && !day.isFuture) maxEaten = Math.max(maxEaten, day.eaten); });
     var scaleMax = Math.max(state.target * 1.18, maxEaten * 1.1, 1);
     var goalPct = state.target / scaleMax * 100;
     var chartFocusKey = null;
@@ -48371,14 +48436,9 @@ functions, live secret keys in Supabase secrets.
           if (dEl && pickedDay){
             var lbl = pickedDay.date.toLocaleDateString("en-GB",
               { weekday:"short", day:"numeric", month:"short" });
-            var dd = pickedDay.eaten - state.target;
-            dEl.textContent = (!pickedDay.isToday && pickedDay.status &&
-                pickedDay.status.kind === "toolittle")
-              ? lbl + " \u00B7 " + fmt(pickedDay.eaten) + " cal \u00B7 Incomplete day"
-              : lbl + " \u00B7 " + fmt(pickedDay.eaten) + " cal \u00B7 " +
-                (dd === 0 ? "on goal" : dd < 0
-                  ? fmt(-dd) + (pickedDay.isToday ? " cal left" : " under goal")
-                  : "+" + fmt(dd) + " over goal");
+            dEl.textContent = chartDetailText(pickedDay);
+            dEl.className = "prog-chart-detail" + (pickedDay.status
+              ? " is-" + pickedDay.status.kind : "");
           }
         });
       });
@@ -48394,14 +48454,23 @@ functions, live secret keys in Supabase secrets.
       if (!day.isToday && day.status && day.status.kind === "toolittle")
         return label + " \u00B7 " + fmt(day.eaten) + " cal \u00B7 Incomplete day";
       var d = day.eaten - state.target;
-      var rel = d === 0 ? "on goal" : d < 0
-        ? fmt(-d) + (day.isToday ? " cal left" : " under goal")
+      var goalNow = (state.profile && state.profile.goal) || "keep";
+      var rel = d === 0 ? "On your goal"
+        : (goalNow === "keep" && isCloseToGoal(d) && !day.isToday) ? "On your goal"
+        : (isCloseToGoal(d) && d < 0) ? "Close to goal \u00B7 " + fmt(-d) + " cal left"
+        : (isCloseToGoal(d) && d > 0 && (goalNow === "lose" || goalNow === "keep"))
+          ? "Close to goal \u00B7 +" + fmt(d) + " over"
+        : d < 0 ? fmt(-d) + (day.isToday ? " cal left" : " under goal")
         : "+" + fmt(d) + " over goal";
       return label + " \u00B7 " + fmt(day.eaten) + " cal \u00B7 " + rel;
     }
     var detailEl = $("progressChartDetail");
-    if (detailEl) detailEl.textContent = chartDetailText(
-      days.filter(function(d){ return d.key === selectedChartDayKey; })[0]);
+    if (detailEl){
+      var selDay = days.filter(function(d){ return d.key === selectedChartDayKey; })[0];
+      detailEl.textContent = chartDetailText(selDay);
+      detailEl.className = "prog-chart-detail" + (selDay && selDay.status
+        ? " is-" + selDay.status.kind : "");
+    }
     var chartNote = $("progressChartNote");
     if (chartNote)
       chartNote.textContent = selectableDays.length
@@ -49343,9 +49412,13 @@ functions, live secret keys in Supabase secrets.
       var exportMonday = exportWeek.monday;
       var exportSunday = addDaysKey(exportMonday, 6);
       var exportLabel = weekNavLabel(historyWeekOffset, exportWeek.days);
-      var exportRange = exportLabel.start + " \u2013 " + exportLabel.end;
+      var exportEnd = exportSunday < todayKey() ? exportSunday : todayKey();
+      var exportRange = exportLabel.start + " \u2013 " +
+        (exportEnd === exportSunday ? exportLabel.end
+          : new Date(exportEnd + "T12:00:00").toLocaleDateString("en-GB",
+              { day:"numeric", month:"short" }));
       var weekMeals = state.meals.filter(function(m){
-        return m.date >= exportMonday && m.date <= exportSunday;
+        return m.date >= exportMonday && m.date <= exportEnd;
       });
       if (!weekMeals.length){
         toast("No meals logged that week. Nothing to download.");
@@ -49517,7 +49590,7 @@ functions, live secret keys in Supabase secrets.
         });
         var a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "my-meals-" + exportMonday + "-to-" + exportSunday + ".docx";
+        a.download = "my-meals-" + exportMonday + "-to-" + exportEnd + ".docx";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -49547,11 +49620,89 @@ functions, live secret keys in Supabase secrets.
     return parts.join("|");
   }
   function profileHasUnsavedEdits(){
-    var active = document.activeElement;
-    if (active && active.closest && active.closest("#page-profile") &&
-        /^(INPUT|SELECT|TEXTAREA)$/.test(active.tagName || "")) return true;
+    /* Dirty means a value actually differs from the saved
+       baseline. Focus/tap/opening a sheet alone never counts;
+       changing a value back to saved clears it. */
     return profileEditBaseline !== null &&
       profileInputsSnapshot() !== profileEditBaseline;
+  }
+  function profileDirtyParts(){
+    if (profileEditBaseline === null) return null;
+    var now = profileInputsSnapshot().split("|");
+    var base = profileEditBaseline.split("|");
+    return now.map(function(v,i){ return v !== base[i]; });
+  }
+  /* Not saved bar Save: every dirty section, Advanced included.
+     Validate Advanced first; invalid keeps the whole draft and
+     shows the error in Advanced, nothing silently resets. */
+  function saveAllProfileEdits(){
+    var dirty = profileDirtyParts();
+    if (!dirty) return false;
+    var targetDirty = dirty[12], macrosDirty = dirty[13]||dirty[14]||dirty[15];
+    var advTarget = $("manualTarget").value;
+    var advGrams = [$("manualProtein").value,$("manualCarbs").value,$("manualFat").value];
+    function showAdvancedError(msg){
+      var body=$("p3AdvancedBody"), row=$("p3AdvancedRow");
+      if(body&&body.classList.contains("hidden")&&row) row.click();
+      updateManualMacrosSum(); toast(msg);
+      setTimeout(function(){ var el=macrosDirty?$("manualMacrosSum"):$("manualTarget");
+        if(el) el.scrollIntoView({block:"center"}); },60);
+      syncProfileRows(); return false;
+    }
+    var macroRead=null;
+    if (macrosDirty){
+      macroRead=readManualMacroInputs();
+      if (macroRead.error==="empty") return showAdvancedError("Type protein, carbs and fat first");
+      if (macroRead.error) return showAdvancedError("Check the numbers. Protein up to 600g, carbs up to 1,000g, fat up to 400g");
+      var prob=manualMacrosProblem(macroRead.macros);
+      if (prob) return showAdvancedError(prob);
+    } else if (targetDirty){
+      var tv=parseFloat(advTarget);
+      var tMin=state.profile&&state.profile.gender==="female"&&
+        (state.profile.lifeStage==="pregnant"||state.profile.lifeStage==="breastfeeding")?1500:1200;
+      if (isNaN(tv)||tv<tMin) return showAdvancedError("That is too low to be safe. Pick "+fmt(tMin)+" or more.");
+      if (tv>6000) return showAdvancedError("That is over 6,000. Pick 6,000 or less.");
+    }
+    var answersDirty=dirty.some(function(d,i){return d&&i<12;})||dirty[16]||dirty[17];
+    if (answersDirty){
+      if (!saveCalculator()){ /* restore Advanced draft renderGoal may refill */
+        $("manualTarget").value=advTarget;
+        $("manualProtein").value=advGrams[0];$("manualCarbs").value=advGrams[1];$("manualFat").value=advGrams[2];
+        updateManualMacrosSum(); syncProfileRows(); return false;
+      }
+      /* saveCalculator refills Advanced from saved state: put the
+         typed Advanced draft back before applying it. */
+      $("manualTarget").value=advTarget;
+      $("manualProtein").value=advGrams[0];$("manualCarbs").value=advGrams[1];$("manualFat").value=advGrams[2];
+    }
+    if (macrosDirty){
+      var sugg=suggestedMacroTargets(state.target||0,state.profile);
+      var isSugg=!state.manualMacros&&macroRead.macros.protein===sugg.protein&&
+        macroRead.macros.carbs===sugg.carbs&&macroRead.macros.fat===sugg.fat;
+      if (isSugg){ fillManualMacroInputs(); markManualBoxesSaved(); }
+      else {
+        state.manualMacros=macroRead.macros;
+        state.target=manualMacrosKcal(macroRead.macros);
+        state.targetManual=true; state.profileUpdatedAt=Date.now(); save();
+        $("manualTarget").value=state.target;
+        renderGoal(true);
+        $("manualProtein").value=macroRead.macros.protein;
+        $("manualCarbs").value=macroRead.macros.carbs;
+        $("manualFat").value=macroRead.macros.fat;
+        updateManualMacrosSum(); markManualBoxesSaved();
+        toast("Saved. Your target is "+fmt(state.target)+" calories a day");
+      }
+    } else if (targetDirty){
+      var hadGrams=!!state.manualMacros;
+      state.target=Math.round(parseFloat(advTarget));
+      state.targetManual=true; state.manualMacros=null;
+      state.profileUpdatedAt=Date.now(); save();
+      renderGoal(true); fillManualMacroInputs(); markManualBoxesSaved();
+      toast(hadGrams?"Target saved: "+fmt(state.target)+" calories a day. Protein, carbs and fat are back to suggested"
+        :"Target saved: "+fmt(state.target)+" calories a day");
+    }
+    syncProfileRows();
+    return !profileHasUnsavedEdits();
   }
   /* The three hand-set gram boxes under More options. Reading
      them never saves anything; Save below is the moment they
@@ -49839,7 +49990,7 @@ functions, live secret keys in Supabase secrets.
     sheet.addEventListener("click",function(ev){if(ev.target===sheet)closeProfileSheet(false);});
     document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&!sheet.classList.contains("hidden"))closeProfileSheet(false);});
     $("profileDiscardBtn").addEventListener("click",function(){renderGoal();syncProfileRows();toast("Changes discarded");});
-    $("profileBarSaveBtn").addEventListener("click",function(){if(saveCalculator())syncProfileRows();});
+    $("profileBarSaveBtn").addEventListener("click",function(){saveAllProfileEdits();syncProfileRows();});
     prof.addEventListener("input",function(){setTimeout(syncProfileRows,0);});
     prof.addEventListener("click",function(){setTimeout(syncProfileRows,0);});
     sheet.addEventListener("input",function(){setTimeout(syncProfileRows,0);});
@@ -50608,8 +50759,20 @@ functions, live secret keys in Supabase secrets.
     $("changePlanBtn").classList.add("hidden"); /* one Manage CTA only */
     var subSt=syncSubscriptionLabels();
     var sc=$("proStatusCard"); if(sc){var showCard=subSt.kind!=="free"; sc.classList.toggle("hidden",!showCard); $("proStatusTitle").textContent=subSt.label; $("proStatusDetail").textContent=subSt.detail;}
-    $("buyProBtn").classList.toggle("hidden",owner||(active&&!liveSub));
-    $("trialBtn").classList.toggle("hidden",owner||active);
+    var retryBtn=$("subRetryBtn"); if(retryBtn) retryBtn.classList.toggle("hidden",subSt.kind!=="unknown");
+    /* Owner/trial/paid/cancelling/failed/unknown: status summary
+       only, no selectable pricing cards. Free/disputed/refunded/
+       ended keep pricing (they may buy again). */
+    var hidePricing=["owner","trial","paid","cancelling","failed","unknown","loading"].indexOf(subSt.kind)!==-1;
+    var pricingGrid=document.querySelector("#page-pro .pricing-grid");
+    if(pricingGrid) pricingGrid.classList.toggle("hidden",hidePricing);
+    var badgesEl=document.querySelector("#page-pro .pro-badges");
+    if(badgesEl) badgesEl.classList.toggle("hidden",hidePricing);
+    if(hidePricing){["pillYearly","pillMonthly"].forEach(function(id){var el=$(id);
+      el.disabled=true; el.removeAttribute("aria-pressed"); el.setAttribute("aria-disabled","true");
+      el.classList.remove("is-locked-other");});}
+    $("buyProBtn").classList.toggle("hidden",owner||(active&&!liveSub)||subSt.kind==="unknown"||subSt.kind==="loading");
+    $("trialBtn").classList.toggle("hidden",owner||active||subSt.kind==="unknown"||subSt.kind==="loading");
     /* Unsubscribe shows whenever there is something to stop: Pro
        on, a trial, or a live subscription whose payment failed
        (Pro off, but Stripe may still charge). Once it is already
@@ -50818,6 +50981,12 @@ functions, live secret keys in Supabase secrets.
       save(); renderPro();
     });
     $("buyProBtn").addEventListener("click", function(){ buyPro("pro"); });
+    var subRetry=$("subRetryBtn");
+    if(subRetry) subRetry.addEventListener("click",function(){
+      billingCheckingSince=0; billingRetryCount=0;
+      if(billingRetryTimer){clearTimeout(billingRetryTimer);billingRetryTimer=null;}
+      fetchBilling(); renderPro();
+    });
     $("changePlanBtn").addEventListener("click", function(){ openBillingPortal(); });
     $("trialBtn").addEventListener("click", function(){ startTrial("pro"); });
     $("lockedBuyProBtn").addEventListener("click", function(){ openProPlanPicker(); });
