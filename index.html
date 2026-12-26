@@ -4174,6 +4174,40 @@ functions, live secret keys in Supabase secrets.
   .sheet-card .ghost-btn:not(.sheet-danger-btn):active,
   .p3-sheet .ghost-btn:not(.sheet-danger-btn):active{opacity:.85}
   .p3-sheet-close{background:var(--surface-3);color:var(--text);border:1px solid var(--line-strong)}
+  /* v1.11.23: programmatic heading focus (tabindex=-1, never reached
+     by Tab) must not paint the keyboard focus rectangle — Richard
+     screenshot: yellow box around "Today". Later generic
+     :focus-visible rules outranked the old .page-title:focus rule.
+     Interactive controls keep their focus rings. */
+  h1[tabindex="-1"]:focus,h1[tabindex="-1"]:focus-visible,
+  h2[tabindex="-1"]:focus,h2[tabindex="-1"]:focus-visible,
+  .page-title[tabindex="-1"]:focus,.page-title[tabindex="-1"]:focus-visible,
+  .setup-count:focus,.setup-count:focus-visible,
+  #resultSummary:focus,#resultSummary:focus-visible,
+  #mealsTitle:focus,#mealsTitle:focus-visible,
+  #recognitionIngredients:focus,#recognitionIngredients:focus-visible{outline:none}
+  /* v1.11.23: "Delete this weight" gets the same ghost button box as
+     Change/Older/Close in the sheet, red text kept (was bare red
+     text — the danger exclusion in the v1.11.14 sheet-button rule). */
+  .sheet-card .ghost-btn.sheet-danger-btn{
+    background:var(--surface-3);color:var(--danger)!important;font-weight:600;
+    border:1.5px solid rgba(20,20,20,.22);box-shadow:none}
+  html[data-theme="dark"] .sheet-card .ghost-btn.sheet-danger-btn{
+    border-color:rgba(255,255,255,.28)}
+  .sheet-card .ghost-btn.sheet-danger-btn:active{opacity:.85}
+  /* v1.11.23: tab bar tapped/selected state — no stuck highlight
+     box after a tap (hover/focus background lingering on touch).
+     Selected tab is just darker text + soft-filled icon, light and
+     dark; keyboard :focus-visible ring stays. */
+  .bottom-nav .nav-btn{-webkit-tap-highlight-color:transparent;background:transparent}
+  .bottom-nav .nav-btn.active,
+  html[data-theme="dark"] .bottom-nav .nav-btn.active{background:transparent;color:var(--text)}
+  .bottom-nav .nav-btn:focus:not(:focus-visible){outline:none;background:transparent}
+  .bottom-nav .nav-btn:active{background:transparent;opacity:1}
+  @media (hover:none){
+    .bottom-nav .nav-btn:hover{background:transparent}
+    .bottom-nav .nav-btn.active:hover{color:var(--text)}
+  }
 </style>
 </head>
 <body>
@@ -19009,7 +19043,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.22";
+  var APP_VERSION = "1.11.23";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
