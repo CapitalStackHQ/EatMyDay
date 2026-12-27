@@ -4274,6 +4274,10 @@ functions, live secret keys in Supabase secrets.
   .compact-header-card .recognition-confidence{font-size:14.5px;margin-top:3px;color:var(--ink-soft)}
   .compact-header-card .check-change{display:none}
   .compact-header-links{display:flex;align-items:center;gap:8px;margin-top:4px;color:var(--ink-soft)}
+  .compact-header-links .hidden{display:none}
+  #compactAltSlot #quickSearchBlock{margin-top:12px}
+  #compactAltSlot #quickSearchInput,#compactDetailsBody #mealName{scroll-margin-top:96px;scroll-margin-bottom:180px}
+  .compact-focus-flash{outline:3px solid var(--accent) !important;outline-offset:2px}
   #compactPhotoMenu .photo-actions{display:flex;gap:8px;margin-top:4px}
   #compactPhotoMenu .photo-actions .mini-btn{flex:1 1 0;width:auto;min-width:0;min-height:44px;padding:6px 4px;font-size:14px;border-radius:12px}
   #compactAltSlot{margin-top:8px}
@@ -5413,7 +5417,7 @@ functions, live secret keys in Supabase secrets.
           <div id="compactHeaderSlot"></div>
           <div class="compact-header-links">
             <button type="button" class="compact-link" id="compactChangeFoodBtn">Change food</button>
-            <span aria-hidden="true">·</span>
+            <span aria-hidden="true" id="compactChangePhotoSep">·</span>
             <button type="button" class="compact-link" id="compactChangePhotoBtn" aria-expanded="false" aria-controls="compactPhotoMenu">Change photo</button>
           </div>
           <div id="compactPhotoMenu" class="hidden"></div>
@@ -19273,7 +19277,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.34";
+  var APP_VERSION = "1.11.35";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -29636,6 +29640,7 @@ functions, live secret keys in Supabase secrets.
     moreNumbers:false, photoMenu:false, alt:false, privacy:false };
   var compactKey = null, compactRecognitionRef = null, compactHomes = {};
   var compactDiscardConfirmed = false;
+  var compactChangeFoodOpen = false;
   function compactMove(el, parent, before){
     if (!el || !parent || !el.id) return;
     if (el.parentNode === parent && (!before || el.nextSibling === before)) return;
@@ -29743,11 +29748,12 @@ functions, live secret keys in Supabase secrets.
     var active = !!resultVisible || (!!editingId && manualFormIsOpen());
     page.classList.toggle("compact-meal-mode", active);
     wrap.classList.toggle("hidden", !active);
-    if (!active){ compactRestore(); compactKey = null; compactRecognitionRef = null; return; }
+    if (!active){ compactRestore(); compactKey = null; compactRecognitionRef = null; compactChangeFoodOpen = false; return; }
     var key = editingId ? "edit:" + editingId : "new";
     if (key !== compactKey || (!editingId && recognition !== compactRecognitionRef)){
       compactOpen = { ingredients:false, details:false, editNumbers:false,
         moreNumbers:false, photoMenu:false, alt:false, privacy:false };
+      compactChangeFoodOpen = false;
       compactKey = key;
     }
     compactRecognitionRef = recognition;
@@ -29853,6 +29859,13 @@ functions, live secret keys in Supabase secrets.
     $("compactDetailsSummary").textContent =
       ($("mealType").value || "Meal") + " \u00B7 " + compactDayWord();
     $("mealDayBlock").classList.remove("hidden");
+    /* Change photo only when there is a photo to change (or a
+       fresh photo guess): search/manual/barcode meals with no
+       photo taken get no dead link and no stray separator. */
+    var showChangePhoto = !!pendingPhoto || estimateSource === "photo";
+    if (!showChangePhoto) compactOpen.photoMenu = false;
+    $("compactChangePhotoBtn").classList.toggle("hidden", !showChangePhoto);
+    $("compactChangePhotoSep").classList.toggle("hidden", !showChangePhoto);
     $("compactPhotoMenu").classList.toggle("hidden", !compactOpen.photoMenu);
     $("compactChangePhotoBtn").setAttribute("aria-expanded",
       compactOpen.photoMenu ? "true" : "false");
@@ -31551,10 +31564,11 @@ functions, live secret keys in Supabase secrets.
   function syncQuickSearchBlock(){
     var block = $("quickSearchBlock");
     if (!block) return;
-    var show = manualFormIsOpen() && !editingId && !pendingPhoto &&
+    var show = (manualFormIsOpen() && !editingId && !pendingPhoto &&
       (!estimateSource || estimateSource === "manual" ||
        estimateSource === "quick") &&
-      $("barcodePanel").classList.contains("hidden");
+      $("barcodePanel").classList.contains("hidden")) ||
+      compactChangeFoodOpen;
     block.classList.toggle("hidden", !show);
   }
   /* Clearing or changing the searched food's name (the search
@@ -31618,45 +31632,104 @@ functions, live secret keys in Supabase secrets.
   }
   function pickQuickFood(key){
     var food = RECOGNITION_FOODS[key];
-    if (!food || editingId) return;
-    /* Enter or a re-tap on the food already picked must not
-       throw away the count, portion, grams and ingredient
-       edits made since picking it. */
-    if (estimateSource === "quick" && recognition &&
-        recognition.items && recognition.items.length === 1 &&
+    if (!food) return;
+    var replacing = !!(compactChangeFoodOpen || editingId ||
+      (recognition && estimateSource !== "quick"));
+    /* Re-picking the food already there keeps every edit made
+       since (count, portion, grams, ingredients) and just
+       closes the picker. */
+    if (recognition && recognition.items && recognition.items.length === 1 &&
         recognition.items[0].key === key){
       $("quickSearchInput").value = food.label;
       $("quickSearchResults").innerHTML = "";
       $("quickSearchResults").classList.add("hidden");
       $("quickSearchNone").classList.add("hidden");
+      if (compactChangeFoodOpen){
+        compactChangeFoodOpen = false; compactOpen.alt = false;
+        syncCheckScreen(); syncQuickSearchBlock();
+      }
       return;
     }
-    portion = 1;
+    var prevItems = recognition && Array.isArray(recognition.items)
+      ? recognition.items : [];
+    var prevItem = prevItems.length === 1 ? prevItems[0] : null;
+    var prevFood = prevItem ? RECOGNITION_FOODS[prevItem.key] : null;
+    var spreadSnapshot = prevItems.length > 1
+      ? JSON.parse(JSON.stringify(recognition)) : null;
+    var spreadPortion = portion, spreadName = $("mealName").value;
+    var spreadSource = estimateSource, spreadBoxes = captureNutritionBoxes();
+    /* Amount carries only when it still means the same thing:
+       slices to slices, portions to portions, 2 burgers to
+       2 sandwiches. A default count becomes the new food's
+       default (2 eggs picked as omelette is 1 omelette), and
+       slices of a loaf picked as a burger convert to about
+       one whole. Portion size is the meal's size, so it stays. */
+    var newCount = food.defaultCount || 1, newSliced = false;
+    if (prevItem && prevFood){
+      var genericUnits = {slices:1,portions:1,pieces:1,bowls:1,glasses:1,
+        cups:1,plates:1,servings:1,rolls:1,buns:1,bars:1,handfuls:1,scoops:1};
+      function unitOf(f){
+        var first = String(f.countPlural || f.plural || "portions")
+          .split(" ")[0].toLowerCase();
+        return genericUnits[first] ? first : "named";
+      }
+      var prevDefault = prevFood.defaultCount || 1;
+      var amountWasChosen = countEditedByUser || prevItem.count !== prevDefault;
+      if (prevItem.sliced && sliceInfo(prevItem)){
+        if (SLICE_COUNT_FOODS[key]){
+          newCount = prevItem.count; newSliced = true;
+        } else if (amountWasChosen){
+          newCount = Math.max(1,
+            Math.round(prevItem.count / sliceInfo(prevItem).per));
+        }
+      } else if (amountWasChosen && unitOf(prevFood) === unitOf(food)){
+        newCount = prevItem.count;
+        newSliced = !!(SLICE_COUNT_FOODS[key] && newCount >= 4 &&
+          unitOf(food) === "slices");
+      }
+    }
+    if (!prevItem) portion = 1;
     syncPortionSelector();
-    manualGrams = null;
-    $("mealGrams").value = "";
+    /* Typed grams are the meal's weight and carry to the new
+       food when it has a gram base; otherwise they clear with
+       a plain note instead of silently scaling wrong. */
+    var hadGrams = !!manualGrams;
+    if (!(hadGrams && prevItem && FOOD_BASE_GRAMS[key] > 0)){
+      manualGrams = null;
+      $("mealGrams").value = "";
+    }
     recognitionToken++;
     recognition = {
-      items: [{ key: key, count: food.defaultCount || 1, confidence: null,
-        counted: true, approx: false, sliced: false, sliceChosen: false,
-        portion: 1 }],
-      confidence: null, confidenceLabel: null,
+      items: [{ key: key, count: Math.max(1, Math.min(20, newCount)),
+        confidence: null, counted: true, approx: false,
+        sliced: newSliced, sliceChosen: newSliced,
+        portion: portion }],
+      confidence: null,
+      confidenceLabel: replacing
+        ? "You picked this one. Check the numbers before you save." : null,
       alternatives: [], countKnown: true, countApprox: false,
       removed: Object.create(null), addedIngredients: [],
       ingredientBaseline: null,
-      plateChips: [], portion: 1, saved: false, generatedName: null
+      plateChips: [], portion: portion, saved: false, generatedName: null
     };
-    estimateSource = "quick";
-    recognitionEdited = false;
-    portionEditedByUser = false;
-    countEditedByUser = false;
-    /* The searched food names the meal; a name typed before the
-       search does not stay on top of different numbers. */
+    /* A photo meal stays a photo meal (photo, bug report and
+       free-photo rules unchanged); a meal with no photo picked
+       from the list is a searched food and never spends the
+       free photo meal. */
+    estimateSource = pendingPhoto ? "photo" : "quick";
+    recognitionEdited = replacing;
+    if (!replacing) portionEditedByUser = false;
+    if (!replacing) countEditedByUser = false;
+    /* The picked food names the meal; the old food's name does
+       not stay on top of different numbers. Renaming after
+       this is Details > Meal name. */
     $("mealName").value = "";
     $("quickSearchInput").value = food.label;
     $("quickSearchResults").innerHTML = "";
     $("quickSearchResults").classList.add("hidden");
     $("quickSearchNone").classList.add("hidden");
+    compactChangeFoodOpen = false;
+    compactOpen.alt = false;
     setManualFormOpen(true);
     renderRecognition();
     updateRecognitionEstimate();
@@ -31664,7 +31737,29 @@ functions, live secret keys in Supabase secrets.
     syncGramsBlock(true);
     syncQuickSearchBlock();
     updateSaveState();
-    $("recognitionPanel").scrollIntoView({ block:"start" });
+    if (hadGrams && !manualGrams)
+      toast(pendingPhoto ? "Grams cleared. Back to the photo guess."
+        : "Grams cleared. Back to the regular portion.");
+    if (replacing){
+      var head = document.querySelector(".compact-header-card");
+      if (head) head.scrollIntoView({ block:"start" });
+      if (spreadSnapshot){
+        toast("Changed to " + food.label, "Undo", function(){
+          recognition = spreadSnapshot;
+          portion = spreadPortion; syncPortionSelector();
+          estimateSource = spreadSource;
+          $("mealName").value = spreadName;
+          renderRecognition();
+          updateRecognitionEstimate();
+          NUTRITION_BOXES.forEach(function(pair){
+            $(pair[0]).value = spreadBoxes[pair[1]];
+          });
+          syncCheckScreen(); updateSaveState();
+        }, 8000);
+      } else if (!hadGrams || manualGrams) toast("Changed to " + food.label);
+    } else {
+      $("recognitionPanel").scrollIntoView({ block:"start" });
+    }
   }
 
   function applyRecognition(result, stillChecking, keepGrams){
@@ -44721,6 +44816,10 @@ functions, live secret keys in Supabase secrets.
         alternatives:alternatives.slice(0, 3)
       }, !!(recognition && recognition.stillChecking), hadManualGrams);
       if (!manualGrams) rescaleNutritionBoxes(altBoxes, altOldEstimate);
+      compactChangeFoodOpen = false; compactOpen.alt = false;
+      syncCheckScreen(); syncQuickSearchBlock();
+      var altHead = document.querySelector(".compact-header-card");
+      if (altHead) altHead.scrollIntoView({ block:"start" });
       if (hadManualGrams && !manualGrams)
         toast(estimateSource === "quick" ? "Grams cleared. Back to the regular portion." : "Grams cleared. Back to the photo guess.");
       if (spreadSnapshot){
@@ -44904,7 +45003,7 @@ functions, live secret keys in Supabase secrets.
       /* The X in the search box (or typing a different food)
          un-picks the food: its info card disappears. The exact
          picked label staying in the box keeps it. */
-      if (estimateSource === "quick" && recognition &&
+      if (!compactChangeFoodOpen && estimateSource === "quick" && recognition &&
           recognition.items.length === 1 &&
           this.value.trim() !==
             RECOGNITION_FOODS[recognition.items[0].key].label)
@@ -45091,6 +45190,44 @@ functions, live secret keys in Supabase secrets.
       if (alt && !alt.classList.contains("hidden")) alt.scrollIntoView({ block:"center" });
       else { $("mealName").scrollIntoView({ block:"center" }); $("mealName").focus({ preventScroll:true }); }
     });
+    /* Move the person to the exact box they are about to type
+       in: focus it, highlight it, and scroll it into the part
+       of the screen the keyboard and sticky Save bar do not
+       cover. The second scroll runs after the keyboard opens
+       and shrinks the visible area. */
+    function focusCompactField(el, placeTop, selectText){
+      if (!el) return;
+      el.focus({ preventScroll:true });
+      if (selectText !== false && el.select) el.select();
+      el.classList.add("compact-focus-flash");
+      setTimeout(function(){ el.classList.remove("compact-focus-flash"); }, 1600);
+      function scrollToField(smooth){
+        if (document.activeElement !== el) return;
+        var rect = el.getBoundingClientRect();
+        var viewH = window.visualViewport
+          ? window.visualViewport.height : window.innerHeight;
+        var saveBar = $("checkSaveBar");
+        var saveTop = saveBar && saveBar.offsetParent
+          ? saveBar.getBoundingClientRect().top : viewH;
+        var bottomLimit = Math.min(viewH, saveTop) - 16;
+        var topLimit = 84;
+        var desiredTop = placeTop ? topLimit + 24 : Math.max(topLimit,
+          Math.min(rect.top, bottomLimit - rect.height));
+        if (!placeTop && rect.top >= topLimit && rect.bottom <= bottomLimit && !smooth)
+          return;
+        window.scrollBy({ top: rect.top - desiredTop,
+          behavior: smooth ? "smooth" : "auto" });
+      }
+      requestAnimationFrame(function(){ scrollToField(true); });
+      setTimeout(function(){ scrollToField(false); }, 380);
+      setTimeout(function(){ scrollToField(false); }, 750);
+    }
+    /* Rename lives in Details > Meal name: tapping that box
+       scrolls it clear of keyboard/sticky Save too. */
+    $("mealName").addEventListener("focus", function(){
+      if ($("page-add").classList.contains("compact-meal-mode"))
+        setTimeout(function(){ focusCompactField($("mealName"), true, false); }, 60);
+    });
     $("compactIngredientsBtn").addEventListener("click", function(){
       compactOpen.ingredients = !compactOpen.ingredients; syncCheckScreen();
     });
@@ -45107,21 +45244,23 @@ functions, live secret keys in Supabase secrets.
       compactOpen.privacy = !compactOpen.privacy; syncCheckScreen();
     });
     $("compactChangeFoodBtn").addEventListener("click", function(){
-      if (estimateSource === "quick"){
-        compactOpen.alt = true; syncCheckScreen();
-        $("quickSearchInput").focus({ preventScroll:true });
-        $("quickSearchInput").select();
-        return;
+      /* Change food is a picker, not a rename: alternatives
+         (when the checker had any) plus Search foods, right
+         under the header. Picking a different food replaces
+         the food, numbers and ingredients; renaming alone
+         stays in Details > Meal name. Tap again to close. */
+      compactChangeFoodOpen = !compactChangeFoodOpen;
+      compactOpen.alt = compactChangeFoodOpen;
+      if (compactChangeFoodOpen){
+        var currentLabel = recognition && recognition.items.length === 1
+          ? RECOGNITION_FOODS[recognition.items[0].key].label
+          : $("mealName").value.trim();
+        $("quickSearchInput").value = currentLabel || "";
+        renderQuickSearchResults();
       }
-      var alt = $("recognitionAlternativesWrap");
-      if (alt && !alt.classList.contains("hidden")){
-        compactOpen.alt = !compactOpen.alt; syncCheckScreen();
-        if (compactOpen.alt) alt.scrollIntoView({ block:"nearest" });
-        return;
-      }
-      compactOpen.details = true; syncCheckScreen();
-      $("mealName").focus({ preventScroll:true });
-      $("mealName").select();
+      syncCheckScreen();
+      syncQuickSearchBlock();
+      if (compactChangeFoodOpen) focusCompactField($("quickSearchInput"), true);
     });
     var portionBtns = Array.prototype.slice.call(document.querySelectorAll("[data-portion]"));
     portionBtns.forEach(function(b){
