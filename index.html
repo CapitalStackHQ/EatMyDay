@@ -4378,6 +4378,24 @@ functions, live secret keys in Supabase secrets.
     .compact-header-card .recognition-title,.compact-manual-title{font-size:21px}
   }
 
+  /* Chart label overlap + Download button clarity (Richard
+     screenshots 2026-12-27): the small "Goal" tag on the dashed
+     line is gone (legend above already says Goal X cal), so the
+     selected value can never collide with it on any bar. Shown
+     value sits on a surface pill so the dashed goal line never
+     strikes through the number. */
+  .chart-goal-tag{display:none}
+  #page-progress .chart-val.is-shown{z-index:3;background:var(--surface);padding:2px 6px;border-radius:999px;box-shadow:0 1px 4px rgba(20,20,20,.12)}
+  html[data-theme="dark"] #page-progress .chart-val.is-shown{box-shadow:0 1px 4px rgba(0,0,0,.45)}
+  /* Download my meals: obvious button, not a pale grey bar.
+     White surface + strong border + shadow in light, lifted
+     surface + light border in dark. */
+  #page-history #exportBtn{min-height:56px;height:56px;background:var(--surface);border:1.5px solid rgba(20,20,20,.30);border-radius:16px;color:var(--text);font-size:17px;font-weight:700;box-shadow:0 2px 10px rgba(20,20,20,.10)}
+  #page-history #exportBtn svg{width:22px;height:22px;stroke-width:2.4}
+  #page-history #exportBtn:active{opacity:.85}
+  html[data-theme="dark"] #page-history #exportBtn{background:var(--surface-secondary);border-color:rgba(255,255,255,.34);box-shadow:0 2px 10px rgba(0,0,0,.45)}
+  @media (hover:hover) and (pointer:fine){#page-history #exportBtn:hover{background:var(--surface);border-color:rgba(20,20,20,.45)}html[data-theme="dark"] #page-history #exportBtn:hover{background:var(--surface-3)}}
+
 </style>
 </head>
 <body>
@@ -19277,7 +19295,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.35";
+  var APP_VERSION = "1.11.36";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -49408,7 +49426,6 @@ functions, live secret keys in Supabase secrets.
     $("progressChart").innerHTML =
       '<div class="chart-plot-area">' +
       '<span class="chart-goal-line-dash" style="bottom:' + goalPct + '%" aria-hidden="true"></span>' +
-      '<span class="chart-goal-tag" style="bottom:' + goalPct + '%" aria-hidden="true">Goal</span>' +
       plotCols.join("") + "</div>" +
       '<div class="chart-days" aria-hidden="true">' + dayCols.join("") + "</div>";
     Array.prototype.forEach.call(
