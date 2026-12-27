@@ -19305,7 +19305,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.41";
+  var APP_VERSION = "1.11.42";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -42028,6 +42028,27 @@ functions, live secret keys in Supabase secrets.
       }
       return found || { count: 1, counted: false, approx: false };
     }
+    if ((key === "banitsa" || key === "borek") && clip && clip.counts){
+      /* Rolled phyllo portions: nutrition is per roll/portion, so
+         two rolls on a plate are 2, not 1 Large (Richard
+         2026-12-27: two banitsa rolls read 1 Large). Count
+         descriptions measured on his photos: plate of two rolls
+         two 0.2136 vs one 0.2028; one held roll one 0.2258 vs
+         two 0.2122. A clear win for 2+ counts (approximate);
+         a near-tie stays 1 but flags the count uncertain so the
+         Gemini second opinion can check it. */
+      var rollWords = ["one","two","three","four","five","six","seven","eight"];
+      var rollBest = 1, rollBestScore = clip.counts.one;
+      rollWords.forEach(function(word, i){
+        if (clip.counts[word] > rollBestScore){ rollBestScore = clip.counts[word]; rollBest = i + 1; }
+      });
+      if (rollBest >= 2 && rollBestScore >= 0.19 &&
+          rollBestScore - clip.counts.one >= 0.008)
+        return { count: rollBest, counted: false, approx: true, uncertain: true };
+      if (clip.counts.two >= clip.counts.one - 0.006)
+        return { count: 1, counted: false, approx: false, uncertain: true };
+      return { count: 1, counted: false, approx: false };
+    }
     if (CLIP_PILE_KEYS.indexOf(key) !== -1){
       /* Separate boxes count separated pieces well, but pieces piled
          on top of each other merge into fewer boxes: a plate of 7
@@ -42274,6 +42295,12 @@ functions, live secret keys in Supabase secrets.
        each one stays Regular unless they look truly tiny. Six slices of
        toast must not also count as six large portions. */
     if (totalCount >= 3) return score < -0.6 ? Math.max(0.7, Math.round((1 + (score + 0.6) * 0.6) * 1000) / 1000) : 1;
+    /* Two counted rolls/pieces: the count already carries the
+       total, so each stays Regular (never 2 x Large for a full
+       plate) unless they look truly tiny. */
+    if (totalCount === 2 && items && items.length === 1 &&
+        CLIP_DISCRETE_KEYS.indexOf(items[0].key) !== -1)
+      return score < -0.6 ? Math.max(0.7, Math.round((1 + (score + 0.6) * 0.6) * 1000) / 1000) : 1;
     /* One slice / donut / burger photographed close up fills the frame
        without being a large portion, so those need a much stronger
        signal before they count as Large. */
@@ -44363,6 +44390,7 @@ functions, live secret keys in Supabase secrets.
         confidenceLabel: confidenceLabel,
         countKnown: counted.counted,
         countApprox: counted.approx,
+        countUncertain: !!counted.uncertain,
         alternatives: alternatives
       },
       context: context
@@ -44398,6 +44426,11 @@ functions, live secret keys in Supabase secrets.
   function geminiUnsure(result){
     if (!result || !result.items || result.items.length !== 1) return false;
     if (result.confidence == null) return true;
+    /* Sure food, unsure count (two banitsa rolls read as one):
+       Gemini checks the count too. Approximate counts of 2+
+       and flagged near-tie counts both qualify. */
+    if (result.countUncertain) return true;
+    if (result.countApprox && result.items[0].count >= 2) return true;
     if (result.confidence < 0.75) return true;
     var alt = (result.alternatives || [])[0];
     return !!(alt && alt.confidence != null &&
@@ -44474,7 +44507,8 @@ functions, live secret keys in Supabase secrets.
         portion: portions[data.portion] || 1,
         confidence: isFinite(Number(data.confidence)) ? Number(data.confidence) : null,
         confidenceLabel: "Best guess. Check it before you save.",
-        countKnown: false, countApprox: false, alternatives: alts
+        countKnown: false, countApprox: false, alternatives: alts,
+        plateChips: localResult ? (localResult.plateChips || []) : []
       }, false);
       scheduleMealDraftSave();
     }).catch(function(){ /* silent fallback to the local guess */ });
