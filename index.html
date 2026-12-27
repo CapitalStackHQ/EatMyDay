@@ -4607,7 +4607,7 @@ functions, live secret keys in Supabase secrets.
       <p class="legal-lead">This page says what EatMyDay collects, why, and what you can do about it.</p>
 
       <h2>The short version</h2>
-      <p>We collect your account, setup answers and saved meals — what the app needs to work. <strong>We do not sell your personal data. There are no ads.</strong> Meal photos are checked on your own device. A small copy of the photo is saved with the meal in your account, so you can see it on your other devices.</p>
+      <p>We collect your account, setup answers and saved meals — what the app needs to work. <strong>We do not sell your personal data. There are no ads.</strong> Meal photos are checked on your own device first. Only when the app is not sure, a smaller copy is sent to Google Gemini for a second look (see below). A small copy of the photo is saved with the meal in your account, so you can see it on your other devices.</p>
 
       <h2>What we collect</h2>
       <ul>
@@ -4626,14 +4626,14 @@ functions, live secret keys in Supabase secrets.
       <p>Passwords are handled by Supabase Auth, the login service behind EatMyDay. <strong>We never see your password and we do not store it in plain text.</strong> If you sign in with Google, Google checks who you are and we never see that password either.</p>
 
       <h2>Meal photos</h2>
-      <p>When you snap a meal, the photo is checked <strong>in your browser, on your device</strong>. That is how the app guesses the food and the portion size. If you save the meal, a small copy of the photo is saved with it in your account, so the meal looks the same on your other devices. Delete the meal and the photo goes too, unless you also saved that meal as a usual: the usual keeps its own copy until you take it off your usuals. A small deletion record stays in your account data — just the meal's code and when you deleted it, with none of the meal in it — so an old copy on another device cannot bring the meal back. If you do not save the meal yet, a draft stays only on your phone, so a refresh does not lose it. Save the meal or throw the draft away and it goes. The draft is never sent to your account. It stays on this phone if you log out, so it is there when you log back in. Only your account on this phone can open it. A profile picture works the same way: if you add one, it is saved to your account so it shows on every device. If you sign in with Google, your Google profile picture is used as your EatMyDay picture unless you remove or replace it. While it shows, your device loads it from Google, so Google can see your device's internet address then, like loading any picture on a website.</p>
+      <p>When you snap a meal, the photo is checked <strong>in your browser, on your device</strong> first. That is how the app guesses the food and the portion size. Only if the app is not sure about the food, a smaller copy of the photo is sent through our server to <strong>Google Gemini</strong> for a second opinion, together with a short list of possible foods. We do not store that copy, and it is not used for ads. If that second check is busy or unavailable, the app just keeps its own guess. Sure guesses never leave your device for checking. If you save the meal, a small copy of the photo is saved with it in your account, so the meal looks the same on your other devices. Delete the meal and the photo goes too, unless you also saved that meal as a usual: the usual keeps its own copy until you take it off your usuals. A small deletion record stays in your account data — just the meal's code and when you deleted it, with none of the meal in it — so an old copy on another device cannot bring the meal back. If you do not save the meal yet, a draft stays only on your phone, so a refresh does not lose it. Save the meal or throw the draft away and it goes. The draft is never sent to your account. It stays on this phone if you log out, so it is there when you log back in. Only your account on this phone can open it. A profile picture works the same way: if you add one, it is saved to your account so it shows on every device. If you sign in with Google, your Google profile picture is used as your EatMyDay picture unless you remove or replace it. While it shows, your device loads it from Google, so Google can see your device's internet address then, like loading any picture on a website.</p>
 
       <h2>If you report a bug</h2>
       <p>When you tap Send on Report a bug, we get your words, any photos you attached (up to 3 — from Add a meal, your meal photo is attached for you, and you can remove it before sending), the meal guess and numbers shown on screen, your account email, your plan, where you opened it from, the app version, and your phone and browser type. This helps us find the problem. Reports stay in our support inbox until the problem is fixed and we no longer need them. Deleting your account does not delete a report you already sent — email us and we will delete it.</p>
 
       <h2>Where your data lives</h2>
       <p>Your account and saved data live with <strong>Supabase</strong>. Log in on another phone or computer and your saved data comes back. When you scan a barcode, only the barcode number is sent to <strong>Open Food Facts</strong>, a public product database, to look the product up. No account details go with it.</p>
-      <p>The app itself is hosted on <strong>GitHub Pages</strong>. <strong>Google</strong> comes into it around Sign in with Google, and on some phones as the push service that delivers meal reminders (see above): Google sign-in code is loaded from Google on the Sign up and Log in screens, so Google can see your device's internet address when those screens open, and your basic profile details if you sign in that way. Card payments go through <strong>Stripe</strong>. Your card details go to Stripe, never to us. We keep whether Pro is paid for, until when, and Stripe's codes for your subscription, so we can run it and cancel it when you ask. A security check by <strong>Cloudflare</strong> helps stop fake accounts: when you log in or sign up, ask for a password reset or confirmation link, or prove it is you before a sensitive change, it sees your device's internet address and basic browser details to judge the check. Account emails, like the confirmation and password reset links, and bug reports you send are delivered for us by <strong>Resend</strong>, which sees the email address they go to and, for a bug report, everything in it. These services only get your data to run EatMyDay. The login code, photo checker and barcode scanner also download their code from public file hosts — <strong>jsDelivr</strong>, <strong>unpkg</strong>, <strong>Google</strong> storage and <strong>Hugging Face</strong>. They only send files to your device. Your photos, meals and account details are never sent to them. Like any website, they can see your device's internet address when a file downloads.</p>
+      <p>The app itself is hosted on <strong>GitHub Pages</strong>. <strong>Google</strong> comes into it around Sign in with Google, and on some phones as the push service that delivers meal reminders (see above): Google sign-in code is loaded from Google on the Sign up and Log in screens, so Google can see your device's internet address when those screens open, and your basic profile details if you sign in that way. Card payments go through <strong>Stripe</strong>. Your card details go to Stripe, never to us. We keep whether Pro is paid for, until when, and Stripe's codes for your subscription, so we can run it and cancel it when you ask. A security check by <strong>Cloudflare</strong> helps stop fake accounts: when you log in or sign up, ask for a password reset or confirmation link, or prove it is you before a sensitive change, it sees your device's internet address and basic browser details to judge the check. Account emails, like the confirmation and password reset links, and bug reports you send are delivered for us by <strong>Resend</strong>, which sees the email address they go to and, for a bug report, everything in it. These services only get your data to run EatMyDay. The login code, photo checker and barcode scanner also download their code from public file hosts — <strong>jsDelivr</strong>, <strong>unpkg</strong>, <strong>Google</strong> storage and <strong>Hugging Face</strong>. They only send files to your device. Your photos, meals and account details are never sent to them. The one exception is the unsure-photo second check with Google Gemini described above. Like any website, they can see your device's internet address when a file downloads.</p>
 
       <h2>On your device</h2>
       <p>The app saves a few things in your browser. Your login, so Remember me works. Your settings, including light or dark mode. That choice is saved to your account too, so it follows you to another device. A copy of the app and your data, so the app still opens offline. If you log out while the connection is slow or offline, that copy can stay on the device until you log in again and it syncs, so no meal is lost. The app tells you when that happens. An unsaved meal draft, on this phone only. A marker that the free trial was used on this device, a marker that you closed the home-screen card, and a marker for which account turned meal reminders on on this phone, so none of them nag or mix accounts up. If a reminder switch-off still needs deleting on the server, a small note of that code stays until the delete lands, and a note of which reminders were already sent today stays so turning reminders off and on never sends one twice. The photo checker also keeps a small download note (sizes only, no photos) so a failed download can be understood. The trial marker holds only when the trial started and ended and a scrambled code for the account that used it. It stays on this device even if you delete your account, so the trial cannot be started again here. Your light or dark choice and the home-screen marker stay on the device too. And the downloaded photo checker — about 60MB — kept so the next photo check is fast and can work offline. None of this is used for ads, or to follow you around the web. Clear your browser data and it all goes. You get logged out too.</p>
@@ -4695,7 +4695,7 @@ functions, live secret keys in Supabase secrets.
 
         <div class="faq-item">
           <button type="button" class="faq-q" id="faqQ6" aria-expanded="false" aria-controls="faqA6"><span>Where does my meal photo go?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-          <div class="faq-a" id="faqA6" role="region" aria-labelledby="faqQ6"><div class="faq-a-inner"><p>The photo is checked on your own phone. If you save the meal, a small copy is saved with it in your account, so you can see it on your other devices. Delete the meal and the photo goes too. We do not sell your data, and there are no ads.</p></div></div>
+          <div class="faq-a" id="faqA6" role="region" aria-labelledby="faqQ6"><div class="faq-a-inner"><p>The photo is checked on your own phone first. Only if the app is not sure about the food, a smaller copy is sent to Google for a second look; we do not store that copy. If you save the meal, a small copy is saved with it in your account, so you can see it on your other devices. Delete the meal and the photo goes too. We do not sell your data, and there are no ads.</p></div></div>
         </div>
 
         <div class="faq-item">
@@ -5218,7 +5218,7 @@ functions, live secret keys in Supabase secrets.
           <div class="btn-stack" id="recognitionBugWrap" style="margin-top:10px;">
             <button type="button" class="ghost-btn bug-btn" data-bug-report="add">Wrong guess? Report a bug</button>
           </div>
-          <p class="recognition-privacy" id="recognitionPrivacy">The check happens on your phone. A small copy of the photo is saved with the meal. First photo check downloads about 60 MB. Use Wi-Fi if you can.</p>
+          <p class="recognition-privacy" id="recognitionPrivacy">The check happens on your phone first. Only if the app is not sure, a smaller copy is sent to Google for a second look. A small copy of the photo is saved with the meal. First photo check downloads about 60 MB. Use Wi-Fi if you can.</p>
         </div>
         <!-- Camera inputs carry capture="environment" so the camera opens;
              gallery inputs have no capture attribute, so the photo picker
@@ -19305,7 +19305,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.40";
+  var APP_VERSION = "1.11.41";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -44369,6 +44369,117 @@ functions, live secret keys in Supabase secrets.
     };
   }
 
+  /* Gemini second opinion (Richard 2026-12-27): the on-phone
+     checker stays the main brain. Sure guess = ours only, photo
+     never leaves the phone. Unsure single-food guess (or no
+     guess) = one background call to the recognize-food Edge
+     Function with a downscaled photo + candidate foods; it must
+     pick from that list. Limit, error, slow, offline, function
+     not deployed yet: silently keep the local guess. Save is
+     never blocked waiting for it, and a late answer never
+     overwrites anything the person typed or changed. */
+  var geminiAskedToken = 0;
+  function geminiCandidateKeys(result, alternatives, clipCats){
+    var keys = [], seen = {};
+    function add(key){
+      if (key && RECOGNITION_FOODS[key] && !seen[key] && keys.length < 14){
+        seen[key] = true; keys.push(key);
+      }
+    }
+    if (result) (result.items || []).forEach(function(it){ add(it.key); });
+    (alternatives || []).forEach(function(a){ add(a && a.key); });
+    if (result) (result.alternatives || []).forEach(function(a){ add(a && a.key); });
+    if (clipCats) Object.keys(clipCats)
+      .filter(function(k){ return k !== "notFood" && RECOGNITION_FOODS[k]; })
+      .sort(function(a, b){ return clipCats[b] - clipCats[a]; })
+      .forEach(add);
+    return keys;
+  }
+  function geminiUnsure(result){
+    if (!result || !result.items || result.items.length !== 1) return false;
+    if (result.confidence == null) return true;
+    if (result.confidence < 0.75) return true;
+    var alt = (result.alternatives || [])[0];
+    return !!(alt && alt.confidence != null &&
+      result.confidence - alt.confidence < 0.15);
+  }
+  function askGeminiSecondOpinion(img, token, localResult, candidateKeys){
+    if (!img || token === geminiAskedToken) return;
+    if (!isCloudAccount() || !cloudConfigured) return;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+    if (!candidateKeys || candidateKeys.length < 2) return;
+    geminiAskedToken = token;
+    var imageB64 = null;
+    try {
+      var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      if (!w || !h) return;
+      var scale = Math.min(1, 768 / Math.max(w, h));
+      var canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(w * scale));
+      canvas.height = Math.max(1, Math.round(h * scale));
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      imageB64 = canvas.toDataURL("image/jpeg", 0.72).split(",")[1] || null;
+    } catch(e){ return; }
+    if (!imageB64 || imageB64.length > 1100000) return;
+    withTimeout(getSupabase().auth.getSession(), 8000).then(function(res){
+      var session = res && res.data ? res.data.session : null;
+      if (!session || !session.access_token) return null;
+      return withTimeout(fetch(SUPABASE_URL + "/functions/v1/recognize-food", {
+        method: "POST",
+        headers: {
+          "Authorization": "Bearer " + session.access_token,
+          "apikey": SUPABASE_ANON_KEY,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          image: imageB64, mime: "image/jpeg",
+          candidates: candidateKeys.map(function(key){
+            return { key: key, label: RECOGNITION_FOODS[key].label };
+          })
+        })
+      }), 12000);
+    }).then(function(r){
+      if (!r || !r.ok) return null; /* limit/error/not deployed: keep local */
+      return r.json().catch(function(){ return null; });
+    }).then(function(data){
+      if (!data || !data.key || candidateKeys.indexOf(data.key) === -1) return;
+      if (token !== recognitionToken || recognitionEdited) return;
+      /* The person saved, swapped, or typed meanwhile: theirs wins. */
+      if (localResult ? recognition !== localResult : !!recognition) return;
+      var typedName = $("mealName").value.trim();
+      if (typedName && !(localResult && typedName === localResult.generatedName)) return;
+      if (estimateSource === "quick") return;
+      var portions = { tiny: 0.2, small: 0.7, regular: 1, large: 1.4 };
+      var count = Math.min(20, Math.max(1, Math.round(Number(data.count) || 1)));
+      var sameFood = localResult && localResult.items[0].key === data.key;
+      if (sameFood && localResult.items[0].count === count &&
+          Math.abs((localResult.portion || 1) - (portions[data.portion] || 1)) < 0.01)
+        return; /* Gemini agrees with ours: nothing to swap */
+      var alts = [];
+      if (localResult){
+        alts = [{ key: localResult.items[0].key,
+          count: localResult.items[0].count || 1,
+          confidence: localResult.confidence, counted: !!localResult.items[0].counted }]
+          .concat(localResult.alternatives || []);
+      }
+      var seenAlt = {};
+      alts = alts.filter(function(a){
+        if (!a || a.key === data.key || seenAlt[a.key]) return false;
+        seenAlt[a.key] = true; return true;
+      }).slice(0, 3);
+      applyRecognition({
+        items: [{ key: data.key, count: count,
+          confidence: isFinite(Number(data.confidence)) ? Number(data.confidence) : null,
+          counted: sameFood ? !!localResult.items[0].counted : count > 1 }],
+        portion: portions[data.portion] || 1,
+        confidence: isFinite(Number(data.confidence)) ? Number(data.confidence) : null,
+        confidenceLabel: "Best guess. Check it before you save.",
+        countKnown: false, countApprox: false, alternatives: alts
+      }, false);
+      scheduleMealDraftSave();
+    }).catch(function(){ /* silent fallback to the local guess */ });
+  }
+
   function analyzePhoto(source, attempt){
     if (!source) return;
     attempt = attempt || 0;
@@ -44574,7 +44685,13 @@ functions, live secret keys in Supabase secrets.
               (recognition && typedName === recognition.generatedName))){
             applyRecognition(outcome.result, !bothDone);
             resultShown = true;
-            if (bothDone){ settled = true; clearTimers(); }
+            if (bothDone){
+              settled = true; clearTimers();
+              if (geminiUnsure(outcome.result))
+                askGeminiSecondOpinion(decodedImg, token, outcome.result,
+                  geminiCandidateKeys(outcome.result, null,
+                    (clipData || clipMainData || {}).categories));
+            }
             else armSaveExpiry();
           } else if (bothDone){
             settled = true;
@@ -44634,6 +44751,10 @@ functions, live secret keys in Supabase secrets.
         lastRecognitionContext = outcome ? outcome.context : null;
         showRecognitionFailure(outcome ? outcome.failure : "none",
           outcome ? outcome.alternatives : bestGuessChips());
+        askGeminiSecondOpinion(decodedImg, token, null,
+          geminiCandidateKeys(null,
+            outcome ? outcome.alternatives : bestGuessChips(),
+            (clipData || clipMainData || {}).categories));
       } catch(err){
         recognitionDiag.apply = diagErrorText(err);
         /* An exception here used to strand the spinner forever
