@@ -19273,7 +19273,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.33";
+  var APP_VERSION = "1.11.34";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -29693,7 +29693,7 @@ functions, live secret keys in Supabase secrets.
     if (!editingId) return false;
     var m = state.meals.filter(function(x){ return x.id === editingId; })[0];
     if (!m) return false;
-    if ($("mealName").value.trim() !== healedSavedMealName(m)) return true;
+    if ($("mealName").value.trim() !== String(healedSavedMealName(m)||"").trim()) return true;
     if ($("mealType").value !== healedMealType(m)) return true;
     if ($("mealDate").value !== m.date) return true;
     if ((pendingPhoto || null) !== (m.photo || null)) return true;
@@ -29703,22 +29703,37 @@ functions, live secret keys in Supabase secrets.
       var v = parseFloat($(boxes[i][0]).value);
       if (Math.round(isFinite(v) ? v : 0) !== Math.round(boxes[i][1] || 0)) return true;
     }
-    if ((manualGrams || null) !== (m.grams || null)) return true;
+    /* Barcode meals save their grams but edit restores no live
+       recognition/manualGrams (save preserves m.grams), so grams
+       only count as an edit when the grams control is live. */
+    if (recognition && recognition.items.length === 1){
+      var nowGrams = manualGrams ? Number(manualGrams) : null;
+      var oldGrams = m.grams ? Number(m.grams) : null;
+      if (nowGrams !== oldGrams) return true;
+    }
     if (recognition && Array.isArray(m.recognitionItems)){
       var nowItems = recognition.items.map(function(it){
         return [it.key,it.count,it.sliced?1:0,it.portion||""].join(":");
       }).join("|");
-      var oldItems = m.recognitionItems.map(function(it){
-        return [it.key,it.count,it.sliced?1:0,it.portion||""].join(":");
+      var oldItems = m.recognitionItems.filter(function(it){
+        return it && RECOGNITION_FOODS[it.key];
+      }).map(function(it){
+        var sliced = it.sliced != null ? !!it.sliced
+          : !!(SLICE_COUNT_FOODS[it.key] && it.count >= 4 && !it.counted);
+        var port = (it.portion != null && isFinite(Number(it.portion)))
+          ? Number(it.portion) : "";
+        return [it.key,Math.max(1,Math.min(20,Math.round(it.count)||1)),
+          sliced?1:0,port].join(":");
       }).join("|");
       if (nowItems !== oldItems) return true;
-      var nowRemoved = Object.keys(recognition.removed || {}).sort().join("|");
+      var nowRemoved = Object.keys(recognition.removed || {}).map(function(x){
+        return String(x).toLowerCase(); }).sort().join("|");
       var oldRemoved = (m.removedIngredients || []).map(function(x){
         return String(x).toLowerCase(); }).sort().join("|");
       if (nowRemoved !== oldRemoved) return true;
       if ((recognition.addedIngredients || []).join("|") !==
           (m.addedIngredients || []).join("|")) return true;
-      if ((portion || 1) !== (m.portion || 1)) return true;
+      if (Number(portion || 1) !== Number(m.portion || 1)) return true;
     }
     return false;
   }
