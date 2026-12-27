@@ -19305,7 +19305,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.37";
+  var APP_VERSION = "1.11.38";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -29208,14 +29208,16 @@ functions, live secret keys in Supabase secrets.
        is the goal reached, not a miss. */
     /* Visual Batch 1: status said once, in the ring. Subtitle is
        just the goal; ring centre/caption carry over/left. */
-    $("remainingLabel").textContent = left < 0 ? "over goal"
+    $("remainingLabel").textContent = ringGoal === "gain" && left <= 0 ? "goal reached"
+      : left < 0 ? "over goal"
       : left === 0 ? "on goal" : isPast ? "under goal" : "cal left";
     $("remainingNum").textContent = (left < 0 ? "+" : "") + fmt(Math.abs(left));
     $("remainingMeta").textContent = "Goal " + fmt(state.target) + " cal";
-    var ringState = (ringGoal === "keep" && isCloseToGoal(left)) || left === 0
+    var ringState = (ringGoal === "keep" && isCloseToGoal(left)) || left === 0 ||
+        (ringGoal === "gain" && left < 0)
       ? "is-success"
       : left < 0
-        ? (ringGoal === "gain" ? "is-accent-dark" : ringGoal === "lose" ? "is-warning" : "")
+        ? (ringGoal === "lose" ? "is-warning" : "")
         : "";
     $("remainingNum").className = "eaten-num" + (ringState ? " " + ringState : "");
     $("mealsCount").textContent = list.length + (list.length === 1 ? " meal" : " meals");
@@ -48806,7 +48808,7 @@ functions, live secret keys in Supabase secrets.
     }
     if (isToday){
       if (goal === "gain" && diff >= 0){
-        s.kind = "good"; s.word = ""; /* +N over goal says it; no duplicate */
+        s.kind = "good"; s.word = "Goal reached";
       } else if (goal === "lose" && diff > 0){
         s.kind = missKind(diff, target); s.word = "Over your goal";
       } else if (goal === "lose" && eaten >= floor){
@@ -48827,7 +48829,7 @@ functions, live secret keys in Supabase secrets.
     }
     if (goal === "gain"){
       if (diff >= 0){
-        s.kind = "good"; s.word = diff === 0 ? "On your goal" : "Over. Good for gaining";
+        s.kind = "good"; s.word = "Goal reached";
       } else {
         s.kind = missKind(diff, target); s.word = "Under your goal";
       }
@@ -49054,7 +49056,8 @@ functions, live secret keys in Supabase secrets.
           : diff < 0 ? fmt(-diff) + " left" : "+" + fmt(diff) + " over";
         pillKind = "neutral"; barKind = "neutral";
       } else if (diff === 0){
-        pillText = "On your goal"; pillKind = day.status.kind; barKind = day.status.kind;
+        pillText = goal === "gain" ? "Goal reached" : "On your goal";
+        pillKind = day.status.kind; barKind = day.status.kind;
       } else if (diff < 0){
         /* Today still has room to eat: "left". A finished day
            under the goal is just "under" - a good day when
@@ -49101,6 +49104,7 @@ functions, live secret keys in Supabase secrets.
               '</button>') + "</div>";
       }
       var ariaStatus = day.isFuture ? "planned, not counted yet"
+        : goal === "gain" && diff >= 0 ? "goal reached"
         : isCloseToGoal(diff) && day.status && day.status.kind !== "toolittle"
           ? "close to goal"
           : day.status && day.status.word ? day.status.word.toLowerCase() : "";
@@ -49117,12 +49121,11 @@ functions, live secret keys in Supabase secrets.
       if (!day.isFuture && day.status){
         var statusWord = day.status.word;
         if (diff === 0) statusWord = "";
+        else if (goal === "gain" && diff > 0) statusWord = "Goal reached";
         else if (isCloseToGoal(diff) && day.status.kind !== "toolittle")
           statusWord = (goal === "keep" && !day.isToday) ? "On your goal"
             : diff < 0 ? "Close to goal \u00B7 " + fmt(-diff) + " cal left"
-            : (goal === "lose" || goal === "keep")
-              ? "Close to goal \u00B7 +" + fmt(diff) + " over" : "";
-        else if (goal === "gain" && diff > 0) statusWord = "";
+            : "Close to goal \u00B7 +" + fmt(diff) + " over";
         else if (day.status.kind === "bad")
           statusWord = "Far from goal";
         else if (day.status.kind === "warn" || day.status.kind === "close")
@@ -49130,7 +49133,8 @@ functions, live secret keys in Supabase secrets.
         else if (day.status.kind === "neutral")
           statusWord = day.isToday ? "Today so far" : "";
         if (statusWord)
-          statusHtml = ((diff !== 0 && isCloseToGoal(diff) && statusWord) ? "" : ' \u00B7 ') + '<span class="' +
+          statusHtml = ((diff !== 0 && isCloseToGoal(diff) && statusWord &&
+            !(goal === "gain" && diff > 0)) ? "" : ' \u00B7 ') + '<span class="' +
             (day.status.kind === "good" ? "hist-status-good"
               : isCloseToGoal(diff) ? "hist-status-close" : "hist-status-warn") +
             '">' + esc(statusWord) + "</span>";
@@ -49140,9 +49144,11 @@ functions, live secret keys in Supabase secrets.
         ' aria-label="' + esc(aria) + '"><span class="hist-day"><span class="hist-day-name">' + esc(name) + "</span>" +
         '<span class="hist-day-sub">' + esc(
           (!day.isFuture && diff !== 0 && isCloseToGoal(diff) &&
+           !(goal === "gain" && diff > 0) &&
            day.status && day.status.kind !== "toolittle" && statusWord)
             ? "" : pillText) +
         ((!day.isFuture && diff !== 0 && isCloseToGoal(diff) &&
+          !(goal === "gain" && diff > 0) &&
           day.status && day.status.kind !== "toolittle" && statusWord)
           ? "" : (pillText.indexOf("goal") < 0 && pillText.indexOf("left") < 0 ? " goal" : "")) +
         statusHtml + "</span></span>" +
@@ -49420,6 +49426,8 @@ functions, live secret keys in Supabase secrets.
         (day.isToday ? ", today" : "") +
         (!day.isFuture && day.status && day.status.kind === "toolittle"
           ? ", incomplete day"
+          : !day.isFuture && day.status && day.status.word === "Goal reached"
+            ? ", goal reached"
           : isCloseToGoal(day.eaten - state.target) ? ", close to goal"
           : day.status && day.status.word ? ", " + day.status.word.toLowerCase() : "");
       plotCols.push(selectable
