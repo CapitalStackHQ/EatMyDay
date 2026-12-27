@@ -4335,17 +4335,34 @@ functions, live secret keys in Supabase secrets.
   #compactDetailsBody .check-name-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
   #compactDetailsBody .check-name-grid .form-block:first-child{grid-column:1/-1}
   #compactDetailsBody #mealDayBlock{margin-top:12px}
-  #compactMeal .check-save-bar{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:30;margin:0;padding:10px;background:var(--surface);border:1px solid var(--separator);border-radius:20px;box-shadow:var(--card-shadow)}
-  #compactMeal .check-save-bar .big-btn{width:100%;min-height:54px;border-radius:999px}
+  /* Sticky Save sits straight on the page background — no white
+     box around the pill (Richard screenshot 2026-12-27). The bar
+     still masks content scrolling under it; only the pill casts
+     a soft shadow. */
+  #compactMeal .check-save-bar{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:30;margin:0;padding:8px 0 4px;background:var(--bg);border:none;border-radius:0;box-shadow:none}
+  #compactMeal .check-save-bar .big-btn{width:100%;min-height:54px;border-radius:999px;box-shadow:0 6px 18px rgba(20,20,20,.18)}
+  html[data-theme="dark"] #compactMeal .check-save-bar .big-btn{box-shadow:0 6px 18px rgba(0,0,0,.45)}
   #compactMeal #saveHint{margin:8px 0 0;font-size:14px}
   #compactSecondary .btn-stack{display:flex;flex-direction:column;gap:8px;margin:0}
   #compactSecondary .ghost-btn{width:100%;min-height:50px;border-radius:16px}
   #compactSecondary #deleteMealBtn{background:none;border:none;color:var(--danger,#C23333);font-weight:700}
   #compactSecondary #cancelEditBtn{display:none}
-  .compact-footer{text-align:center}
-  .compact-footer .bug-btn{width:auto;min-height:44px;margin:0 auto;padding:8px 10px;border:none;background:none;font-size:15px;font-weight:600;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px}
-  .compact-footer .recognition-privacy{font-size:13.5px;color:var(--ink-soft);margin-top:4px}
-  .compact-info-link{font-size:14.5px;color:var(--ink-soft)}
+  /* Wrong guess + Photo info grouped in one small card as rows,
+     not floating links (Richard screenshot 2026-12-27). Card
+     hides itself when both rows are hidden (quick/manual). */
+  .compact-footer{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--separator);border-radius:20px;padding:4px 16px;box-shadow:var(--card-shadow)}
+  .compact-footer:not(:has(#recognitionBugWrap:not(.hidden),#compactPrivacyBtn:not(.hidden))){display:none}
+  #compactFooterSlot{display:contents}
+  #compactFooterSlot #recognitionBugWrap{margin:0 !important;order:1}
+  .compact-footer #compactPrivacyBtn{order:2}
+  #compactFooterSlot .recognition-privacy{order:3}
+  .compact-footer .bug-btn{width:100%;min-height:48px;margin:0;padding:10px 0;border:none;background:none;font-size:15.5px;font-weight:600;color:var(--ink);text-align:left;text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .compact-footer .bug-btn::after{content:"›";font-size:22px;line-height:1;color:var(--ink-soft)}
+  .compact-footer .recognition-privacy{font-size:13.5px;color:var(--ink-soft);margin:0;padding:0 0 12px}
+  .compact-info-link{width:100%;min-height:48px;padding:10px 0;font-size:15.5px;font-weight:600;color:var(--ink);text-align:left;text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .compact-footer:has(#recognitionBugWrap:not(.hidden)) .compact-info-link{border-top:1px solid var(--separator)}
+  .compact-info-link::after{content:"›";font-size:22px;line-height:1;color:var(--ink-soft);transition:transform .15s ease}
+  .compact-info-link[aria-expanded="true"]::after{transform:rotate(90deg)}
   #compactIngredientsBody #recognitionPossibleWrap>p{display:none}
   #compactAmountBody #mealGramsHelp{display:none}
   @media (max-width:380px){
@@ -19254,7 +19271,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.31";
+  var APP_VERSION = "1.11.32";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
