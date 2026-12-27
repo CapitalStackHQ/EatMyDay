@@ -4323,17 +4323,27 @@ functions, live secret keys in Supabase secrets.
   .compact-collapse-head small{display:block;font-size:14.5px;color:var(--ink-soft);margin-top:2px;overflow-wrap:anywhere}
   .compact-chev{font-size:26px;line-height:1;color:var(--ink-soft);transition:transform .15s ease}
   .compact-collapse-head[aria-expanded="true"] .compact-chev{transform:rotate(90deg)}
-  #compactIngredientsBody .recognition-section{border:none;box-shadow:none;padding:0;margin:10px 0 0}
+  /* v1.11.37: Ingredients rows rounded + inset, like Protein
+     Coach (Richard screenshot 2026-12-27 dark: square grey
+     block, text on the edge, note-only items each a huge row).
+     Root causes: rows were flat border-top strips with 0 side
+     padding inside the old check-card surface, and the
+     full-width row-button rule outranked the note-only inline
+     rule, so every "Also:" item stretched to its own tall row. */
+  #compactIngredientsBody .recognition-section{border:none;box-shadow:none;padding:0;margin:10px 0 0;background:transparent}
   #compactIngredientsBody .recognition-section>h3{display:none}
-  #compactIngredientsBody .ingredient-list{display:block}
-  #compactIngredientsBody .ingredient-list li{background:none;border:none;border-top:1px solid var(--separator);border-radius:0;padding:0}
-  #compactIngredientsBody .ingredient-list li button{width:100%;min-height:44px;display:flex;align-items:center;gap:6px;padding:8px 0;background:none;border:none;color:var(--ink);font-size:15.5px;text-align:left}
+  #compactIngredientsBody .ingredient-list{display:flex;flex-direction:column;gap:8px}
+  #compactIngredientsBody .ingredient-list li{background:var(--surface-secondary);border:none;border-radius:16px;padding:0;overflow:hidden}
+  #compactIngredientsBody .ingredient-list li button{width:100%;min-height:52px;display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;padding:12px 16px;background:none;border:none;color:var(--ink);font-size:15.5px;text-align:left}
   #compactIngredientsBody .ing-name{font-weight:650;text-transform:capitalize}
   #compactIngredientsBody .ing-detail{color:var(--ink-soft)}
-  #compactIngredientsBody .ing-x{margin-left:auto;font-size:18px;color:var(--ink-soft);padding:0 4px}
-  #compactIngredientsBody .ing-add{margin-left:auto;font-weight:800;text-decoration:underline;text-underline-offset:3px}
-  #compactIngredientsBody .note-only-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:10px 0;border-top:1px solid var(--separator);font-size:15.5px;color:var(--ink-soft)}
-  #compactIngredientsBody .note-only-row button{width:auto;min-height:36px;padding:4px 2px;display:inline-flex}
+  #compactIngredientsBody .ing-x{margin-left:auto;font-size:18px;color:var(--ink-soft);padding:0 2px}
+  #compactIngredientsBody .ingredient-list li.possible-chip{border:1px dashed var(--line-strong)}
+  #compactIngredientsBody .ing-add{margin-left:auto;font-weight:700;background:var(--surface);border-radius:999px;padding:6px 12px}
+  #compactIngredientsBody .ingredient-list li.note-only-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:12px 16px;font-size:15.5px;color:var(--ink-soft)}
+  #compactIngredientsBody .ingredient-list li.note-only-row>span{font-weight:650}
+  #compactIngredientsBody .ingredient-list li.note-only-row button{width:auto;min-height:36px;padding:6px 10px;display:inline-flex;align-items:center;gap:4px;background:var(--surface);border-radius:999px;font-size:14.5px;color:var(--ink)}
+  #compactIngredientsBody .check-add-row{margin-top:10px}
   #compactIngredientsBody .recognition-note{font-size:14px;margin-top:8px}
   #compactDetailsBody{margin-top:12px}
   #compactDetailsBody .check-name-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
@@ -19295,7 +19305,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.36";
+  var APP_VERSION = "1.11.37";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
