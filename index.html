@@ -4345,7 +4345,7 @@ functions, live secret keys in Supabase secrets.
   #compactMeal #saveHint{margin:8px 0 0;font-size:14px}
   #compactSecondary .btn-stack{display:flex;flex-direction:column;gap:8px;margin:0}
   #compactSecondary .ghost-btn{width:100%;min-height:50px;border-radius:16px}
-  #compactSecondary #deleteMealBtn{background:none;border:none;color:var(--danger,#C23333);font-weight:700}
+  #compactSecondary #deleteMealBtn{background:var(--surface);border:1.5px solid var(--danger,#C23333);border-radius:16px;color:var(--danger,#C23333);font-weight:700}
   #compactSecondary #cancelEditBtn{display:none}
   /* Wrong guess + Photo info grouped in one small card as rows,
      not floating links (Richard screenshot 2026-12-27). Card
@@ -4356,8 +4356,10 @@ functions, live secret keys in Supabase secrets.
   #compactFooterSlot #recognitionBugWrap{margin:0 !important;order:1}
   .compact-footer #compactPrivacyBtn{order:2}
   #compactFooterSlot .recognition-privacy{order:3}
-  .compact-footer .bug-btn{width:100%;min-height:48px;margin:0;padding:10px 0;border:none;background:none;font-size:15.5px;font-weight:600;color:var(--ink);text-align:left;text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .compact-footer .bug-btn::after{content:"›";font-size:22px;line-height:1;color:var(--ink-soft)}
+  /* ID scope beats the old check-mode underlined-link rule, so fresh
+     guesses and saved/manual edits get the same footer row. */
+  #page-add .compact-footer .bug-btn{width:100%;min-height:48px;margin:0;padding:10px 0;border:none;background:none;font-size:15.5px;font-weight:600;color:var(--ink);text-align:left;text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  #page-add .compact-footer .bug-btn::after{content:"›";font-size:22px;line-height:1;color:var(--ink-soft);text-decoration:none}
   .compact-footer .recognition-privacy{font-size:13.5px;color:var(--ink-soft);margin:0;padding:0 0 12px}
   .compact-info-link{width:100%;min-height:48px;padding:10px 0;font-size:15.5px;font-weight:600;color:var(--ink);text-align:left;text-decoration:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
   .compact-footer:has(#recognitionBugWrap:not(.hidden)) .compact-info-link{border-top:1px solid var(--separator)}
@@ -19271,7 +19273,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.32";
+  var APP_VERSION = "1.11.33";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
