@@ -4257,6 +4257,104 @@ functions, live secret keys in Supabase secrets.
     .protein-coach .pc-item:hover{background:var(--surface-secondary)}
     .protein-coach .pc-item.is-mine:hover{background:var(--accent-soft)}
   }
+  /* ===== Compact Change/Check this meal (2026-12-27) ===== */
+  #page-add.compact-meal-mode #addSub{display:none}
+  #page-add.compact-meal-mode #recognitionPanel,#page-add.compact-meal-mode #manualMealForm{display:none}
+  #compactMeal{grid-column:1/-1;display:flex;flex-direction:column;gap:12px;margin-top:8px;padding-bottom:8px}
+  #compactMeal.hidden{display:none}
+  .compact-card{background:var(--surface);border:1px solid var(--separator);border-radius:20px;padding:16px;box-shadow:var(--card-shadow)}
+  .compact-card-title{font-size:18px;margin:0}
+  .compact-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .compact-link{min-height:44px;padding:6px 2px;background:none;border:none;color:var(--ink);font-size:15.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  .compact-header-card .check-head{border:none;box-shadow:none;padding:0;margin:0;grid-template-columns:64px 1fr;gap:12px}
+  .compact-header-card .check-photo-slot .photo-preview img{width:64px;height:64px;max-height:64px;border-radius:14px;object-fit:cover}
+  #page-add.compact-meal-mode.no-meal-photo .compact-header-card .check-head{grid-template-columns:1fr}
+  .compact-header-card .recognition-title{font-size:23px;line-height:1.15;margin-top:6px}
+  .compact-header-card .check-meta{font-size:15px;margin-top:3px}
+  .compact-header-card .recognition-confidence{font-size:14.5px;margin-top:3px;color:var(--ink-soft)}
+  .compact-header-card .check-change{display:none}
+  .compact-header-links{display:flex;align-items:center;gap:8px;margin-top:4px;color:var(--ink-soft)}
+  #compactPhotoMenu .photo-actions{display:flex;gap:8px;margin-top:4px}
+  #compactPhotoMenu .photo-actions .mini-btn{flex:1 1 0;width:auto;min-width:0;min-height:44px;padding:6px 4px;font-size:14px;border-radius:12px}
+  #compactAltSlot{margin-top:8px}
+  #compactAltSlot .recognition-section{border:none;box-shadow:none;padding:0;margin:0}
+  #compactAltSlot .quick-search{margin:0}
+  .compact-manual-head{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start}
+  .compact-manual-head.no-photo{grid-template-columns:1fr}
+  .compact-manual-head .photo-preview img{width:64px;height:64px;max-height:64px;border-radius:14px;object-fit:cover}
+  .compact-manual-title{font-size:23px;line-height:1.15;margin-top:6px;overflow-wrap:anywhere}
+  #compactAmountBody .recognition-section{border:none;box-shadow:none;padding:0;margin:0}
+  #compactAmountBody .recognition-section>h3{display:none}
+  #compactAmountBody .recognition-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}
+  #compactAmountCard.compact-single .recognition-item{justify-content:flex-start}
+  #compactAmountCard.compact-single .recognition-item-name{display:none}
+  .compact-unit{font-size:17px;font-weight:600;color:var(--ink-soft)}
+  #compactAmountBody .count-control{display:inline-flex;align-items:center;gap:14px}
+  #compactAmountBody .count-btn{width:44px;height:44px}
+  #compactAmountBody .count-value{font-size:20px;font-weight:800;min-width:24px;text-align:center}
+  #compactAmountBody .slice-mode-row{display:flex;gap:8px;margin:2px 0 8px}
+  #compactAmountBody .slice-mode-row .choice{min-height:40px;padding:6px 12px}
+  #compactAmountBody .recognition-note{font-size:14px;margin-top:4px}
+  #compactAmountBody #portionBlock{border:none;box-shadow:none;padding:0;margin:10px 0 0}
+  #compactAmountBody #portionLabel,#compactAmountBody #portionHelp{display:none}
+  #compactAmountBody #portionBlock .choice-row{flex-wrap:nowrap;gap:0;background:var(--surface-2);border:1.5px solid var(--line);border-radius:14px;padding:4px}
+  #compactAmountBody #portionBlock .choice{flex:1 1 0;min-height:46px;padding:8px 2px;font-size:15px;border:none;background:transparent;border-radius:11px}
+  #compactAmountBody #portionBlock .choice[aria-pressed="true"]{background:var(--btn-bg);color:var(--btn-ink)}
+  #compactAmountBody #gramsBlock{margin:2px 0 0}
+  #compactAmountBody .grams-btn{width:auto;min-height:44px;margin:0;padding:6px 2px;border:none;background:none;font-size:15.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  #compactAmountBody .plate-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+  .compact-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;text-align:center}
+  .compact-stats span{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft)}
+  .compact-stats strong{display:block;font-size:19px;margin-top:2px;white-space:nowrap}
+  #compactNutritionBody #estimateWrap{margin:0}
+  #compactNutritionBody .estimate-card{border:none;box-shadow:none;padding:0;margin:0;background:transparent}
+  #compactNutritionBody .estimate-head,#compactNutritionBody #estimateNote,#compactNutritionBody .check-nutri-top,#compactNutritionBody .check-scale-note{display:none}
+  #compactNutritionBody .nutri-edit-grid{display:none}
+  #compactMeal.edit-numbers-open #compactNutritionBody .nutri-edit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+  #compactMeal.edit-numbers-open #compactNutritionBody .more-numbers-grid.hidden{display:none}
+  #compactNutritionBody .more-numbers-btn{display:none}
+  #compactMeal.edit-numbers-open #compactNutritionBody .more-numbers-btn{display:block;margin:8px 0 0 auto;min-height:44px}
+  .compact-collapse-head{width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0;background:none;border:none;color:var(--ink);text-align:left}
+  .compact-collapse-head strong{display:block;font-size:17px}
+  .compact-collapse-head small{display:block;font-size:14.5px;color:var(--ink-soft);margin-top:2px;overflow-wrap:anywhere}
+  .compact-chev{font-size:26px;line-height:1;color:var(--ink-soft);transition:transform .15s ease}
+  .compact-collapse-head[aria-expanded="true"] .compact-chev{transform:rotate(90deg)}
+  #compactIngredientsBody .recognition-section{border:none;box-shadow:none;padding:0;margin:10px 0 0}
+  #compactIngredientsBody .recognition-section>h3{display:none}
+  #compactIngredientsBody .ingredient-list{display:block}
+  #compactIngredientsBody .ingredient-list li{background:none;border:none;border-top:1px solid var(--separator);border-radius:0;padding:0}
+  #compactIngredientsBody .ingredient-list li button{width:100%;min-height:44px;display:flex;align-items:center;gap:6px;padding:8px 0;background:none;border:none;color:var(--ink);font-size:15.5px;text-align:left}
+  #compactIngredientsBody .ing-name{font-weight:650;text-transform:capitalize}
+  #compactIngredientsBody .ing-detail{color:var(--ink-soft)}
+  #compactIngredientsBody .ing-x{margin-left:auto;font-size:18px;color:var(--ink-soft);padding:0 4px}
+  #compactIngredientsBody .ing-add{margin-left:auto;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+  #compactIngredientsBody .note-only-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:10px 0;border-top:1px solid var(--separator);font-size:15.5px;color:var(--ink-soft)}
+  #compactIngredientsBody .note-only-row button{width:auto;min-height:36px;padding:4px 2px;display:inline-flex}
+  #compactIngredientsBody .recognition-note{font-size:14px;margin-top:8px}
+  #compactDetailsBody{margin-top:12px}
+  #compactDetailsBody .check-name-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
+  #compactDetailsBody .check-name-grid .form-block:first-child{grid-column:1/-1}
+  #compactDetailsBody #mealDayBlock{margin-top:12px}
+  #compactMeal .check-save-bar{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:30;margin:0;padding:10px;background:var(--surface);border:1px solid var(--separator);border-radius:20px;box-shadow:var(--card-shadow)}
+  #compactMeal .check-save-bar .big-btn{width:100%;min-height:54px;border-radius:999px}
+  #compactMeal #saveHint{margin:8px 0 0;font-size:14px}
+  #compactSecondary .btn-stack{display:flex;flex-direction:column;gap:8px;margin:0}
+  #compactSecondary .ghost-btn{width:100%;min-height:50px;border-radius:16px}
+  #compactSecondary #deleteMealBtn{background:none;border:none;color:var(--danger,#C23333);font-weight:700}
+  #compactSecondary #cancelEditBtn{display:none}
+  .compact-footer{text-align:center}
+  .compact-footer .bug-btn{width:auto;min-height:44px;margin:0 auto;padding:8px 10px;border:none;background:none;font-size:15px;font-weight:600;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px}
+  .compact-footer .recognition-privacy{font-size:13.5px;color:var(--ink-soft);margin-top:4px}
+  .compact-info-link{font-size:14.5px;color:var(--ink-soft)}
+  #compactIngredientsBody #recognitionPossibleWrap>p{display:none}
+  #compactAmountBody #mealGramsHelp{display:none}
+  @media (max-width:380px){
+    .compact-card{padding:14px}
+    .compact-stats strong{font-size:17px}
+    .compact-stats span{font-size:11.5px}
+    .compact-header-card .recognition-title,.compact-manual-title{font-size:21px}
+  }
+
 </style>
 </head>
 <body>
@@ -4988,7 +5086,7 @@ functions, live secret keys in Supabase secrets.
         </div>
         <div id="photoPreviewWrap" class="hidden">
           <div class="photo-preview"><img id="photoPreview" alt="Photo of your meal" /></div>
-          <div class="photo-actions">
+          <div class="photo-actions" id="photoActions">
             <label class="mini-btn" id="photoChangeChoice" for="photoChangeInput">Take another<input type="file" id="photoChangeInput" class="picker-input" accept="image/*" capture="environment" aria-label="Take another photo of your meal" /></label>
             <label class="mini-btn" id="galleryChangeChoice" for="galleryChangeInput">From gallery<input type="file" id="galleryChangeInput" class="picker-input" accept="image/*" aria-label="Choose a different photo from your gallery" /></label>
             <button type="button" class="mini-btn" id="photoRemoveBtn">Remove photo</button>
@@ -5018,7 +5116,7 @@ functions, live secret keys in Supabase secrets.
           </div>
 
           <div id="recognitionResult" class="hidden">
-            <div class="check-card check-head">
+            <div class="check-card check-head" id="checkHead">
               <div class="check-photo-slot" id="checkPhotoSlot"></div>
               <div class="check-head-text">
                 <span class="check-tier" id="recognitionTier">Our guess</span>
@@ -5029,13 +5127,13 @@ functions, live secret keys in Supabase secrets.
               </div>
             </div>
 
-            <div class="recognition-section check-card">
+            <div class="recognition-section check-card" id="recognitionAmountSection">
               <h3>How many?</h3>
               <div id="recognitionItems"></div>
               <p class="recognition-note" id="recognitionCountNote"></p>
             </div>
 
-            <div class="recognition-section check-card">
+            <div class="recognition-section check-card" id="recognitionIngredientsSection">
               <h3>What&rsquo;s in it</h3>
               <ul class="ingredient-list" id="recognitionIngredients" tabindex="-1"></ul>
               <div id="recognitionPossibleWrap" class="hidden">
@@ -5180,7 +5278,7 @@ functions, live secret keys in Supabase secrets.
         <div class="quick-results hidden" id="quickSearchResults"></div>
         <p class="quick-none hidden" id="quickSearchNone">No food with that name. Check the spelling, or type the meal and numbers yourself below.</p>
       </div>
-      <div class="check-name-grid">
+      <div class="check-name-grid" id="checkNameGrid">
       <div class="form-block">
         <label class="field-label" for="mealName">Meal name</label>
         <input class="text-input" id="mealName" type="text" placeholder="Enter the meal name" autocomplete="off" maxlength="120" />
@@ -5272,12 +5370,77 @@ functions, live secret keys in Supabase secrets.
         </div>
         <button type="button" class="big-btn" id="saveMealBtn" disabled>Save this meal</button>
       </div>
-      <div class="btn-stack">
+      <div class="btn-stack" id="compactActionsStack">
         <button type="button" class="ghost-btn hidden" id="usualToggleBtn" aria-pressed="false">Save as a usual</button>
         <button type="button" class="ghost-btn hidden" id="deleteMealBtn">Delete this meal</button>
         <button type="button" class="ghost-btn hidden" id="cancelEditBtn">Cancel</button>
       </div>
       <p class="field-help" id="saveHint" style="text-align:center;">Type the name and calories. Then Save will work.</p>
+      </div>
+
+      <!-- Compact meal check/edit layout (2026-12-27): existing
+           controls are moved into these cards by syncCompactMeal;
+           IDs, handlers and calculations stay the same. -->
+      <div id="compactMeal" class="hidden">
+        <div class="compact-card compact-header-card">
+          <div id="compactManualHead" class="compact-manual-head hidden">
+            <div id="compactManualPhotoSlot"></div>
+            <div class="compact-manual-text">
+              <span class="check-tier" id="compactManualTier">Saved meal</span>
+              <h2 class="compact-manual-title" id="compactManualTitle"></h2>
+              <p class="check-meta" id="compactManualMeta"></p>
+            </div>
+          </div>
+          <div id="compactHeaderSlot"></div>
+          <div class="compact-header-links">
+            <button type="button" class="compact-link" id="compactChangeFoodBtn">Change food</button>
+            <span aria-hidden="true">·</span>
+            <button type="button" class="compact-link" id="compactChangePhotoBtn" aria-expanded="false" aria-controls="compactPhotoMenu">Change photo</button>
+          </div>
+          <div id="compactPhotoMenu" class="hidden"></div>
+          <div id="compactAltSlot" class="hidden"></div>
+        </div>
+
+        <div class="compact-card" id="compactAmountCard">
+          <h3 class="compact-card-title">Amount</h3>
+          <div id="compactAmountBody"></div>
+        </div>
+
+        <div class="compact-card" id="compactNutritionCard">
+          <div class="compact-card-head">
+            <h3 class="compact-card-title">Nutrition</h3>
+            <button type="button" class="compact-link" id="compactEditNumbersBtn" aria-expanded="false">Edit numbers</button>
+          </div>
+          <div class="compact-stats" aria-label="Nutrition">
+            <div><span>Calories</span><strong id="compactStatKcal">0</strong></div>
+            <div><span>Protein</span><strong id="compactStatProtein">0g</strong></div>
+            <div><span>Carbs</span><strong id="compactStatCarbs">0g</strong></div>
+            <div><span>Fat</span><strong id="compactStatFat">0g</strong></div>
+          </div>
+          <div id="compactNutritionBody"></div>
+        </div>
+
+        <div class="compact-card" id="compactIngredientsCard">
+          <button type="button" class="compact-collapse-head" id="compactIngredientsBtn" aria-expanded="false" aria-controls="compactIngredientsBody">
+            <span><strong id="compactIngredientsTitle">Ingredients</strong><small id="compactIngredientsSummary"></small></span>
+            <span class="compact-chev" aria-hidden="true">›</span>
+          </button>
+          <div id="compactIngredientsBody" class="hidden"></div>
+        </div>
+
+        <div class="compact-card" id="compactDetailsCard">
+          <button type="button" class="compact-collapse-head" id="compactDetailsBtn" aria-expanded="false" aria-controls="compactDetailsBody">
+            <span><strong>Details</strong><small id="compactDetailsSummary"></small></span>
+            <span class="compact-chev" aria-hidden="true">›</span>
+          </button>
+          <div id="compactDetailsBody" class="hidden"></div>
+        </div>
+
+        <div id="compactSecondary"></div>
+        <div class="compact-footer">
+          <div id="compactFooterSlot"></div>
+          <button type="button" class="compact-link compact-info-link hidden" id="compactPrivacyBtn" aria-expanded="false">Photo info</button>
+        </div>
       </div>
     </section>
 
@@ -19091,7 +19254,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.30";
+  var APP_VERSION = "1.11.31";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -28042,6 +28205,16 @@ functions, live secret keys in Supabase secrets.
         if (e.kind === "screen" && e.name === "add-form") poppedAddForm = true;
         if (e.kind === "screen" && e.name === "firstmeal") poppedFirstMeal = true;
       });
+      if (poppedAdd && editingId && compactEditDirty() &&
+          !compactDiscardConfirmed){
+        if (!window.confirm("Discard changes?")){
+          backApplying = false;
+          backPush("screen", "add");
+          goTo("add");
+          return;
+        }
+      }
+      compactDiscardConfirmed = false;
       if (poppedModal) backCloseModalVisual(poppedModal.name);
       if (entry && entry.kind === "modal"){
         /* Forward into a popup: only the two harmless ones reopen.
@@ -29437,6 +29610,228 @@ functions, live secret keys in Supabase secrets.
      photo thumbnail in the header card, calorie ring + macro bars.
      Display only — every
      number still lives in the editable boxes. */
+
+  /* Compact meal layout state. Display only: moving existing
+     controls into cards, never changing their values/handlers. */
+  var compactOpen = { ingredients:false, details:false, editNumbers:false,
+    moreNumbers:false, photoMenu:false, alt:false, privacy:false };
+  var compactKey = null, compactRecognitionRef = null, compactHomes = {};
+  var compactDiscardConfirmed = false;
+  function compactMove(el, parent, before){
+    if (!el || !parent || !el.id) return;
+    if (el.parentNode === parent && (!before || el.nextSibling === before)) return;
+    if (!compactHomes[el.id] && el.parentNode && !(el.parentNode.closest &&
+        el.parentNode.closest("#compactMeal"))){
+      var marker = document.createComment("compact-home-" + el.id);
+      el.parentNode.insertBefore(marker, el);
+      compactHomes[el.id] = { parent: el.parentNode, marker: marker };
+    }
+    if (before) parent.insertBefore(el, before);
+    else parent.appendChild(el);
+  }
+  function compactRestore(){
+    var ids = ["recognitionPrivacy","recognitionBugWrap","saveHint",
+      "compactActionsStack","checkSaveBar","mealDayBlock","checkNameGrid",
+      "recognitionIngredientsSection","estimateWrap","gramsBlock",
+      "portionBlock","recognitionAmountSection","quickSearchBlock",
+      "recognitionAlternativesWrap","photoActions","checkHead"];
+    ids.forEach(function(id){
+      var el = $(id), home = compactHomes[id];
+      if (!el || !home || !home.parent) return;
+      if (home.marker && home.marker.parentNode === home.parent)
+        home.parent.insertBefore(el, home.marker);
+      else home.parent.appendChild(el);
+    });
+    var privacy = $("recognitionPrivacy");
+    if (privacy) privacy.style.display = "";
+    var conf = $("recognitionConfidence");
+    if (conf) conf.style.display = "";
+    var note = $("recognitionCountNote");
+    if (note) note.style.display = "";
+  }
+  function compactDayWord(){
+    var day = validDateKey($("mealDate").value) || todayKey();
+    if (day === todayKey()) return "Today";
+    var d = new Date(day + "T12:00:00");
+    return historyDayLabel(d);
+  }
+  function compactUnitWord(){
+    if (!recognition || recognition.items.length !== 1) return "";
+    var item = recognition.items[0], food = RECOGNITION_FOODS[item.key];
+    if (!food) return "";
+    var sl = sliceInfo(item);
+    if (sl && item.sliced){
+      var many = sl.many.toLowerCase();
+      return many.split(" ").slice(-1)[0];
+    }
+    var plural = String(food.countPlural || food.plural || "portions");
+    var first = plural.split(" ")[0].toLowerCase();
+    var generic = {slices:1,portions:1,pieces:1,bowls:1,glasses:1,cups:1,
+      plates:1,servings:1,rolls:1,buns:1,bars:1,eggs:1,handfuls:1,scoops:1};
+    return generic[first] ? first : plural.toLowerCase();
+  }
+  function compactEditDirty(){
+    if (!editingId) return false;
+    var m = state.meals.filter(function(x){ return x.id === editingId; })[0];
+    if (!m) return false;
+    if ($("mealName").value.trim() !== healedSavedMealName(m)) return true;
+    if ($("mealType").value !== healedMealType(m)) return true;
+    if ($("mealDate").value !== m.date) return true;
+    if ((pendingPhoto || null) !== (m.photo || null)) return true;
+    var boxes = [["nKcal",m.kcal],["nProtein",m.protein],["nCarbs",m.carbs],
+      ["nFat",m.fat],["nFiber",m.fiber],["nSugar",m.sugar],["nSodium",m.sodium]];
+    for (var i = 0; i < boxes.length; i++){
+      var v = parseFloat($(boxes[i][0]).value);
+      if (Math.round(isFinite(v) ? v : 0) !== Math.round(boxes[i][1] || 0)) return true;
+    }
+    if ((manualGrams || null) !== (m.grams || null)) return true;
+    if (recognition && Array.isArray(m.recognitionItems)){
+      var nowItems = recognition.items.map(function(it){
+        return [it.key,it.count,it.sliced?1:0,it.portion||""].join(":");
+      }).join("|");
+      var oldItems = m.recognitionItems.map(function(it){
+        return [it.key,it.count,it.sliced?1:0,it.portion||""].join(":");
+      }).join("|");
+      if (nowItems !== oldItems) return true;
+      var nowRemoved = Object.keys(recognition.removed || {}).sort().join("|");
+      var oldRemoved = (m.removedIngredients || []).map(function(x){
+        return String(x).toLowerCase(); }).sort().join("|");
+      if (nowRemoved !== oldRemoved) return true;
+      if ((recognition.addedIngredients || []).join("|") !==
+          (m.addedIngredients || []).join("|")) return true;
+      if ((portion || 1) !== (m.portion || 1)) return true;
+    }
+    return false;
+  }
+  function syncCompactMeal(resultVisible){
+    var page = $("page-add"), wrap = $("compactMeal");
+    if (!page || !wrap) return;
+    var active = !!resultVisible || (!!editingId && manualFormIsOpen());
+    page.classList.toggle("compact-meal-mode", active);
+    wrap.classList.toggle("hidden", !active);
+    if (!active){ compactRestore(); compactKey = null; compactRecognitionRef = null; return; }
+    var key = editingId ? "edit:" + editingId : "new";
+    if (key !== compactKey || (!editingId && recognition !== compactRecognitionRef)){
+      compactOpen = { ingredients:false, details:false, editNumbers:false,
+        moreNumbers:false, photoMenu:false, alt:false, privacy:false };
+      compactKey = key;
+    }
+    compactRecognitionRef = recognition;
+    compactMove($("checkHead"), $("compactHeaderSlot"));
+    compactMove($("photoActions"), $("compactPhotoMenu"));
+    compactMove($("recognitionAlternativesWrap"), $("compactAltSlot"));
+    compactMove($("quickSearchBlock"), $("compactAltSlot"));
+    compactMove($("recognitionAmountSection"), $("compactAmountBody"));
+    compactMove($("portionBlock"), $("compactAmountBody"));
+    compactMove($("gramsBlock"), $("compactAmountBody"));
+    compactMove($("estimateWrap"), $("compactNutritionBody"));
+    compactMove($("recognitionIngredientsSection"), $("compactIngredientsBody"));
+    compactMove($("checkNameGrid"), $("compactDetailsBody"));
+    compactMove($("mealDayBlock"), $("compactDetailsBody"));
+    compactMove($("checkSaveBar"), wrap, $("compactSecondary"));
+    compactMove($("compactActionsStack"), $("compactSecondary"));
+    compactMove($("saveHint"), $("checkSaveBar"));
+    compactMove($("recognitionBugWrap"), $("compactFooterSlot"));
+    compactMove($("recognitionPrivacy"), $("compactFooterSlot"));
+
+    var hasRecognition = !!recognition && resultVisible;
+    $("checkHead").classList.toggle("hidden", !hasRecognition);
+    var manualHead = $("compactManualHead");
+    manualHead.classList.toggle("hidden", hasRecognition);
+    if (!hasRecognition){
+      compactMove($("photoPreviewWrap"), $("compactManualPhotoSlot"));
+      manualHead.classList.toggle("no-photo", !pendingPhoto);
+      $("compactManualTitle").textContent = $("mealName").value.trim() || "Your meal";
+      $("compactManualMeta").textContent =
+        ($("mealType").value ? $("mealType").value + " \u00B7 " : "") +
+        Math.round(numVal("nKcal")).toLocaleString("en-US") + " cal";
+    }
+    $("compactAmountCard").classList.toggle("hidden", !hasRecognition);
+    $("compactIngredientsCard").classList.toggle("hidden", !hasRecognition);
+    $("compactAmountCard").classList.toggle("compact-single",
+      hasRecognition && recognition.items.length === 1);
+
+    var kcal = numVal("nKcal");
+    if (hasRecognition){
+      var meta = $("recognitionMeta");
+      var calText = Math.round(kcal).toLocaleString("en-US") + " cal";
+      if (meta && meta.textContent.indexOf(calText) < 0)
+        meta.textContent += " \u00B7 " + calText;
+      var conf = $("recognitionConfidence");
+      if (recognition.stillChecking){
+        conf.textContent = "Still checking."; conf.style.display = "";
+      } else if (recognition.saved || estimateSource === "quick" ||
+          (recognition.confidence != null && recognition.confidence < 0.75)){
+        conf.textContent = "Check count and size."; conf.style.display = "";
+      } else conf.style.display = "none";
+      var countNote = $("recognitionCountNote");
+      var sl = recognition.items.length === 1 ? sliceInfo(recognition.items[0]) : null;
+      if (recognition.countApprox){
+        countNote.textContent = "Count is a guess. Tap \u2212 or + to fix.";
+        countNote.style.display = "";
+      } else if (sl && recognition.items[0].sliced){
+        countNote.textContent = "About " + sl.per + " " +
+          sl.many.toLowerCase().split(" ").slice(-1)[0] + " make one whole.";
+        countNote.style.display = "";
+      } else countNote.style.display = "none";
+      var firstRow = $("recognitionItems").querySelector(".recognition-item");
+      if (firstRow && recognition.items.length === 1 &&
+          !firstRow.querySelector(".compact-unit")){
+        var unit = document.createElement("span");
+        unit.className = "compact-unit";
+        unit.textContent = compactUnitWord();
+        firstRow.appendChild(unit);
+      }
+      var names = recognition._ingredientNames || [];
+      $("compactIngredientsTitle").textContent = "Ingredients \u00B7 " + names.length;
+      if (!names.length) $("compactIngredientsSummary").textContent = "None listed";
+      else {
+        var shown = names.slice(0, 3).map(function(n, i){
+          return i === 0 ? n.charAt(0).toUpperCase() + n.slice(1) : n;
+        }).join(", ");
+        if (names.length > 3) shown += " +" + (names.length - 3) + " more";
+        $("compactIngredientsSummary").textContent = shown;
+      }
+    }
+    $("compactStatKcal").textContent = Math.round(kcal).toLocaleString("en-US");
+    $("compactStatProtein").textContent = Math.round(numVal("nProtein")) + "g";
+    $("compactStatCarbs").textContent = Math.round(numVal("nCarbs")) + "g";
+    $("compactStatFat").textContent = Math.round(numVal("nFat")) + "g";
+
+    wrap.classList.toggle("edit-numbers-open", compactOpen.editNumbers);
+    $("compactEditNumbersBtn").setAttribute("aria-expanded",
+      compactOpen.editNumbers ? "true" : "false");
+    $("compactEditNumbersBtn").textContent =
+      compactOpen.editNumbers ? "Hide numbers" : "Edit numbers";
+    $("moreNumbersGrid").classList.toggle("hidden",
+      !(compactOpen.editNumbers && compactOpen.moreNumbers));
+    $("moreNumbersBtn").setAttribute("aria-expanded",
+      compactOpen.moreNumbers ? "true" : "false");
+    $("moreNumbersBtn").textContent =
+      compactOpen.moreNumbers ? "Fewer numbers" : "More numbers";
+
+    $("compactIngredientsBody").classList.toggle("hidden", !compactOpen.ingredients);
+    $("compactIngredientsBtn").setAttribute("aria-expanded",
+      compactOpen.ingredients ? "true" : "false");
+    $("compactDetailsBody").classList.toggle("hidden", !compactOpen.details);
+    $("compactDetailsBtn").setAttribute("aria-expanded",
+      compactOpen.details ? "true" : "false");
+    $("compactDetailsSummary").textContent =
+      ($("mealType").value || "Meal") + " \u00B7 " + compactDayWord();
+    $("mealDayBlock").classList.remove("hidden");
+    $("compactPhotoMenu").classList.toggle("hidden", !compactOpen.photoMenu);
+    $("compactChangePhotoBtn").setAttribute("aria-expanded",
+      compactOpen.photoMenu ? "true" : "false");
+    $("photoRemoveBtn").classList.toggle("hidden", !pendingPhoto);
+    $("compactAltSlot").classList.toggle("hidden", !compactOpen.alt);
+    var privacyBtn = $("compactPrivacyBtn");
+    var showPrivacy = hasRecognition && estimateSource !== "quick";
+    privacyBtn.classList.toggle("hidden", !showPrivacy);
+    privacyBtn.setAttribute("aria-expanded", compactOpen.privacy ? "true" : "false");
+    var privacy = $("recognitionPrivacy");
+    if (privacy) privacy.style.display =
+      (showPrivacy && compactOpen.privacy) ? "" : "none";
+  }
   function syncCheckScreen(){
     var page = $("page-add"); if (!page) return;
     var resultVisible = !!recognition && !$("recognitionPanel").classList.contains("hidden") &&
@@ -29508,6 +29903,7 @@ functions, live secret keys in Supabase secrets.
     $("checkSaveName").textContent = name;
     $("checkSaveMeta").textContent = Math.round(kcal) + " cal" +
       ($("mealType").value ? " \u00B7 " + $("mealType").value : "");
+    syncCompactMeal(resultVisible);
   }
   function updateSaveState(){
     var checking = !!(typeof recognition !== "undefined" && recognition && recognition.stillChecking);
@@ -30341,6 +30737,21 @@ functions, live secret keys in Supabase secrets.
     });
     return unitInLabel ? p.label : p.label + " \u2014 " + unit;
   }
+
+  function compactHumanAmount(amountText){
+    var text = String(amountText || "");
+    var m = text.match(/^(\d+(?:\.\d+)?)\s*(.*)$/);
+    if (!m) return text;
+    var n = parseFloat(m[1]), rest = m[2] || "";
+    if (!isFinite(n) || n < 1.5) return text;
+    var rounded = Math.round(n);
+    if (Math.abs(rounded - n) < 0.01) return text;
+    rest = rest.replace(/^\u00D7\s*/, "");
+    if (/^egg$/.test(rest) && rounded !== 1) rest = "eggs";
+    if (/small handful/.test(rest) && rounded !== 1)
+      rest = rest.replace("small handful", "small handfuls");
+    return "about " + rounded + (rest ? " " + rest : "");
+  }
   function renderRecognition(){
     if (!recognition || !Array.isArray(recognition.items)) return;
     stopRecognitionTicker();
@@ -30534,19 +30945,24 @@ functions, live secret keys in Supabase secrets.
         amountText = scaledIngredientAmount(delta,
           delta.nutrition[0] > 0 ? chipKcal / delta.nutrition[0] : 1);
       }
-      var detail = delta
-        ? " \u00B7 " + amountText + " \u00B7 " + (possibleChip ? "+" : "") + chipKcal + " cal"
-        : " \u00B7 note only";
+      var humanAmount = compactHumanAmount(amountText);
       if (possibleChip){
         return '<li class="possible-chip"><button type="button" data-confirm-ingredient="' +
           esc(ingredient) + '" aria-label="Add ' + esc(ingredient) +
-          (delta ? ", " + amountText + ", about " + chipKcal + " calories" : ", note only, no calorie change") +
-          '">+ ' + esc(ingredient) + detail + "</button></li>";
+          (delta ? ", " + humanAmount + ", about " + chipKcal + " calories" : ", note only, no calorie change") +
+          '"><span class="ing-name">Maybe ' + esc(ingredient) + '</span>' +
+          '<span class="ing-detail">\u00B7 ' + (delta
+            ? "+" + chipKcal.toLocaleString("en-US") + " cal" : "note only") +
+          '</span><span class="ing-add">Add</span></button></li>';
       }
+      if (!delta) return "";
       return '<li><button type="button" data-remove-ingredient="' +
         esc(ingredient) + '" aria-label="Remove ' + esc(ingredient) + ' from the ingredients' +
-        (delta ? ", about " + chipKcal + " calories less" : ", note only") + '">' +
-        esc(ingredient) + detail + " \u00D7</button></li>";
+        ", about " + chipKcal + " calories less" + '">' +
+        '<span class="ing-name">' + esc(ingredient) + '</span>' +
+        '<span class="ing-detail">\u00B7 ' + esc(humanAmount) + ' \u00B7 ' +
+        chipKcal.toLocaleString("en-US") + ' cal</span>' +
+        '<span class="ing-x" aria-hidden="true">\u00D7</span></button></li>';
     }
     (recognition.addedIngredients || []).forEach(function(ingredient){
       var k = ingredientIdentity(ingredient);
@@ -30555,9 +30971,21 @@ functions, live secret keys in Supabase secrets.
         seenIngredient[k] = true; likelyIngredients.push(ingredient);
       }
     });
+    recognition._ingredientNames = likelyIngredients.slice();
+    var noteOnlyIngredients = likelyIngredients.filter(function(ingredient){
+      return !ingredientDelta(ingredient);
+    });
     $("recognitionIngredients").innerHTML = likelyIngredients.map(function(ingredient){
       return ingredientChip(ingredient, false);
-    }).join("");
+    }).join("") + (noteOnlyIngredients.length
+      ? '<li class="note-only-row"><span>Also:</span>' +
+        noteOnlyIngredients.map(function(ingredient, i){
+          return '<button type="button" data-remove-ingredient="' + esc(ingredient) +
+            '" aria-label="Remove ' + esc(ingredient) + ', note only">' +
+            esc(ingredient) + (i < noteOnlyIngredients.length - 1 ? "," : "") +
+            ' <span aria-hidden="true">\u00D7</span></button>';
+        }).join("") + "</li>"
+      : "");
     var possible = recognitionPossibleIngredients();
     var possibleWrap = $("recognitionPossibleWrap");
     if (possible.length){
@@ -30570,9 +30998,7 @@ functions, live secret keys in Supabase secrets.
       possibleWrap.classList.add("hidden");
     }
     var ingNote = $("recognitionIngredientsNote");
-    if (ingNote) ingNote.textContent = estimateSource === "quick"
-      ? "Ingredients with calories change the numbers by about that much when you add or remove them. Ones marked note only do not change the numbers. Maybe ingredients are not counted until you tap them."
-      : "A photo can miss things. Cheese under egg. Sauce. Oil. Ingredients with calories change the numbers by about that much when you add or remove them. Ones marked note only do not change the numbers. Maybe ingredients are not counted until you tap them.";
+    if (ingNote) ingNote.textContent = "Note only does not change calories.";
     renderRecognitionAlternatives(recognition.alternatives || [], null,
       recognition.items.length > 1
         ? "Tap one to swap the whole list for just that food. You can undo it."
@@ -44480,6 +44906,9 @@ functions, live secret keys in Supabase secrets.
       setTimeout(function(){ $("mealName").focus({ preventScroll:true }); }, 80);
     });
     $("manualBackBtn").addEventListener("click", function(){
+      if (editingId && compactEditDirty() &&
+          !window.confirm("Discard changes?")) return;
+      if (editingId) compactDiscardConfirmed = true;
       if (editingId){
         var editBack = editingReturn;
         var editBackDay = (editBack === "today" && editingReturnDay && hasPro())
@@ -44511,6 +44940,11 @@ functions, live secret keys in Supabase secrets.
     });
 
     $("moreNumbersBtn").addEventListener("click", function(){
+      if ($("page-add").classList.contains("compact-meal-mode")){
+        compactOpen.moreNumbers = !compactOpen.moreNumbers;
+        syncCheckScreen();
+        return;
+      }
       syncMoreNumbers(!moreNumbersOpen);
     });
     $("gramsToggleBtn").addEventListener("click", function(){
@@ -44622,6 +45056,38 @@ functions, live secret keys in Supabase secrets.
       var alt = $("recognitionAlternativesWrap");
       if (alt && !alt.classList.contains("hidden")) alt.scrollIntoView({ block:"center" });
       else { $("mealName").scrollIntoView({ block:"center" }); $("mealName").focus({ preventScroll:true }); }
+    });
+    $("compactIngredientsBtn").addEventListener("click", function(){
+      compactOpen.ingredients = !compactOpen.ingredients; syncCheckScreen();
+    });
+    $("compactDetailsBtn").addEventListener("click", function(){
+      compactOpen.details = !compactOpen.details; syncCheckScreen();
+    });
+    $("compactEditNumbersBtn").addEventListener("click", function(){
+      compactOpen.editNumbers = !compactOpen.editNumbers; syncCheckScreen();
+    });
+    $("compactChangePhotoBtn").addEventListener("click", function(){
+      compactOpen.photoMenu = !compactOpen.photoMenu; syncCheckScreen();
+    });
+    $("compactPrivacyBtn").addEventListener("click", function(){
+      compactOpen.privacy = !compactOpen.privacy; syncCheckScreen();
+    });
+    $("compactChangeFoodBtn").addEventListener("click", function(){
+      if (estimateSource === "quick"){
+        compactOpen.alt = true; syncCheckScreen();
+        $("quickSearchInput").focus({ preventScroll:true });
+        $("quickSearchInput").select();
+        return;
+      }
+      var alt = $("recognitionAlternativesWrap");
+      if (alt && !alt.classList.contains("hidden")){
+        compactOpen.alt = !compactOpen.alt; syncCheckScreen();
+        if (compactOpen.alt) alt.scrollIntoView({ block:"nearest" });
+        return;
+      }
+      compactOpen.details = true; syncCheckScreen();
+      $("mealName").focus({ preventScroll:true });
+      $("mealName").select();
     });
     var portionBtns = Array.prototype.slice.call(document.querySelectorAll("[data-portion]"));
     portionBtns.forEach(function(b){
