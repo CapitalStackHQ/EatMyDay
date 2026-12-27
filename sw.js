@@ -33,7 +33,7 @@
    skipWaiting + clients.claim mean a new worker never waits behind
    open tabs; the page already running is never reloaded mid-meal,
    it just picks the new copy up on its next open. */
-var SHELL_CACHE = "eatmyday-shell-v61"; /* v1.11.42: banitsa roll count + Gemini count check */
+var SHELL_CACHE = "eatmyday-shell-v62"; /* v1.11.43: midnight QA 29 + video partials */
 var LIB_CACHE = "eatmyday-libs-v4"; /* v1.3.5: evict again — tf arrived without loadLayersModel on Richard's phone */
 var SHELL_FILES = [
   "./index.html",
@@ -176,7 +176,9 @@ self.addEventListener("fetch", function (event) {
       caches.open(SHELL_CACHE).then(function (cache) {
         return cache.match(request).then(function (cached) {
           var refresh = fetch(request, { cache: "no-cache" }).then(function (res) {
-            if (res && res.ok && !res.redirected) cache.put(request, res.clone());
+            if (res && res.ok && !res.redirected)
+              return cache.put(request, res.clone()).then(
+                function () { return res; }, function () { return res; });
             return res;
           }).catch(function () { return cached; });
           event.waitUntil(refresh.catch(function () {}));
@@ -197,7 +199,8 @@ self.addEventListener("fetch", function (event) {
           if (cached) return cached;
           return fetch(request).then(function (res) {
             if (res && res.ok && res.type !== "opaque")
-              cache.put(request, res.clone()).catch(function () {});
+              return cache.put(request, res.clone()).then(
+                function () { return res; }, function () { return res; });
             return res;
           });
         });
