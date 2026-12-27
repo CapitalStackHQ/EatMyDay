@@ -19091,7 +19091,7 @@ functions, live secret keys in Supabase secrets.
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.29";
+  var APP_VERSION = "1.11.30";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -20534,8 +20534,11 @@ functions, live secret keys in Supabase secrets.
     return MEAL_TYPES.indexOf(v) >= 0 ? v : "";
   }
   function mealTypeForHour(hr){
-    return hr < 11 ? "Breakfast" : (hr < 15 ? "Lunch" :
-      (hr < 21 ? "Dinner" : "Snack"));
+    /* After midnight is last night, not breakfast: a 1am meal
+       typed Breakfast also defeated the dinner reminder's
+       smart skip (sender only trusted Snack/untyped nearby). */
+    return hr < 4 ? "Snack" : (hr < 11 ? "Breakfast" :
+      (hr < 15 ? "Lunch" : (hr < 21 ? "Dinner" : "Snack")));
   }
   function mealTypeForTimeText(time){
     var match = /^(\d{1,2}):(\d{2})\s*([ap]m)?$/i.exec(
