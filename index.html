@@ -28,7 +28,11 @@
         /* No package named: the person's own default browser
            opens (Chrome, Samsung Internet, Brave...), never a
            forced Chrome that may not be installed. */
-        open = "intent://" + loc.host + loc.pathname + loc.search +
+        var hashPage = /^#(terms|privacy|faq)$/.test(loc.hash) ? loc.hash.slice(1) : "";
+        var intentSearch = loc.search;
+        if (hashPage && !/[?&]page=/.test(intentSearch))
+          intentSearch += (intentSearch ? "&" : "?") + "page=" + hashPage;
+        open = "intent://" + loc.host + loc.pathname + intentSearch +
           "#Intent;scheme=https;S.browser_fallback_url=" +
           encodeURIComponent(here) + ";end";
       } else if (/Instagram/i.test(ua)){
@@ -4297,7 +4301,7 @@ functions, live secret keys in Supabase secrets.
   #compactAmountBody .count-btn{width:44px;height:44px}
   #compactAmountBody .count-value{font-size:20px;font-weight:800;min-width:24px;text-align:center}
   #compactAmountBody .slice-mode-row{display:flex;gap:8px;margin:2px 0 8px}
-  #compactAmountBody .slice-mode-row .choice{min-height:40px;padding:6px 12px}
+  #compactAmountBody .slice-mode-row .choice{min-height:44px;padding:6px 12px}
   #compactAmountBody .recognition-note{font-size:14px;margin-top:4px}
   #compactAmountBody #portionBlock{border:none;box-shadow:none;padding:0;margin:10px 0 0}
   #compactAmountBody #portionLabel,#compactAmountBody #portionHelp{display:none}
@@ -4342,7 +4346,7 @@ functions, live secret keys in Supabase secrets.
   #compactIngredientsBody .ing-add{margin-left:auto;font-weight:700;background:var(--surface);border-radius:999px;padding:6px 12px}
   #compactIngredientsBody .ingredient-list li.note-only-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:12px 16px;font-size:15.5px;color:var(--ink-soft)}
   #compactIngredientsBody .ingredient-list li.note-only-row>span{font-weight:650}
-  #compactIngredientsBody .ingredient-list li.note-only-row button{width:auto;min-height:36px;padding:6px 10px;display:inline-flex;align-items:center;gap:4px;background:var(--surface);border-radius:999px;font-size:14.5px;color:var(--ink)}
+  #compactIngredientsBody .ingredient-list li.note-only-row button{width:auto;min-height:44px;padding:6px 10px;display:inline-flex;align-items:center;gap:4px;background:var(--surface);border-radius:999px;font-size:14.5px;color:var(--ink)}
   #compactIngredientsBody .check-add-row{margin-top:10px}
   #compactIngredientsBody .recognition-note{font-size:14px;margin-top:8px}
   #compactDetailsBody{margin-top:12px}
@@ -4641,7 +4645,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       <p>Passwords are handled by Supabase Auth, the login service behind EatMyDay. <strong>We never see your password and we do not store it in plain text.</strong> If you sign in with Google, Google checks who you are and we never see that password either.</p>
 
       <h2>Meal photos</h2>
-      <p>When you snap a meal, the photo is checked <strong>in your browser, on your device</strong> first. That is how the app guesses the food and the portion size. Only if the app is not sure about the food, a smaller copy of the photo is sent through our server to <strong>Google Gemini</strong> for a second opinion, together with a short list of possible foods. We do not store that copy, and it is not used for ads. If that second check is busy or unavailable, the app just keeps its own guess. Sure guesses never leave your device for checking. If you save the meal, a small copy of the photo is saved with it in your account, so the meal looks the same on your other devices. Delete the meal and the photo goes too, unless you also saved that meal as a usual: the usual keeps its own copy until you take it off your usuals. A small deletion record stays in your account data — just the meal's code and when you deleted it, with none of the meal in it — so an old copy on another device cannot bring the meal back. If you do not save the meal yet, a draft stays only on your phone, so a refresh does not lose it. Save the meal or throw the draft away and it goes. The draft is never sent to your account. It stays on this phone if you log out, so it is there when you log back in. Only your account on this phone can open it. A profile picture works the same way: if you add one, it is saved to your account so it shows on every device. If you sign in with Google, your Google profile picture is used as your EatMyDay picture unless you remove or replace it. While it shows, your device loads it from Google, so Google can see your device's internet address then, like loading any picture on a website.</p>
+      <p>When you snap a meal, the photo is checked <strong>in your browser, on your device</strong> first. That is how the app guesses the food and the portion size. Only if the app is not sure about the food or how many there are, a smaller copy of the photo is sent through our server to <strong>Google Gemini</strong> for a second opinion, together with a short list of possible foods. We do not store that copy, and it is not used for ads. If that second check is busy or unavailable, the app just keeps its own guess. Sure guesses never leave your device for checking. If you save the meal, a small copy of the photo is saved with it in your account, so the meal looks the same on your other devices. Delete the meal and the photo goes too, unless you also saved that meal as a usual: the usual keeps its own copy until you take it off your usuals. A small deletion record stays in your account data — just the meal's code and when you deleted it, with none of the meal in it — so an old copy on another device cannot bring the meal back. If you do not save the meal yet, a draft stays only on your phone, so a refresh does not lose it. Save the meal or throw the draft away and it goes. The draft is never sent to your account. It stays on this phone if you log out, so it is there when you log back in. Only your account on this phone can open it. A profile picture works the same way: if you add one, it is saved to your account so it shows on every device. If you sign in with Google, your Google profile picture is used as your EatMyDay picture unless you remove or replace it. While it shows, your device loads it from Google, so Google can see your device's internet address then, like loading any picture on a website.</p>
 
       <h2>If you report a bug</h2>
       <p>When you tap Send on Report a bug, we get your words, any photos you attached (up to 3 — from Add a meal, your meal photo is attached for you, and you can remove it before sending), the meal guess and numbers shown on screen, your account email, your plan, where you opened it from, the app version, and your phone and browser type. This helps us find the problem. Reports stay in our support inbox until the problem is fixed and we no longer need them. Deleting your account does not delete a report you already sent — email us and we will delete it.</p>
@@ -4710,7 +4714,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
 
         <div class="faq-item">
           <button type="button" class="faq-q" id="faqQ6" aria-expanded="false" aria-controls="faqA6"><span>Where does my meal photo go?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-          <div class="faq-a" id="faqA6" role="region" aria-labelledby="faqQ6"><div class="faq-a-inner"><p>The photo is checked on your own phone first. Only if the app is not sure about the food, a smaller copy is sent to Google for a second look; we do not store that copy. If you save the meal, a small copy is saved with it in your account, so you can see it on your other devices. Delete the meal and the photo goes too. We do not sell your data, and there are no ads.</p></div></div>
+          <div class="faq-a" id="faqA6" role="region" aria-labelledby="faqQ6"><div class="faq-a-inner"><p>The photo is checked on your own phone first. Only if the app is not sure about the food or how many there are, a smaller copy is sent to Google for a second look; we do not store that copy. If you save the meal, a small copy is saved with it in your account, so you can see it on your other devices. Delete the meal and the photo goes too. We do not sell your data, and there are no ads.</p></div></div>
         </div>
 
         <div class="faq-item">
@@ -5459,7 +5463,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
           </div>
           <div id="compactHeaderSlot"></div>
           <div class="compact-header-links">
-            <button type="button" class="compact-link" id="compactChangeFoodBtn">Change food</button>
+            <button type="button" class="compact-link" id="compactChangeFoodBtn" aria-expanded="false" aria-controls="compactAltSlot">Change food</button>
             <span aria-hidden="true" id="compactChangePhotoSep">·</span>
             <button type="button" class="compact-link" id="compactChangePhotoBtn" aria-expanded="false" aria-controls="compactPhotoMenu">Change photo</button>
           </div>
@@ -6280,6 +6284,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
 
   var STORE_KEY = "calorieCalculatorMerged.v1"; /* pre-account data, claimed into the first account */
   var ACCOUNTS_KEY = "eatMyDayAccounts.v1";
+  var lastAccountsRaw = null; /* skip unchanged focus merge (photos blob) */
 
   /* ---------------- photo recognition food data ----------------
      MobileNet can recognise the dish/food classes below; COCO-SSD can also
@@ -19320,7 +19325,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.43";
+  var APP_VERSION = "1.11.44";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -19578,6 +19583,22 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   }
   var PENDING_CLAIM_KEY = "eatMyDayPendingClaim.v1";
   function isCloudMode(){ return cloudConfigured && !!(window.supabase && window.supabase.createClient); }
+  var cloudLibLoading = false;
+  function ensureCloudLibrary(){
+    if (!cloudConfigured || isCloudMode() || cloudLibLoading) return;
+    cloudLibLoading = true;
+    var sc = document.createElement("script");
+    sc.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js";
+    sc.integrity = "sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV";
+    sc.crossOrigin = "anonymous";
+    sc.onload = function(){
+      cloudLibLoading = false;
+      if (isCloudAccount()){ refreshCloudThenSync(); if (typeof fetchBilling === "function") fetchBilling(); }
+    };
+    sc.onerror = function(){ cloudLibLoading = false; };
+    document.head.appendChild(sc);
+  }
+  window.addEventListener("online", ensureCloudLibrary);
   function setCloudSyncState(s){
     var was = cloudSyncState;
     cloudSyncState = s;
@@ -20834,8 +20855,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       type: healedMealType(m),
       kcal: cleanNum(m.kcal, 0, 20000), protein: cleanNum(m.protein, 0, 2000),
       carbs: cleanNum(m.carbs, 0, 2000), fat: cleanNum(m.fat, 0, 2000),
-      fiber: cleanNum(m.fiber, 0, 500), sugar: cleanNum(m.sugar, 0, 2000),
-      sodium: cleanNum(m.sodium, 0, 100000),
+      fiber: m.fiber == null || m.fiber === "" ? null : cleanNum(m.fiber, 0, 500),
+      sugar: m.sugar == null || m.sugar === "" ? null : cleanNum(m.sugar, 0, 2000),
+      sodium: m.sodium == null || m.sodium === "" ? null : cleanNum(m.sodium, 0, 100000),
       count: cleanCountPortionGrams(m).count,
       ingredients: cleanTextList(m.ingredients, 40, 60),
       recognitionItems: cleanRecognitionItems(m.recognitionItems),
@@ -21643,7 +21665,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       accounts: accountsStore.accounts,
       sessionId: currentSessionOnly ? null : accountsStore.sessionId
     };
-    try { localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(stored)); return true; }
+    try { var rawStored = JSON.stringify(stored); localStorage.setItem(ACCOUNTS_KEY, rawStored); lastAccountsRaw = rawStored; return true; }
     catch(e){
       /* Storage full (meal photos are the big part): cache the same
          accounts with meal photos left out, so the meals themselves —
@@ -21661,10 +21683,11 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
           if (Array.isArray(a.data.usuals))
             a.data.usuals.forEach(function(u){ u.photo = null; });
         });
-        try { localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(slim)); return true; }
+        try { var rawSlim = JSON.stringify(slim); localStorage.setItem(ACCOUNTS_KEY, rawSlim); lastAccountsRaw = rawSlim; return true; }
         catch(e2){
           slim.accounts.forEach(function(a){ a.photo = null; });
-          localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(slim));
+          var rawSlim2 = JSON.stringify(slim);
+          localStorage.setItem(ACCOUNTS_KEY, rawSlim2); lastAccountsRaw = rawSlim2;
           return true;
         }
       } catch(e3){ return false; }
@@ -21673,7 +21696,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   /* Two tabs open offline: merge the other tab's cached copy
      instead of letting a stale whole-blob write erase its meals. */
   function mergeStoredAccountsFromOtherTab(raw){
-    if (!raw || deleteInFlight || logoutInFlight) return;
+    if (!raw || raw === lastAccountsRaw || deleteInFlight || logoutInFlight) return;
     var parsed;
     try { parsed = JSON.parse(raw); } catch(e){ return; }
     if (!parsed || !Array.isArray(parsed.accounts)) return;
@@ -21689,13 +21712,15 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         return a.id === inc.id; })[0];
       if (!local){ accountsStore.accounts.push(inc); return; }
       if (currentAccount && inc.id === currentAccount.id && inc.data){
+        var prePicAt = state.profilePictureAt || 0;
+        var incPicAt = (inc.data && inc.data.profilePictureAt) || 0;
         var merged = mergeData(inc.data, state);
         state = merged; local.data = merged; currentAccount.data = merged;
-        var picAt = merged.profilePictureAt || 0;
         if (merged.profilePictureRemoved) local.photo = null;
-        else if (inc.photo && picAt >= (state.profilePictureAt || 0))
+        else if (inc.photo && incPicAt >= prePicAt)
           local.photo = safePhotoUrl(inc.photo) || local.photo;
         currentAccount.photo = local.photo;
+        try { updateHeaderAvatar(); setAvatar($("accountAvatar"), local); setAvatar($("editAvatar"), local); } catch(e){}
       } else if (inc.data && local.data){
         local.data = mergeData(inc.data, local.data);
       }
@@ -21704,7 +21729,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       return !deletedAccountIds[a.id];
     });
     var after = JSON.stringify(accountsStore.accounts);
-    if (after === before) return;
+    if (after === before){ lastAccountsRaw = raw; return; }
     syncThemeFromAccount();
     if (!$("app").classList.contains("hidden"))
       renderKeepingFocus(function(){
@@ -21718,7 +21743,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     if (after !== JSON.stringify(incoming)){
       persistAccounts();
       scheduleCloudSync();
-    }
+    } else lastAccountsRaw = raw;
   }
   window.addEventListener("storage", function(ev){
     if (ev.key === ACCOUNTS_KEY) mergeStoredAccountsFromOtherTab(ev.newValue);
@@ -21726,7 +21751,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   function load(){
     try {
       var raw = localStorage.getItem(ACCOUNTS_KEY);
-      if (raw){
+      if (raw){ lastAccountsRaw = raw;
         var parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.accounts)){
           accountsStore.accounts = parsed.accounts.filter(function(a){ return a && typeof a === "object" && typeof a.id === "string"; });
@@ -24162,7 +24187,14 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   function subscriptionState(){
     var b=billingInfo(), end=proEndDateText();
     if(ownerAccount()) return {kind:"owner",label:"Pro active · Owner account",profile:"Owner",detail:"No payment, no renewal, nothing to cancel."};
-    if(paymentFailedSubscription()) return {kind:"failed",label:"Fix payment",profile:"Fix payment",detail:"Your last payment did not go through. Fix your card so Pro can stay on."};
+    if(paymentFailedSubscription()){
+      var incomplete = b && b.status === "incomplete";
+      if(trialActive()){
+        var td2 = new Date(state.proTrialEndsAt).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
+        return {kind:"failed",label:"Fix payment",profile:"Fix payment",detail:(incomplete?"Your payment was not finished. ":"Your last payment did not go through. ")+"Your free trial keeps Pro on until "+td2+". Fix the payment before then so Pro stays on."};
+      }
+      return {kind:"failed",label:"Fix payment",profile:"Fix payment",detail:incomplete?"Your payment was not finished. Tap Fix payment to finish it.":"Your last payment did not go through. Fix your card so Pro can stay on."};
+    }
     if(liveSubscription()&&paidProActive()&&b&&b.cancelAtPeriodEnd) return {kind:"cancelling",label:"Pro · Ends "+(end||"at the end of the paid time"),profile:"Pro · Ends "+(end||"soon"),detail:"Pro stays on until "+(end||"the end of the time you paid for")+". It will not renew."};
     if(paidSubscriptionActive()||legacyProActive()) return {kind:"paid",label:"Pro active",profile:"Pro active",detail:(b&&b.plan?(b.plan==="yearly"?"Yearly":"Monthly")+" plan. ":"")+(end?"Renews on "+end+".":"")};
     if(trialActive()){var d=Math.max(1,Math.ceil(trialMsLeft()/86400000));var td=new Date(state.proTrialEndsAt).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});return {kind:"trial",label:"Trial · "+d+(d===1?" day":" days")+" left",profile:"Trial · "+d+(d===1?" day":" days")+" left",detail:"Trial ends "+td+". No card was taken. Nothing is charged when it ends."};}
@@ -25026,12 +25058,18 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     state.reminderTimesChangedAt = Date.now();
     save({ touch: false });
     paintReminderTimes();
-    var isOn = $("notifToggle").getAttribute("aria-checked") === "true";
-    if (!isOn){
+    var connected = remindersWanted() && remindersSupported() &&
+      typeof Notification !== "undefined" && Notification.permission === "granted" &&
+      reminderFlagAccount() === currentAccount.id;
+    if (!remindersWanted()){
       reminderStatus("Saved. Reminders will use these times when you turn them on.");
       return;
     }
-    reminderStatus("Saved. We now check at " + reminderTimesWords() + " your time.");
+    if (!connected){
+      reminderStatus("Saved. Reminders are not connected on this phone yet, so no checks will happen here.");
+      /* still queue below: if a turn-on is in flight it can save the row */
+    } else
+      reminderStatus("Saved. We now check at " + reminderTimesWords() + " your time.");
     var acctId = currentAccount.id;
     /* Through the one reminder queue, re-checking the flag when
        the job runs: a time picked just before an explicit Off
@@ -25048,8 +25086,12 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       if (remindersWanted() && currentAccount && currentAccount.id === acctId)
         reminderStatus("Saved. We now check at " + reminderTimesWords() + " your time.");
     }).catch(function(){
-      if (remindersWanted() && currentAccount && currentAccount.id === acctId)
+      if (remindersWanted() && currentAccount && currentAccount.id === acctId &&
+          remindersSupported() && typeof Notification !== "undefined" &&
+          Notification.permission === "granted")
         reminderStatus("Saved. Reminders will use these times when this phone connects.");
+      else if (remindersWanted() && currentAccount && currentAccount.id === acctId)
+        reminderStatus("Saved. Reminders are not connected on this phone yet, so no checks will happen here.");
     });
   }
   /* Our own time picker popup (the phone's own one can cut its
@@ -27139,6 +27181,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     var v = parseFloat($(id).value);
     return isNaN(v) ? 0 : Math.max(0, Math.round(v));
   }
+  function optNumVal(id, max){ var raw = $(id).value.trim(); return raw === "" ? null : Math.min(max, numVal(id)); }
 
   /* ---------------- delete with Undo (meals) ----------------
      Deleting a meal takes it off the screen straight away and
@@ -29519,10 +29562,14 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         '<span class="mmr-sub">' + (diff < 0 ? fmt(-diff) + "g over target"
           : diff === 0 ? "on goal" : fmt(diff) + (isPast ? "g under target" : "g left")) +
         "</span></span></div>";
-    }).join("") + [["Fibre", t.fiber, "g"], ["Sugar", t.sugar, "g"],
-      ["Sodium", t.sodium, "mg"]].map(function(n){
+    }).join("") + [["Fibre", t.fiber, "g", "fiber"], ["Sugar", t.sugar, "g", "sugar"],
+      ["Sodium", t.sodium, "mg", "sodium"]].map(function(n){
+      var unknown = list.some(function(m){ return m[n[3]] == null; });
+      var known = list.some(function(m){ return m[n[3]] != null; });
+      var val = !known && unknown ? "\u2014"
+        : (unknown ? "at least " : "") + fmt(n[1]) + " " + n[2];
       return '<div class="macros-more-row"><span class="mmr-name">' + n[0] + "</span>" +
-        '<span class="mmr-val">' + fmt(n[1]) + " " + n[2] + "</span></div>";
+        '<span class="mmr-val">' + val + "</span></div>";
     }).join("");
     renderProteinCoach(isPast, list, t, left);
 
@@ -30145,6 +30192,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       compactOpen.photoMenu ? "true" : "false");
     $("photoRemoveBtn").classList.toggle("hidden", !pendingPhoto);
     $("compactAltSlot").classList.toggle("hidden", !compactOpen.alt);
+    $("compactChangeFoodBtn").setAttribute("aria-expanded", compactOpen.alt ? "true" : "false");
     var privacyBtn = $("compactPrivacyBtn");
     var showPrivacy = hasRecognition && estimateSource !== "quick";
     privacyBtn.classList.toggle("hidden", !showPrivacy);
@@ -31572,7 +31620,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     scrambledEggs:["бъркани яйца"],
     friedEggs:["пържени яйца","egg","eggs"],
     boiledEggs:["варени яйца","egg","eggs"],
-    riceDish:["ориз"],
+    riceDish:["ориз","пиле с ориз","chicken with rice"],
     riceYogurt:["ориз с кисело мляко"],
     yogurt:["кисело мляко","мляко","yoghurt","greek yogurt"],
     ayran:["айрян"],
@@ -31596,7 +31644,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     strawberry:["ягоди","ягода"],
     cheeseAlone:["кашкавал","cheese"],
     sirene:["сирене"],
-    breadLoaf:["хляб","bread"],
+    breadLoaf:["хляб","bread","филия"],
     plainBreadSlice:["филия хляб","хляб"],
     sausage:["наденица","колбас"],
     salamiSlices:["салам"],
@@ -31685,7 +31733,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     plov:["pilaf"],
     meatballSoup:["supa topcheta","супа топчета"],
     turkishDelight:["lokum"],
-    flan:["creme caramel"],
+    flan:["creme caramel","крем карамел"], hazelnuts:["лешници","лешник"], peanuts:["фъстъци","фъстък"], waferBiscuits:["вафла","вафли"], eggplant:["патладжан"], zucchini:["тиквички","тиквичка"], cauliflower:["карфиол"], cherries:["череши","череша"],
     blueberries:["blueberry"], hummusBowl:["хумус"], honeyToast:["мед"]
   };
   var QUICK_POPULAR = { burger:30, donerPlate:28, donerKebab:26, moussaka:28,
@@ -31729,7 +31777,19 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
           aliasWords: aliases.join(" ").split(" ").filter(Boolean),
           text: quickNormalize([food.label, food.plural, food.countLabel,
             food.countPlural, keyWords].join(" ")),
-          ingredients: quickNormalize((food.ingredients || []).join(" "))
+          ingredients: (function(){
+            var ing = quickNormalize((food.ingredients || []).join(" "));
+            var bgIng = { chicken:"pile pileshko", rice:"oriz", egg:"yaytse", eggs:"yaytsa",
+              cheese:"sirene kashkaval", bread:"hlyab", potato:"kartof", potatoes:"kartofi",
+              tomato:"domat", tomatoes:"domati", cucumber:"krastavitsa", fish:"riba",
+              meat:"meso", bacon:"bekon", milk:"mlyako", yogurt:"kiselo mlyako",
+              pork:"svinsko", beef:"teleshko", onion:"luk", pepper:"chushka", peppers:"chushki",
+              garlic:"chesan", carrot:"morkov", mushroom:"gabi", mushrooms:"gabi",
+              butter:"maslo", sugar:"zahar", flour:"brashno", oil:"olio", salt:"sol" };
+            var extra = [];
+            ing.split(" ").forEach(function(w){ if (bgIng[w]) extra.push(bgIng[w]); });
+            return ing + " " + extra.join(" ");
+          })()
         };
       });
     return quickFoodIndex;
@@ -31820,10 +31880,11 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     if (!tokens.length) return [];
     var scored = [], partial = [];
     buildQuickFoodIndex().forEach(function(entry){
-      var score = QUICK_POPULAR[entry.key] || 0, matched = 0;
+      var score = QUICK_POPULAR[entry.key] || 0, matched = 0, minPart = 0;
       for (var i = 0; i < tokens.length; i++){
         var part = quickTokenScore(entry, tokens[i]);
-        if (part){ matched++; score += part; }
+        if (part){ matched++; score += part;
+          if (!minPart || part < minPart) minPart = part; }
       }
       if (!matched) return;
       /* An exact whole-query name wins outright: "кисело мляко"
@@ -31836,7 +31897,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
          Moussaka) and buried words ("jam" in Jambalaya) beat
          the real word ("Toast with jam"). */
       var hit = { key: entry.key, food: entry.food, score: score,
-        matched: matched, tokens: tokens.length };
+        matched: matched, tokens: tokens.length, minPart: minPart };
       if (matched === tokens.length) scored.push(hit);
       else partial.push(hit);
     });
@@ -44750,7 +44811,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         body: JSON.stringify({
           image: imageB64, mime: "image/jpeg",
           candidates: candidateKeys.map(function(key){
-            return { key: key, label: RECOGNITION_FOODS[key].label };
+            var f = RECOGNITION_FOODS[key];
+            return { key: key, label: f.label + " (count in units of: " +
+              (f.countLabel || f.label) + "; a whole one is several units)" };
           })
         })
       }), 12000);
@@ -44768,6 +44831,12 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       var portions = { tiny: 0.2, small: 0.7, regular: 1, large: 1.4 };
       var count = Math.min(20, Math.max(1, Math.round(Number(data.count) || 1)));
       var sameFood = localResult && localResult.items[0].key === data.key;
+      /* Unit guard: a whole pizza/cake counted locally as several
+         portions/slices must not collapse to 1 portion/slice. */
+      if (sameFood && localResult.countApprox &&
+          localResult.items[0].count >= 2 && count < localResult.items[0].count &&
+          /portion|slice|half/i.test(RECOGNITION_FOODS[data.key].countLabel || ""))
+        count = localResult.items[0].count;
       if (sameFood && localResult.items[0].count === count &&
           Math.abs((localResult.portion || 1) - (portions[data.portion] || 1)) < 0.01)
         return; /* Gemini agrees with ours: nothing to swap */
@@ -44785,10 +44854,10 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       }).slice(0, 3);
       applyRecognition({
         items: [{ key: data.key, count: count,
-          confidence: isFinite(Number(data.confidence)) ? Number(data.confidence) : null,
+          confidence: isFinite(Number(data.confidence)) ? Math.min(1, Math.max(0, Number(data.confidence))) : null,
           counted: sameFood ? !!localResult.items[0].counted : count > 1 }],
         portion: portions[data.portion] || 1,
-        confidence: isFinite(Number(data.confidence)) ? Number(data.confidence) : null,
+        confidence: isFinite(Number(data.confidence)) ? Math.min(1, Math.max(0, Number(data.confidence))) : null,
         confidenceLabel: "Best guess. Check it before you save.",
         countKnown: false, countApprox: false, alternatives: alts,
         plateChips: localResult ? (localResult.plateChips || []) : []
@@ -45759,7 +45828,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       /* Enter only picks a full, confident match: a typo-tier
          or partial first hit stays a tappable choice, never a
          silent wrong pick. */
-      if (first && first.matched === first.tokens && first.score >= 320)
+      if (first && first.matched === first.tokens && first.score >= 320 && first.minPart >= 420)
         pickQuickFood(first.key);
     });
     $("quickSearchInput").addEventListener("focus", function(){
@@ -46210,7 +46279,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         type: validMealType($("mealType").value) ||
           mealTypeForHour(new Date().getHours()),
         kcal: Math.min(20000, numVal("nKcal")), protein: Math.min(2000, numVal("nProtein")), carbs: Math.min(2000, numVal("nCarbs")),
-        fat: Math.min(2000, numVal("nFat")), fiber: Math.min(500, numVal("nFiber")), sugar: Math.min(2000, numVal("nSugar")), sodium: Math.min(100000, numVal("nSodium")),
+        fat: Math.min(2000, numVal("nFat")), fiber: optNumVal("nFiber", 500), sugar: optNumVal("nSugar", 2000), sodium: optNumVal("nSodium", 100000),
         count: recognition ? recognition.items.reduce(function(sum, item){ return sum + item.count; }, 0) : null,
         ingredients: recognition ? recognitionIngredients() : [],
           recognitionItems: recognition ? recognition.items.map(function(item){
@@ -48119,6 +48188,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         : (pct < 0 ? "down " + (-pct) + "% on the week before"
         : "the same as the week before");
       proteinNote = proteinChange;
+      if (prev.incomplete)
+        proteinNote += " (that week looks incomplete)";
     }
     var bestDay = last.best
       ? new Date(last.best.key + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short" })
@@ -48177,7 +48248,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       "Average: " + fmt(last.avgKcal) + " calories a day" +
         (state.target > 0 ? " (goal " + fmt(state.target) + ")" : ""),
       "Protein: " + fmt(last.avgProtein) + "g a day" +
-        (proteinChange ? ", " + proteinChange : ""),
+        (proteinChange ? ", " + proteinChange +
+          (prev.incomplete ? " (that week looks incomplete)" : "") : ""),
       "Days logged: " + last.logged + " of 7",
       last.incomplete ? "Some days look incomplete, so averages may be low." : "",
       last.best ? "Best day: " + bestFull + ", " + fmt(last.best.totals.kcal) + " calories (" + last.bestNote + ")" : "",
@@ -48660,6 +48732,17 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       sugar: per100Val("sugars", "sugar"),
       sodium: sodium
     };
+    /* Fields that only came from nutriments_estimated: the
+       product list itself calls them estimated, so say so. */
+    var dbEstimatedFields = [];
+    [["kcal","energy-kcal"],["protein","proteins"],["carbs","carbohydrates"],
+     ["fat","fat"],["fiber","fiber"],["sugar","sugars"],["sodium","sodium"]]
+      .forEach(function(pair){
+        if (per100[pair[0]] != null &&
+            offNum(est, pair[1] + "_100g") != null &&
+            offFirst(n, [pair[1] + "_100g", pair[1] + "_prepared_100g"]) == null)
+          dbEstimatedFields.push(pair[0]);
+      });
     var caps = { kcal: 1000, protein: 100, carbs: 100, fat: 100, fiber: 100, sugar: 100, sodium: 40000 };
     for (var k in caps){
       if (per100[k] != null)
@@ -48808,6 +48891,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     return {
       estimatedFrom: estimatedFrom,
       estimatedFields: estimatedFields,
+      dbEstimatedFields: dbEstimatedFields,
       name: productName,
       brand: cleanText(p.brands, 80).split(",")[0].trim(),
       per100: per100,
@@ -48908,6 +48992,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
               product.estimatedFields.indexOf(pair[0]) !== -1)
             estNames.push(pair[1]);
         });
+      var dbEstText = (product.dbEstimatedFields && product.dbEstimatedFields.length)
+        ? " Some numbers are estimated in the product list. Fix them from the packet if you can."
+        : "";
       var estText = !product.estimatedFrom ? "" : estNames.length
         ? " The product list had no " +
           (estNames.length === 1 ? estNames[0]
@@ -48922,7 +49009,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
           ". Fix them from the packet if you can.";
       note.textContent = p.kcal != null
         ? "Check the numbers against the packet. Then tell us how much you ate." +
-          estText +
+          dbEstText + estText +
           (product.perServingUsed
             ? " We worked out the per-100g numbers from one serving."
             : "") + missingText
@@ -51605,7 +51692,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     var acts={sedentary:"Not active",light:"Light",moderate:"Moderate",active:"Active",very:"Very active"};
     set("p3ActivityVal",acts[p.activity]||p.activity||"");
     var imp=(p.units==="imperial");
-    set("p3BodyVal",p.age+" · "+(imp?Math.floor(p.height/30.48)+" ft "+Math.round((p.height/2.54)%12)+" in":Math.round(p.height)+" cm")+" · "+(imp?Math.round(p.weight*2.20462)+" lb":p.weight+" kg"));
+    set("p3BodyVal",p.age+" · "+(imp?(function(){var ti=Math.round(p.height/2.54);return Math.floor(ti/12)+" ft "+(ti%12)+" in";})():Math.round(p.height)+" cm")+" · "+(imp?Math.round(p.weight*2.20462)+" lb":p.weight+" kg"));
     set("p3GoalWeightVal",p.goalWeightKg?(imp?Math.round(p.goalWeightKg*2.20462)+" lb":p.goalWeightKg+" kg"):"Not set");
     var acctBtn=$("profileAccountBtn");
     if(acctBtn){var an=$("profileAccountName"),as=$("profileAccountSub");
@@ -52402,11 +52489,15 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
        ended. Paid, owner and trial users already see the
        Pro is on button. */
     $("proBanner").textContent = paymentFailedSubscription()
-      ? (b && b.status === "incomplete"
-        ? "Your payment was not finished, so Pro is off for now."
-        : (paid
-          ? "Your last payment did not go through. Pro stays on for a few days."
-          : "Your last payment did not go through, so Pro is off for now."))
+      ? (active
+        ? (b && b.status === "incomplete"
+          ? "Your payment was not finished. Your free trial keeps Pro on for now."
+          : "Your last payment did not go through. Your free trial keeps Pro on for now.")
+        : (b && b.status === "incomplete"
+          ? "Your payment was not finished, so Pro is off for now."
+          : (paid
+            ? "Your last payment did not go through. Pro stays on for a few days."
+            : "Your last payment did not go through, so Pro is off for now.")))
       : (!paid && !active && b && b.status === "disputed")
         ? "Your bank took the payment back, so Pro is off for now."
         : (!paid && !active && b && b.status === "refunded")
@@ -53212,7 +53303,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       /* No saved session: Welcome, with Sign up and Log in one tap
          away. After a timeout Welcome is already up with its note,
          so leave that as it is. */
-      if (!window.EATMYDAY_BOOT_TIMED_OUT) showWelcome();
+      if (!window.EATMYDAY_BOOT_TIMED_OUT)
+        showWelcome(res && res.error && !currentAccount ?
+          "We could not check your saved login. Check your internet, then tap Log in." : undefined);
     }).catch(function(err){
       if (recoveryLinkKind === "recovery" || recoverySessionIsReset){
         if (recoverySessionIsReset && recoverySessionUser){
@@ -53265,6 +53358,10 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       if (currentAccount){ refreshBillingIfStale(); refreshCloudIfStale(); }
     });
   } else if (cloudConfigured){
+    window.addEventListener("focus", ensureCloudLibrary);
+    document.addEventListener("visibilitychange", function(){
+      if (document.visibilityState === "visible") ensureCloudLibrary();
+    });
     /* Cloud client could not load (e.g. fully offline): a cached cloud
        account can still open; new accounts wait for a connection. */
     if (recoveryLinkKind){
