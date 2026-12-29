@@ -19371,7 +19371,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.53";
+  var APP_VERSION = "1.11.54";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -48829,17 +48829,44 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       $("barcodeScanHint").textContent =
         "Hold the barcode lines inside the frame, close and straight.";
       var busy = false;
+      /* Confident read only (Richard 2026-12-29: barely pointing
+         at a barcode opened a not-found result, full barcode
+         worked). One flicker decode must never open a result:
+         the same check-digit-valid code must be read twice in a
+         row, fully inside the part of the camera picture the
+         frame actually shows (the detector sees the whole
+         stream, the frame crops it with object-fit:cover, so a
+         code can be half-shown to the user yet decode). */
+      var scanState = { code: "", hits: 0, at: 0 };
+      function setScanHint(text){
+        if ($("barcodeScanHint").textContent !== text)
+          $("barcodeScanHint").textContent = text;
+      }
       barcodeLiveTimer = setInterval(function(){
         if (busy || !barcodeLiveStream || video.readyState < 2) return;
         busy = true;
         detector.detect(video).then(function(codes){
           busy = false;
           if (!barcodeLiveStream) return;
-          var clean = pickBarcodeCode(codes);
-          if (clean){
-            stopBarcodeLive();
-            lookupBarcode(clean);
+          var found = pickBarcodeDetection(codes);
+          var now = Date.now();
+          if (!found){
+            barcodeStableRead(scanState, null, now);
+            if (!scanState.code) setScanHint(
+              "Hold the barcode lines inside the frame, close and straight.");
+            return;
           }
+          if (!barcodeBoxFullyShown(found.boundingBox, video)){
+            scanState.code = ""; scanState.hits = 0; scanState.at = now;
+            setScanHint("Show the whole barcode inside the frame.");
+            return;
+          }
+          if (barcodeStableRead(scanState, found.code, now)){
+            stopBarcodeLive();
+            lookupBarcode(found.code);
+            return;
+          }
+          setScanHint("Hold still\u2026");
         }).catch(function(){ busy = false; });
       }, 250);
       /* Never leave the camera running forever. */
@@ -48918,7 +48945,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   /* A pack can carry two codes: a promo/serial Code 128 beside
      the real EAN. Use the first detected code that is a real
      food barcode, not just the first one the detector listed. */
-  function pickBarcodeCode(codes){
+  function pickBarcodeDetection(codes){
     var foodFormats = ["ean_13", "ean_8", "upc_a", "upc_e",
       "ean_reader", "ean_8_reader", "upc_reader", "upc_e_reader"];
     var picked = null;
@@ -48931,10 +48958,53 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         var isFood = foodFormats.indexOf(c.format || "") >= 0;
         if (foodOnly !== isFood) return;
         var clean = cleanBarcodeCode(c.rawValue != null ? c.rawValue : c.code, c.format || "");
-        if (clean) picked = clean;
+        if (clean) picked = { code: clean, format: c.format || "",
+          boundingBox: c.boundingBox || null };
       });
     });
     return picked;
+  }
+  function pickBarcodeCode(codes){
+    var found = pickBarcodeDetection(codes);
+    return found ? found.code : null;
+  }
+  /* Same code read twice within 1.2s = a stable read. A single
+     flicker, alternating codes, or a code that vanishes for
+     over 0.9s never counts. Check digit is already enforced by
+     cleanBarcodeCode before a code can reach here. */
+  function barcodeStableRead(state, code, now){
+    if (!code){
+      if (now - state.at > 900){ state.code = ""; state.hits = 0; }
+      return false;
+    }
+    if (code === state.code && now - state.at <= 1200) state.hits++;
+    else { state.code = code; state.hits = 1; }
+    state.at = now;
+    return state.hits >= 2;
+  }
+  /* The frame shows a centre crop of the camera stream
+     (object-fit:cover), but the detector reads the whole
+     stream. Only accept a code whose box sits fully inside the
+     shown crop (1% inset), so a barcode that is only partly
+     shown to the user cannot trigger a lookup. No geometry
+     from the detector: fall back to the repeat-read guard. */
+  function barcodeBoxFullyShown(box, video){
+    if (!box || !video || !video.videoWidth || !video.videoHeight)
+      return true;
+    var frame = $("barcodeScanFrame");
+    var cw = frame ? frame.clientWidth : 0;
+    var ch = frame ? frame.clientHeight : 0;
+    if (!cw || !ch) return true;
+    var x = Number(box.x), y = Number(box.y);
+    var w = Number(box.width), h = Number(box.height);
+    if (!isFinite(x) || !isFinite(y) || !isFinite(w) || !isFinite(h) ||
+        w <= 0 || h <= 0) return true;
+    var scale = Math.max(cw / video.videoWidth, ch / video.videoHeight);
+    var visW = cw / scale, visH = ch / scale;
+    var visX = (video.videoWidth - visW) / 2;
+    var visY = (video.videoHeight - visH) / 2;
+    return x >= visX + visW * 0.01 && y >= visY + visH * 0.01 &&
+      x + w <= visX + visW * 0.99 && y + h <= visY + visH * 0.99;
   }
   function decodeWithQuagga(canvas){
     return loadClassicScript(
