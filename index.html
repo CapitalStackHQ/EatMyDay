@@ -4644,7 +4644,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
 
     <article id="legalPrivacy" class="hidden" aria-labelledby="legalPrivacyTitle">
       <h1 id="legalPrivacyTitle" tabindex="-1">Privacy Policy</h1>
-      <p class="legal-updated">Last updated: 28 December 2026</p>
+      <p class="legal-updated">Last updated: 29 December 2026</p>
       <p class="legal-lead">This page says what EatMyDay collects, why, and what you can do about it.</p>
 
       <h2>The short version</h2>
@@ -4678,7 +4678,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       <p>The app itself is hosted on <strong>GitHub Pages</strong>. <strong>Google</strong> comes into it around Sign in with Google, and on some phones as the push service that delivers meal reminders (see above): Google sign-in code is loaded from Google on the Sign up and Log in screens, so Google can see your device's internet address when those screens open, and your basic profile details if you sign in that way. Card payments go through <strong>Stripe</strong>. Your card details go to Stripe, never to us. We keep whether Pro is paid for, until when, and Stripe's codes for your subscription, so we can run it and cancel it when you ask. A security check by <strong>Cloudflare</strong> helps stop fake accounts: when you log in or sign up, ask for a password reset or confirmation link, or prove it is you before a sensitive change, it sees your device's internet address and basic browser details to judge the check. Account emails, like the confirmation and password reset links, and bug reports you send are delivered for us by <strong>Resend</strong>, which sees the email address they go to and, for a bug report, everything in it. These services only get your data to run EatMyDay. The login code, photo checker and barcode scanner also download their code from public file hosts — <strong>jsDelivr</strong>, <strong>unpkg</strong>, <strong>Google</strong> storage and <strong>Hugging Face</strong>. They only send files to your device. Your photos, meals and account details are never sent to them. The one exception is the unsure-photo second check with Google Gemini described above. Like any website, they can see your device's internet address when a file downloads.</p>
 
       <h2>On your device</h2>
-      <p>The app saves a few things in your browser. Your login, so Remember me works. Your settings, including light or dark mode. That choice is saved to your account too, so it follows you to another device. A copy of the app and your data, so the app still opens offline. If you log out while the connection is slow or offline, that copy can stay on the device until you log in again and it syncs, so no meal is lost. The app tells you when that happens. An unsaved meal draft, on this phone only. A marker that the free trial was used on this device, a marker that you closed the home-screen card, and a marker for which account turned meal reminders on on this phone, and the IDs of accounts deleted on this phone (so a late delete can still clean up), so none of them nag or mix accounts up. If a reminder switch-off still needs deleting on the server, a small note of that code stays until the delete lands, and a note of which reminders were already sent today stays so turning reminders off and on never sends one twice. The photo checker also keeps a small download note (sizes only, no photos) so a failed download can be understood. The trial marker holds only when the trial started and ended and a scrambled code for the account that used it. It stays on this device even if you delete your account, so the trial cannot be started again here. Your light or dark choice and the home-screen marker stay on the device too. And the downloaded photo checker — about 60MB — kept so the next photo check is fast and can work offline. None of this is used for ads, or to follow you around the web. Clear your browser data and it all goes. You get logged out too.</p>
+      <p>The app saves a few things in your browser. Your login, so Remember me works. Your settings, including light or dark mode. That choice is saved to your account too, so it follows you to another device. A copy of the app and your data, so the app still opens offline. If you log out while the connection is slow or offline, that copy can stay on the device until you log in again and it syncs, so no meal is lost. The app tells you when that happens. An unsaved meal draft, on this phone only. If you answer the setup questions before making an account, those answers stay only on this phone until you create an account to save them, log out, or clear your browser data. A marker that the free trial was used on this device, a marker that you closed the home-screen card, and a marker for which account turned meal reminders on on this phone, and the IDs of accounts deleted on this phone (so a late delete can still clean up), so none of them nag or mix accounts up. If a reminder switch-off still needs deleting on the server, a small note of that code stays until the delete lands, and a note of which reminders were already sent today stays so turning reminders off and on never sends one twice. The photo checker also keeps a small download note (sizes only, no photos) so a failed download can be understood. The trial marker holds only when the trial started and ended and a scrambled code for the account that used it. It stays on this device even if you delete your account, so the trial cannot be started again here. Your light or dark choice and the home-screen marker stay on the device too. And the downloaded photo checker — about 60MB — kept so the next photo check is fast and can work offline. None of this is used for ads, or to follow you around the web. Clear your browser data and it all goes. You get logged out too.</p>
 
       <h2>What we never do</h2>
       <ul>
@@ -5852,7 +5852,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         <button type="button" class="big-btn" id="editProfileBtn">Edit profile</button>
       </div>
       <div class="account-rows">
-        <button type="button" class="account-row" id="logoutBtn"><span>Log out</span><span class="row-chev" aria-hidden="true">&rsaquo;</span></button>
+        <button type="button" class="account-row" id="logoutBtn"><span id="logoutBtnLabel">Log out</span><span class="row-chev" aria-hidden="true">&rsaquo;</span></button>
         <button type="button" class="account-row" data-bug-report="account"><span>Report a bug</span><span class="row-chev" aria-hidden="true">&rsaquo;</span></button>
         <a class="account-row" id="helpSupportBtn" href="mailto:support@eatmyday.com?subject=EatMyDay%20support&amp;body=%0A%0A%0A---%0A"><span>Help / Contact Support</span><span class="row-chev" aria-hidden="true">&rsaquo;</span></a>
       </div>
@@ -19371,7 +19371,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.50";
+  var APP_VERSION = "1.11.51";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -20952,8 +20952,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       type: validMealType(u.type) || "Snack",
       kcal: cleanNum(u.kcal, 0, 20000), protein: cleanNum(u.protein, 0, 2000),
       carbs: cleanNum(u.carbs, 0, 2000), fat: cleanNum(u.fat, 0, 2000),
-      fiber: cleanNum(u.fiber, 0, 500), sugar: cleanNum(u.sugar, 0, 2000),
-      sodium: cleanNum(u.sodium, 0, 100000),
+      fiber: u.fiber == null || u.fiber === "" ? null : cleanNum(u.fiber, 0, 500),
+      sugar: u.sugar == null || u.sugar === "" ? null : cleanNum(u.sugar, 0, 2000),
+      sodium: u.sodium == null || u.sodium === "" ? null : cleanNum(u.sodium, 0, 100000),
       ingredients: cleanTextList(u.ingredients, 40, 60),
       /* Exact-meal fields: a counted photo meal (4 slices, Regular)
          must come back exactly when the usual is added, not as a
@@ -22518,8 +22519,15 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   }
   function photoMealsUsedToday(){
     var usage = state.photoMealUsage;
-    if (!usage || usage.date !== todayKey()) return 0;
-    return Math.max(0, Math.floor(Number(usage.count) || 0));
+    if (!usage) return 0;
+    var key = todayKey();
+    var legacy = usage.date === key
+      ? Math.max(0, Math.floor(Number(usage.count) || 0)) : 0;
+    /* A future-dated copy from another timezone must not hide
+       today's own saved photo meals in the events list. */
+    var events = Array.isArray(usage.events)
+      ? usage.events.filter(function(e){ return e && e.date === key; }).length : 0;
+    return Math.max(legacy, events);
   }
   function freePhotoMealUsedToday(){ return photoMealsUsedToday() >= 1; }
   function canUsePhotoMeal(){ return hasPro() || !freePhotoMealUsedToday(); }
@@ -26500,7 +26508,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       logoutInFlight = false;
       var logoutBtn = $("logoutBtn");
       logoutBtn.disabled = false;
-      logoutBtn.textContent = "Log out";
+      var logoutLabel = $("logoutBtnLabel");
+      if (logoutLabel) logoutLabel.textContent = "Log out";
       var setupLogoutBtn = $("setupLogoutBtn");
       if (setupLogoutBtn){
         setupLogoutBtn.disabled = false;
@@ -26575,7 +26584,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
          paint "Logging out..." before the network work starts. */
       var btn = $("logoutBtn");
       btn.disabled = true;
-      btn.textContent = "Logging out...";
+      var logoutLabel = $("logoutBtnLabel");
+      if (logoutLabel) logoutLabel.textContent = "Logging out...";
       /* The setup screen's own Log out (under-13 exit) shows it
          too: the button actually tapped must never sit silent. */
       var setupLogoutBtn = $("setupLogoutBtn");
@@ -27403,10 +27413,14 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       /* Keyboard delete: put focus back on the restored meal.
          A touch tap on Undo must not yank focus around. */
       if (hadFocus){
-        var del = null;
-        Array.prototype.forEach.call(document.querySelectorAll(".meal-delete"),
-          function(b){ if (b.getAttribute("data-meal-id") === mealId) del = b; });
-        if (del) del.focus({ preventScroll: true });
+        var target = null;
+        Array.prototype.forEach.call(
+          document.querySelectorAll(".meal-card[data-meal-id], [data-edit-meal]"),
+          function(b){
+            if (!target && (b.getAttribute("data-meal-id") === mealId ||
+                b.getAttribute("data-edit-meal") === mealId)) target = b;
+          });
+        if (target) target.focus({ preventScroll: true });
       }
     });
     /* Keyboard delete: Undo is the next thing they need. A touch
@@ -27695,7 +27709,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       return "We add " + lifeStageExtra(p) + " calories a day for pregnancy. We do not take calories away for weight loss.";
     }
     if (p.lifeStage === "breastfeeding")
-      return "We add 350 calories a day for breastfeeding. We do not take extra calories away for weight loss.";
+      return "We add 350 calories a day for breastfeeding. We do not take calories away for weight loss.";
     return "Your age and activity already count in the maths, so menopause does not lower your target again. Protein is set a little higher, and any weight-loss cut is gentler.";
   }
   function calcPlan(p){
@@ -46890,8 +46904,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       name: healedSavedMealName(m).slice(0, 120),
       type: healedMealType(m),
       kcal: m.kcal || 0, protein: m.protein || 0, carbs: m.carbs || 0,
-      fat: m.fat || 0, fiber: m.fiber || 0, sugar: m.sugar || 0,
-      sodium: m.sodium || 0,
+      fat: m.fat || 0, fiber: m.fiber == null ? null : m.fiber,
+      sugar: m.sugar == null ? null : m.sugar,
+      sodium: m.sodium == null ? null : m.sodium,
       ingredients: Array.isArray(m.ingredients) ? m.ingredients.slice(0, 40) : [],
       count: m.count != null ? m.count : null,
       recognitionItems: Array.isArray(m.recognitionItems)
@@ -46930,8 +46945,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     u.type = validMealType(m.type) || validMealType(u.type) || healedMealType(m);
     u.kcal = m.kcal || 0; u.protein = m.protein || 0;
     u.carbs = m.carbs || 0; u.fat = m.fat || 0;
-    u.fiber = m.fiber || 0; u.sugar = m.sugar || 0;
-    u.sodium = m.sodium || 0;
+    u.fiber = m.fiber == null ? null : m.fiber;
+    u.sugar = m.sugar == null ? null : m.sugar;
+    u.sodium = m.sodium == null ? null : m.sodium;
     u.ingredients = Array.isArray(m.ingredients) ? m.ingredients.slice(0, 40) : [];
     u.count = m.count != null ? m.count : null;
     u.recognitionItems = Array.isArray(m.recognitionItems)
@@ -47111,8 +47127,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         ? mealTypeForHour(hr)
         : (validMealType(m.type) || healedMealType(m)),
       kcal: m.kcal || 0, protein: m.protein || 0, carbs: m.carbs || 0,
-      fat: m.fat || 0, fiber: m.fiber || 0, sugar: m.sugar || 0,
-      sodium: m.sodium || 0,
+      fat: m.fat || 0, fiber: m.fiber == null ? null : m.fiber,
+      sugar: m.sugar == null ? null : m.sugar,
+      sodium: m.sodium == null ? null : m.sodium,
       /* Verbatim copy of the usual: name, totals, photo and the
          counted-meal fields. Nothing is recomputed from the food
          catalogue here — 4 slices at 1,360 stays 4 slices at
@@ -47497,7 +47514,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     if (!editingId && estimateSource !== "quick"){ btn.classList.add("hidden"); return; }
     var probe = { name: $("mealName").value.trim(), kcal: numVal("nKcal"),
       protein: numVal("nProtein"), carbs: numVal("nCarbs"), fat: numVal("nFat"),
-      fiber: numVal("nFiber"), sugar: numVal("nSugar"), sodium: numVal("nSodium") };
+      fiber: optNumVal("nFiber", 500), sugar: optNumVal("nSugar", 2000),
+      sodium: optNumVal("nSodium", 100000) };
     var isUsual = !!findUsualForMeal(probe);
     btn.classList.remove("hidden");
     btn.textContent = isUsual
@@ -47702,8 +47720,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         usualRef: fromUsual ? m : null,
         kcal: Math.round(m.kcal || 0), protein: Math.round(m.protein || 0),
         carbs: Math.round(m.carbs || 0), fat: Math.round(m.fat || 0),
-        fiber: Math.round(m.fiber || 0), sugar: Math.round(m.sugar || 0),
-        sodium: Math.round(m.sodium || 0),
+        fiber: m.fiber == null ? null : Math.round(m.fiber),
+        sugar: m.sugar == null ? null : Math.round(m.sugar),
+        sodium: m.sodium == null ? null : Math.round(m.sodium),
         ingredients: Array.isArray(m.ingredients) ? m.ingredients.slice(0, 40) : [],
         photo: safePhotoUrl(m.photo),
         count: m.count != null ? m.count : null,
@@ -49475,8 +49494,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
          a usual (button already says remove) is left alone. */
       var preProbe = { name: name, kcal: numVal("nKcal"),
         protein: numVal("nProtein"), carbs: numVal("nCarbs"),
-        fat: numVal("nFat"), fiber: numVal("nFiber"),
-        sugar: numVal("nSugar"), sodium: numVal("nSodium") };
+        fat: numVal("nFat"), fiber: optNumVal("nFiber", 500),
+        sugar: optNumVal("nSugar", 2000), sodium: optNumVal("nSodium", 100000) };
       if (!findUsualForMeal(preProbe) && gramsAvailable()){
         var uGramsRaw = $("mealGrams").value.trim();
         if (uGramsRaw &&
@@ -49513,8 +49532,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       }
       var probeUsual = { name: name, kcal: numVal("nKcal"),
         protein: numVal("nProtein"), carbs: numVal("nCarbs"),
-        fat: numVal("nFat"), fiber: numVal("nFiber"),
-        sugar: numVal("nSugar"), sodium: numVal("nSodium") };
+        fat: numVal("nFat"), fiber: optNumVal("nFiber", 500),
+        sugar: optNumVal("nSugar", 2000), sodium: optNumVal("nSodium", 100000) };
       var removingUsual = !!findUsualForMeal(probeUsual);
       if (removingUsual && !findUsualForMeal(preProbe)){
         /* Applying the typed grams landed exactly on a usual
@@ -52041,7 +52060,10 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     var bar=$("profileNotSavedBar");
     if(bar) bar.classList.toggle("hidden",!profileHasUnsavedEdits());
     var prev=$("profilePreviewLabel");
-    if(prev) prev.classList.toggle("hidden",!profileHasUnsavedEdits());
+    if(prev){ var dirtyParts=profileDirtyParts();
+      var answersDirty=!!dirtyParts&&dirtyParts.some(function(d,i){
+        return d&&(i<12||i===16||i===17); });
+      prev.classList.toggle("hidden",!answersDirty); }
   }
   var profileSheetReturnFocus=null;
   function openProfileSheet(focusId,title){
@@ -52321,7 +52343,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       $(id).addEventListener("input", previewTarget);
       $(id).addEventListener("change", previewTarget);
     });
-    $("saveProfileBtn").addEventListener("click", function(){ if (saveCalculator()){ closeProfileSheet(true); syncProfileRows(); goTo("today"); } });
+    $("saveProfileBtn").addEventListener("click", function(){ if (saveAllProfileEdits() || (profileEditBaseline === null && saveCalculator())){ closeProfileSheet(true); syncProfileRows(); goTo("today"); } });
     /* The little grey "i" beside the goal weight box: the goal only
        saves when the Save button below is tapped. */
     function setGoalInfo(open){
@@ -53132,7 +53154,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     if (hasPro() || state.proTrialUsed || deviceTrialBlocksTrial()) return false;
     if (liveSubscription() || paymentFailedSubscription()) return false;
     var kind = subscriptionState().kind;
-    return kind === "free" || kind === "loading" || kind === "ended" ||
+    return kind === "free" || kind === "ended" ||
       kind === "disputed" || kind === "refunded";
   }
   function maybeShowTrialOffer(source){
@@ -53580,7 +53602,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     });
     deleteInFlight = false;
     var logoutBtn = $("logoutBtn");
-    if (logoutBtn){ logoutBtn.disabled = false; logoutBtn.textContent = "Log out"; }
+    if (logoutBtn){ logoutBtn.disabled = false;
+      var logoutLabel = $("logoutBtnLabel");
+      if (logoutLabel) logoutLabel.textContent = "Log out"; }
     var setupLogoutBtn = $("setupLogoutBtn");
     if (setupLogoutBtn){ setupLogoutBtn.disabled = false; setupLogoutBtn.textContent = "Log out"; }
     ["emailPassword","emailTypeConfirm"].forEach(function(id){
