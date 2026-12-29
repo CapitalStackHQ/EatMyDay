@@ -4447,6 +4447,53 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
 }
 @media (min-width:700px){ .wrap{max-width:640px} }
 .meal-name,[dir="auto"]{unicode-bidi:plaintext}
+
+  /* v1.11.55 minimal animations (Richard 2026-12-30): gentle
+     fade/rise on page and entry-screen changes, soft sheet/modal
+     entrances, smooth tab/selection colour changes. CSS only —
+     no layout, feature, data or timing change; closing stays
+     instant so nothing can trap a tap. All of it is removed
+     under prefers-reduced-motion below. */
+  @keyframes emd-page-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes emd-backdrop-in{from{opacity:0}to{opacity:1}}
+  @keyframes emd-card-in{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+  @keyframes emd-sheet-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .page.active,
+  #welcomeScreen:not(.hidden),#authScreen:not(.hidden),
+  #setupScreen:not(.hidden),#firstMealScreen:not(.hidden){
+    animation:emd-page-in .22s cubic-bezier(.22,.61,.36,1) both}
+  .unsubscribe-modal:not(.hidden){animation:emd-backdrop-in .18s ease-out both}
+  .unsubscribe-modal:not(.hidden) .unsubscribe-card:not(.goal-modal-card){
+    animation:emd-card-in .22s cubic-bezier(.22,.61,.36,1) both}
+  .unsubscribe-modal.trial-offer-modal:not(.hidden) .trial-offer-card{
+    animation:emd-sheet-in .26s cubic-bezier(.22,.61,.36,1) both}
+  .p3-sheet{animation:emd-backdrop-in .18s ease-out both}
+  .p3-sheet-card{animation:emd-sheet-in .26s cubic-bezier(.22,.61,.36,1) both}
+  button{transition:opacity .15s ease-out,transform .15s ease-out,
+    background-color .18s ease-out,border-color .18s ease-out,color .18s ease-out}
+  .bottom-nav .nav-btn{transition:background-color .18s ease-out,
+    color .18s ease-out,transform .12s ease-out}
+  .bottom-nav .nav-btn svg{transition:transform .18s ease-out}
+  .bottom-nav .nav-btn.active svg{transform:translateY(-1px) scale(1.06)}
+  .bottom-nav .nav-btn:active{transform:scale(.97)}
+  .week-day .wd-num{transition:background-color .18s ease-out,
+    color .18s ease-out,transform .18s ease-out}
+  .week-day.is-selected .wd-num{transform:scale(1.04)}
+  .text-input{transition:border-color .18s ease-out,box-shadow .18s ease-out}
+  #page-progress .chart-bar{transition:height .45s cubic-bezier(.22,.61,.36,1)}
+  .hist-detail{animation:emd-page-in .18s ease-out both}
+  @media (prefers-reduced-motion:reduce){
+    .page.active,#welcomeScreen:not(.hidden),#authScreen:not(.hidden),
+    #setupScreen:not(.hidden),#firstMealScreen:not(.hidden),
+    .unsubscribe-modal:not(.hidden),
+    .unsubscribe-modal:not(.hidden) .unsubscribe-card:not(.goal-modal-card),
+    .unsubscribe-modal.trial-offer-modal:not(.hidden) .trial-offer-card,
+    .p3-sheet,.p3-sheet-card,.hist-detail{animation:none!important}
+    button,.bottom-nav .nav-btn,.bottom-nav .nav-btn svg,
+    .week-day .wd-num,.text-input,#page-progress .chart-bar{transition:none!important}
+    .bottom-nav .nav-btn.active svg,.bottom-nav .nav-btn:active,
+    .week-day.is-selected .wd-num{transform:none!important}
+  }
 </style>
 </head>
 <body>
@@ -19371,7 +19418,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.54";
+  var APP_VERSION = "1.11.55";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
