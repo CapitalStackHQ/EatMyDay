@@ -1232,6 +1232,20 @@ functions, live secret keys in Supabase secrets.
   .turnstile-wrap iframe{border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.25)}
   .unsubscribe-card{background:#FFFFFF;color:#111111;border-radius:20px;padding:24px 20px;width:100%;max-width:480px;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;box-shadow:0 18px 50px rgba(0,0,0,.35);margin:0 auto;flex:0 1 auto;transition:none}
   .delete-modal-card{border:1.5px solid #E5484D}
+  /* Trial offer sheet (Richard 2026-12-29): one clean bottom sheet
+     after setup and after the first photo meal. Skip is a full
+     obvious button, backdrop and Back close it too — it never
+     blocks the app. */
+  .unsubscribe-modal.trial-offer-modal{align-items:flex-end;padding:0}
+  .trial-offer-card{background:var(--surface);color:var(--text);border-radius:28px 28px 0 0;max-width:640px;padding:24px 20px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 40px rgba(17,17,17,.22)}
+  .trial-offer-card h2{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--text)}
+  .trial-offer-card .trial-offer-intro{font-size:16px;color:var(--text-secondary);line-height:1.45;margin-top:8px}
+  .trial-offer-card .feature-list{margin-top:16px}
+  .trial-offer-card .trial-offer-note{font-size:15px;font-weight:600;color:var(--text);margin-top:16px}
+  .trial-offer-card .btn-stack{margin-top:18px}
+  .trial-offer-card .big-btn{width:100%;min-height:54px;border-radius:999px;background:var(--btn-bg);color:var(--btn-ink);border:none;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+  .trial-offer-card .ghost-btn{width:100%;min-height:52px;border-radius:16px;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+  @media (min-width:700px){.unsubscribe-modal.trial-offer-modal{align-items:center;padding:24px}.trial-offer-card{border-radius:28px}}
   .delete-modal-card .small-note{color:#6B6B6B}
   .unsubscribe-card h2{font-size:26px;font-weight:800;line-height:1.25}
   .unsubscribe-card p{font-size:17.5px;color:#6B6B6B;line-height:1.55;margin-top:12px}
@@ -6027,6 +6041,29 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   </div>
 </div>
 
+
+<!-- ===== TRIAL OFFER SHEET ===== -->
+<div class="unsubscribe-modal trial-offer-modal hidden" id="trialOfferModal">
+  <div class="unsubscribe-card trial-offer-card" role="dialog" aria-modal="true" aria-labelledby="trialOfferTitle" aria-describedby="trialOfferIntro">
+    <h2 id="trialOfferTitle">Try Pro free for 7 days</h2>
+    <p class="trial-offer-intro" id="trialOfferIntro">More insights, more flexibility, more control.</p>
+    <ul class="feature-list">
+      <li><span class="tick">✓</span><span>Track as many meals with photos as you like.</span></li>
+      <li><span class="tick">✓</span><span>See your progress from up to 2 years ago.</span></li>
+      <li><span class="tick">✓</span><span>Look back through your meal history for up to 2 years.</span></li>
+      <li><span class="tick">✓</span><span>Forgot to log a meal? Add it to an earlier day.</span></li>
+      <li><span class="tick">✓</span><span>Get a detailed report every week.</span></li>
+      <li><span class="tick">✓</span><span>Get meal suggestions to help you reach your daily protein target.</span></li>
+      <li><span class="tick">✓</span><span>See an estimated date for reaching your goal.</span></li>
+      <li><span class="tick">✓</span><span>Download your meal history whenever you want.</span></li>
+    </ul>
+    <p class="trial-offer-note">No card for the trial. After 7 days nothing is charged.</p>
+    <div class="btn-stack">
+      <button type="button" class="big-btn" id="trialOfferStartBtn">Start 7-day free trial</button>
+      <button type="button" class="ghost-btn" id="trialOfferSkipBtn">Skip</button>
+    </div>
+  </div>
+</div>
 
 <!-- ===== CONFIRM YOUR EMAIL POPUP ===== -->
 <div class="unsubscribe-modal hidden" id="confirmSentModal">
@@ -19305,7 +19342,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      Each account owns its own data (profile, target, meals, weights, Pro
      flag). `state` always points at the logged-in account's data, so every
      screen below works per account without knowing about accounts. */
-  function blankData(){ return { profile: null, target: 0, meals: [], deletedMeals: [], deletedUsuals: [], deletedWeights: [], weights: [], usuals: [], dismissedUsuals: [], dismissedUsualEvents: [], weeklyReportSeen: null, weeklyFullReportSeen: null, pro: false, proTrialEndsAt: null, proTrialStartedAt: 0, proTrialCancelledAt: 0, proTrialUsed: false, targetManual: false, manualMacros: null, profileUpdatedAt: 0, billing: "yearly", billingChangedAt: 0, paidBilling: null, setupDraft: null, photoMealUsage: { date: null, count: 0, events: [] }, goalCelebratedKg: null, goalCelebratedKgs: [], passwordPromptSeen: false, hasPassword: false, theme: null, themeChangedAt: 0, firstMealPromptSeen: false, firstMealSaved: false, installCardPending: false, installCardDismissed: false, reminderCardDismissed: false, remindersOn: false, remindersChangedAt: 0, reminderTimes: null, reminderTimesChangedAt: 0, coachRecent: [], profilePictureAt: 0, profilePictureRemoved: false, resetAt: 0, updatedAt: 0 }; }
+  function blankData(){ return { profile: null, target: 0, meals: [], deletedMeals: [], deletedUsuals: [], deletedWeights: [], weights: [], usuals: [], dismissedUsuals: [], dismissedUsualEvents: [], weeklyReportSeen: null, weeklyFullReportSeen: null, pro: false, proTrialEndsAt: null, proTrialStartedAt: 0, proTrialCancelledAt: 0, proTrialUsed: false, targetManual: false, manualMacros: null, profileUpdatedAt: 0, billing: "yearly", billingChangedAt: 0, paidBilling: null, setupDraft: null, photoMealUsage: { date: null, count: 0, events: [] }, goalCelebratedKg: null, goalCelebratedKgs: [], passwordPromptSeen: false, hasPassword: false, theme: null, themeChangedAt: 0, firstMealPromptSeen: false, firstMealSaved: false, trialOfferSetupSeen: false, trialOfferFirstPhotoSeen: false, installCardPending: false, installCardDismissed: false, reminderCardDismissed: false, remindersOn: false, remindersChangedAt: 0, reminderTimes: null, reminderTimesChangedAt: 0, coachRecent: [], profilePictureAt: 0, profilePictureRemoved: false, resetAt: 0, updatedAt: 0 }; }
   var state = blankData();
 
   /* ---------------- dark mode ----------------
@@ -19325,7 +19362,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.44";
+  var APP_VERSION = "1.11.45";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -21096,6 +21133,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         .map(Number).sort(function(a, b){ return a - b; }).slice(-50);
       out.passwordPromptSeen = !!d.passwordPromptSeen;
       out.firstMealPromptSeen = !!d.firstMealPromptSeen;
+      out.trialOfferSetupSeen = !!d.trialOfferSetupSeen;
+      out.trialOfferFirstPhotoSeen = !!d.trialOfferFirstPhotoSeen;
       /* Anyone who already has meals has saved their first one, so
          existing accounts never get the first-meal screen or the
          home screen card out of the blue. */
@@ -21191,7 +21230,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       !d.manualMacros &&
       !d.paidBilling && !d.setupDraft && !d.hasPassword &&
       !(d.photoMealUsage && d.photoMealUsage.count > 0) &&
-      !d.theme && !d.installCardDismissed && !d.firstMealPromptSeen);
+      !d.theme && !d.installCardDismissed && !d.firstMealPromptSeen &&
+      !d.trialOfferSetupSeen && !d.trialOfferFirstPhotoSeen);
   }
   /* Merge two copies of one account's data (cloud row + this device's
      cache) so nothing logged on either side is ever lost:
@@ -21551,6 +21591,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     /* Seen/done flags from either copy win, so the first-meal screen
        and the home screen card never repeat on another device. */
     out.firstMealPromptSeen = !!(cloud.firstMealPromptSeen || local.firstMealPromptSeen);
+    /* Trial offer shown once per moment, across devices. */
+    out.trialOfferSetupSeen = !!(cloud.trialOfferSetupSeen || local.trialOfferSetupSeen);
+    out.trialOfferFirstPhotoSeen = !!(cloud.trialOfferFirstPhotoSeen || local.trialOfferFirstPhotoSeen);
     out.firstMealSaved = liveSides.some(function(d){ return d.firstMealSaved; }) || out.meals.length > 0;
     out.installCardDismissed = !!(cloud.installCardDismissed || local.installCardDismissed);
     out.reminderCardDismissed = !!(cloud.reminderCardDismissed || local.reminderCardDismissed);
@@ -26922,7 +26965,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   var MODAL_IDS = ["unsubscribeModal", "deleteConfirmWrap",
     "passwordPromptModal", "goalReachedModal", "macrosModal",
     "usualsModal", "confirmSentModal", "timePickerModal",
-    "logWeightModal", "weightHistoryModal", "streakModal", "profileSheet"];
+    "logWeightModal", "weightHistoryModal", "streakModal", "profileSheet",
+    "trialOfferModal"];
   function setModalInert(on){
     if (!("inert" in HTMLElement.prototype)) return;
     /* The toast too: an Undo bar must not stay tappable over a
@@ -28201,9 +28245,11 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       save();
       if (!wasEditing && firstMealScreenWanted()){
         showFirstMealScreen();
+        maybeShowTrialOffer("setup");
         return;
       }
       showApp("today");
+      if (!wasEditing && maybeShowTrialOffer("setup")) return;
       toast("Aim for " + fmt(state.target) + " calories a day");
     });
   }
@@ -28521,6 +28567,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       hideWeightHistorySheet();
     } else if (id === "streakModal"){
       hideStreakSheet();
+    } else if (id === "trialOfferModal"){
+      hideTrialOffer();
     } else if (id === "profileSheet"){
       if (closeProfileSheet(false) === false) backPush("modal", id);
     }
@@ -46261,6 +46309,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
          numbers still came from that check. */
       var isPhotoMeal = editingId ? freshPhotoRecognition
         : (estimateSource === "photo" || (newPhotoTaken && pendingPhoto));
+      var wasFirstPhotoMeal = !editingId && isPhotoMeal &&
+        !state.meals.some(function(m){ return m.source === "photo"; }) &&
+        !((state.photoMealUsage && state.photoMealUsage.events) || []).length;
       if (isPhotoMeal && !canUsePhotoMeal()){
         var limitErr = $("addError");
         /* With the photo still attached, typing in this same
@@ -46356,6 +46407,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
          save must not leave the day Pro ends saying it was used. */
       var photoEventId = (isPhotoMeal && !hasPro()) ? markPhotoMealUsed() : null;
       var saveFailedFull = false;
+      var wasFirstMeal = false;
       if (editingId){
         state.meals.forEach(function(m){
           if (m.id === editingId){
@@ -46426,7 +46478,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         else toast(dayChanged ? "Meal moved to " +
           historyDayLabel(new Date(editDay + "T12:00:00")) : "Meal updated");
       } else {
-        var wasFirstMeal = !state.firstMealSaved && state.meals.length === 0;
+        wasFirstMeal = !state.firstMealSaved && state.meals.length === 0;
         var now = new Date();
         var meal = {
           id: "m" + now.getTime() + Math.random().toString(36).slice(2, 7),
@@ -46466,6 +46518,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         }
       }
       if (saveFailedFull) return; /* stay on the form, meal intact */
+      var offerFirstPhoto = !editingId && wasFirstPhotoMeal;
       var backTo = editingId ? editingReturn : "today";
       var returnDay = null;
       if (backTo === "today" && hasPro()){
@@ -46478,6 +46531,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         landOnMealWeek(backTo, editDay); /* week the meal now sits in */
       resetAddForm();
       goTo(backTo, !!returnDay);
+      if (offerFirstPhoto) maybeShowTrialOffer("firstPhoto");
     });
 
     $("deleteMealBtn").addEventListener("click", function(){
@@ -52390,6 +52444,12 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         btn.disabled = false;
       }
     });
+    var offerBtn = $("trialOfferStartBtn");
+    if (offerBtn){
+      offerBtn.disabled = !!trialStartInFlight;
+      offerBtn.textContent = trialStartInFlight
+        ? "Starting trial..." : "Start 7-day free trial";
+    }
     Array.prototype.forEach.call(document.querySelectorAll(".trial-btn"), function(btn){
       var ended = !paid && !active && (!!state.proTrialUsed || deviceUsed);
       /* On the locked Progress/History screen, a finished trial button
@@ -52758,6 +52818,73 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       goTo(lockedReturnPage === "history" ? "history" : "progress");
     else if (source === "photo") goTo("add");
     else if (source === "weekly") renderToday();
+    else if (source === "trial-offer-first-photo") renderToday();
+    else if (source === "trial-offer-setup"){
+      if (!$("firstMealScreen").classList.contains("hidden"))
+        $("firstMealNote").textContent = "Photo meals have no daily limit with Pro.";
+      else renderToday();
+    }
+  }
+  /* ---------------- trial offer sheet ----------------
+     Richard 2026-12-29: show the no-card trial once after setup
+     and once after the first saved photo meal. Skip is obvious,
+     backdrop and Back close it too, and the app underneath is
+     already where the person was going — it never blocks.
+     Seen flags live in the account data, so each moment shows
+     once across devices. Never shown to Pro, trial, owner,
+     payment-failed, trial-used or device-trial-used accounts,
+     and never while billing is still unknown (a paid account
+     must not be sold a trial); startTrial re-checks all of it. */
+  var trialOfferSource = null;
+  function trialOfferEligible(source){
+    if (!currentAccount || anyModalOpen()) return false;
+    if (source === "setup" && state.trialOfferSetupSeen) return false;
+    if (source === "firstPhoto" && state.trialOfferFirstPhotoSeen) return false;
+    if (hasPro() || state.proTrialUsed || deviceTrialBlocksTrial()) return false;
+    if (liveSubscription() || paymentFailedSubscription()) return false;
+    var kind = subscriptionState().kind;
+    return kind === "free" || kind === "loading" || kind === "ended" ||
+      kind === "disputed" || kind === "refunded";
+  }
+  function maybeShowTrialOffer(source){
+    if (!trialOfferEligible(source)) return false;
+    if (source === "setup") state.trialOfferSetupSeen = true;
+    else state.trialOfferFirstPhotoSeen = true;
+    save({ touch: false });
+    trialOfferSource = source;
+    document.body.classList.add("modal-open");
+    $("trialOfferModal").classList.remove("hidden");
+    modalOpened("trialOfferModal");
+    $("trialOfferSkipBtn").focus({ preventScroll: true });
+    return true;
+  }
+  function hideTrialOffer(){
+    var modal = $("trialOfferModal");
+    if (!modal || modal.classList.contains("hidden")) return;
+    modal.classList.add("hidden");
+    document.body.classList.remove("modal-open");
+    modalClosed("trialOfferModal", true);
+    trialOfferSource = null;
+  }
+  function wireTrialOffer(){
+    $("trialOfferSkipBtn").addEventListener("click", hideTrialOffer);
+    $("trialOfferModal").addEventListener("click", function(ev){
+      if (ev.target === this) hideTrialOffer();
+    });
+    document.addEventListener("keydown", function(ev){
+      if (ev.key === "Escape" &&
+          !$("trialOfferModal").classList.contains("hidden"))
+        hideTrialOffer();
+    });
+    $("trialOfferStartBtn").addEventListener("click", function(){
+      var source = trialOfferSource;
+      hideTrialOffer();
+      startTrial(source === "setup" ? "trial-offer-setup" : "trial-offer-first-photo");
+      /* First-meal screen underneath says the free allowance;
+         after starting, it must say Pro instead. */
+      if (trialActive() && !$("firstMealScreen").classList.contains("hidden"))
+        $("firstMealNote").textContent = "Photo meals have no daily limit with Pro.";
+    });
   }
   function wirePro(){
     $("pillMonthly").addEventListener("click", function(){
@@ -53074,6 +53201,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   wireGoal();
   wireProgress();
   wirePro();
+  wireTrialOffer();
   /* Last chance before a refresh/close: write the draft now, not
      after the debounce. */
   window.addEventListener("pagehide", captureMealDraft);
