@@ -19371,7 +19371,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.49";
+  var APP_VERSION = "1.11.50";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -26718,7 +26718,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       deleteInFlight = true;
       var btn = $("confirmDeleteBtn");
       btn.disabled = true;
-      btn.textContent = noPassword ? "Deleting your account" : "Checking your password";
+      btn.textContent = noPassword ? "Deleting account..." : "Checking your password";
       $("cancelDeleteBtn").disabled = true;
       $("deletePassword").disabled = true;
       $("deleteTypeConfirm").disabled = true;
@@ -26814,7 +26814,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
                 If the check cannot land, refuse plainly: deleting
                 on a guess could leave payments renewing with no
                 account left to stop them from. */
-          btn.textContent = "Checking Pro";
+          btn.textContent = "Deleting account...";
           return fetchBilling().then(function(ok){
             if (!ok) throw new Error("delete-billing-check-failed");
             if (deleteBlockedByPro()){
@@ -26831,7 +26831,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
                 and it also looks the Stripe customer up itself).
                 Only a subscription already set to end may skip
                 a failed call, because it cannot renew either way. */
-          btn.textContent = "Cancelling Pro";
+          btn.textContent = "Deleting account...";
           return withTimeout(getSupabase().auth.getSession(), 20000).then(function(res){
             var session = res && res.data ? res.data.session : null;
             if (!session || !session.access_token) throw new Error("delete-pro-cancel-failed");
@@ -26860,7 +26860,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
                 this account can never log in again. There is
                 no row-only fallback — that would leave the account alive. */
           deleteStage = "delete";
-          btn.textContent = "Deleting your account";
+          btn.textContent = "Deleting account...";
           var deleting = sb.rpc("delete_own_account");
           deleting.then(function(lateRes){
             if (deleteTimedOut && !(lateRes && lateRes.error)){
@@ -26928,7 +26928,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
           failDelete("That password is wrong. Nothing was deleted.");
           return;
         }
-        btn.textContent = "Deleting your account";
+        btn.textContent = "Deleting account...";
         finishDelete();
       }).catch(function(){
         failDelete("We could not delete your account. Try again. Your account is still here.");
