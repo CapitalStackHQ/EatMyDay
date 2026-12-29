@@ -3675,8 +3675,9 @@ functions, live secret keys in Supabase secrets.
   .today-action svg{width:21px;height:21px;stroke-width:1.8;color:var(--text)}
   .today-action.primary{grid-column:1/-1;min-height:54px;border-radius:999px;background:var(--btn-bg);color:var(--btn-ink);font-size:17px}
   .today-action.primary svg{color:var(--btn-ink)}
-  .today-pro-upsell{grid-column:1/-1;background:none;border:none;color:var(--text-secondary);font:inherit;font-size:14px;font-weight:400;min-height:44px;padding:8px;text-align:center;cursor:pointer}
-  .today-pro-upsell:disabled{cursor:default;color:var(--text-secondary);opacity:1}
+  .today-action-text{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}
+  .today-action.primary .today-action-sub{font-size:12.5px;font-weight:500;letter-spacing:.01em}
+  .today-action.primary.has-sub{min-height:64px;padding-top:9px;padding-bottom:9px}
   /* Free photo used: button itself goes grey (Richard 2026-12-26,
      no "used · Unlimited with Pro" line). Still tappable: opens
      Photo page with dark camera/gallery + bright Search foods. */
@@ -5115,9 +5116,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       <div class="today-actions" id="todayActions">
         <button type="button" class="today-action primary" id="todayPhotoBtn">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-          <span>Photo meal</span><span class="today-action-sub hidden" id="todayPhotoSub"></span>
+          <span class="today-action-text"><span>Photo meal</span><span class="today-action-sub hidden" id="todayPhotoSub"></span></span>
         </button>
-        <button type="button" class="today-pro-upsell hidden" id="todayProUpsell" disabled>1 free photo meal left today</button>
         <button type="button" class="today-action" id="todayBarcodeBtn">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M8 6v12M11 6v12M15 6v12M18 6v12M21 6v12" stroke-width="1.8"></path></svg>
           <span>Scan barcode</span>
@@ -19366,7 +19366,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.47";
+  var APP_VERSION = "1.11.48";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -22551,26 +22551,21 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     if (!sub || !note) return;
     var used = freePhotoMealUsedToday();
     var blocked = !hasPro() && used;
-    sub.textContent = "";
-    /* One photo state line under Photo meal, and it is Today's
-       only Pro upsell slot: unused is plain information (not
-       tappable, not an upsell), used may open Pro, Pro sees
-       nothing. renderProteinCoach suppresses the free protein
-       teaser while the used line holds the slot. */
-    var upsell = $("todayProUpsell");
-    if (upsell){
-      /* Used state has no line at all (Richard 2026-12-26): the
-         Photo meal button greys instead. Unused keeps the plain
-         "1 free photo meal left today" line. */
-      upsell.classList.toggle("hidden", hasPro() || used);
-      upsell.textContent = "1 free photo meal left today";
-      upsell.disabled = true;
-    }
+    /* The free-photo line lives inside the Photo meal button as
+       a small second line (Richard 2026-12-29, was floating
+       under it). Unused free shows it; used has no line and the
+       button greys instead (2026-12-26); Pro sees no line. */
+    var showSub = !hasPro() && !used;
+    sub.textContent = showSub ? "1 free photo meal left today" : "";
+    sub.classList.toggle("hidden", !showSub);
     var photoBtn = $("todayPhotoBtn");
     if (photoBtn){
       photoBtn.classList.toggle("is-used", blocked);
+      photoBtn.classList.toggle("has-sub", showSub);
       photoBtn.setAttribute("aria-label", blocked
-        ? "Photo meal. Free photo meal used today" : "Photo meal");
+        ? "Photo meal. Free photo meal used today"
+        : (showSub ? "Photo meal. 1 free photo meal left today"
+          : "Photo meal"));
     }
     note.textContent = hasPro()
       ? ((trialActive() && !paidProActive() && !legacyProActive())
@@ -30050,8 +30045,6 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     });
     $("lockedTodayBtn").addEventListener("click", function(){ goTo("today"); });
     $("proteinTeaser").addEventListener("click", function(){ goTo("pro"); });
-    var upsellBtn = $("todayProUpsell");
-    if (upsellBtn) upsellBtn.addEventListener("click", function(){ goTo("pro"); });
     var profileProBtn = $("profileProBtn");
     if (profileProBtn) profileProBtn.addEventListener("click", function(){ goTo("pro"); });
   }
