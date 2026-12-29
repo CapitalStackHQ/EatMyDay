@@ -19371,7 +19371,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.52";
+  var APP_VERSION = "1.11.53";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -49195,7 +49195,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     var coreMissing = ["protein", "carbs", "fat"].some(function(k){
       return per100[k] == null;
     });
-    if (coreMissing && per100.kcal != null && per100.kcal > 0 && productName){
+    if ((coreMissing || per100.kcal == null) && productName &&
+        (per100.kcal == null || per100.kcal > 0)){
       var nameText = quickNormalize(productName);
       var tokens = [];
       nameText.split(" ").forEach(function(t){
@@ -49228,11 +49229,21 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
           strongPeak = peak; strongSum = sum;
         }
       });
-      if (strong && strong.food && Array.isArray(strong.food.nutrition)){
+      /* No calories in the list at all (Richard 2026-12-29:
+         name found, every box blank): a clear catalogue match
+         may still prefill labelled estimates, worked out per
+         100g from that food's usual portion grams. Stricter
+         match than the macro fill (exact label/alias word),
+         packet numbers always win, note says estimated. */
+      var baseGrams = strong ? FOOD_BASE_GRAMS[strong.key] : null;
+      if (strong && strong.food && Array.isArray(strong.food.nutrition) &&
+          (per100.kcal != null || (strongPeak >= 880 && baseGrams > 0))){
         var nut = strong.food.nutrition; /* kcal,P,C,F,fibre,sugar,sodium per portion; C includes fibre */
         if (nut[0] > 0){
-          var ratio = per100.kcal / nut[0];
+          var ratio = per100.kcal != null ? per100.kcal / nut[0]
+            : 100 / baseGrams;
           var fill = {
+            kcal: nut[0] * ratio,
             protein: nut[1] * ratio,
             fiber: nut[4] * ratio,
             /* Barcode boxes are EU-style: carbs exclude fibre. */
@@ -49329,8 +49340,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       nameEl.textContent = displayName;
       brandEl.textContent = product.brand || "";
       brandEl.classList.toggle("hidden", !product.brand);
-      $("barcodeSourceNote").textContent =
-        "Numbers from the product list. Check the packet.";
+      $("barcodeSourceNote").textContent = product.estimatedFrom
+        ? "Some numbers are estimated. Check the packet."
+        : "Numbers from the product list. Check the packet.";
       var mealName = product.name ? displayName : "";
       if (product.name && product.brand && displayName.toLowerCase().indexOf(product.brand.toLowerCase()) === -1)
         mealName = product.brand + " " + displayName;
@@ -49349,8 +49361,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       var anyMacro = ["protein","carbs","fat","fiber","sugar","sodium"]
         .some(function(k){ return p[k] != null; });
       var estNames = [];
-      [["protein","protein"],["carbs","carbs"],["fat","fat"],
-       ["fiber","fibre"],["sugar","sugar"],["sodium","sodium"]]
+      [["kcal","calories"],["protein","protein"],["carbs","carbs"],
+       ["fat","fat"],["fiber","fibre"],["sugar","sugar"],["sodium","sodium"]]
         .forEach(function(pair){
           if (product.estimatedFields &&
               product.estimatedFields.indexOf(pair[0]) !== -1)
@@ -49430,10 +49442,16 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     $("barcodeSaveBtn").disabled = false;
     $("barcodeResult").classList.remove("hidden");
     $("barcodeResult").scrollIntoView({ block: "start" });
+    /* Found product: keyboard opens on grams (how much did
+       you eat), even when numbers still need copying from
+       the label below. Not found: name first. */
     var focusEl = (!product || !product.name) ? $("barcodeName")
-      : (p.kcal != null ? $("barcodeGrams") : $("bKcal"));
+      : $("barcodeGrams");
     scheduleMealDraftSave();
-    setTimeout(function(){ focusEl.focus({ preventScroll: true }); }, 350);
+    setTimeout(function(){
+      focusEl.focus({ preventScroll: true });
+      if (focusEl === $("barcodeGrams") && focusEl.select) focusEl.select();
+    }, 350);
   }
 
   function wireNewFeatures(){
