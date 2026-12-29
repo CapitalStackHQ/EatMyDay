@@ -19371,7 +19371,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.51";
+  var APP_VERSION = "1.11.52";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -46071,7 +46071,11 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         $("addIngredientBtn").click();
       }
     });
-    $("recognitionPanel").addEventListener("click", function(ev){
+    /* Delegated on page-add, not recognitionPanel: the compact
+       layout moves the ingredients section into its own card
+       outside the panel, and a panel listener never saw those
+       taps (dead ingredient X / Maybe Add, Richard 2026-12-29). */
+    $("page-add").addEventListener("click", function(ev){
       var confirmBtn = ev.target.closest ? ev.target.closest("[data-confirm-ingredient]") : null;
       if (confirmBtn && recognition){
         var confirmValue = confirmBtn.getAttribute("data-confirm-ingredient").toLowerCase();
@@ -46100,9 +46104,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       }
       var btn = ev.target.closest ? ev.target.closest("[data-remove-ingredient]") : null;
       if (!btn || !recognition) return;
-      var chipHadFocus = focusWasInside($("recognitionPanel"));
+      var chipHadFocus = focusWasInside($("recognitionIngredientsSection"));
       var chipIndex = Array.prototype.indexOf.call(
-        $("recognitionPanel").querySelectorAll("[data-remove-ingredient]"), btn);
+        $("recognitionIngredientsSection").querySelectorAll("[data-remove-ingredient]"), btn);
       var removeBoxes = captureNutritionBoxes();
       var removeOld = recognitionNutrition();
       recognitionEdited = true;
@@ -46128,7 +46132,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         shiftNutritionBoxes(undoBoxes, undoOld);
       }, 8000);
       if (chipHadFocus){
-        var chips = $("recognitionPanel")
+        var chips = $("recognitionIngredientsSection")
           .querySelectorAll("[data-remove-ingredient]");
         if (chips.length)
           chips[Math.min(Math.max(chipIndex, 0), chips.length - 1)]
