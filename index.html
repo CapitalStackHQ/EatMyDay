@@ -4488,7 +4488,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       <span class="onboard-tag tag-b"><strong><span class="tag-check">&#10003;</span> Personalised</strong><small>for your goal</small></span>
     </div>
     <div class="welcome-actions">
-      <button type="button" class="welcome-btn primary" id="welcomeSignupBtn">Sign up</button>
+      <button type="button" class="welcome-btn primary" id="welcomeSignupBtn">Get started</button>
       <button type="button" class="welcome-btn secondary" id="welcomeLoginBtn">Log in</button>
     </div>
     <p class="welcome-legal">By continuing, you agree to our <a href="?page=terms" id="welcomeTermsBtn">Terms of Service</a> and <a href="?page=privacy" id="welcomePrivacyBtn">Privacy Policy</a>.</p>
@@ -4936,6 +4936,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         <p class="small-note hidden" id="resultFloorNote" style="margin-top:14px;"></p>
       </div>
       <div class="setup-footer">
+        <p class="small-note hidden" id="setupSaveNote" style="text-align:center;margin-bottom:12px;">Create a free account to save your target.</p>
         <button type="button" class="continue-btn" id="startBtn">Go to Today</button>
         <button type="button" class="setup-change" id="backToFormBtn">Change my answers</button>
       </div>
@@ -19362,7 +19363,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.45";
+  var APP_VERSION = "1.11.46";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -19458,6 +19459,14 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   var setupGoalWeightKg = null;   /* slider answer on the last setup question */
   var setupGoalSkipped = false;   /* true only when "Skip for now" was tapped */
   var pendingTarget = 0;
+  /* Sign up after the questions (Richard, 2026-12-29): a new person
+     answers first, sees their target, then makes the account to save
+     it. Until then the answers live only in this phone's storage
+     under PRE_SETUP_KEY — never in an account, never synced. */
+  var PRE_SETUP_KEY = "eatMyDayPreSetup.v1";
+  var preAccountSetup = false;  /* answering before any account exists */
+  var applyingPreSetup = false; /* saving those answers into a new account */
+  var authReturnTo = "welcome"; /* "welcome" | "setupResult" */
   var pendingPhoto = null;   /* data URL, in memory until saved */
   var photoRemovedByUser = false; /* true only on an explicit Remove-photo tap in this edit */
   var handlePhotoFileRef = null; /* set by wireAdd; the first-meal screen feeds its photo through the same path */
@@ -19913,11 +19922,15 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     /* Anti-enumeration wording (Richard, 2026-12-26): signing up
        with an email that already has an account sends no email,
        and we must never reveal that. Both cases read the same. */
+    var preDraft = readPreSetupDraft();
     $("confirmSentText").textContent =
       "If that email is new here, we sent a link to " + email +
       ". Open it and tap the link. Check spam if you cannot find it. " +
       "Already have an account? Log in instead. " +
-      "No email after a minute? Tap Send the confirmation link again.";
+      "No email after a minute? Tap Send the confirmation link again." +
+      (preDraft && preDraft.complete
+        ? " Your answers are saved on this phone. Log in after you confirm and your target will be ready."
+        : "");
     modal.classList.remove("hidden");
     modalOpened("confirmSentModal");
     var btn = $("confirmSentOkBtn");
@@ -20509,6 +20522,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     } else if (accountsStore.sessionId === deletingId) accountsStore.sessionId = null;
     clearMealDraft(deletingId);
     if (!scoped) clearPendingClaim(deletingEmail);
+    if (!scoped) clearPreSetupDraft();
     /* No orphan reminder stashes for a deleted account: the
        pending delete could never be retried (that account can
        never log in again) and the sent note is its data too. */
@@ -21833,6 +21847,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     return ok;
   }
   function applyAccount(acct){
+    preAccountSetup = false;
     resetWipeArm();
     invalidateAccountLoads(); /* any older load still running is stale now */
     /* Switching accounts: the old account's Undo dies here (its
@@ -22996,6 +23011,11 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       note.classList.toggle("hidden", !message);
     }
     resetAuthForms();
+    /* Answers started but no account yet: the big button picks up
+       where they left off instead of starting again. */
+    var welcomeBtn = $("welcomeSignupBtn");
+    if (welcomeBtn) welcomeBtn.textContent =
+      readPreSetupDraft() ? "Continue setup" : "Get started";
     window.scrollTo(0, 0);
     /* Log out / delete land here as the new root: Back must never
        return to a logged-in screen. Boot and legal-close calls
@@ -23149,6 +23169,16 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       return;
     }
     updateHeaderAvatar();
+    /* Answers given before the account existed: saved into a
+       brand-new account with no setup yet, or thrown away when
+       this account already has its own answers. They never
+       overwrite a saved profile, target or meals. */
+    var preResult = applyPreSetupDraftAfterAuth();
+    if (preResult === "applied"){
+      maybeHandleCheckoutReturn();
+      maybeHandlePortalReturn();
+      return;
+    }
     /* Boot / remembered session: no Back entries are pushed, the
        landing screen is the root. A login tap has an auth entry
        on the stack, so its routing still replaces/pops that. */
@@ -23157,7 +23187,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     if (state.profile && state.target > 0){
       var draftResult = maybeRestoreMealDraft();
       showApp(draftResult === "restored" ? "add" : "today");
-      if (!silent && draftResult !== "restored") toast(isNew ? "Welcome to EatMyDay" : "Welcome back");
+      if (preResult === "discarded" && draftResult !== "restored")
+        toast("You already have a target saved, so we kept that one.");
+      else if (!silent && draftResult !== "restored") toast(isNew ? "Welcome to EatMyDay" : "Welcome back");
     } else if (state.profile && !(state.target > 0)){
       fillSetupFromProfile();
       setupEditing = false;
@@ -23710,10 +23742,20 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     });
   }
   function wireAuth(){
-    $("welcomeSignupBtn").addEventListener("click", function(){ showAuth("create"); });
-    $("welcomeLoginBtn").addEventListener("click", function(){ showAuth("login"); });
+    $("welcomeSignupBtn").addEventListener("click", function(){ startPreAccountSetup(); });
+    $("welcomeLoginBtn").addEventListener("click", function(){
+      authReturnTo = "welcome";
+      showAuth("login");
+    });
     $("authBackBtn").addEventListener("click", function(){
       if (authEntryInFlight) return;
+      /* Came from the target screen: Back goes back to that target,
+         not all the way to Welcome. */
+      var preDraft = readPreSetupDraft();
+      if (authReturnTo === "setupResult" && preDraft && preDraft.complete){
+        backClose("screen", "auth", function(){ showPreSetupResult(); });
+        return;
+      }
       showWelcome();
     });
     $("googleAuthBtn").addEventListener("click", handleGoogleButtonTap);
@@ -26431,6 +26473,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         accountsStore.accounts = accountsStore.accounts.filter(function(a){ return a.id !== leavingId; });
       }
       clearSetupForm();
+      clearPreSetupDraft();
       cloudLoadedFor = null;
       recoverySessionUser = null;
       recoverySessionIsReset = false;
@@ -27711,7 +27754,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     $("setupProgressFill").style.width = ((setupStep + 1) / SETUP_TOTAL * 100) + "%";
     $("skipGoalWeightBtn").classList.toggle("hidden", setupStep !== SETUP_TOTAL - 1);
     if (setupStep === SETUP_TOTAL - 1) initGoalWeightSlider();
-    $("setupBackBtn").hidden = (setupStep === 0 && !setupEditing);
+    $("setupBackBtn").hidden =
+      (setupStep === 0 && !setupEditing && !(preAccountSetup && !currentAccount));
     clearSetupError();
     window.scrollTo(0, 0);
     if (!backApplying && !backNavSuppress) backSyncSetupStep(setupStep);
@@ -27884,6 +27928,15 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       ". " + $("goalWeightDelta").textContent);
   }
   function finishSetup(){
+    var preAccount = preAccountSetup && !currentAccount;
+    /* Before an account exists the result is only a preview: the
+       answers go to this phone's storage, and whatever account
+       state was in memory is put back untouched afterwards. */
+    var prePrev = preAccount ? {
+      profile: state.profile, target: state.target,
+      targetManual: state.targetManual, manualMacros: state.manualMacros,
+      profileUpdatedAt: state.profileUpdatedAt, setupDraft: state.setupDraft
+    } : null;
     for (var step = 0; step < SETUP_TOTAL - 1; step++){
       var problem = validateStep(step);
       if (problem){
@@ -28010,11 +28063,29 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         .filter(function(t){ return t.date !== setupToday; });
     }
     state.setupDraft = null;
-    save();
+    if (!preAccount) save();
+    /* Answers from before sign-up, now saved into the new account:
+       straight to the first-meal screen (it shows the target), with
+       the trial offer over it — the same landing as setup today,
+       without showing the target screen a second time. */
+    if (applyingPreSetup && currentAccount){
+      applyingPreSetup = false;
+      if (firstMealScreenWanted()){
+        showFirstMealScreen();
+        maybeShowTrialOffer("setup");
+      } else {
+        showApp("today");
+        if (!maybeShowTrialOffer("setup"))
+          toast("Your target is saved. Aim for " + fmt(state.target) + " calories a day");
+      }
+      return;
+    }
     /* Brand-new account, no meals yet: the button leads to the
-       one-time first-meal screen, not straight to Today. */
-    $("startBtn").textContent =
-      (!setupEditing && firstMealScreenWanted()) ? "Continue" : "Go to Today";
+       one-time first-meal screen, not straight to Today. Before an
+       account, the button makes the account that saves the target. */
+    $("setupSaveNote").classList.toggle("hidden", !preAccount);
+    $("startBtn").textContent = preAccount ? "Create an account" :
+      ((!setupEditing && firstMealScreenWanted()) ? "Continue" : "Go to Today");
     $("setupQuestions").classList.add("hidden");
     $("setupResult").classList.remove("hidden");
     window.scrollTo(0, 0);
@@ -28029,13 +28100,21 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     summary.setAttribute("aria-label", "Your target is " +
       $("resultCalories").textContent + " calories a day. Aim for this number.");
     summary.focus({ preventScroll: true });
+    if (preAccount){
+      writePreSetupDraft(SETUP_TOTAL - 1, true);
+      state.profile = prePrev.profile;
+      state.target = prePrev.target;
+      state.targetManual = prePrev.targetManual;
+      state.manualMacros = prePrev.manualMacros;
+      state.profileUpdatedAt = prePrev.profileUpdatedAt;
+      state.setupDraft = prePrev.setupDraft;
+    }
     if (setupGoalReached) showGoalReached(weight);
   }
   /* Save setup answers as they go, so logging back in (or reopening the app)
      resumes with everything prefilled instead of starting again. */
-  function captureSetupDraft(step){
-    if (!currentAccount || setupEditing) return;
-    state.setupDraft = {
+  function setupDraftFromForm(step){
+    return {
       step: (typeof step === "number" ? step : setupStep),
       age: $("fAge").value, height: $("fHeight").value,
       heightFt: $("fHeightFt").value, heightIn: $("fHeightIn").value,
@@ -28045,7 +28124,184 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       activity: setupSel.activity, goal: setupSel.goal,
       goalWeightKg: setupGoalWeightKg, goalWeightSkipped: setupGoalSkipped
     };
+  }
+  function captureSetupDraft(step){
+    if (setupEditing) return;
+    if (!currentAccount){
+      /* No account yet: answers stay on this phone only, so a
+         refresh or closing the app loses nothing. */
+      if (preAccountSetup) writePreSetupDraft(step, false);
+      return;
+    }
+    state.setupDraft = setupDraftFromForm(step);
     save();
+  }
+  /* Answers given before an account exists. Kept apart from every
+     account's own data, cleaned the same way saved answers are,
+     and only ever applied to an account with no setup of its own. */
+  function cleanPreSetupDraft(d){
+    if (!d || typeof d !== "object") return null;
+    function txt(v){ return typeof v === "string" ? v.slice(0, 10) : ""; }
+    function pick(v, list){ return list.indexOf(v) >= 0 ? v : null; }
+    var out = {
+      step: Math.max(0, Math.min(SETUP_TOTAL - 1,
+        isFinite(Number(d.step)) ? Math.round(Number(d.step)) : 0)),
+      age: txt(d.age), height: txt(d.height),
+      heightFt: txt(d.heightFt), heightIn: txt(d.heightIn),
+      weight: txt(d.weight),
+      gender: pick(d.gender, ["female", "male"]),
+      lifeStage: d.gender === "female"
+        ? pick(d.lifeStage, ["pregnant", "breastfeeding", "menopause"]) : null,
+      pregnancyStage: d.lifeStage === "pregnant"
+        ? pick(d.pregnancyStage, ["first", "second", "third"]) : null,
+      units: pick(d.units, ["metric", "imperial"]),
+      activity: pick(d.activity, ["sedentary", "light", "moderate", "active", "very"]),
+      goal: pick(d.goal, ["lose", "keep", "gain"]),
+      goalWeightKg: (isFinite(Number(d.goalWeightKg)) &&
+          Number(d.goalWeightKg) >= 25 && Number(d.goalWeightKg) <= 350)
+        ? Math.round(Number(d.goalWeightKg) * 10) / 10 : null,
+      goalWeightSkipped: !!d.goalWeightSkipped,
+      complete: !!d.complete,
+      saveIntent: !!d.saveIntent,
+      savedAt: isFinite(Number(d.savedAt)) ? Number(d.savedAt) : 0
+    };
+    var anyAnswer = out.age || out.height || out.heightFt || out.weight ||
+      out.gender || out.units || out.activity || out.goal || out.goalWeightKg;
+    if (!anyAnswer && !out.complete && out.step === 0) return null;
+    return out;
+  }
+  function readPreSetupDraft(){
+    try {
+      var raw = localStorage.getItem(PRE_SETUP_KEY);
+      return raw ? cleanPreSetupDraft(JSON.parse(raw)) : null;
+    } catch(e){ return null; }
+  }
+  function writePreSetupDraft(step, complete, saveIntent){
+    var draft = setupDraftFromForm(step);
+    var before = readPreSetupDraft();
+    draft.complete = !!complete;
+    /* Only answers the person asked to save (Create an account on
+       the target screen) may land in an account. Answers left
+       behind on a shared phone are never quietly given to whoever
+       makes an account next. */
+    draft.saveIntent = !!saveIntent || !!(before && before.saveIntent);
+    draft.savedAt = Date.now();
+    draft = cleanPreSetupDraft(draft);
+    try {
+      if (draft) localStorage.setItem(PRE_SETUP_KEY, JSON.stringify(draft));
+      else localStorage.removeItem(PRE_SETUP_KEY);
+    } catch(e){}
+  }
+  function clearPreSetupDraft(){
+    preAccountSetup = false;
+    try { localStorage.removeItem(PRE_SETUP_KEY); } catch(e){}
+  }
+  function fillSetupFromDraft(d){
+    d = d || {};
+    setupSel = { gender: d.gender || null, lifeStage: d.lifeStage || null,
+      pregnancyStage: d.pregnancyStage || null, units: d.units || null,
+      activity: d.activity || null, goal: d.goal || null };
+    setupGoalWeightKg = d.goalWeightKg || null;
+    setupGoalSkipped = !!d.goalWeightSkipped;
+    $("fAge").value = d.age || "";
+    $("fHeight").value = d.height || "";
+    $("fHeightFt").value = d.heightFt || "";
+    $("fHeightIn").value = d.heightIn || "";
+    $("fWeight").value = d.weight || "";
+  }
+  /* Get started: questions first, account after. A half-finished
+     set of answers picks up at the same question; a finished set
+     goes straight back to the target screen. */
+  function startPreAccountSetup(){
+    if (currentAccount){ routeAfterAuth(false); return; }
+    preAccountSetup = true;
+    setupEditing = false;
+    var draft = readPreSetupDraft();
+    if (draft && draft.complete){
+      fillSetupFromDraft(draft);
+      $("setupKicker").textContent = "About you";
+      showSetupScreen();
+      finishSetup();
+      return;
+    }
+    if (draft){
+      fillSetupFromDraft(draft);
+      $("setupKicker").textContent = "Welcome back. Finish your setup";
+      showSetupScreen();
+      $("setupQuestions").classList.remove("hidden");
+      syncSetupChoices();
+      showStep(draft.step);
+      return;
+    }
+    clearSetupForm();
+    preAccountSetup = true;
+    setupEditing = false;
+    showSetupScreen();
+    $("setupQuestions").classList.remove("hidden");
+    showStep(0);
+  }
+  function showPreSetupResult(){
+    var draft = readPreSetupDraft();
+    if (!draft || !draft.complete){ showWelcome(); return; }
+    preAccountSetup = true;
+    setupEditing = false;
+    fillSetupFromDraft(draft);
+    showSetupScreen();
+    finishSetup();
+  }
+  /* The moment an account lands (sign up, Google, email link,
+     log in, remembered session): answers from before the account
+     are saved only into an account with no setup of its own and
+     no half-finished setup waiting. Anything else keeps its own
+     saved answers and the pre-account ones are thrown away, so
+     logging into an existing account can never overwrite it. */
+  function applyPreSetupDraftAfterAuth(){
+    if (!currentAccount) return null;
+    var draft = readPreSetupDraft();
+    if (!draft) return null;
+    if (!draft.saveIntent ||
+        Date.now() - draft.savedAt > 7 * 24 * 60 * 60 * 1000){
+      clearPreSetupDraft();
+      return null;
+    }
+    if (state.profile || state.target > 0 || state.setupDraft){
+      clearPreSetupDraft();
+      return "discarded";
+    }
+    if (!draft.complete){
+      /* Half-finished answers become this account's own setup
+         draft, and the questions pick up where they stopped. */
+      var partial = setupDraftFromDraft(draft);
+      clearPreSetupDraft();
+      state.setupDraft = partial;
+      save();
+      return "resumed";
+    }
+    fillSetupFromDraft(draft);
+    setupEditing = false;
+    for (var step = 0; step < SETUP_TOTAL - 1; step++){
+      if (validateStep(step)){
+        /* Answers no longer pass (for example under 13): throw
+           them away and let the normal questions run. */
+        clearPreSetupDraft();
+        clearSetupForm();
+        return null;
+      }
+    }
+    clearPreSetupDraft();
+    applyingPreSetup = true;
+    finishSetup();
+    return "applied";
+  }
+  function setupDraftFromDraft(d){
+    return {
+      step: d.step, age: d.age, height: d.height,
+      heightFt: d.heightFt, heightIn: d.heightIn, weight: d.weight,
+      gender: d.gender, lifeStage: d.lifeStage,
+      pregnancyStage: d.pregnancyStage, units: d.units,
+      activity: d.activity, goal: d.goal,
+      goalWeightKg: d.goalWeightKg, goalWeightSkipped: d.goalWeightSkipped
+    };
   }
   function syncSetupChoices(){
     $("gFemale").setAttribute("aria-pressed", setupSel.gender === "female" ? "true" : "false");
@@ -28084,16 +28340,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   function resumeSetupDraft(){
     var d = state.setupDraft || {};
     setupEditing = false;
-    setupSel = { gender: d.gender || null, lifeStage: d.lifeStage || null,
-      pregnancyStage: d.pregnancyStage || null, units: d.units || null,
-      activity: d.activity || null, goal: d.goal || null };
-    setupGoalWeightKg = d.goalWeightKg || null;
-    setupGoalSkipped = !!d.goalWeightSkipped;
-    $("fAge").value = d.age || "";
-    $("fHeight").value = d.height || "";
-    $("fHeightFt").value = d.heightFt || "";
-    $("fHeightIn").value = d.heightIn || "";
-    $("fWeight").value = d.weight || "";
+    fillSetupFromDraft(d);
     $("setupKicker").textContent = "Welcome back. Finish your setup";
     showSetupScreen();
     $("setupQuestions").classList.remove("hidden");
@@ -28198,11 +28445,14 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         var err = $("setupError");
         var under13 = setupStep === 0 && !setupEditing &&
           parseFloat($("fAge").value) < 13;
-        err.textContent = under13
+        /* Before an account exists there is nothing to log out of
+           or delete: the age check simply stops the questions here,
+           before any account is made. */
+        err.textContent = (under13 && currentAccount)
           ? problem + " You can log out below, or delete this account for good."
           : problem;
         err.classList.remove("hidden");
-        $("setupExitWrap").classList.toggle("hidden", !under13);
+        $("setupExitWrap").classList.toggle("hidden", !(under13 && currentAccount));
         return;
       }
       var nowMs = Date.now();
@@ -28222,8 +28472,12 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       }
       else if (setupEditing)
         backClose("screen", "setup:0", function(){ showApp("profile"); });
-      /* New setup starts at question 1 (no intro page): Back is
-         hidden there, so there is nowhere further back to go. */
+      else if (preAccountSetup && !currentAccount){
+        captureSetupDraft(0);
+        backClose("screen", "setup:0", function(){ showWelcome(); });
+      }
+      /* A new account's setup starts at question 1 with no Back:
+         the account already exists, so there is nowhere back to. */
     });
 
     $("backToFormBtn").addEventListener("click", function(){
@@ -28235,6 +28489,16 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     });
 
     $("startBtn").addEventListener("click", function(){
+      /* Target seen, no account yet: make the account that saves
+         it. The answers stay on this phone until the account lands
+         (sign up, Google, or the email link), then they are saved
+         into it. No trial offer before an account exists. */
+      if (preAccountSetup && !currentAccount){
+        writePreSetupDraft(SETUP_TOTAL - 1, true, true);
+        authReturnTo = "setupResult";
+        showAuth("create");
+        return;
+      }
       var wasEditing = setupEditing;
       state.target = pendingTarget;
       state.targetManual = false;
@@ -28309,12 +28573,12 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     updateUnitUI();
   }
   function showSetup(){
-    if (!currentAccount){ showWelcome(); return; }
+    if (!currentAccount && !preAccountSetup){ showWelcome(); return; }
     showSetupScreen();
     /* No intro page: the Welcome page already explains the 8
-       questions, so a new account lands straight on question 1.
+       questions, so setup lands straight on question 1.
        Editing answers also starts at question 1, prefilled. */
-    if (!setupEditing && !state.profile && !state.setupDraft) clearSetupForm();
+    if (!setupEditing && !state.profile && !state.setupDraft && !preAccountSetup) clearSetupForm();
     $("setupQuestions").classList.remove("hidden");
     showStep(0);
   }
@@ -28674,6 +28938,11 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
           firstMealFlowActive = false;
           showApp("today");
         } else if (!$("authScreen").classList.contains("hidden")){
+          showWelcome();
+        } else if (!$("setupScreen").classList.contains("hidden") &&
+                   preAccountSetup && !currentAccount){
+          /* Questions before an account: Back leaves to Welcome,
+             answers kept on this phone for Continue setup. */
           showWelcome();
         } else if (!$("setupScreen").classList.contains("hidden")){
           /* stay on setup */
