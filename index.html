@@ -1232,6 +1232,11 @@ functions, live secret keys in Supabase secrets.
   .turnstile-wrap iframe{border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.25)}
   .unsubscribe-card{background:#FFFFFF;color:#111111;border-radius:20px;padding:24px 20px;width:100%;max-width:480px;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;box-shadow:0 18px 50px rgba(0,0,0,.35);margin:0 auto;flex:0 1 auto;transition:none}
   .delete-modal-card{border:1.5px solid #E5484D}
+  /* Confirm input never sits flush on the Delete button (Richard
+     screenshot 2026-12-29, Google type-DELETE path): the button
+     stack has margin-top:0, so the gap lives under the input.
+     Password path keeps its forgot-link spacing below that. */
+  .unsubscribe-card.delete-modal-card .form-block{margin-bottom:16px}
   /* Trial offer sheet (Richard 2026-12-29): one clean bottom sheet
      after setup and after the first photo meal. Skip is a full
      obvious button, backdrop and Back close it too — it never
@@ -19366,7 +19371,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.48";
+  var APP_VERSION = "1.11.49";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
