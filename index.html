@@ -19422,7 +19422,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.59";
+  var APP_VERSION = "1.11.60";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -53032,7 +53032,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     /* One useful line under the buttons, different per state,
        never just repeating that Pro is on. */
     if (owner){
-      $("proStatus").textContent = "Owner account. No payment, no renewal, nothing to cancel.";
+      /* The status card above already says this; repeating it in
+         the pricing card made two cards saying the same thing. */
+      $("proStatus").textContent = "";
     } else if (paymentFailedSubscription()){
       $("proStatus").textContent = (b && b.status === "incomplete")
         ? "Tap Fix payment to finish the payment. Do not buy Pro again, that would charge you twice."
@@ -53093,6 +53095,18 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       owner || !(hasPro() || liveSub) ||
       (!!b && b.cancelAtPeriodEnd && !active));
     $("trialNote").classList.toggle("hidden", owner || paid || active || !!state.proTrialUsed || deviceTrialBlocksTrial());
+    /* When pricing is hidden and no button inside is left to tap
+       (owner, billing loading/unknown), the pricing card would be
+       a big empty duplicate of the status card above: hide the
+       whole card. Paid/cancelling/failed keep it, their Manage /
+       Fix payment / Unsubscribe buttons live inside. */
+    var pricingCard=document.querySelector("#page-pro .pro-pricing");
+    if(pricingCard){
+      var anyAction=["buyProBtn","trialBtn","cancelTrialBtn"].some(function(id){
+        return !$(id).classList.contains("hidden");
+      });
+      pricingCard.classList.toggle("hidden", hidePricing && !anyAction);
+    }
   }
   /* Buy Pro away from the Pro page first shows the plans and
      prices, so nobody lands on a $24.99 checkout without seeing
