@@ -19422,7 +19422,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.62";
+  var APP_VERSION = "1.11.63";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -32137,7 +32137,11 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     meatballSoup:["supa topcheta","супа топчета"],
     turkishDelight:["lokum"],
     flan:["creme caramel","крем карамел"], hazelnuts:["лешници","лешник"], peanuts:["фъстъци","фъстък"], waferBiscuits:["вафла","вафли"], eggplant:["патладжан"], zucchini:["тиквички","тиквичка"], cauliflower:["карфиол"], cherries:["череши","череша"],
-    blueberries:["blueberry"], hummusBowl:["хумус"], honeyToast:["мед"]
+    blueberries:["blueberry","боровинки","боровинка"], hummusBowl:["хумус"], honeyToast:["мед"],
+    pineapple:["ананас"], kiwi:["киви"], raspberries:["малини","малина"],
+    fig:["смокини","смокиня"], pomegranate:["нар"], mussels:["миди","мида"],
+    calamari:["калмари"], grilledOctopus:["октопод"],
+    frenchToast:["пържени филийки","пържена филийка"]
   };
   var QUICK_POPULAR = { burger:30, donerPlate:28, donerKebab:26, moussaka:28,
     pizza:30, fries:26, cappuccino:24, banitsa:24, pasta:22, salad:20,
@@ -32272,11 +32276,26 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   var QUICK_FILLER_WORDS = { a:1, an:1, the:1, with:1, of:1, and:1,
     slice:1, slices:1, piece:1, pieces:1, portion:1, portions:1,
     one:1, two:1, three:1, four:1, five:1, six:1, seven:1,
-    eight:1, nine:1, ten:1, s:1, sas:1, i:1, na:1, po:1, v:1, vav:1, ot:1, za:1, bez:1, ili:1 };
+    eight:1, nine:1, ten:1, s:1, sas:1, i:1, na:1, po:1, v:1, vav:1, ot:1, za:1, ili:1 };
   function searchQuickFoods(query){
     var q = quickNormalize(query);
     if (q.length < 2) return [];
-    var tokens = q.split(" ").filter(function(token){
+    /* "без захар" / "without sugar" / "no sugar" mean the next
+       word is NOT in the food, and "sugar free" means the word
+       before is not either. Dropping only the negation word
+       searched for the sweetened coffees and hid the plain
+       one (QA 2026-12-31). */
+    var kept = [], skipNext = false;
+    q.split(" ").forEach(function(token){
+      if (skipNext){ skipNext = false; return; }
+      if (token === "bez" || token === "without" || token === "no"){
+        skipNext = true; return;
+      }
+      if (token === "free"){ kept.pop(); return; }
+      if (token === "sugarfree") return;
+      kept.push(token);
+    });
+    var tokens = kept.filter(function(token){
       return !Object.prototype.hasOwnProperty.call(
         QUICK_FILLER_WORDS, token) && !/^\d+$/.test(token);
     });
@@ -50053,6 +50072,13 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       $("barcodeError").classList.add("hidden");
       $("addError").classList.add("hidden");
       function scaled(id){ var v = parseFloat($(id).value); return isNaN(v) ? 0 : Math.round(v * f); }
+      /* A blank fibre/sugar/sodium box is unknown, not a
+         measured 0: pass it through blank like manual meals,
+         so See more says "at least" instead of "Fibre 0 g"
+         (QA 2026-12-31, last silent-zero sibling). */
+      function scaledOrUnknown(id){
+        return $(id).value.trim() ? scaled(id) : null;
+      }
       name = name.slice(0, 120);
       $("mealName").value = name;
       if (validDateKey($("barcodeDate").value))
@@ -50076,7 +50102,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         carbs: Math.round(((parseFloat($("bCarbs").value) || 0) +
           (parseFloat($("bFiber").value) || 0)) * f),
         fat: scaled("bFat"),
-        fiber: scaled("bFiber"), sugar: scaled("bSugar"), sodium: scaled("bSodium")
+        fiber: scaledOrUnknown("bFiber"), sugar: scaledOrUnknown("bSugar"),
+        sodium: scaledOrUnknown("bSodium")
       });
       this.disabled = true; /* one tap, one meal */
       $("saveMealBtn").click();
