@@ -19422,7 +19422,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.60";
+  var APP_VERSION = "1.11.61";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -47597,9 +47597,13 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      memory only and resets when the day, gap or meals change.
      The user's own protein-rich meals join the pool too: saved
      usuals first, then meals eaten before, shown with a small
-     "You may like" pill and their own saved numbers. Only meals
-     with at least 27g protein and at least a quarter of their
-     calories from protein qualify, so no 5-6g nonsense. A personal
+     "You may like" pill and their own saved numbers. A meal
+     qualifies with at least 27g protein and at least a quarter of
+     its calories from protein, or as a big meal with at least 50g
+     protein and at least 15% of its calories from protein (Richard
+     2026-12-30: his 1,596-cal, 67g-protein pizza never appeared —
+     the old 900-cal cap and quarter rule shut it out), so still no
+     5-6g nonsense. A personal
      pick leads a set while the user has one unseen and it roughly
      fits the calories left, ranked by how often and how recently
      they enjoyed it, so ideas do not feel random. One that blows
@@ -47749,9 +47753,18 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   /* The user's own protein-rich meals: saved usuals first, then
      meals eaten in the last 90 days (most-eaten, then newest).
      Firm bar: at least 27g protein AND at least 25% of the
-     calories from protein. Deduped by name, usuals win. Meals
-     the coach itself added do not count as the user's own find,
-     and a frequent meal the user took off their usuals stays out. */
+     calories from protein (up to 900 cal), or a big meal with at
+     least 50g protein AND at least 15% from protein. Deduped by
+     name, usuals win. Meals the coach itself added do not count
+     as the user's own find, and a frequent meal the user took off
+     their usuals stays out. */
+  /* A big personal meal is a meal, not a top-up: it only joins a
+     set when the protein gap is big enough for it (gap at least
+     60% of its protein), on top of the calories-left fit below.
+     Smaller personal meals keep the old behaviour. */
+  function coachPersonalFitsGap(food, gap){
+    return food.kcal <= 900 || gap * 5 >= food.protein * 3;
+  }
   function personalProteinFoods(eatenNames){
     var eatenToday = Object.create(null);
     (eatenNames || []).forEach(function(n){ eatenToday[coachNameKey(n)] = true; });
@@ -47761,8 +47774,11 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       var name = String(healedSavedMealName(m) || "").trim();
       return name.length >= 2 && name.length <= 120 && !!coachNameKey(name)
         && (m.protein || 0) >= 27
-        && (m.kcal || 0) > 0 && (m.kcal || 0) <= 900
-        && (m.protein || 0) * 4 >= (m.kcal || 0) * COACH_MIN_PROTEIN_SHARE
+        && (m.kcal || 0) > 0
+        && (((m.kcal || 0) <= 900
+              && (m.protein || 0) * 4 >= (m.kcal || 0) * COACH_MIN_PROTEIN_SHARE)
+            || ((m.protein || 0) >= 50
+              && (m.protein || 0) * 4 >= (m.kcal || 0) * 0.15))
         && !eatenToday[coachNameKey(name)];
     }
     function toFood(m, fromUsual, count, lastDate){
@@ -47888,6 +47904,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     }).filter(function(pick){ return !!pick; });
     var personal = (personalFoods || []).filter(function(food){
       if (calLeft > 0 && food.kcal > calLeft) return false;
+      if (!coachPersonalFitsGap(food, gap)) return false;
       return !(excludedKeys && excludedKeys[food.key]);
     }).map(function(food){
       return personalProteinPick(food, gap, calLeft,
@@ -48115,7 +48132,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
           || coachNameKey(food.name) === coachNameKey(mine.name);
       }) && proteinPortion(food, gap, calLeft, 0);
     }).length + personalFoods.filter(function(f){
-      return f.kcal <= calLeft;
+      return f.kcal <= calLeft && coachPersonalFitsGap(f, gap);
     }).length;
     proteinCoachCycle.lastArgs =
       { isPast: isPast, list: list, t: t, calLeft: calLeft };
