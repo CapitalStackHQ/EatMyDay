@@ -4040,6 +4040,8 @@ functions, live secret keys in Supabase secrets.
   .p3-sheet .profile-field{min-width:0}
   .p3-sheet .text-input{width:100%;min-width:0}
   .p3-sheet .goal-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .p3-sheet .profile-activity-card{margin-bottom:2px}
+  .p3-sheet #saveProfileBtn{margin-top:20px}
   .p3-sheet .goal-choice{background:var(--surface);border:1.5px solid var(--separator);border-radius:20px;color:var(--text);box-shadow:none;padding:16px 8px;min-height:104px}
   .p3-sheet .goal-choice[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--text)}
   .p3-sheet .goal-label{display:block;font-size:16px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
@@ -19418,7 +19420,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.56";
+  var APP_VERSION = "1.11.57";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -52258,10 +52260,15 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     ["profileBodyHead"].forEach(function(id){var e=$(id); if(e)body.appendChild(e);});
     body.appendChild(document.querySelector(".calc-grid"));
     body.appendChild($("profileLifeStage"));
+    var sheetHeads={};
     Array.prototype.slice.call(prof.querySelectorAll(".section-head")).forEach(function(h){
-      if(/Activity level|Goal/.test(h.textContent)&&h.parentNode===prof) body.appendChild(h);
+      if(h.parentNode!==prof) return;
+      if(/^Activity level$/.test(h.textContent.trim())) sheetHeads.activity=h;
+      if(/^Goal$/.test(h.textContent.trim())) sheetHeads.goal=h;
     });
+    if(sheetHeads.activity) body.appendChild(sheetHeads.activity);
     body.appendChild(document.querySelector(".profile-activity-card"));
+    if(sheetHeads.goal) body.appendChild(sheetHeads.goal);
     body.appendChild(prof.querySelector(".goal-row"));
     body.appendChild($("saveProfileBtn"));
     $("profileAccountBtn").addEventListener("click",function(){accountReturnPage="profile";goTo("account");});
