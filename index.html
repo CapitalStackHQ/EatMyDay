@@ -4079,6 +4079,7 @@ functions, live secret keys in Supabase secrets.
   #page-account .account-row .row-chev{color:var(--text-secondary);font-size:20px;line-height:1;flex:0 0 auto}
   #page-account .account-row .row-value{color:var(--text-secondary);font-size:14px;font-weight:500}
   #page-account .account-version-row{cursor:default}
+  #page-account .account-row-soon{color:var(--text-tertiary);cursor:default}
   @media(hover:hover) and (pointer:fine){#page-account button.account-row:hover,#page-account a.account-row:hover{background:var(--surface-secondary)}}
   #page-account .account-actions{margin:14px 0 0}
   @media(max-width:380px){
@@ -5904,6 +5905,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         <button type="button" class="account-row" id="logoutBtn"><span id="logoutBtnLabel">Log out</span><span class="row-chev" aria-hidden="true">&rsaquo;</span></button>
         <button type="button" class="account-row" data-bug-report="account"><span>Report a bug</span><span class="row-chev" aria-hidden="true">&rsaquo;</span></button>
         <a class="account-row" id="helpSupportBtn" href="mailto:support@eatmyday.com?subject=EatMyDay%20support&amp;body=%0A%0A%0A---%0A"><span>Help / Contact Support</span><span class="row-chev" aria-hidden="true">&rsaquo;</span></a>
+        <p class="account-row account-row-soon" aria-disabled="true"><span>Download app (Coming soon)</span></p>
       </div>
       <div class="theme-row" id="themeRow">
         <div class="theme-row-text">
@@ -19420,7 +19422,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.57";
+  var APP_VERSION = "1.11.58";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
