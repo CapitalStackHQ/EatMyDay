@@ -3859,7 +3859,7 @@ functions, live secret keys in Supabase secrets.
   .prog-chart-note{font-size:13px;color:var(--text-secondary);margin-top:12px;line-height:1.45}
   .prog-chart-note:empty{display:none}
   #page-progress .chart-bar{width:min(32px,72%);border-radius:8px 8px 4px 4px;background:rgba(238,138,18,.38)}
-  html[data-theme="dark"] #page-progress .chart-bar{background:rgba(245,163,0,.42)}
+  html[data-theme="dark"] #page-progress .chart-bar:not(.future-bar):not(.empty):not(.bad):not(.toolittle):not(.neutral):not(.today-bar){background:rgba(245,163,0,.42)}
   #page-progress .chart-bar.today-bar{background:var(--accent)}
   #page-progress .chart-bar.good,#page-progress .chart-bar.close,#page-progress .chart-bar.warn{background:rgba(238,138,18,.38)}
   #page-progress .chart-bar.today-bar.good,#page-progress .chart-bar.today-bar.close,#page-progress .chart-bar.today-bar.warn{background:var(--accent)}
@@ -19418,7 +19418,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.55";
+  var APP_VERSION = "1.11.56";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
