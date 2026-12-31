@@ -4824,6 +4824,24 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     .auth-side-visual{width:min(220px,100%)}
     .auth-side-line{font-size:28px}
   }
+  /* v1.11.78 Your plan top space on phone (Richard screenshot
+     2026-12-31: big empty gap above "Your plan", button cut off
+     at the bottom). Cause: inline margin-top:6vh on the result
+     block stacked on the page top padding - and that inline style
+     also beat the laptop fill rule. Inline removed; phone gets a
+     small top margin. Siblings audited: questions kicker gap,
+     first-meal 9vh title gap and recovery top padding tightened
+     the same way; Welcome (24px + brand row), sign up/log in
+     (centred card) and legal (18px + back row) already start at
+     the top, unchanged. Tablet/laptop rules untouched. */
+  @media (max-width:699px){
+    .setup-result{margin-top:2px}
+    #setupScreen .setup-kicker{margin-top:22px}
+    .first-meal-main{margin-top:26px}
+    .first-meal-visual{margin-top:24px}
+    #recoveryScreen .auth-inner{padding-top:24px}
+    #recoveryScreen .auth-form-title{margin-top:22px}
+  }
 </style>
 </head>
 <body>
@@ -5313,7 +5331,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
 
     <!-- result: your daily calories -->
     <div id="setupResult" class="setup-result-wrap hidden">
-      <div class="setup-result" style="margin-top:6vh;">
+      <div class="setup-result">
         <p class="result-lead">Your plan</p>
         <p class="big-label" id="resultSummary" style="margin-top:8px;" tabindex="-1"></p>
         <div class="big-number"><span id="resultCalories">0</span></div>
@@ -19750,7 +19768,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.77";
+  var APP_VERSION = "1.11.78";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
