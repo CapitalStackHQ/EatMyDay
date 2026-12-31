@@ -3822,6 +3822,13 @@ functions, live secret keys in Supabase secrets.
   .remaining-center .eaten-num.is-accent-dark{color:var(--accent-dark)}
   .ring-fill.is-success{stroke:var(--success)}
   .ring-fill.is-warning{stroke:var(--warning)}
+  /* Dark base rules (html[data-theme="dark"] .ring-fill / .eaten-num)
+     outrank the plain state classes above, so a gain goal reached
+     painted orange/white in dark mode (Richard 2026-12-31). */
+  html[data-theme="dark"] .ring-fill.is-success{stroke:var(--success)}
+  html[data-theme="dark"] .ring-fill.is-warning{stroke:var(--warning)}
+  html[data-theme="dark"] .remaining-center .eaten-num.is-success{color:var(--success)}
+  html[data-theme="dark"] .remaining-center .eaten-num.is-warning{color:var(--warning)}
   .protein-coach.is-reached{background:var(--good-bg)}
   .protein-coach.is-reached h2{font-weight:600;display:flex;align-items:center;gap:8px}
   .pc-check{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--success);color:#fff;display:inline-flex;align-items:center;justify-content:center}
@@ -19435,7 +19442,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.71";
+  var APP_VERSION = "1.11.72";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -53137,6 +53144,13 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       syncProfileRows(); return false;
     }
     var answersDirty=dirty.some(function(d,i){return d&&i<12;})||dirty[16]||dirty[17];
+    /* dirty[2] = editUnits. If Advanced also saves below, its
+       toast replaces saveCalculator's, so carry the units note
+       into that final toast instead of losing it. */
+    var unitsSavedNote = dirty[2]
+      ? " Now in " + ($("editUnits").value === "imperial"
+          ? "feet and pounds" : "centimetres and kilograms") + "."
+      : "";
     var prospective = answersDirty ? readProfileInputs() : { profile: state.profile };
     var macroRead=null;
     if (macrosDirty){
@@ -53179,7 +53193,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         $("manualCarbs").value=macroRead.macros.carbs;
         $("manualFat").value=macroRead.macros.fat;
         updateManualMacrosSum(); markManualBoxesSaved();
-        toast("Saved. Your target is "+fmt(state.target)+" calories a day");
+        toast("Saved. Your target is "+fmt(state.target)+" calories a day"+unitsSavedNote);
       }
     } else if (targetDirty){
       var hadGrams=!!state.manualMacros;
@@ -53187,8 +53201,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       state.targetManual=true; state.manualMacros=null;
       state.profileUpdatedAt=Date.now(); save();
       renderGoal(true); fillManualMacroInputs(); markManualBoxesSaved();
-      toast(hadGrams?"Target saved: "+fmt(state.target)+" calories a day. Protein, carbs and fat are back to suggested"
-        :"Target saved: "+fmt(state.target)+" calories a day");
+      toast((hadGrams?"Target saved: "+fmt(state.target)+" calories a day. Protein, carbs and fat are back to suggested"
+        :"Target saved: "+fmt(state.target)+" calories a day")+unitsSavedNote);
     }
     syncProfileRows();
     return !profileHasUnsavedEdits();
@@ -53761,7 +53775,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         toggleCalcUnits(true);
         syncProfileChoices();
         previewTarget();
-        toast($("editUnits").value === "imperial" ? "Now in feet and pounds" : "Now in centimetres and kilograms");
+        /* No "Now in..." toast here: switching units is only a
+           preview until Save (Not saved bar shows). The toast
+           fires from saveCalculator once it is really saved. */
       });
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-profile-activity]"), function(b){
@@ -54019,6 +54035,11 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     var keepOwn = ((state.manualMacros && !macrosBelowFloor) && state.target > 0) ||
       (state.targetManual && state.target > 0 && !profileBodyChanged(r.profile));
     var oldProfile = state.profile;
+    var unitsSavedNote = oldProfile &&
+        (oldProfile.units || "metric") !== (r.profile.units || "metric")
+      ? " Now in " + (r.profile.units === "imperial"
+          ? "feet and pounds" : "centimetres and kilograms") + "."
+      : "";
     var savedAt = Date.now();
     var weightChanged = !oldProfile ||
       Math.abs((oldProfile.weight || 0) - r.profile.weight) > 0.05;
@@ -54057,9 +54078,10 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     if (keepOwn){
       save();
       renderGoal();
-      toast(state.manualMacros
+      toast((state.manualMacros
         ? "Profile saved. Your protein, carbs and fat stay the same"
-        : "Profile saved. Your target stays " + fmt(state.target) + " calories a day");
+        : "Profile saved. Your target stays " + fmt(state.target) + " calories a day")
+        + unitsSavedNote);
       if (reachedGoal) showGoalReached(r.profile.weight);
       return true;
     }
@@ -54069,9 +54091,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     state.manualMacros = null;
     save();
     renderGoal();
-    toast(macrosBelowFloor
+    toast((macrosBelowFloor
       ? "Profile saved. Your own grams were too low with these answers, so the target is back to suggested: " + fmt(plan.target) + " calories a day"
-      : "New target: " + fmt(plan.target) + " calories a day");
+      : "New target: " + fmt(plan.target) + " calories a day") + unitsSavedNote);
     if (reachedGoal) showGoalReached(r.profile.weight);
     return true;
   }
