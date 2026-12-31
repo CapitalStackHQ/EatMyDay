@@ -4842,6 +4842,43 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     #recoveryScreen .auth-inner{padding-top:24px}
     #recoveryScreen .auth-form-title{margin-top:22px}
   }
+
+  /* v1.11.79 Your plan one-screen redesign (Richard spec 2026-12-31).
+     Display only: calculations, auth, payments, prices and legal copy
+     unchanged. Existing tokens keep light/dark correct. */
+  .setup-result{text-align:left;margin-top:0}
+  .plan-title{font-size:32px;line-height:1.12;font-weight:800;letter-spacing:-.025em;color:var(--ink)}
+  .plan-summary{display:flex;align-items:center;gap:8px;margin-top:14px;padding:7px 8px 7px 14px;background:var(--surface);border:1px solid var(--separator);border-radius:999px;box-shadow:var(--card-shadow);min-height:48px}
+  .plan-summary-text{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(13px,3.9vw,15.5px);font-weight:650;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .plan-edit{flex:0 0 auto;min-height:40px;padding:7px 12px;border:none;border-radius:999px;background:var(--surface-secondary);color:var(--ink);font-size:14.5px;font-weight:750}
+  .plan-card{margin-top:14px;background:var(--surface);border:1px solid var(--separator);border-radius:24px;box-shadow:var(--card-shadow)}
+  .plan-hero{padding:20px 18px 18px;text-align:center}
+  .plan-eat{font-size:15px;font-weight:700;color:var(--ink-soft)}
+  .setup-result .plan-hero .big-number{margin-top:2px;font-size:clamp(58px,17vw,76px);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+  .plan-calories{margin-top:5px;font-size:18px;font-weight:700;color:var(--ink)}
+  .plan-goal-line{margin-top:7px;font-size:15.5px;font-weight:600;color:var(--ink-soft)}
+  .plan-macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px 8px;text-align:center}
+  .plan-macro{min-width:0;padding:9px 4px;border-radius:16px}
+  .plan-macro+.plan-macro{border-left:1px solid var(--separator)}
+  .plan-macro.is-protein{background:var(--protein-bg);border-left:none}
+  .plan-macro.is-protein+.plan-macro{border-left:none}
+  .plan-macro-name{display:block;font-size:13.5px;font-weight:700;color:var(--ink-soft);white-space:nowrap}
+  .plan-macro.is-protein .plan-macro-name{color:var(--protein)}
+  .plan-macro-value{display:block;margin-top:3px;font-size:clamp(21px,6vw,26px);line-height:1.1;font-weight:800;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .plan-how{overflow:hidden}
+  .plan-how summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:13px 18px;cursor:pointer;list-style:none;font-size:16.5px;font-weight:750;color:var(--ink)}
+  .plan-how summary::-webkit-details-marker{display:none}
+  .plan-how summary::after{content:"›";font-size:25px;line-height:1;color:var(--ink-soft);transform:rotate(90deg);transition:transform .18s ease}
+  .plan-how[open] summary::after{transform:rotate(-90deg)}
+  .plan-how-rows{padding:0 18px 8px}
+  .plan-how-row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--separator);font-size:15.5px;color:var(--ink-soft)}
+  .plan-how-row strong{color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .plan-floor-note{margin-top:12px;text-align:center;color:var(--ink-soft)}
+  .plan-footer{position:sticky;bottom:0;margin-top:auto;padding:16px 0 calc(2px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(to bottom,transparent,var(--bg) 22%)}
+  .plan-save-note{margin-bottom:10px;text-align:center;font-size:15px;font-weight:650;color:var(--ink-soft)}
+  .plan-footer .setup-change{margin-top:4px;padding:8px 12px;min-height:44px;color:var(--ink)}
+  @media (max-width:340px){.plan-title{font-size:29px}.plan-hero{padding:16px 12px 15px}.plan-summary{padding-left:11px}.plan-edit{padding-inline:9px}}
+  @media (prefers-reduced-motion:reduce){.plan-how summary::after{transition:none}}
 </style>
 </head>
 <body>
@@ -5332,15 +5369,30 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     <!-- result: your daily calories -->
     <div id="setupResult" class="setup-result-wrap hidden">
       <div class="setup-result">
-        <p class="result-lead">Your plan</p>
-        <p class="big-label" id="resultSummary" style="margin-top:8px;" tabindex="-1"></p>
-        <div class="big-number"><span id="resultCalories">0</span></div>
-        <div class="big-label">calories a day. Aim for this number.</div>
-        <ul class="plan-details" id="resultDetails"></ul>
-        <p class="small-note hidden" id="resultFloorNote" style="margin-top:14px;"></p>
+        <h1 class="plan-title">Your plan is ready</h1>
+        <div class="plan-summary">
+          <p class="plan-summary-text" id="resultSummary" tabindex="-1"></p>
+          <button type="button" class="plan-edit" id="resultEditBtn">Edit</button>
+        </div>
+        <section class="plan-card plan-hero" aria-label="Daily calorie target">
+          <p class="plan-eat">Eat about</p>
+          <div class="big-number"><span id="resultCalories">0</span></div>
+          <p class="plan-calories">calories a day</p>
+          <p class="plan-goal-line" id="resultGoalLine"></p>
+        </section>
+        <section class="plan-card plan-macros" aria-label="Daily macros">
+          <div class="plan-macro is-protein"><span class="plan-macro-name">Protein</span><span class="plan-macro-value" id="resultProtein">0g</span></div>
+          <div class="plan-macro"><span class="plan-macro-name">Carbs</span><span class="plan-macro-value" id="resultCarbs">0g</span></div>
+          <div class="plan-macro"><span class="plan-macro-name">Fat</span><span class="plan-macro-value" id="resultFat">0g</span></div>
+        </section>
+        <details class="plan-card plan-how" id="resultHow">
+          <summary>How we calculated this</summary>
+          <div class="plan-how-rows" id="resultDetails"></div>
+        </details>
+        <p class="small-note plan-floor-note hidden" id="resultFloorNote"></p>
       </div>
-      <div class="setup-footer">
-        <p class="small-note hidden" id="setupSaveNote" style="text-align:center;margin-bottom:12px;">Create a free account to save your target.</p>
+      <div class="setup-footer plan-footer">
+        <p class="plan-save-note hidden" id="setupSaveNote">Save your plan and log your first meal.</p>
         <button type="button" class="continue-btn" id="startBtn">Go to Today</button>
         <button type="button" class="setup-change" id="backToFormBtn">Change my answers</button>
       </div>
@@ -19768,7 +19820,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.78";
+  var APP_VERSION = "1.11.79";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -20893,6 +20945,11 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     $("resultSummary").textContent = "";
     $("resultCalories").textContent = "0";
     $("resultDetails").innerHTML = "";
+    $("resultGoalLine").textContent = "";
+    $("resultProtein").textContent = "0g";
+    $("resultCarbs").textContent = "0g";
+    $("resultFat").textContent = "0g";
+    $("resultHow").open = false;
     $("resultFloorNote").textContent = "";
     $("resultFloorNote").classList.add("hidden");
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -28436,40 +28493,35 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     state.profileUpdatedAt = Date.now();
     var totalInches = Math.round(height / 2.54);
     var heightText = isImperial()
-      ? Math.floor(totalInches / 12) + " ft " + (totalInches % 12) + " in"
+      ? Math.floor(totalInches / 12) + "\u2032" + (totalInches % 12) + "\u2033"
       : Math.round(height) + " cm";
-    var weightText = isImperial() ? Math.round(weight * 2.20462) + " lbs" : Math.round(weight) + " kg";
-    var goalText = setupSel.goal === "lose" ? "Lose weight" : (setupSel.goal === "gain" ? "Gain weight" : "Maintain weight");
-    $("resultSummary").textContent = "Age " + Math.round(age) + " · " + heightText + " · " + weightText + " · " + goalText;
+    var weightText = isImperial() ? Math.round(weight * 2.20462) + " lb" : Math.round(weight) + " kg";
+    var goalText = setupSel.goal === "lose" ? "Lose" : (setupSel.goal === "gain" ? "Gain" : "Maintain");
+    $("resultSummary").textContent = Math.round(age) + " \u00b7 " + heightText + " \u00b7 " + weightText + " \u00b7 " + goalText;
     $("resultCalories").textContent = fmt(plan.target);
+    var goalWeightText = state.profile.goalWeightKg
+      ? (isImperial() ? Math.round(state.profile.goalWeightKg * 2.20462) + " lb"
+                      : (Math.round(state.profile.goalWeightKg * 10) / 10) + " kg")
+      : "";
+    $("resultGoalLine").textContent = setupSel.goal === "keep"
+      ? "To maintain " + weightText
+      : (goalWeightText ? "To reach " + goalWeightText
+                        : (setupSel.goal === "gain" ? "To gain weight" : "To lose weight"));
+    $("resultProtein").textContent = plan.protein + "g";
+    $("resultCarbs").textContent = plan.carbs + "g";
+    $("resultFat").textContent = plan.fat + "g";
+    /* Display only: burn and adjustment rounded to the nearest 10,
+       so the screen never implies false precision. The target and
+       every calculation behind it are untouched. */
+    function round10(n){ return Math.round(n / 10) * 10; }
+    var goalAdjustment = round10(plan.target - plan.tdee);
     $("resultDetails").innerHTML =
-      "<li><span>Daily target</span><span>" + fmt(plan.target) + " cal</span></li>" +
-      "<li><span>Calories you burn at rest</span><span>" + fmt(plan.bmr) + " cal</span></li>" +
-      "<li><span>Calories you burn in a day</span><span>" + fmt(plan.baseTdee) + " cal</span></li>" +
-      (plan.extra ? "<li><span>Extra for " +
-        (state.profile.lifeStage === "pregnant" ? "pregnancy" : "breastfeeding") +
-        "</span><span>+" + fmt(plan.extra) + " cal</span></li>" : "") +
-      (state.profile.lifeStage ? "<li><span>" +
-        (state.profile.lifeStage === "pregnant" ? "Pregnant" :
-         state.profile.lifeStage === "breastfeeding" ? "Breastfeeding" : "Menopause") +
-        "</span><span>" +
-        (function(){
-          var ls = state.profile.lifeStage, g = state.profile.goal;
-          if (ls === "menopause")
-            return g === "lose" ? "Gentler cut, more protein" : "More protein";
-          if (g === "gain") return "No extra gain calories";
-          if (g === "lose") return "No weight-loss cut";
-          return "No cut, no extra calories";
-        })() +
-        "</span></li>" : "") +
-      "<li><span>Protein</span><span>" + plan.protein + "g a day</span></li>" +
-      "<li><span>Carbs</span><span>" + plan.carbs + "g a day</span></li>" +
-      "<li><span>Fat</span><span>" + plan.fat + "g a day</span></li>" +
-      (state.profile.goalWeightKg
-        ? "<li><span>Goal weight</span><span>" + (isImperial()
-            ? Math.round(state.profile.goalWeightKg * 2.20462) + " lb"
-            : state.profile.goalWeightKg + " kg") + "</span></li>"
-        : "");
+      '<div class="plan-how-row"><span>Burn at rest</span><strong>' + fmt(round10(plan.bmr)) + ' cal</strong></div>' +
+      '<div class="plan-how-row"><span>Burn in a day</span><strong>' + fmt(round10(plan.tdee)) + ' cal</strong></div>' +
+      '<div class="plan-how-row"><span>Goal adjustment</span><strong>' +
+        (goalAdjustment > 0 ? "+" : (goalAdjustment < 0 ? "\u2212" : "")) +
+        fmt(Math.abs(goalAdjustment)) + ' cal</strong></div>';
+    $("resultHow").open = false;
     var floorNote = floorNoteText(plan);
     $("resultFloorNote").textContent = floorNote;
     $("resultFloorNote").classList.toggle("hidden", !floorNote);
@@ -28529,7 +28581,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
        one-time first-meal screen, not straight to Today. Before an
        account, the button makes the account that saves the target. */
     $("setupSaveNote").classList.toggle("hidden", !preAccount);
-    $("startBtn").textContent = preAccount ? "Create an account" :
+    $("startBtn").textContent = preAccount ? "Create free account" :
       ((!setupEditing && firstMealScreenWanted()) ? "Continue" : "Go to Today");
     $("setupQuestions").classList.add("hidden");
     $("setupResult").classList.remove("hidden");
@@ -28542,8 +28594,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         backPush("screen", "setup:result");
     }
     var summary = $("resultSummary");
-    summary.setAttribute("aria-label", "Your target is " +
-      $("resultCalories").textContent + " calories a day. Aim for this number.");
+    summary.setAttribute("aria-label", "Your plan is ready. Eat about " +
+      $("resultCalories").textContent + " calories a day. " +
+      $("resultGoalLine").textContent + ".");
     summary.focus({ preventScroll: true });
     if (preAccount){
       writePreSetupDraft(setupLastStep(), true);
@@ -28928,6 +28981,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
          the account already exists, so there is nowhere back to. */
     });
 
+    $("resultEditBtn").addEventListener("click", function(){
+      $("backToFormBtn").click();
+    });
     $("backToFormBtn").addEventListener("click", function(){
       backClose("screen", "setup:result", function(){
         $("setupResult").classList.add("hidden");
