@@ -19423,7 +19423,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.66";
+  var APP_VERSION = "1.11.67";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -30632,7 +30632,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       else if (!resultVisible && wrap.parentNode !== home) home.parentNode.insertBefore(wrap, home);
     }
     var bugWrap = $("recognitionBugWrap"), privacy = $("recognitionPrivacy");
-    if (bugWrap) bugWrap.classList.toggle("hidden", estimateSource === "quick");
+    if (bugWrap) bugWrap.classList.toggle("hidden", estimateSource === "quick" ||
+      !$("recognitionLoading").classList.contains("hidden"));
     if (privacy) privacy.classList.toggle("hidden", estimateSource === "quick");
     if (resultVisible){
       var tier = "Our guess";
@@ -32635,6 +32636,11 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     $("recognitionResult").classList.add("hidden");
     $("recognitionFailure").classList.add("hidden");
     $("recognitionAlternativesWrap").classList.add("hidden");
+    /* No guess exists yet, so "Wrong guess?" must not show while
+       checking (Richard 2026-12-31: it sat under the spinner and
+       taps on it did nothing useful). It returns with the result
+       or the failure screen. */
+    $("recognitionBugWrap").classList.add("hidden");
     $("recognitionLoadingText").textContent = (recognitionModelsReady && clipReady)
       ? "Working out what the food is. This can take a bit."
       : "First photo check downloads the checker (about 60 MB). Use Wi-Fi if you can. A first guess shows up before the download finishes.";
@@ -32706,6 +32712,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     stopRecognitionTicker();
     $("recognitionPanel").classList.remove("hidden");
     $("recognitionLoading").classList.add("hidden");
+    $("recognitionBugWrap").classList.toggle("hidden", estimateSource === "quick");
     $("recognitionResult").classList.add("hidden");
     $("recognitionFailure").classList.remove("hidden");
     $("recognitionRetryBtn").classList.toggle("hidden", !pendingPhoto);
@@ -32814,6 +32821,19 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   function settlePromise(promise){
     return promise.then(function(value){ return { ok:true, value:value }; },
       function(error){ return { ok:false, error:error }; });
+  }
+  /* Hand the main thread back between heavy checker stages.
+     The checkers run on this thread (one WASM thread, TF on CPU),
+     so a tap made while a stage blocks is queued as a task —
+     but promise continuations are microtasks and run first, so
+     stage after stage could starve that tap until the result
+     replaced the button and the tap was lost ("Type it in myself"
+     did nothing, screen looked frozen, Richard 2026-12-31).
+     A setTimeout(0) yield lets the queued tap run between
+     stages; choosing Type bumps recognitionToken, and the
+     remaining stages then stop instead of overwriting typing. */
+  function yieldToBrowser(){
+    return new Promise(function(resolve){ setTimeout(resolve, 0); });
   }
   function withTimeout(promise, milliseconds){
     var timer = null;
@@ -42557,6 +42577,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   function createClipSession(url, onProgress, retried){
     return fetchClipModelBuffer(url, onProgress, !!retried).then(function(got){
       if (onProgress) onProgress("Starting the bigger checker");
+      return yieldToBrowser().then(function(){
       return withTimeout(window.ort.InferenceSession.create(got.buffer, {
         executionProviders: ["wasm"],
         graphOptimizationLevel: "all"
@@ -42589,6 +42610,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
           });
         }
         throw err;
+      });
       });
     });
   }
@@ -42779,18 +42801,41 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      finished. Phase 1 runs the 3 main crops and the result shows;
      phase 2 runs the 12 grid tiles (spread / plate-chip evidence)
      and refines. onMain(scoredMain) fires between the phases. */
-  function clipEmbeddingsForImage(session, img, onMain){
+  function clipEmbeddingsForImage(session, img, onMain, isCancelled){
     var rects = clipCropRects(img);
-    return runClipCrops(session, img, rects.slice(0, 3)).then(function(mainRows){
+    function cancelled(){ return !!(isCancelled && isCancelled()); }
+    return yieldToBrowser().then(function(){
+      return runClipCrops(session, img, rects.slice(0, 3));
+    }).then(function(mainRows){
       var embeddings = mainClipEmbeddings(mainRows);
-      if (onMain) onMain(scoreClipPhoto(embeddings));
-      return runClipCrops(session, img, rects.slice(3)).then(function(tileRows){
-        embeddings.tiles = tileRows;
-        return embeddings;
-      }, function(){
-        /* Tiles are a refinement, never a reason to lose the result
-           already shown. Main-crop answer stands. */
-        return embeddings;
+      /* Yield before scoring/applying so a tap queued during the
+         main-crop run (e.g. "Type it in myself") is honoured
+         instead of being overwritten by the guess. */
+      return yieldToBrowser().then(function(){
+        if (!cancelled() && onMain) onMain(scoreClipPhoto(embeddings));
+        /* Tiles in small chunks with yields between: 12 crops in
+           one run froze the still-checking screen the same way. */
+        var tiles = rects.slice(3), tileRows = [];
+        function nextChunk(i){
+          if (cancelled() || i >= tiles.length){
+            embeddings.tiles = tileRows;
+            return Promise.resolve(embeddings);
+          }
+          return yieldToBrowser().then(function(){
+            if (cancelled()){ embeddings.tiles = tileRows; return embeddings; }
+            return runClipCrops(session, img, tiles.slice(i, i + 3))
+              .then(function(rows){
+                tileRows = tileRows.concat(rows);
+                return nextChunk(i + 3);
+              }, function(){
+                /* Tiles are a refinement, never a reason to lose
+                   the result already shown. Main answer stands. */
+                embeddings.tiles = tileRows;
+                return embeddings;
+              });
+          });
+        }
+        return nextChunk(0);
       });
     });
   }
@@ -45714,12 +45759,12 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
            detect must become a settled failure of that half only,
            never kill the whole attempt before chips can exist. */
         var mobilePromise = models.mobile
-          ? settlePromise(withTimeout(Promise.resolve().then(function(){
+          ? settlePromise(withTimeout(yieldToBrowser().then(function(){
               return classifyFoodWithMobileNet(models.mobile, img);
             }), 30000))
           : Promise.resolve({ ok:false });
         var cocoPromise = models.coco
-          ? settlePromise(withTimeout(Promise.resolve().then(function(){
+          ? settlePromise(withTimeout(yieldToBrowser().then(function(){
               return models.coco.detect(img, 20, 0.35);
             }), 30000))
           : Promise.resolve({ ok:false });
@@ -45773,8 +45818,13 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
             if (token !== recognitionToken || settled) return;
             clipMainData = mainScored;
             maybeApply();
-          }).then(function(embeddings){
-            return scoreClipPhoto(embeddings);
+          }, function(){ return token !== recognitionToken; })
+          .then(function(embeddings){
+            if (token !== recognitionToken) return null;
+            return yieldToBrowser().then(function(){
+              return token === recognitionToken
+                ? scoreClipPhoto(embeddings) : null;
+            });
           });
         })).then(function(settledClip){
           clipDone = true;
@@ -46202,6 +46252,10 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       manualGrams = null;
       estimateSource = "manual";
       $("recognitionPanel").classList.add("hidden");
+      /* Loading flag off too: left on inside the hidden panel it
+         made drafts save as still-checking and blocked the
+         memory guard, even though checking was abandoned. */
+      $("recognitionLoading").classList.add("hidden");
       syncPortionBlock();
       setManualFormOpen(true);
       updateSaveState();
@@ -46218,6 +46272,10 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       manualGrams = null;
       estimateSource = "manual";
       $("recognitionPanel").classList.add("hidden");
+      /* Loading flag off too: left on inside the hidden panel it
+         made drafts save as still-checking and blocked the
+         memory guard, even though checking was abandoned. */
+      $("recognitionLoading").classList.add("hidden");
       syncPortionBlock();
       syncGramsBlock(true);
       setManualFormOpen(true);
