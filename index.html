@@ -19818,7 +19818,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.80";
+  var APP_VERSION = "1.11.81";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -28985,8 +28985,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
        reached from Continue setup / a refresh / the auth return has
        no question under it: history.back() there popped to Welcome,
        and Continue setup reopened the finished plan — a loop with
-       no way to edit. Then go straight to the questions, swap the
-       plan entry for the last question so Back and Continue agree,
+       no way to edit. Then go straight to the questions, seed every
+       question into history so Back and Continue agree,
        and mark the draft unfinished so Continue setup resumes the
        questions instead of the plan. */
     $("resultEditBtn").addEventListener("click", function(){
@@ -29007,8 +29007,10 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       syncSetupChoices();
       $("setupResult").classList.add("hidden");
       $("setupQuestions").classList.remove("hidden");
-      if (top && top.kind === "screen" && top.name === "setup:result")
-        backReplaceTop("screen", "setup:" + last);
+      /* showStep seeds questions 1..last into history (the plan
+         entry becomes question 1), so Back from the last
+         question walks down through every question instead of
+         falling to Welcome. */
       showStep(last);
     });
 
@@ -29325,14 +29327,51 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   function backSyncSetupStep(n){
     var name = "setup:" + n;
     var top = backTop();
-    if (top && top.kind === "screen" && top.name === name) return;
-    var idx = backFind("screen", name);
-    if (idx >= 0){ backPopToIndex(idx); return; }
-    if (top && top.kind === "screen" && top.name === "auth"){
-      backReplaceTop("screen", name);
+    var below = backStack[backStack.length - 2] || null;
+    /* Already on this question with the question before it
+       underneath (or question 1): the stack is whole. A lone
+       entry for a later question is not — Back from it fell
+       straight to Welcome (Edit after Continue setup, a resumed
+       draft), and Continue setup then reopened one question
+       back. That entry cannot gain entries underneath it in
+       browser history, so rebuild it as question 1 and push
+       every question up to this one over it. */
+    if (top && top.kind === "screen" && top.name === name){
+      if (n === 0 || (below && below.kind === "screen" &&
+          below.name === "setup:" + (n - 1))) return;
+      backReplaceTop("screen", "setup:0");
+      for (var r = 1; r <= n; r++) backPush("screen", "setup:" + r);
       return;
     }
-    backPush("screen", name);
+    var idx = backFind("screen", name);
+    if (idx >= 0){ backPopToIndex(idx); return; }
+    /* Entering the questions part-way through — Edit on the plan,
+       Continue setup resuming a draft, an answer that no longer
+       passes on the plan screen: seed every earlier question, so
+       Back walks down one question at a time to question 1 and
+       only then to Welcome/Profile, and Continue pushes the next
+       question back on. The plan/auth entry itself becomes
+       question 1 instead of sitting under the questions, so
+       Back never lands on the plan mid-edit. */
+    if (top && top.kind === "screen" &&
+        (top.name === "auth" || top.name === "setup:result")){
+      backReplaceTop("screen", "setup:0");
+      for (var a = 1; a <= n; a++) backPush("screen", "setup:" + a);
+      return;
+    }
+    if (top && top.kind === "screen" && top.name.indexOf("setup:") === 0){
+      var m = parseInt(top.name.slice(6), 10);
+      if (!isNaN(m) && m < n){
+        for (var b = m + 1; b <= n; b++) backPush("screen", "setup:" + b);
+        return;
+      }
+      /* Jumping back to a question that is not in the stack
+         (a lone later entry): rebuild the whole run. */
+      backReplaceTop("screen", "setup:0");
+      for (var c = 1; c <= n; c++) backPush("screen", "setup:" + c);
+      return;
+    }
+    for (var d = 0; d <= n; d++) backPush("screen", "setup:" + d);
   }
   function backCloseModalVisual(id){
     if (id === "deleteConfirmWrap"){
