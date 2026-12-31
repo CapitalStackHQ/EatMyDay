@@ -3894,7 +3894,7 @@ functions, live secret keys in Supabase secrets.
   .chart-day.is-today{color:var(--text);font-weight:600}
   .chart-day .d-today{font-weight:600;color:var(--text)}
   .prog-log-row-btn,.prog-history-row-btn{margin-top:14px;border-radius:24px;min-height:56px}
-  .prog-history-row-btn{margin-top:14px;box-shadow:none;background:var(--surface-secondary);border-color:transparent}
+  .prog-weight .prog-log-row-btn{box-shadow:none;background:var(--surface-secondary);border-color:transparent}
   .prog-macro-caption{font-size:13px;color:var(--text-secondary);margin-top:4px}
   #page-progress .progress-macro-list{gap:0;margin-top:6px}
   #page-progress .progress-macro{padding:13px 0}
@@ -4197,7 +4197,7 @@ functions, live secret keys in Supabase secrets.
   .remaining-center .eaten-num.is-warning{color:var(--accent-dark)}
   :focus-visible,#page-today :focus-visible,.bottom-nav :focus-visible{outline-color:var(--accent-dark)}
   .text-input:focus{outline-color:var(--accent-dark)}
-  @media (hover:hover) and (pointer:fine){.progress-week-btn:not(:disabled):hover,.progress-week-range:not([aria-disabled="true"]):hover,#exportBtn:hover,.hist-add-btn:hover,.prog-log-row-btn:hover,.usual-plus:hover,.pc-add:hover,.meal-menu-item:hover{background:var(--surface-secondary)}}
+  @media (hover:hover) and (pointer:fine){.progress-week-btn:not(:disabled):hover,.progress-week-range:not([aria-disabled="true"]):hover,#exportBtn:hover,.hist-add-btn:hover,.prog-log-row-btn:hover,.prog-history-row-btn:hover,.usual-plus:hover,.pc-add:hover,.meal-menu-item:hover{background:var(--surface-secondary)}}
   @media (prefers-reduced-motion:reduce){.hist-row-chev,.notif-switch-knob,.check-ring-fill,#page-progress .chart-val{transition:none}button:active,.setup-skip:active,.account-back:active,.legal-back:active,.time-step:active,.streak-pill:active{transform:none!important}}
 
   #page-profile .profile-target-card,html[data-theme="dark"] #page-profile .profile-target-card{background:var(--surface)}
@@ -5635,12 +5635,6 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         <p class="prog-chart-note" id="progressChartNote"></p>
       </div>
 
-      <button type="button" class="settings-row prog-log-row-btn" id="logWeightRowBtn" aria-haspopup="dialog">
-        <span class="settings-row-label">Log weight</span>
-        <span class="settings-row-value" id="logWeightRowValue"></span>
-        <span class="settings-row-chev" aria-hidden="true">›</span>
-      </button>
-
       <div class="card prog-card prog-macros">
         <div class="prog-card-head">
           <h2 id="progressMacroTitle">Protein, carbs and fat</h2>
@@ -5657,11 +5651,17 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         <div class="weight-hero"><span id="weightHeroNum">—</span></div>
         <p class="weight-last-logged" id="weightLastLogged"></p>
         <div class="weight-chart" id="weightChart"></div>
-        <button type="button" class="settings-row prog-history-row-btn" id="weightHistoryRowBtn" aria-haspopup="dialog">
-          <span class="settings-row-label">Weight history</span>
+        <button type="button" class="settings-row prog-log-row-btn" id="logWeightRowBtn" aria-haspopup="dialog">
+          <span class="settings-row-label">Log weight</span>
+          <span class="settings-row-value" id="logWeightRowValue"></span>
           <span class="settings-row-chev" aria-hidden="true">›</span>
         </button>
       </div>
+
+      <button type="button" class="settings-row prog-history-row-btn" id="weightHistoryRowBtn" aria-haspopup="dialog">
+        <span class="settings-row-label">Weight history</span>
+        <span class="settings-row-chev" aria-hidden="true">›</span>
+      </button>
 
       <div class="card pace-card prog-predict" id="paceCard" aria-live="polite"></div>
     </section>
@@ -19435,7 +19435,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.68";
+  var APP_VERSION = "1.11.69";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
