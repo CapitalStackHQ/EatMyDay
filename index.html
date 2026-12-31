@@ -4876,7 +4876,6 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   .plan-floor-note{margin-top:12px;text-align:center;color:var(--ink-soft)}
   .plan-footer{position:sticky;bottom:0;margin-top:auto;padding:16px 0 calc(2px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(to bottom,transparent,var(--bg) 22%)}
   .plan-save-note{margin-bottom:10px;text-align:center;font-size:15px;font-weight:650;color:var(--ink-soft)}
-  .plan-footer .setup-change{margin-top:4px;padding:8px 12px;min-height:44px;color:var(--ink)}
   @media (max-width:340px){.plan-title{font-size:29px}.plan-hero{padding:16px 12px 15px}.plan-summary{padding-left:11px}.plan-edit{padding-inline:9px}}
   @media (prefers-reduced-motion:reduce){.plan-how summary::after{transition:none}}
 </style>
@@ -5394,7 +5393,6 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       <div class="setup-footer plan-footer">
         <p class="plan-save-note hidden" id="setupSaveNote">Save your plan and log your first meal.</p>
         <button type="button" class="continue-btn" id="startBtn">Go to Today</button>
-        <button type="button" class="setup-change" id="backToFormBtn">Change my answers</button>
       </div>
     </div>
   </div>
@@ -19820,7 +19818,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.79";
+  var APP_VERSION = "1.11.80";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -28981,15 +28979,37 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
          the account already exists, so there is nowhere back to. */
     });
 
+    /* Edit is the one way back to the questions (no duplicate
+       Change my answers button). Normal flow has the last question
+       under the plan in history, so Back lands on it. But a plan
+       reached from Continue setup / a refresh / the auth return has
+       no question under it: history.back() there popped to Welcome,
+       and Continue setup reopened the finished plan — a loop with
+       no way to edit. Then go straight to the questions, swap the
+       plan entry for the last question so Back and Continue agree,
+       and mark the draft unfinished so Continue setup resumes the
+       questions instead of the plan. */
     $("resultEditBtn").addEventListener("click", function(){
-      $("backToFormBtn").click();
-    });
-    $("backToFormBtn").addEventListener("click", function(){
-      backClose("screen", "setup:result", function(){
-        $("setupResult").classList.add("hidden");
-        $("setupQuestions").classList.remove("hidden");
-        showStep(setupLastStep());
-      });
+      var last = setupLastStep();
+      var top = backTop();
+      var below = backStack[backStack.length - 2] || null;
+      if (top && top.kind === "screen" && top.name === "setup:result" &&
+          below && below.kind === "screen" &&
+          below.name.indexOf("setup:") === 0 && below.name !== "setup:result"){
+        backClose("screen", "setup:result", function(){
+          $("setupResult").classList.add("hidden");
+          $("setupQuestions").classList.remove("hidden");
+          showStep(last);
+        });
+        return;
+      }
+      captureSetupDraft(last);
+      syncSetupChoices();
+      $("setupResult").classList.add("hidden");
+      $("setupQuestions").classList.remove("hidden");
+      if (top && top.kind === "screen" && top.name === "setup:result")
+        backReplaceTop("screen", "setup:" + last);
+      showStep(last);
     });
 
     $("startBtn").addEventListener("click", function(){
