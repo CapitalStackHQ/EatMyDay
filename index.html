@@ -19442,7 +19442,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.72";
+  var APP_VERSION = "1.11.73";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -54035,6 +54035,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     var keepOwn = ((state.manualMacros && !macrosBelowFloor) && state.target > 0) ||
       (state.targetManual && state.target > 0 && !profileBodyChanged(r.profile));
     var oldProfile = state.profile;
+    var oldTarget = state.target || 0;
     var unitsSavedNote = oldProfile &&
         (oldProfile.units || "metric") !== (r.profile.units || "metric")
       ? " Now in " + (r.profile.units === "imperial"
@@ -54093,7 +54094,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     renderGoal();
     toast((macrosBelowFloor
       ? "Profile saved. Your own grams were too low with these answers, so the target is back to suggested: " + fmt(plan.target) + " calories a day"
-      : "New target: " + fmt(plan.target) + " calories a day") + unitsSavedNote);
+      : oldTarget && plan.target === oldTarget
+        ? "Profile saved. Your target stays " + fmt(plan.target) + " calories a day"
+        : "New target: " + fmt(plan.target) + " calories a day") + unitsSavedNote);
     if (reachedGoal) showGoalReached(r.profile.weight);
     return true;
   }
