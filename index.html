@@ -19422,7 +19422,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.64";
+  var APP_VERSION = "1.11.65";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -48870,15 +48870,20 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   }
 
   /* ---------------- live barcode camera ----------------
-     One small stream, read by the phone's own BarcodeDetector.
-     No BarcodeDetector (older browser / iPhone Safari): plain
-     message, type-the-numbers opens, gallery photo still works
-     through the decoder library. */
+     One small stream. Android/Chrome read it with the phone's
+     own BarcodeDetector. iPhone Safari has no BarcodeDetector,
+     so there the same stream is read by the pinned Quagga JS
+     decoder on small cropped frames (one decode at a time,
+     one reusable canvas, recognition models freed first) —
+     barcode still works live on iPhone, just a touch slower.
+     Only if that decoder cannot load do we fall back to
+     type-the-numbers / barcode photo. */
   var barcodeLiveStream = null;
   var barcodeLiveStarting = false;
   var barcodeLiveTimer = null;
   var barcodeLiveDeadline = null;
   var barcodeLiveToken = 0;
+  var barcodeFrameCanvas = null; /* one reusable JS-decoder frame */
   function syncBarcodeLiveUI(){
     var live = !!barcodeLiveStream || barcodeLiveStarting;
     $("barcodeScanFrame").classList.toggle("is-idle", !live);
@@ -48903,6 +48908,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     }
     var video = $("barcodeVideo");
     if (video) video.srcObject = null;
+    if (barcodeFrameCanvas){ barcodeFrameCanvas.width = 0;
+      barcodeFrameCanvas.height = 0; barcodeFrameCanvas = null; }
     if ($("barcodeScanFrame")) syncBarcodeLiveUI();
   }
   function barcodeLiveFail(msg){
@@ -48917,12 +48924,14 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       barcodeLiveFail("This browser cannot use the camera here. Type the barcode numbers, or use a barcode photo instead.");
       return;
     }
-    var detector = makeBarcodeDetector();
-    if (!detector){
-      barcodeLiveFail("This browser cannot read barcodes with the camera. Type the barcode numbers, or use a barcode photo instead.");
-      return;
-    }
+    var detector = makeBarcodeDetector(); /* null on iPhone Safari */
     releaseRecognitionMemory(true);
+    /* Load the JS decoder beside the camera prompt, not after it,
+       so the first frame can be read as soon as the stream runs.
+       If it cannot load (offline first use), say so plainly and
+       leave type-the-numbers / photo as the way in. */
+    var jsDecoderReady = detector ? null : loadQuagga().then(
+      function(){ return true; }, function(){ return false; });
     $("barcodeError").classList.add("hidden");
     barcodeLiveStarting = true;
     syncBarcodeLiveUI();
@@ -48964,33 +48973,60 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         if ($("barcodeScanHint").textContent !== text)
           $("barcodeScanHint").textContent = text;
       }
+      function handleFound(found){
+        if (!barcodeLiveStream) return;
+        var now = Date.now();
+        if (!found){
+          barcodeStableRead(scanState, null, now, detector ? 1200 : 3500);
+          if (!scanState.code) setScanHint(
+            "Hold the barcode lines inside the frame, close and straight.");
+          return;
+        }
+        if (!barcodeBoxFullyShown(found.boundingBox, video)){
+          scanState.code = ""; scanState.hits = 0; scanState.at = now;
+          setScanHint("Show the whole barcode inside the frame.");
+          return;
+        }
+        /* JS decoding a frame takes longer than the built-in
+           reader, so its two matching reads get a wider window;
+           one flicker still never opens a result either way. */
+        if (barcodeStableRead(scanState, found.code, now,
+                              detector ? 1200 : 3500)){
+          stopBarcodeLive();
+          lookupBarcode(found.code);
+          return;
+        }
+        setScanHint("Hold still\u2026");
+      }
+      if (jsDecoderReady) jsDecoderReady.then(function(ok){
+        if (!ok && token === barcodeLiveToken && barcodeLiveStream)
+          barcodeLiveFail("The barcode reader could not load. Type the barcode numbers, or use a barcode photo instead.");
+      });
       barcodeLiveTimer = setInterval(function(){
         if (busy || !barcodeLiveStream || video.readyState < 2) return;
         busy = true;
-        detector.detect(video).then(function(codes){
+        if (detector){
+          detector.detect(video).then(function(codes){
+            busy = false;
+            handleFound(pickBarcodeDetection(codes));
+          }).catch(function(){ busy = false; });
+          return;
+        }
+        /* iPhone path: decode only the part of the stream the
+           frame actually shows (object-fit:cover crop), shrunk
+           to at most 880px wide, on one reused canvas. A code
+           half outside the frame is half outside the picture
+           handed to the decoder, so it cannot trigger a lookup,
+           same whole-barcode rule as the built-in reader. */
+        var frame = captureBarcodeFrame(video);
+        if (!frame){ busy = false; return; }
+        decodeWithQuagga(frame, 880, 6000).then(function(hit){
           busy = false;
           if (!barcodeLiveStream) return;
-          var found = pickBarcodeDetection(codes);
-          var now = Date.now();
-          if (!found){
-            barcodeStableRead(scanState, null, now);
-            if (!scanState.code) setScanHint(
-              "Hold the barcode lines inside the frame, close and straight.");
-            return;
-          }
-          if (!barcodeBoxFullyShown(found.boundingBox, video)){
-            scanState.code = ""; scanState.hits = 0; scanState.at = now;
-            setScanHint("Show the whole barcode inside the frame.");
-            return;
-          }
-          if (barcodeStableRead(scanState, found.code, now)){
-            stopBarcodeLive();
-            lookupBarcode(found.code);
-            return;
-          }
-          setScanHint("Hold still\u2026");
+          var clean = hit ? cleanBarcodeCode(hit.code, hit.format) : null;
+          handleFound(clean ? { code: clean, boundingBox: null } : null);
         }).catch(function(){ busy = false; });
-      }, 250);
+      }, detector ? 250 : 450);
       /* Never leave the camera running forever. */
       barcodeLiveDeadline = setTimeout(function(){
         if (!barcodeLiveStream) return;
@@ -49094,12 +49130,14 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      flicker, alternating codes, or a code that vanishes for
      over 0.9s never counts. Check digit is already enforced by
      cleanBarcodeCode before a code can reach here. */
-  function barcodeStableRead(state, code, now){
+  function barcodeStableRead(state, code, now, windowMs){
+    windowMs = windowMs || 1200;
     if (!code){
-      if (now - state.at > 900){ state.code = ""; state.hits = 0; }
+      if (now - state.at > Math.max(900, windowMs - 300)){
+        state.code = ""; state.hits = 0; }
       return false;
     }
-    if (code === state.code && now - state.at <= 1200) state.hits++;
+    if (code === state.code && now - state.at <= windowMs) state.hits++;
     else { state.code = code; state.hits = 1; }
     state.at = now;
     return state.hits >= 2;
@@ -49128,18 +49166,48 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     return x >= visX + visW * 0.01 && y >= visY + visH * 0.01 &&
       x + w <= visX + visW * 0.99 && y + h <= visY + visH * 0.99;
   }
-  function decodeWithQuagga(canvas){
+  function loadQuagga(){
     return loadClassicScript(
       "https://cdn.jsdelivr.net/npm/@ericblade/quagga2@1.8.4/dist/quagga.min.js", "Quagga",
       "https://unpkg.com/@ericblade/quagga2@1.8.4/dist/quagga.min.js",
       "sha384-IkRTkdAeAAAqE2ct5zNAfMiX8+H35pGJp8j7+ZFwh7PKaJh5eunsOFAb9l6Z9R7r"
-    ).then(function(Quagga){
+    );
+  }
+  /* Draw the shown crop of the camera stream into the one
+     reusable frame canvas (never a new big canvas per frame). */
+  function captureBarcodeFrame(video){
+    if (!video.videoWidth || !video.videoHeight) return null;
+    var frameEl = $("barcodeScanFrame");
+    var cw = frameEl ? frameEl.clientWidth : 0;
+    var ch = frameEl ? frameEl.clientHeight : 0;
+    var sx = 0, sy = 0, sw = video.videoWidth, sh = video.videoHeight;
+    if (cw && ch){
+      var scale = Math.max(cw / sw, ch / sh);
+      sw = cw / scale; sh = ch / scale;
+      sx = (video.videoWidth - sw) / 2;
+      sy = (video.videoHeight - sh) / 2;
+    }
+    var outScale = Math.min(1, 880 / sw);
+    var w = Math.max(1, Math.round(sw * outScale));
+    var h = Math.max(1, Math.round(sh * outScale));
+    if (!barcodeFrameCanvas)
+      barcodeFrameCanvas = document.createElement("canvas");
+    if (barcodeFrameCanvas.width !== w) barcodeFrameCanvas.width = w;
+    if (barcodeFrameCanvas.height !== h) barcodeFrameCanvas.height = h;
+    try {
+      barcodeFrameCanvas.getContext("2d")
+        .drawImage(video, sx, sy, sw, sh, 0, 0, w, h);
+    } catch(e){ return null; }
+    return barcodeFrameCanvas;
+  }
+  function decodeWithQuagga(canvas, size, timeoutMs){
+    return loadQuagga().then(function(Quagga){
       return withTimeout(new Promise(function(resolve){
         try {
           Quagga.decodeSingle({
-            src: canvas.toDataURL("image/jpeg", 0.92),
+            src: canvas.toDataURL("image/jpeg", 0.9),
             numOfWorkers: 0,
-            inputStream: { size: 1280 },
+            inputStream: { size: size || 1280 },
             locator: { patchSize: "medium", halfSample: true },
             decoder: { readers: ["ean_reader", "ean_8_reader", "upc_reader", "upc_e_reader", "code_128_reader"] },
             locate: true
@@ -49149,8 +49217,29 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
               format: (result.codeResult && result.codeResult.format) || "" } : null);
           });
         } catch(e){ resolve(null); }
-      }), 20000);
+      }), timeoutMs || 20000);
     }).catch(function(){ return null; });
+  }
+  /* Photo fallback, one try at a time so memory stays small:
+     straight-on first, then turned sideways (a barcode photo
+     taken in portrait often has the lines running up-down,
+     which the decoder reads poorly), then smaller. The turned
+     copy is freed as soon as its try ends. */
+  function decodeBarcodePhotoWithQuagga(canvas){
+    return decodeWithQuagga(canvas).then(function(hit){
+      if (hit && cleanBarcodeCode(hit.code, hit.format)) return hit;
+      var turned = document.createElement("canvas");
+      turned.width = canvas.height; turned.height = canvas.width;
+      var ctx = turned.getContext("2d");
+      ctx.translate(turned.width / 2, turned.height / 2);
+      ctx.rotate(Math.PI / 2);
+      ctx.drawImage(canvas, -canvas.width / 2, -canvas.height / 2);
+      return decodeWithQuagga(turned).then(function(hit2){
+        turned.width = 0; turned.height = 0;
+        if (hit2 && cleanBarcodeCode(hit2.code, hit2.format)) return hit2;
+        return decodeWithQuagga(canvas, 800, 15000);
+      });
+    });
   }
   function decodeBarcodeImageFile(file){
     stopBarcodeLive();
@@ -49198,7 +49287,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       nativeTry.then(function(clean){
         if (decodeToken !== barcodeLookupToken) return;
         if (clean){ lookupBarcode(clean); return; }
-        decodeWithQuagga(canvas).then(finish);
+        decodeBarcodePhotoWithQuagga(canvas).then(finish);
       });
     }
     function viaImage(){
