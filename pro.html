@@ -83,6 +83,18 @@
   }
   @media (max-width:360px){main{padding:22px 14px 48px}h1{font-size:30px}.card{padding:18px 16px}.price{padding:14px}.price .amount{font-size:24px}.price .note{font-size:14px}li{font-size:15.5px}}
   @media (prefers-color-scheme:dark){body{background:#141414;color:#F5F3EF}.lead,.small,footer{color:#B8B4AC}.card,.price{background:#1E1E20;border-color:rgba(255,255,255,.08)}.price.yearly{background:#2A2118}.price .amount small{color:#B8B4AC}.badge.light,.save{background:#2A2118;color:#F0A84A}li::before,.best,.brand .day{color:#F0A84A}a{color:#F5F3EF}.open{background:#F5F3EF;color:#141414}}
+
+  /* v1.11.76 laptop: fill the window like the app, phone unchanged. */
+  @media (min-width:700px) and (max-width:1023px){main{max-width:min(940px,calc(100vw - 48px))}}
+  @media (min-width:1024px){
+    main{max-width:1500px;padding:48px 32px 72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start}
+    .brand,h1,.lead,footer,.open,.small{grid-column:1/-1}
+    h1{font-size:56px}.lead{font-size:22px;max-width:900px}
+    .card{padding:34px 36px;margin:14px 0}
+    h2{font-size:28px}li{font-size:19px;padding:10px 0 10px 34px}
+    .open{max-width:640px;margin-left:auto;margin-right:auto;padding:20px;font-size:18px}
+  }
+  @media (min-width:1600px){main{max-width:1680px}h1{font-size:64px}}
 </style>
 </head>
 <body>
