@@ -19422,7 +19422,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.63";
+  var APP_VERSION = "1.11.64";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -47627,16 +47627,16 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      The user's own protein-rich meals join the pool too: saved
      usuals first, then meals eaten before, shown with a small
      "You may like" pill and their own saved numbers. A meal
-     qualifies with at least 27g protein and at least a quarter of
-     its calories from protein, or as a big meal with at least 50g
-     protein and at least 15% of its calories from protein (Richard
-     2026-12-30: his 1,596-cal, 67g-protein pizza never appeared —
-     the old 900-cal cap and quarter rule shut it out), so still no
-     5-6g nonsense. A personal
-     pick leads a set while the user has one unseen and it roughly
-     fits the calories left, ranked by how often and how recently
-     they enjoyed it, so ideas do not feel random. One that blows
-     the calories left competes by score like everything else.
+     qualifies with at least 27g protein and at least 15% of its
+     calories from protein, with no calorie cap (Richard
+     2026-12-30/31: his 1,596-cal, 67g-protein pizza never
+     appeared under the old 900-cal cap and quarter rule, and a
+     920-cal, 48g-protein meal then fell between the 900-cal cap
+     and the 50g big-meal bar, so the pill never showed), so
+     still no 5-6g nonsense. A personal pick leads every set
+     while one fits the calories left, rotating through enjoyed
+     meals on "More ideas", ranked by how often and how recently
+     they enjoyed it, so ideas do not feel random.
      New ideas have a firm floor too (Richard, 2026-12-21, after
      an 18g-protein milk was suggested for a 134g gap): the portion
      shown must give at least 25g protein and at least a quarter
@@ -47781,9 +47781,10 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   }
   /* The user's own protein-rich meals: saved usuals first, then
      meals eaten in the last 90 days (most-eaten, then newest).
-     Firm bar: at least 27g protein AND at least 25% of the
-     calories from protein (up to 900 cal), or a big meal with at
-     least 50g protein AND at least 15% from protein. Deduped by
+     Firm bar: at least 27g protein AND at least 15% of the
+     calories from protein, no calorie cap (a cap plus a higher
+     big-meal bar left normal meals like 920 cal / 48g protein
+     in a gap where neither path let them in). Deduped by
      name, usuals win. Meals the coach itself added do not count
      as the user's own find, and a frequent meal the user took off
      their usuals stays out. */
@@ -47804,10 +47805,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       return name.length >= 2 && name.length <= 120 && !!coachNameKey(name)
         && (m.protein || 0) >= 27
         && (m.kcal || 0) > 0
-        && (((m.kcal || 0) <= 900
-              && (m.protein || 0) * 4 >= (m.kcal || 0) * COACH_MIN_PROTEIN_SHARE)
-            || ((m.protein || 0) >= 50
-              && (m.protein || 0) * 4 >= (m.kcal || 0) * 0.15))
+        && (m.protein || 0) * 4 >= (m.kcal || 0) * 0.15
         && !eatenToday[coachNameKey(name)];
     }
     function toFood(m, fromUsual, count, lastDate){
@@ -47858,7 +47856,13 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       if (!k) return;
       if (!groups[k]) groups[k] = { meal: m, count: 0 };
       groups[k].count++;
-      if (m.date >= groups[k].meal.date) groups[k].meal = m;
+      /* Keep the newest instance that qualifies: a small latest
+         serving must not hide an earlier full meal of the same
+         name that would have qualified. */
+      if (qualifies(m) && (!qualifies(groups[k].meal) ||
+          m.date >= groups[k].meal.date)) groups[k].meal = m;
+      else if (!qualifies(groups[k].meal) && m.date >= groups[k].meal.date)
+        groups[k].meal = m;
     });
     Object.keys(groups).map(function(k){ return groups[k]; })
       .sort(function(a, b){
@@ -47910,7 +47914,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     };
   }
   function proteinSuggestions(gap, calLeft, dayKey, eatenNames, excludedKeys,
-      personalFoods, wantPersonal){
+      personalFoods, wantPersonal, personalRotate){
     var eatenList = eatenNames || [];
     var generic = PROTEIN_FOODS.filter(function(food){
       if (excludedKeys && excludedKeys[food.key]) return false;
@@ -47939,6 +47943,14 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       return personalProteinPick(food, gap, calLeft,
         proteinDayJitter(dayKey + ":" + food.key));
     }).sort(function(a, b){ return a.score - b.score; });
+    /* "More ideas" rotates the enjoyed meals instead of dropping
+       the only one after the first set: every set leads with a
+       "You may like" pick while one fits. */
+    if (wantPersonal && personal.length > 1 && personalRotate){
+      var shift = ((personalRotate % personal.length) + personal.length) %
+        personal.length;
+      personal = personal.slice(shift).concat(personal.slice(0, shift));
+    }
     var chosen = [], usedCats = {}, personalTaken = 0;
     function takePersonal(){
       if (!personal.length) return false;
@@ -48011,7 +48023,11 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     var cycle = proteinCoachCycle;
     if (!cycle.lastArgs || !cycle.shownKeys.length) return;
     cycle.shownKeys.forEach(function(key){ cycle.seenKeys[key] = true; });
-    if (Object.keys(cycle.seenKeys).length >= cycle.poolSize){
+    /* Pool size counts new ideas only, so count those seen. */
+    var seenGeneric = Object.keys(cycle.seenKeys).filter(function(key){
+      return key.indexOf("mine:") !== 0;
+    }).length;
+    if (seenGeneric >= cycle.poolSize){
       /* Whole pool shown: start again, but not with the same 3. */
       cycle.avoidKeys = {};
       if (cycle.poolSize > 3)
@@ -48103,10 +48119,12 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   /* Could Pro show at least one suggestion inside these
      calories? Same floors as the real picks: a qualifying
      generic portion, or one of their own protein meals. */
-  function coachSuggestionFits(calLeft, personalFoods){
+  function coachSuggestionFits(calLeft, personalFoods, gap){
     if (!(calLeft > 0)) return false;
-    if ((personalFoods || []).some(function(f){ return f.kcal <= calLeft; }))
-      return true;
+    if ((personalFoods || []).some(function(f){
+      return f.kcal <= calLeft &&
+        (gap == null || coachPersonalFitsGap(f, gap));
+    })) return true;
     return PROTEIN_FOODS.some(function(food){
       return coachMults(food).some(function(mult){
         return mult <= food.maxMult + 0.001
@@ -48144,7 +48162,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     var weeklyUpsell = $("weeklyReport") && !$("weeklyReport").classList.contains("hidden")
       && $("weeklyUpgrade") && !$("weeklyUpgrade").classList.contains("hidden");
     var teaserCard = show && !hasPro() && gap > 10
-      && coachSuggestionFits(calLeft, personalFoods)
+      && coachSuggestionFits(calLeft, personalFoods, gap)
       && !freePhotoMealUsedToday() && !weeklyUpsell;
     var cycleContext = proteinCoachContext(gap, calLeft, eatenNames, personalFoods);
     if (proteinCoachCycle.context !== cycleContext){
@@ -48154,14 +48172,15 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       proteinCoachCycle.shownKeys = [];
       proteinCoachCycle.setCount = 0;
     }
+    /* Pool size counts new ideas only: enjoyed meals rotate as
+       the lead pick of every set and are never used up, so they
+       must not block the generic cycle from restarting. */
     proteinCoachCycle.poolSize = PROTEIN_FOODS.filter(function(food){
       return coachFoodQualifies(food)
         && !personalFoods.some(function(mine){
         return coachMatchInName(food.match, mine.name)
           || coachNameKey(food.name) === coachNameKey(mine.name);
       }) && proteinPortion(food, gap, calLeft, 0);
-    }).length + personalFoods.filter(function(f){
-      return f.kcal <= calLeft && coachPersonalFitsGap(f, gap);
     }).length;
     proteinCoachCycle.lastArgs =
       { isPast: isPast, list: list, t: t, calLeft: calLeft };
@@ -48208,7 +48227,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         '<p class="pc-sub">No suggestions tonight because you passed your calorie goal. You do not need to chase protein tonight. Suggestions come back when you have calories left.</p>';
       return;
     }
-    if (!coachSuggestionFits(calLeft, personalFoods)){
+    if (!coachSuggestionFits(calLeft, personalFoods, gap)){
       proteinCoachCycle.shownKeys = [];
       card.setAttribute("data-coach-state", "over");
       card.innerHTML = '<p class="pc-label">Protein Coach</p>' +
@@ -48223,15 +48242,20 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     Object.keys(proteinCoachCycle.avoidKeys).forEach(function(key){
       excludedKeys[key] = true;
     });
-    /* A meal they enjoyed before leads a set while one is still
-       unseen in this cycle and it roughly fits the calories left;
-       new easy foods fill the rest, and a favourite that blows
-       the calories left competes by score instead of leading.
-       "More ideas" moves to their next enjoyed meal, then to
-       new foods, so it never feels random or repeats. */
+    /* Enjoyed meals are never excluded by the cycle: with only
+       one qualifying meal, excluding it after the first set made
+       the "You may like" pill vanish from every later set. */
+    Object.keys(excludedKeys).forEach(function(key){
+      if (key.indexOf("mine:") === 0) delete excludedKeys[key];
+    });
+    /* A meal they enjoyed before leads every set while one fits
+       the calories left; new easy foods fill the rest.
+       "More ideas" rotates to their next enjoyed meal and cycles
+       the new foods, so it never feels random. */
     var wantPersonal = personalFoods.length > 0;
     var picks = proteinSuggestions(gap, calLeft, todayKey(),
-      eatenNames, excludedKeys, personalFoods, wantPersonal);
+      eatenNames, excludedKeys, personalFoods, wantPersonal,
+      proteinCoachCycle.setCount);
     if (picks.length < 3){
       /* End of the pool: the last 1-2 unseen foods still show,
          filled from earlier in the cycle, never from the set
@@ -48272,7 +48296,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     var sub = "These fit the calories you have left.";
     card.setAttribute("data-coach-state", "suggestions");
     card.innerHTML = '<div class="pc-head"><p class="pc-label">Protein Coach</p>' +
-      (proteinCoachCycle.poolSize > 3
+      ((proteinCoachCycle.poolSize > (wantPersonal ? 2 : 3) ||
+          personalFoods.length > 1)
         ? '<button type="button" class="pc-other" id="proteinCoachOtherBtn" ' +
           'aria-label="Show more protein ideas">More ideas <span aria-hidden="true">&rsaquo;</span></button>'
         : '') + '</div>' +
