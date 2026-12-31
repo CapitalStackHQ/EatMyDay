@@ -467,6 +467,18 @@ functions, live secret keys in Supabase secrets.
     border:2px solid var(--line-strong); border-radius:999px;
     font-size:19px; font-weight:700; text-align:center;
   }
+  /* Instant tap feedback on the checking screen: while a checker
+     stage blocks the main thread, the press itself must still
+     show, or the button looks bugged (Richard 2026-12-31).
+     Transform/opacity only, so it can paint without waiting. */
+  #recognitionTypeInsteadBtn,#recognitionTypeBtn{
+    transition:transform .08s ease,opacity .08s ease;
+    -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+  }
+  #recognitionTypeInsteadBtn:active,#recognitionTypeBtn:active,
+  #recognitionTypeInsteadBtn.is-opening,#recognitionTypeBtn.is-opening{
+    transform:scale(.97); opacity:.65;
+  }
   .small-note{ font-size:16px; color:var(--ink-soft); }
   .page-title{ font-size:30px; font-weight:800; letter-spacing:-.02em; line-height:1.15; }
   .page-sub{ font-size:18px; color:var(--ink-soft); margin-top:6px; }
@@ -19423,7 +19435,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.67";
+  var APP_VERSION = "1.11.68";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -32641,6 +32653,10 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
        taps on it did nothing useful). It returns with the result
        or the failure screen. */
     $("recognitionBugWrap").classList.add("hidden");
+    var typeBtn = $("recognitionTypeInsteadBtn");
+    typeBtn.classList.remove("is-opening");
+    typeBtn.removeAttribute("aria-disabled");
+    typeBtn.textContent = "Type it in myself";
     $("recognitionLoadingText").textContent = (recognitionModelsReady && clipReady)
       ? "Working out what the food is. This can take a bit."
       : "First photo check downloads the checker (about 60 MB). Use Wi-Fi if you can. A first guess shows up before the download finishes.";
@@ -42813,7 +42829,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
          instead of being overwritten by the guess. */
       return yieldToBrowser().then(function(){
         if (!cancelled() && onMain) onMain(scoreClipPhoto(embeddings));
-        /* Tiles in small chunks with yields between: 12 crops in
+        /* Tiles one at a time with yields between: 12 crops in
            one run froze the still-checking screen the same way. */
         var tiles = rects.slice(3), tileRows = [];
         function nextChunk(i){
@@ -42823,10 +42839,10 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
           }
           return yieldToBrowser().then(function(){
             if (cancelled()){ embeddings.tiles = tileRows; return embeddings; }
-            return runClipCrops(session, img, tiles.slice(i, i + 3))
+            return runClipCrops(session, img, tiles.slice(i, i + 1))
               .then(function(rows){
                 tileRows = tileRows.concat(rows);
-                return nextChunk(i + 3);
+                return nextChunk(i + 1);
               }, function(){
                 /* Tiles are a refinement, never a reason to lose
                    the result already shown. Main answer stands. */
@@ -46262,8 +46278,27 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       $("addTitle").scrollIntoView({ block:"start" });
       setTimeout(function(){ $("mealName").focus({ preventScroll:true }); }, 80);
     }
-    $("recognitionTypeBtn").addEventListener("click", typeMealNameInstead);
-    $("recognitionTypeInsteadBtn").addEventListener("click", typeMealNameInstead);
+    /* Press feedback the moment a finger lands, not when the
+       queued click finally runs after a checker stage: the
+       button says Opening… so a short wait never looks bugged.
+       A press that slides off or is cancelled restores it. */
+    ["recognitionTypeBtn", "recognitionTypeInsteadBtn"].forEach(function(id){
+      var btn = $(id);
+      btn.addEventListener("pointerdown", function(){
+        btn.classList.add("is-opening");
+        btn.setAttribute("aria-disabled", "true");
+        btn.textContent = "Opening…";
+      });
+      ["pointercancel", "pointerleave"].forEach(function(ev){
+        btn.addEventListener(ev, function(){
+          if ($("recognitionPanel").classList.contains("hidden")) return;
+          btn.classList.remove("is-opening");
+          btn.removeAttribute("aria-disabled");
+          btn.textContent = "Type it in myself";
+        });
+      });
+      btn.addEventListener("click", typeMealNameInstead);
+    });
     $("recognitionManualCaloriesBtn").addEventListener("click", function(){
       if (!$("mealName").value.trim()){ typeMealNameInstead(); return; }
       recognitionToken++;
