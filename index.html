@@ -4945,7 +4945,16 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   .wh-row-chev{flex:0 0 auto;color:var(--text-tertiary);font-size:20px;line-height:1}
   .wh-empty{padding:28px 0 8px;text-align:center;color:var(--text-secondary);font-size:15px}
   .wh-log-btn{flex:0 0 auto;width:100%;min-height:52px;margin-top:14px;border-radius:16px;border:none;background:var(--surface-secondary);color:var(--text);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
-  .wh-delete-btn{width:100%;min-height:48px;margin-top:10px;border:none;background:none;color:var(--danger);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+  .wh-delete-btn{width:100%;min-height:52px;margin-top:12px;border:none;border-radius:16px;background:var(--bad-bg);color:var(--danger);font:inherit;font-size:16px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .wh-delete-btn.armed{background:#D92D20;color:#FFFFFF}
+  .wh-delete-btn:active{opacity:.85}
+  /* v1.11.87 Change weight sheet (Richard 2027-01-01): one X
+     close (Close + Cancel did the same job), date as a quiet
+     subtitle, Delete a proper soft-red button. */
+  #logWeightModal .cw-head{display:flex;align-items:center;gap:12px}
+  #logWeightModal .cw-head h2{flex:1;margin:0}
+  #logWeightModal .cw-date{font-size:14px;font-weight:500;color:var(--text-secondary);margin:2px 0 0;line-height:1.4}
+  #logWeightModal .prog-log-row{margin-top:16px}
   @media (min-width:700px){#weightHistoryModal{align-items:center;padding:24px}#weightHistoryModal .wh-card{border-radius:28px;max-height:calc(100dvh - 48px)}}
 </style>
 </head>
@@ -6664,7 +6673,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
 <!-- ===== TODAY'S MACROS POPUP ===== -->
 <div class="unsubscribe-modal hidden" id="logWeightModal">
   <div class="unsubscribe-card sheet-card" role="dialog" aria-modal="true" aria-labelledby="logWeightTitle">
-    <h2 id="logWeightTitle">Log weight</h2>
+    <div class="cw-head"><h2 id="logWeightTitle">Log weight</h2><button type="button" class="wh-x" id="logWeightCloseBtn" aria-label="Close">&times;</button></div>
+    <p class="cw-date hidden" id="weightEditNote"><span id="weightEditNoteText"></span></p>
     <div class="prog-log-row">
       <div class="weight-input-wrap">
         <input class="text-input" id="weightLogInput" type="number" inputmode="decimal" min="0" placeholder="Weight" aria-label="Weight today" max="771" />
@@ -6672,12 +6682,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       </div>
       <button type="button" class="mini-btn solid prog-log-btn" id="logWeightBtn" aria-label="Log weight">Log</button>
     </div>
-    <div class="weight-edit-note hidden" id="weightEditNote">
-      <span id="weightEditNoteText"></span>
-      <button type="button" class="mini-btn" id="weightEditCancelBtn">Cancel</button>
-    </div>
     <button type="button" class="wh-delete-btn hidden" id="weightEditDeleteBtn">Delete weight</button>
-    <div class="btn-stack"><button type="button" class="ghost-btn" id="logWeightCloseBtn">Close</button></div>
   </div>
 </div>
 <div class="unsubscribe-modal hidden" id="weightHistoryModal">
@@ -19872,7 +19877,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.86";
+  var APP_VERSION = "1.11.87";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -29446,7 +29451,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     } else if (id === "timePickerModal"){
       closeTimePicker(false);
     } else if (id === "logWeightModal"){
-      hideLogWeightSheet();
+      closeLogWeightSheet();
     } else if (id === "weightHistoryModal"){
       hideWeightHistorySheet();
     } else if (id === "streakModal"){
@@ -52673,7 +52678,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     var del = $("weightEditDeleteBtn");
     if (del){
       del.classList.toggle("hidden", !editing);
-      if (!editing){ weightDeleteArmed = false; del.textContent = "Delete weight"; }
+      if (!editing){ weightDeleteArmed = false; del.textContent = "Delete weight"; del.classList.remove("armed"); }
     }
   }
   function cancelWeightChange(){
@@ -52700,6 +52705,18 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     modalClosed("logWeightModal", true);
     $("logWeightModal").classList.add("hidden");
     if (!anyModalOpen()) document.body.classList.remove("modal-open");
+  }
+  /* The one way out without saving (X, backdrop, Escape, Back):
+     drop the edit instead of leaving it hanging, and go back to
+     Weight history when the change was opened from there. */
+  function closeLogWeightSheet(){
+    var fromHistory = weightEditFromHistory;
+    var editing = !!weightEditDate;
+    weightEditFromHistory = false;
+    weightDeleteArmed = false;
+    if (editing) cancelWeightChange();
+    hideLogWeightSheet();
+    if (editing && fromHistory) showWeightHistorySheet();
   }
   function showWeightHistorySheet(){
     renderWeightSection();
@@ -53372,25 +53389,20 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       if (!weightDeleteArmed){
         weightDeleteArmed = true;
         this.textContent = "Tap again to delete";
+        this.classList.add("armed");
         var btn = this;
         setTimeout(function(){
-          if (weightDeleteArmed){ weightDeleteArmed = false; btn.textContent = "Delete weight"; }
+          if (weightDeleteArmed){ weightDeleteArmed = false; btn.textContent = "Delete weight"; btn.classList.remove("armed"); }
         }, 4000);
         return;
       }
       var dateKey = weightEditDate, fromHistory = weightEditFromHistory;
       weightDeleteArmed = false;
+      this.classList.remove("armed");
       weightEditFromHistory = false;
       hideLogWeightSheet();
       deleteWeight(dateKey);
       if (fromHistory) showWeightHistorySheet();
-    });
-    $("weightEditCancelBtn").addEventListener("click", function(){
-      var fromHistory = weightEditFromHistory;
-      weightEditFromHistory = false;
-      cancelWeightChange();
-      if (fromHistory){ hideLogWeightSheet(); showWeightHistorySheet(); }
-      else $("weightLogInput").focus({ preventScroll: true });
     });
     $("logWeightRowBtn").addEventListener("click", function(){
       weightEditFromHistory = false;
@@ -53398,14 +53410,14 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       showLogWeightSheet();
     });
     $("weightHistoryRowBtn").addEventListener("click", showWeightHistorySheet);
-    $("logWeightCloseBtn").addEventListener("click", hideLogWeightSheet);
+    $("logWeightCloseBtn").addEventListener("click", closeLogWeightSheet);
     $("weightHistoryCloseBtn").addEventListener("click", hideWeightHistorySheet);
     var whLogBtn = $("weightHistoryLogBtn");
     if (whLogBtn) whLogBtn.addEventListener("click", function(){
       hideWeightHistorySheet(); showLogWeightSheet();
     });
     $("logWeightModal").addEventListener("click", function(ev){
-      if (ev.target === $("logWeightModal")) hideLogWeightSheet();
+      if (ev.target === $("logWeightModal")) closeLogWeightSheet();
     });
     $("weightHistoryModal").addEventListener("click", function(ev){
       if (ev.target === $("weightHistoryModal")) hideWeightHistorySheet();
@@ -53424,7 +53436,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     $("weightHistoryModal").addEventListener("touchend", function(){ whTouchY = null; });
     document.addEventListener("keydown", function(ev){
       if (ev.key !== "Escape") return;
-      if (!$("logWeightModal").classList.contains("hidden")) hideLogWeightSheet();
+      if (!$("logWeightModal").classList.contains("hidden")) closeLogWeightSheet();
       else if (!$("weightHistoryModal").classList.contains("hidden")) hideWeightHistorySheet();
     });
 
