@@ -2098,11 +2098,6 @@ functions, live secret keys in Supabase secrets.
   .weight-now-pill{display:inline-flex;align-items:center;gap:7px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14.5px;font-weight:700;white-space:nowrap}
   .weight-now-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
   .weight-now-pill .wnp-now{color:var(--ink-soft);font-weight:600}
-  .weight-selected-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
-  .weight-selected-date{font-size:16px;color:var(--ink-soft);font-weight:600}
-  .weight-older-row{display:flex;align-items:center;gap:8px;margin-top:10px}
-  .weight-older-row span{flex:1;min-width:0;font-weight:600;color:var(--ink)}
-  .weight-older-row .mini-btn{flex:0 0 auto;min-height:44px}
   .pace-card{padding:18px 20px;height:auto;min-height:0;align-self:start}
   .goal-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
   .goal-card-head h2{font-size:20px;font-weight:800;margin:0;line-height:1.2}
@@ -3931,7 +3926,6 @@ functions, live secret keys in Supabase secrets.
   .sheet-card .prog-log-row{display:flex;gap:10px;align-items:center}
   .sheet-card .weight-input-wrap{flex:1}
   .sheet-danger-btn{color:var(--danger)!important}
-  .weight-older-row .mini-btn[data-weight-delete]{color:var(--danger)}
   /* History grouped rows */
   #page-history .history-week-card{padding:4px 20px}
   .hist-day-block{border-bottom:1px solid var(--separator)}
@@ -4003,8 +3997,6 @@ functions, live secret keys in Supabase secrets.
   .sheet-card .prog-log-btn{width:100%;min-height:54px;border-radius:999px;margin-top:12px;font-size:16px;font-weight:600}
   .sheet-card .ghost-btn{min-height:48px;border-radius:16px;background:var(--surface-secondary);border:none;color:var(--text);font-weight:600}
   .sheet-card .sheet-danger-btn{background:none;color:var(--danger)!important}
-  .weight-older-row .mini-btn{min-height:44px;border-radius:16px}
-  .weight-older-row .mini-btn[data-weight-delete]{background:none;color:var(--danger)}
   /* Phase 3 (2026-12-26): Profile, Pro, Account. Same tokens as
      Phase 1/2, Apple-inspired calm, EatMyDay identity kept. */
   #page-profile,#page-pro,#page-account,#page-editprofile{max-width:640px;margin:0 auto}
@@ -4255,7 +4247,7 @@ functions, live secret keys in Supabase secrets.
   #mealsTitle:focus,#mealsTitle:focus-visible,
   #recognitionIngredients:focus,#recognitionIngredients:focus-visible{outline:none !important;box-shadow:none !important}
   h1:focus,h1:focus-visible,h2:focus,h2:focus-visible,.page-title:focus,.page-title:focus-visible{outline:none !important;box-shadow:none !important}
-  /* v1.11.23: "Delete this weight" gets the same ghost button box as
+  /* v1.11.23: weight delete gets the same ghost button box as
      Change/Older/Close in the sheet, red text kept (was bare red
      text — the danger exclusion in the v1.11.14 sheet-button rule). */
   .sheet-card .ghost-btn.sheet-danger-btn{
@@ -4931,6 +4923,30 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     #welcomeScreen .welcome-sub{font-size:16.5px;margin-top:8px}
     #welcomeScreen .onboard-visual{width:min(270px,100%);margin-top:8px}
   }
+  /* v1.11.86 Weight history sheet (Richard spec 2027-01-01):
+     one grouped list, tap a row to change it, delete only
+     inside the change sheet behind a confirm tap. */
+  #weightHistoryModal{align-items:flex-end;padding:0;background:rgba(20,20,20,.45)}
+  #weightHistoryModal .wh-card{background:var(--surface);color:var(--text);width:100%;max-width:640px;max-height:92dvh;border-radius:28px 28px 0 0;padding:10px 20px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -12px 40px rgba(17,17,17,.22)}
+  .wh-handle{width:40px;height:5px;border-radius:999px;background:var(--line-strong);margin:2px auto 10px;flex:0 0 auto}
+  .wh-head{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+  .wh-head h2{flex:1;margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--text)}
+  .wh-x{width:44px;height:44px;flex:0 0 auto;border-radius:50%;border:none;background:var(--surface-secondary);color:var(--text);font-size:20px;line-height:1;cursor:pointer}
+  .wh-list{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin-top:6px;min-height:0}
+  .wh-month{font-size:13px;font-weight:600;color:var(--text-secondary);margin:16px 0 2px}
+  .wh-month:first-child{margin-top:8px}
+  .wh-row{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:10px 0;background:none;border:none;border-bottom:1px solid var(--separator);font:inherit;color:var(--text);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .wh-row:last-child{border-bottom:none}
+  .wh-row-main{flex:1;min-width:0}
+  .wh-row-date{display:block;font-size:16px;font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wh-row-sub{display:block;font-size:13px;color:var(--text-secondary);margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wh-row-sub:empty{display:none}
+  .wh-row-weight{flex:0 0 auto;text-align:right;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+  .wh-row-chev{flex:0 0 auto;color:var(--text-tertiary);font-size:20px;line-height:1}
+  .wh-empty{padding:28px 0 8px;text-align:center;color:var(--text-secondary);font-size:15px}
+  .wh-log-btn{flex:0 0 auto;width:100%;min-height:52px;margin-top:14px;border-radius:16px;border:none;background:var(--surface-secondary);color:var(--text);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+  .wh-delete-btn{width:100%;min-height:48px;margin-top:10px;border:none;background:none;color:var(--danger);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+  @media (min-width:700px){#weightHistoryModal{align-items:center;padding:24px}#weightHistoryModal .wh-card{border-radius:28px;max-height:calc(100dvh - 48px)}}
 </style>
 </head>
 <body>
@@ -6660,26 +6676,17 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       <span id="weightEditNoteText"></span>
       <button type="button" class="mini-btn" id="weightEditCancelBtn">Cancel</button>
     </div>
+    <button type="button" class="wh-delete-btn hidden" id="weightEditDeleteBtn">Delete weight</button>
     <div class="btn-stack"><button type="button" class="ghost-btn" id="logWeightCloseBtn">Close</button></div>
   </div>
 </div>
 <div class="unsubscribe-modal hidden" id="weightHistoryModal">
-  <div class="unsubscribe-card sheet-card" role="dialog" aria-modal="true" aria-labelledby="weightHistoryTitle">
-    <h2 id="weightHistoryTitle">Weight history</h2>
-    <div class="weight-selected-row">
-      <span class="weight-selected-date" id="weightSelectedDate"></span>
-      <span class="prog-pill neutral hidden" id="weightSelectedPill"></span>
-    </div>
-    <div class="btn-stack hidden" id="weightPickedBtns" style="margin-top:12px;">
-      <button type="button" class="ghost-btn" id="weightChangeBtn">Change this weight</button>
-      <button type="button" class="ghost-btn sheet-danger-btn" id="weightDeleteBtn">Delete this weight</button>
-    </div>
-    <div class="btn-stack hidden" id="weightOlderWrap" style="margin-top:12px;">
-      <button type="button" class="ghost-btn" id="weightOlderBtn" aria-expanded="false">Older weights</button>
-      <div id="weightOlderList" class="hidden"></div>
-    </div>
-    <div class="btn-stack hidden" id="weightHistoryEmptyBtns" style="margin-top:12px;"><button type="button" class="ghost-btn" id="weightHistoryLogBtn">Log weight</button></div>
-    <div class="btn-stack"><button type="button" class="ghost-btn" id="weightHistoryCloseBtn">Close</button></div>
+  <div class="unsubscribe-card sheet-card wh-card" role="dialog" aria-modal="true" aria-labelledby="weightHistoryTitle">
+    <div class="wh-handle" aria-hidden="true"></div>
+    <div class="wh-head"><h2 id="weightHistoryTitle">Weight history</h2><button type="button" class="wh-x" id="weightHistoryCloseBtn" aria-label="Close">&times;</button></div>
+    <div class="wh-list" id="weightHistoryList"></div>
+    <div class="wh-empty hidden" id="weightHistoryEmpty">No weight logged yet.</div>
+    <button type="button" class="wh-log-btn" id="weightHistoryLogBtn">Log weight</button>
   </div>
 </div>
 <div class="unsubscribe-modal hidden" id="macrosModal">
@@ -19865,7 +19872,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.85";
+  var APP_VERSION = "1.11.86";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -22379,16 +22386,11 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     selectedWeightDate = null;
     weightTipShown = true;
     weightEditLoadedValue = "";
-    weightOlderOpen = false;
-    weightOlderShown = 30;
-    /* The previous account's older-weight rows must not sit in the
+    weightEditFromHistory = false;
+    /* The previous account's weight rows must not sit in the
        hidden list: a stray focus or reopen would show them. */
-    var olderListEl = $("weightOlderList");
-    if (olderListEl){ olderListEl.innerHTML = ""; olderListEl.classList.add("hidden"); }
-    var olderWrapEl = $("weightOlderWrap");
-    if (olderWrapEl) olderWrapEl.classList.add("hidden");
-    var olderBtnEl = $("weightOlderBtn");
-    if (olderBtnEl) olderBtnEl.setAttribute("aria-expanded", "false");
+    var whListEl = $("weightHistoryList");
+    if (whListEl) whListEl.innerHTML = "";
     state = normalizeData(acct.data);
     syncThemeFromAccount();
     reconcileHasPassword();
@@ -23143,11 +23145,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     $("progressConsistency").innerHTML = "";
     $("progressMacros").innerHTML = "";
     $("historyWeekList").innerHTML = "";
-    $("weightSelectedDate").textContent = "";
-    $("weightSelectedPill").textContent = "";
-    $("weightSelectedPill").classList.add("hidden");
-    $("weightPickedBtns").classList.add("hidden");
-    $("weightOlderWrap").classList.add("hidden");
+    $("weightHistoryList").innerHTML = "";
     $("exportWrap").classList.add("hidden");
     renderUpgradeButtons();
   }
@@ -27705,7 +27703,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      data marker, rebuild, put focus on the replacement. */
   var FOCUS_MARKERS = ["data-day-key", "data-meal-id", "data-history-day",
     "data-history-open-day", "data-history-add-day", "data-edit-meal",
-    "data-weight-day", "data-weight-change", "data-weight-delete",
+    "data-weight-day", "data-weight-edit",
     "data-usual-key", "data-portion", "data-coach-key",
     "data-history-today"];
   function captureFocus(){
@@ -27716,7 +27714,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
        exist on Today and in the popup at once. */
     var scope = "";
     ["usualsModal", "todayMeals", "historyWeekList", "usualsList",
-     "weekStrip", "weightChart", "weightOlderList", "proteinCoach"].forEach(function(id){
+     "weekStrip", "weightChart", "weightHistoryList", "proteinCoach"].forEach(function(id){
       var box = $(id);
       if (!scope && box && box.contains(active)) scope = "#" + id + " ";
     });
@@ -52604,9 +52602,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   var weightEditDate = null;   /* day the Log box is correcting, or null = today */
   var weightEditOriginalKg = null;
   var weightEditLoadedValue = "";
-  var weightOlderOpen = false;
-  var weightOlderShown = 30;
-  var weightPickedDate = null; /* day shown in the picked row (buttons act on it) */
+  var weightEditFromHistory = false; /* change sheet opened from Weight history */
+  var weightDeleteArmed = false;
 
   /* Points for the weight curve, in a 700 x 240 box. One x slot per
      day, oldest first. A day with no weight logged carries the last
@@ -52669,9 +52666,15 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     var editing = !!weightEditDate;
     note.classList.toggle("hidden", !editing);
     if (editing)
-      $("weightEditNoteText").textContent = "Changing " +
+      $("weightEditNoteText").textContent =
         historyDayLabel(new Date(weightEditDate + "T12:00:00"));
+    $("logWeightTitle").textContent = editing ? "Change weight" : "Log weight";
     $("logWeightBtn").textContent = editing ? "Save" : "Log";
+    var del = $("weightEditDeleteBtn");
+    if (del){
+      del.classList.toggle("hidden", !editing);
+      if (!editing){ weightDeleteArmed = false; del.textContent = "Delete weight"; }
+    }
   }
   function cancelWeightChange(){
     if (!weightEditDate) return;
@@ -52699,7 +52702,6 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     if (!anyModalOpen()) document.body.classList.remove("modal-open");
   }
   function showWeightHistorySheet(){
-    weightOlderOpen = true;
     renderWeightSection();
     document.body.classList.add("modal-open");
     $("weightHistoryModal").classList.remove("hidden");
@@ -52853,84 +52855,64 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     var logRowVal = $("logWeightRowValue");
     if (logRowVal) logRowVal.textContent = currentKg != null ? formatWeightKg(currentKg) : "";
 
-    /* Selected day row under the chart follows the picked dot;
-       with nothing logged this week it falls back to the newest
-       weight there is, so it never shows a made-up number. */
-    var rowDay = picked;
-    if (!rowDay && newest) rowDay = { key: newest.date, kg: newest.kg,
-      date: new Date(newest.date + "T12:00:00") };
-    if (rowDay){
-      $("weightSelectedDate").textContent = rowDay.date.toLocaleDateString("en-GB",
-        { weekday:"long", day:"numeric", month:"long" });
-      $("weightSelectedPill").textContent = formatWeightKg(rowDay.kg);
-      $("weightSelectedPill").classList.remove("hidden");
-    } else {
-      $("weightSelectedDate").textContent = "No weight logged yet.";
-      $("weightSelectedPill").textContent = "";
-      $("weightSelectedPill").classList.add("hidden");
-    }
-    weightPickedDate = rowDay ? rowDay.key : null;
-    if (rowDay){
-      var selLabel = historyDayLabel(rowDay.date) + ", " + formatWeightKg(rowDay.kg);
-      $("weightChangeBtn").setAttribute("aria-label", "Change weight for " + selLabel);
-      $("weightDeleteBtn").setAttribute("aria-label", "Delete weight for " + selLabel);
-    }
-    $("weightPickedBtns").classList.toggle("hidden", !rowDay);
-    var hasWeights = (state.weights || []).length > 0;
+    /* Weight history sheet: one grouped list, newest first.
+       Every row is the same component; tap opens Change weight.
+       Delta is vs the previous entry, neutral grey. */
     var histRow = $("weightHistoryRowBtn");
-    if (histRow) histRow.classList.toggle("hidden", !hasWeights);
-    var emptyBtns = $("weightHistoryEmptyBtns");
-    if (emptyBtns) emptyBtns.classList.toggle("hidden", hasWeights);
-    /* Older than the 7-day chart: quiet list, only when such entries
-       exist, 30 at a time and only rendered while open. */
-    var older = (state.weights || []).filter(function(w){
-        return w.date < days[0].key && (!rowDay || w.date !== rowDay.key); })
-      .sort(function(a, b){ return a.date < b.date ? 1 : -1; });
-    $("weightOlderWrap").classList.toggle("hidden", !older.length);
-    var olderList = $("weightOlderList");
-    olderList.classList.toggle("hidden", !weightOlderOpen);
-    $("weightOlderBtn").setAttribute("aria-expanded", weightOlderOpen ? "true" : "false");
-    if (weightOlderOpen){
-      olderList.innerHTML = older.slice(0, weightOlderShown).map(function(w){
-        var label = historyDayLabel(new Date(w.date + "T12:00:00"));
-        return '<div class="weight-older-row"><span>' + esc(label) + " \u00B7 " +
-          esc(formatWeightKg(w.kg)) + '</span>' +
-          '<button type="button" class="mini-btn" data-weight-change="' + w.date + '" aria-label="Change weight for ' + esc(label) + '">Change</button>' +
-          '<button type="button" class="mini-btn" data-weight-delete="' + w.date + '" aria-label="Delete weight for ' + esc(label) + '">Delete</button></div>';
-      }).join("") + (older.length > weightOlderShown
-        ? '<div class="btn-stack" style="margin-top:12px;"><button type="button" class="ghost-btn" id="weightOlderMoreBtn">Show more</button></div>'
-        : "");
-      Array.prototype.forEach.call(olderList.querySelectorAll("[data-weight-change]"), function(btn){
+    var allWeights = (state.weights || []).slice()
+      .sort(function(a,b){ return a.date < b.date ? 1 : -1; });
+    if (histRow) histRow.classList.toggle("hidden", !allWeights.length);
+    var whList = $("weightHistoryList"), whEmpty = $("weightHistoryEmpty");
+    if (whList && whEmpty){
+      whEmpty.classList.toggle("hidden", !!allWeights.length);
+      whList.classList.toggle("hidden", !allWeights.length);
+      var groupByMonth = allWeights.length > 8;
+      var thisYear = new Date().getFullYear(), lastMonth = "";
+      whList.innerHTML = allWeights.map(function(w, i){
+        var d = new Date(w.date + "T12:00:00");
+        var dateLabel = d.toLocaleDateString("en-GB",
+          { weekday:"short", day:"numeric", month:"short" }) +
+          (d.getFullYear() !== thisYear ? " " + d.getFullYear() : "");
+        var weightLabel = isImperialProfile()
+          ? (Math.round(w.kg * 2.20462 * 10) / 10).toFixed(1) + " lb"
+          : (Math.round(w.kg * 10) / 10).toFixed(1) + " kg";
+        var prev = allWeights[i + 1];
+        var delta = "";
+        if (prev){
+          var diff = isImperialProfile() ? (w.kg - prev.kg) * 2.20462 : w.kg - prev.kg;
+          diff = Math.round(diff * 10) / 10;
+          delta = (diff > 0 ? "+" : diff < 0 ? "\u2212" : "") +
+            Math.abs(diff).toFixed(1) + (isImperialProfile() ? " lb" : " kg");
+        }
+        var sub = i === 0 ? "Latest" + (delta ? " \u00B7 " + delta : "") : delta;
+        var month = d.toLocaleDateString("en-GB", { month:"long" }) +
+          (d.getFullYear() !== thisYear ? " " + d.getFullYear() : "");
+        var head = "";
+        if (groupByMonth && month !== lastMonth){ head = '<div class="wh-month">' + esc(month) + "</div>"; lastMonth = month; }
+        return head + '<button type="button" class="wh-row" data-weight-edit="' + w.date +
+          '" aria-label="' + esc("Edit weight, " + dateLabel + ", " + weightLabel) + '">' +
+          '<span class="wh-row-main"><span class="wh-row-date">' + esc(dateLabel) + "</span>" +
+          '<span class="wh-row-sub">' + esc(sub) + "</span></span>" +
+          '<span class="wh-row-weight">' + esc(weightLabel) + "</span>" +
+          '<span class="wh-row-chev" aria-hidden="true">\u203A</span></button>';
+      }).join("");
+      Array.prototype.forEach.call(whList.querySelectorAll("[data-weight-edit]"), function(btn){
         btn.addEventListener("click", function(){
-          var dateKey = btn.getAttribute("data-weight-change");
+          var dateKey = btn.getAttribute("data-weight-edit");
           var entry = (state.weights || []).filter(function(w){ return w.date === dateKey; })[0];
-          if (entry) startWeightChange(dateKey, entry.kg);
+          if (entry) startWeightChange(dateKey, entry.kg, true);
         });
       });
-      Array.prototype.forEach.call(olderList.querySelectorAll("[data-weight-delete]"), function(btn){
-        btn.addEventListener("click", function(){
-          deleteWeight(btn.getAttribute("data-weight-delete"), true);
-        });
-      });
-      var moreBtn = $("weightOlderMoreBtn");
-      if (moreBtn) moreBtn.addEventListener("click", function(){
-        weightOlderShown += 30;
-        renderWeightSection();
-        var again = $("weightOlderMoreBtn");
-        if (again) again.focus({ preventScroll: true });
-      });
-    } else {
-      /* Closed list holds no rows, so nothing hidden can take
-         focus or show a previous account's weights. */
-      olderList.innerHTML = "";
     }
     renderPaceCard();
   }
   /* Load a past weigh-in into the Log box; the button becomes Save
      for that day. Logging today is unchanged (weightEditDate null). */
-  function startWeightChange(dateKey, kg){
+  function startWeightChange(dateKey, kg, fromHistory){
     weightEditDate = dateKey;
     weightEditOriginalKg = kg;
+    weightEditFromHistory = !!fromHistory;
+    weightDeleteArmed = false;
     var v = isImperialProfile() ? Math.round(kg * 2.20462 * 10) / 10 : kg;
     $("weightLogInput").value = v;
     weightEditLoadedValue = String(v);
@@ -52982,10 +52964,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
        is open and the delete came from it, otherwise a visible
        neighbour near the picked row. Never a hidden button. */
     var focusCandidates = [];
-    if (fromOlder && weightOlderOpen)
-      focusCandidates.push($("weightOlderList").querySelector("[data-weight-delete]"));
-    focusCandidates.push($("weightDeleteBtn"), $("weightChangeBtn"),
-      $("weightOlderBtn"), $("weightHistoryCloseBtn"),
+    if (!$("weightHistoryModal").classList.contains("hidden"))
+      focusCandidates.push($("weightHistoryList").querySelector("[data-weight-edit]"));
+    focusCandidates.push($("weightHistoryCloseBtn"),
       $("weightHistoryRowBtn"), $("logWeightRowBtn"));
     for (var fi = 0; fi < focusCandidates.length; fi++){
       var cand = focusCandidates[fi];
@@ -53361,6 +53342,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       state.deletedWeights = (state.deletedWeights || [])
         .filter(function(t){ return t.date !== key; });
       var wasEdit = !!weightEditDate;
+      var editFromHistory = weightEditFromHistory;
+      weightEditFromHistory = false;
       weightEditDate = null;
       weightEditOriginalKg = null;
       weightEditLoadedValue = "";
@@ -53372,6 +53355,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       renderWeightSection();
       if (!$("logWeightModal").classList.contains("hidden"))
         hideLogWeightSheet();
+      if (wasEdit && editFromHistory && !reached) showWeightHistorySheet();
       if (reached) showGoalReached(kg);
       else if (wasEdit && key !== todayKey())
         toast("Weight saved for " + historyDayLabel(new Date(key + "T12:00:00")));
@@ -53383,23 +53367,33 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         $("logWeightBtn").click();
       }
     });
-    $("weightChangeBtn").addEventListener("click", function(){
-      if (!weightPickedDate) return;
-      var entry = (state.weights || []).filter(function(w){ return w.date === weightPickedDate; })[0];
-      if (entry) startWeightChange(weightPickedDate, entry.kg);
-    });
-    $("weightDeleteBtn").addEventListener("click", function(){
-      if (weightPickedDate) deleteWeight(weightPickedDate);
+    $("weightEditDeleteBtn").addEventListener("click", function(){
+      if (!weightEditDate) return;
+      if (!weightDeleteArmed){
+        weightDeleteArmed = true;
+        this.textContent = "Tap again to delete";
+        var btn = this;
+        setTimeout(function(){
+          if (weightDeleteArmed){ weightDeleteArmed = false; btn.textContent = "Delete weight"; }
+        }, 4000);
+        return;
+      }
+      var dateKey = weightEditDate, fromHistory = weightEditFromHistory;
+      weightDeleteArmed = false;
+      weightEditFromHistory = false;
+      hideLogWeightSheet();
+      deleteWeight(dateKey);
+      if (fromHistory) showWeightHistorySheet();
     });
     $("weightEditCancelBtn").addEventListener("click", function(){
+      var fromHistory = weightEditFromHistory;
+      weightEditFromHistory = false;
       cancelWeightChange();
-      $("weightLogInput").focus({ preventScroll: true });
-    });
-    $("weightOlderBtn").addEventListener("click", function(){
-      weightOlderOpen = !weightOlderOpen;
-      renderWeightSection();
+      if (fromHistory){ hideLogWeightSheet(); showWeightHistorySheet(); }
+      else $("weightLogInput").focus({ preventScroll: true });
     });
     $("logWeightRowBtn").addEventListener("click", function(){
+      weightEditFromHistory = false;
       if (weightEditDate) cancelWeightChange();
       showLogWeightSheet();
     });
@@ -53416,6 +53410,18 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     $("weightHistoryModal").addEventListener("click", function(ev){
       if (ev.target === $("weightHistoryModal")) hideWeightHistorySheet();
     });
+    /* Swipe down on the handle/header closes the sheet. */
+    var whTouchY = null;
+    $("weightHistoryModal").addEventListener("touchstart", function(ev){
+      whTouchY = (ev.target.closest && ev.target.closest(".wh-head,.wh-handle"))
+        ? ev.touches[0].clientY : null;
+    }, { passive:true });
+    $("weightHistoryModal").addEventListener("touchmove", function(ev){
+      if (whTouchY != null && ev.touches[0].clientY - whTouchY > 70){
+        whTouchY = null; hideWeightHistorySheet();
+      }
+    }, { passive:true });
+    $("weightHistoryModal").addEventListener("touchend", function(){ whTouchY = null; });
     document.addEventListener("keydown", function(ev){
       if (ev.key !== "Escape") return;
       if (!$("logWeightModal").classList.contains("hidden")) hideLogWeightSheet();
