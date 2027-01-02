@@ -19881,7 +19881,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.91";
+  var APP_VERSION = "1.11.92";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -30821,6 +30821,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     $("barcodeSaveBtn").disabled = false;
     $("usualToggleBtn").classList.add("hidden");
     $("quickSearchInput").value = "";
+    $("addIngredientInput").value = "";
     $("quickSearchResults").innerHTML = "";
     $("quickSearchResults").classList.add("hidden");
     $("quickSearchNone").classList.add("hidden");
@@ -32576,7 +32577,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     boiledEggs:["варени яйца","egg","eggs"],
     riceDish:["ориз","пиле с ориз","chicken with rice","鸡肉饭"],
     riceYogurt:["ориз с кисело мляко"],
-    yogurt:["кисело мляко","мляко","yoghurt","greek yogurt"],
+    yogurt:["кисело мляко","yoghurt","greek yogurt"],
     ayran:["айрян"],
     boza:["боза"],
     coffee:["кафе","americano","咖啡不加糖"],
@@ -32647,7 +32648,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     karaage:["караге"],
     spiritsShot:["whiskey","whisky","уиски","rakia","ракия","vodka","водка"],
     butteredToast:["toast","тост"],
-    glassOfMilk:["milk","прясно мляко"],
+    glassOfMilk:["milk","мляко","прясно мляко"],
     tomato:["домат","домати"],
     cucumber:["краставица","краставици"],
     carrot:["морков","моркови"],
@@ -32694,6 +32695,18 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     calamari:["калмари"], grilledOctopus:["октопод"],
     frenchToast:["пържени филийки","пържена филийка"]
   };
+  /* The names above are the curated ones (Bulgarian first).
+     A world name below can normalize to the same spelling as a
+     curated one for a different food (Bulgarian вафла/вафли are
+     wafer biscuits; Russian вафли and Greek βάφλα are waffles,
+     all "vafla"/"vafli" once normalized). On an exact tie the
+     curated name wins, so the Bulgarian food ranks first and
+     the other food stays in the results. */
+  var QUICK_FOOD_ALIASES_CORE = {};
+  Object.keys(QUICK_FOOD_ALIASES).forEach(function(key){
+    QUICK_FOOD_ALIASES_CORE[key] = QUICK_FOOD_ALIASES[key]
+      .map(quickNormalize).filter(Boolean);
+  });
 
   /* Search in your own language, read the name in English:
      Russian, Arabic, Chinese, Spanish, German, French,
@@ -33549,6 +33562,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
           label: quickNormalize(
             String(food.label).replace(/\([^)]*\)/g, " ")),
           aliases: aliases,
+          coreAliases: QUICK_FOOD_ALIASES_CORE[key] || [],
           aliasWords: aliases.join(" ").split(" ").filter(Boolean),
           text: quickNormalize([food.label, food.plural, food.countLabel,
             food.countPlural, keyWords].join(" ")),
@@ -33702,6 +33716,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
          is Yogurt, not Rice with yogurt; "сирене" is Sirene. */
       if (entry.label === q) score += 6000;
       else if (entry.aliases.indexOf(q) !== -1) score += 5000;
+      if (entry.coreAliases.indexOf(q) !== -1) score += 100;
       /* No extra bonus for the label starting with the query:
          the token tiers already score that, and it let English
          labels ("Mussels") beat Bulgarian aliases ("мус" ->
@@ -46838,8 +46853,26 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       if (localResult){
         alts = [{ key: localResult.items[0].key,
           count: localResult.items[0].count || 1,
-          confidence: localResult.confidence, counted: !!localResult.items[0].counted }]
+          confidence: localResult.confidence, counted: !!localResult.items[0].counted,
+          sliced: localResult.items[0].sliced == null ? null
+            : !!localResult.items[0].sliced }]
           .concat(localResult.alternatives || []);
+      }
+      /* Slices stay slices across the swap: 7 apple slices the
+         local checker read must not become 7 whole apples just
+         because Gemini agreed on the food (or named another
+         slice food, like pear). A different slice food with no
+         slices behind it is explicitly whole, so the count
+         Gemini gave is never silently read as slices. */
+      var localItem = localResult ? localResult.items[0] : null;
+      var gemSliced = false, gemSliceChosen = false;
+      if (sameFood){
+        gemSliced = localItem.sliced == null ? null : !!localItem.sliced;
+        gemSliceChosen = !!localItem.sliceChosen;
+      } else if (localItem && localItem.sliced &&
+          SLICE_COUNT_FOODS[data.key]){
+        gemSliced = true;
+        gemSliceChosen = !!localItem.sliceChosen;
       }
       var seenAlt = {};
       alts = alts.filter(function(a){
@@ -46849,7 +46882,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       applyRecognition({
         items: [{ key: data.key, count: count,
           confidence: isFinite(Number(data.confidence)) ? Math.min(1, Math.max(0, Number(data.confidence))) : null,
-          counted: sameFood ? !!localResult.items[0].counted : count > 1 }],
+          counted: sameFood ? !!localResult.items[0].counted : count > 1,
+          sliced: gemSliced, sliceChosen: gemSliceChosen }],
         portion: portions[data.portion] || 1,
         confidence: gemConf,
         confidenceLabel: "Best guess. Check it before you save.",
@@ -51196,7 +51230,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
          Ties keep the strongest-word rule, so "...козунак...
          cake mania" still estimates from Kozunak, not Cake. */
       var strong = null, strongMatched = 0, strongExact = 0,
-          strongPeak = 839, strongSum = 0;
+          strongCoreExact = 0, strongPeak = 839, strongSum = 0;
       buildQuickFoodIndex().forEach(function(entry){
         var matched = 0, peak = 0, sum = 0;
         tokens.forEach(function(t){
@@ -51209,12 +51243,20 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         if (!matched) return;
         var exact = (entry.label === nameText ||
           entry.aliases.indexOf(nameText) !== -1) ? 1 : 0;
+        /* Curated name beats a world name with the same spelling
+           (Вафли the wafer packet, not a waffle). */
+        var coreExact = entry.coreAliases.indexOf(nameText) !== -1 ? 1 : 0;
         if (matched > strongMatched ||
             (matched === strongMatched && exact > strongExact) ||
-            (matched === strongMatched && exact === strongExact && peak > strongPeak) ||
             (matched === strongMatched && exact === strongExact &&
+             coreExact > strongCoreExact) ||
+            (matched === strongMatched && exact === strongExact &&
+             coreExact === strongCoreExact && peak > strongPeak) ||
+            (matched === strongMatched && exact === strongExact &&
+             coreExact === strongCoreExact &&
              peak === strongPeak && sum > strongSum)){
           strong = entry; strongMatched = matched; strongExact = exact;
+          strongCoreExact = coreExact;
           strongPeak = peak; strongSum = sum;
         }
       });
@@ -51226,7 +51268,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
          packet numbers always win, note says estimated. */
       var baseGrams = strong ? FOOD_BASE_GRAMS[strong.key] : null;
       if (strong && strong.food && Array.isArray(strong.food.nutrition) &&
-          (per100.kcal != null || (strongPeak >= 880 && baseGrams > 0))){
+          (per100.kcal != null || ((strongPeak >= 880 || strongCoreExact) && baseGrams > 0))){
         var nut = strong.food.nutrition; /* kcal,P,C,F,fibre,sugar,sodium per portion; C includes fibre */
         if (nut[0] > 0){
           var ratio = per100.kcal != null ? per100.kcal / nut[0]
