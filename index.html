@@ -20007,7 +20007,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.95";
+  var APP_VERSION = "1.11.96";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -22792,19 +22792,32 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     if (billingFetchPromise && billingFetchPromiseFor === acctId)
       return billingFetchPromise;
     billingLastFetchAt = Date.now();
+    /* The billing table only shows a person their own row, so a
+       query sent without this account's signed-in session (a fresh
+       app install whose session has not landed yet, a session kept
+       in the other storage, an expired token) answers "no row" —
+       the same answer a Free account gets. Trusting that answer
+       wiped the cached Owner/Pro copy and showed Free. So first
+       prove the session really is this account; without that proof
+       this is a failed check, never a Free verdict. */
     var query;
     try {
-      query = getSupabase().from("billing")
-        .select("status,plan,current_period_end,cancel_at_period_end,is_owner,stripe_subscription_id")
-        .eq("user_id", acctId).maybeSingle();
+      var sb = getSupabase();
+      query = Promise.resolve(sb.auth.getSession()).then(function(sres){
+        var session = sres && sres.data ? sres.data.session : null;
+        if (!session || !session.user || session.user.id !== acctId)
+          throw new Error("billing-no-session");
+        return sb.from("billing")
+          .select("status,plan,current_period_end,cancel_at_period_end,is_owner,stripe_subscription_id")
+          .eq("user_id", acctId).maybeSingle();
+      });
     } catch(e){
       scheduleBillingRetry(acctId);
       return Promise.resolve(false);
     }
     /* A hung request must not block every later check: time out,
        clear the in-flight slot, and let the retry run. */
-    var promise = withTimeout(Promise.resolve(query), 12000)
-      .then(function(res){
+    function applyBillingResult(res){
         if (!currentAccount || currentAccount.id !== acctId) return false;
         if (res && res.error) throw res.error;
         var row = res ? res.data : null;
@@ -22836,6 +22849,26 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         if (JSON.stringify(state.paidBilling || null) !== before) save({ touch: false });
         refreshProUI();
         return true;
+    }
+    var promise = withTimeout(Promise.resolve(query), 12000)
+      .then(function(res){
+        /* "No row" while the cached copy says Owner or paid is
+           the one answer that must never be taken on trust: it is
+           also what a query with the wrong/no session returns.
+           Ask the server who this session really is first; only a
+           server-confirmed match may turn Owner/Pro into Free. */
+        var cached = state.paidBilling;
+        if (res && !res.error && !res.data && cached &&
+            (cached.isOwner || cached.hasSubscription)){
+          return withTimeout(getSupabase().auth.getUser(), 8000)
+            .then(function(ures){
+              var user = ures && ures.data ? ures.data.user : null;
+              if (!user || user.id !== acctId)
+                throw new Error("billing-unverified-empty");
+              return applyBillingResult(res);
+            });
+        }
+        return applyBillingResult(res);
       })
       .catch(function(){
         /* Offline, timed out, or the billing table is not there
