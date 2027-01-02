@@ -20007,7 +20007,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.96";
+  var APP_VERSION = "1.11.97";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -20216,9 +20216,40 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         oauthRememberIntent = !!parsedIntent.remember;
     }
   } catch(e){}
+  /* Installed app (home-screen app / Play TWA): closing it from
+     recents clears sessionStorage, so a session kept there means
+     logging in on every open — never what an installed app should
+     do. In the installed app the session is kept on the device by
+     default, and a token left in sessionStorage by an earlier
+     sign-in is moved to localStorage, unless the person explicitly
+     unticked Remember me (the session-only marker says so). An
+     explicit untick at sign-in is still honoured. */
+  function isInstalledApp(){
+    try {
+      if (window.navigator && window.navigator.standalone) return true;
+      if (/^android-app:\/\//.test(document.referrer || "")) return true;
+      return ["standalone", "fullscreen", "minimal-ui"].some(function(mode){
+        return window.matchMedia("(display-mode: " + mode + ")").matches;
+      });
+    } catch(e){ return false; }
+  }
+  var sessionOnlyChosen = false;
+  try { sessionOnlyChosen = !!window.sessionStorage.getItem(SESSION_ONLY_KEY); } catch(e){}
+  if (isInstalledApp() && !sessionOnlyChosen){
+    try {
+      Object.keys(window.sessionStorage)
+        .filter(function(k){ return /^sb-.*-auth-token$/.test(k); })
+        .forEach(function(k){
+          window.localStorage.setItem(k, window.sessionStorage.getItem(k));
+          window.sessionStorage.removeItem(k);
+        });
+    } catch(e){}
+  }
   var rememberSession = oauthRememberIntent !== null
     ? oauthRememberIntent
-    : storedCloudTokenWhere() !== "session";
+    : (isInstalledApp() && !sessionOnlyChosen)
+      ? true
+      : storedCloudTokenWhere() !== "session";
   var pendingRememberChoice = oauthRememberIntent; /* set by the login/create/Google tap that is about to sign in */
   var currentSessionOnly = false;
   function setRememberChoice(remember){
@@ -56482,6 +56513,15 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         authError("loginError", window.EATMYDAY_AUTH_LINK_ERROR);
         return;
       }
+      /* A stored token and cached account exist but the session
+         check came back empty (token refresh failed on a flaky
+         connection, common right after reopening the installed
+         app): open the cached account instead of demanding a
+         fresh log-in. Meals stay on the phone and sync when the
+         connection is back; billing keeps its cached copy. */
+      if (!currentAccount && !authEntryInFlight && !gisInFlight &&
+          !oauthInFlight && storedCloudTokenWhere() &&
+          offlineCloudFallback()) return;
       /* No saved session: Welcome, with Sign up and Log in one tap
          away. After a timeout Welcome is already up with its note,
          so leave that as it is. */
