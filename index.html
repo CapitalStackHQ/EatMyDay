@@ -1345,9 +1345,19 @@ functions, live secret keys in Supabase secrets.
      both sides so neither side looks like it is sticking out.
      Still 44px tall so both stay easy to tap. */
   .remember-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px;margin:-2px 0 13px;padding:0 6px;box-sizing:border-box;font-size:clamp(13px,3.6vw,15px);letter-spacing:-.01em;line-height:1.2;color:#6B6B6B;max-width:100%}
-  .age-confirm-row{display:flex;justify-content:center;margin:0 0 10px;font-size:16px;color:var(--ink)}
+  .age-confirm-row{margin:0 0 16px;text-align:left}
   .age-confirm-row.hidden{display:none}
-  .age-confirm-label{font-size:16px;font-weight:600}
+  .age-confirm-label{display:flex;align-items:center;gap:10px;min-height:44px;padding:0;font-size:15px;font-weight:500;color:#444444;cursor:pointer;white-space:normal}
+  .age-confirm-label input[type="checkbox"]{width:22px;height:22px;flex:0 0 22px;margin:0;accent-color:#111111;cursor:pointer}
+  .age-confirm-error{margin:2px 0 0 32px;font-size:13.5px;line-height:1.4;font-weight:600;color:#B42318;text-align:left}
+  .age-confirm-error.hidden{display:none}
+  .age-confirm-row.is-error .age-confirm-label{color:#B42318}
+  .age-confirm-row.is-error input[type="checkbox"]{outline:2px solid #B42318;outline-offset:2px}
+  .google-auth-btn.age-gated,#loginSubmitBtn.age-gated{opacity:.45}
+  html[data-theme="dark"] .age-confirm-label{color:var(--ink-soft)}
+  html[data-theme="dark"] .age-confirm-label input[type="checkbox"]{accent-color:var(--accent)}
+  html[data-theme="dark"] .age-confirm-error,html[data-theme="dark"] .age-confirm-row.is-error .age-confirm-label{color:#FF8A80}
+  html[data-theme="dark"] .age-confirm-row.is-error input[type="checkbox"]{outline-color:#FF8A80}
   .remember-label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:8px 4px 8px 0;min-height:44px;white-space:nowrap;flex:0 0 auto}
   .remember-label input[type="checkbox"]{width:18px;height:18px;flex:0 0 18px;margin:0;accent-color:#111111;cursor:pointer}
   #authScreen .forgot-link{font-size:inherit;font-weight:700;color:#111111;text-decoration:none;padding:13px 2px 13px 12px;min-height:48px;white-space:nowrap;flex:0 0 auto;text-align:right}
@@ -5063,7 +5073,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       <p class="auth-value-line" id="authValueLine">Save your plan and start tracking.</p>
       <div class="auth-social">
         <div class="age-confirm-row hidden" id="ageConfirmRow">
-          <label class="remember-label age-confirm-label" for="ageConfirm"><input type="checkbox" id="ageConfirm" />I am 13 or older</label>
+          <label class="age-confirm-label" for="ageConfirm"><input type="checkbox" id="ageConfirm" aria-describedby="ageConfirmError" />I confirm I'm 13 or older</label>
+          <p class="age-confirm-error hidden" id="ageConfirmError" role="alert">Confirm you're 13 or older to continue.</p>
         </div>
         <div class="google-auth-wrap" id="googleAuthWrap"><button type="button" class="google-auth-btn" id="googleAuthBtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"></path><path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"></path><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"></path><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571.001-.001.002-.001.003-.002l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"></path></svg><span>Continue with Google</span></button></div>
         <p class="error-text hidden" id="oauthError" role="alert"></p>
@@ -20007,7 +20018,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.98";
+  var APP_VERSION = "1.11.99";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -23629,6 +23640,39 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       }
     }
   }
+  /* Log in age gate: the tick is required for returning users
+     too (Google can create a first-time account, and the same
+     tick covers email log-in). Unchecked every time the log-in
+     screen opens; Remember me never remembers it. Buttons only
+     LOOK disabled (45%) while unticked, so a tap can point at
+     the checkbox instead of doing nothing. */
+  function syncAgeConfirmGate(){
+    var tick = $("ageConfirm"); if (!tick) return;
+    var gated = authMode === "login" && !tick.checked;
+    ["googleAuthBtn", "loginSubmitBtn"].forEach(function(id){
+      var btn = $(id); if (!btn) return;
+      btn.classList.toggle("age-gated", gated);
+      if (gated) btn.setAttribute("aria-disabled", "true");
+      else btn.removeAttribute("aria-disabled");
+    });
+    if (tick.checked) clearAgeConfirmError();
+  }
+  function clearAgeConfirmError(){
+    var row = $("ageConfirmRow"), err = $("ageConfirmError"), tick = $("ageConfirm");
+    if (row) row.classList.remove("is-error");
+    if (err) err.classList.add("hidden");
+    if (tick) tick.removeAttribute("aria-invalid");
+  }
+  function flagAgeConfirm(){
+    var row = $("ageConfirmRow"), err = $("ageConfirmError"), tick = $("ageConfirm");
+    if (row) row.classList.add("is-error");
+    if (err) err.classList.remove("hidden");
+    if (tick){ tick.setAttribute("aria-invalid", "true"); tick.focus(); }
+    return false;
+  }
+  function ageConfirmOk(){
+    return authMode !== "login" || !!($("ageConfirm") && $("ageConfirm").checked);
+  }
   function setAuthMode(mode){
     var create = mode !== "login";
     authMode = create ? "create" : "login";
@@ -23640,6 +23684,12 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
        is only reachable with age-checked answers. */
     var ageRow = $("ageConfirmRow");
     if (ageRow) ageRow.classList.toggle("hidden", create);
+    if (!create){
+      var ageTickOpen = $("ageConfirm");
+      if (ageTickOpen) ageTickOpen.checked = false;
+      clearAgeConfirmError();
+    }
+    syncAgeConfirmGate();
     /* Value line on Sign up only. Log in already knows why. */
     $("authValueLine").classList.toggle("hidden", !create);
     document.querySelector(".auth-card").classList.toggle("is-login", !create);
@@ -23699,6 +23749,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     $("claimLegacy").checked = false; /* never bring old on-device data in unless the user ticks this themselves */
     $("rememberMe").checked = true;
     var ageTick = $("ageConfirm"); if (ageTick) ageTick.checked = false;
+    clearAgeConfirmError(); syncAgeConfirmGate();
     var remCreate = $("rememberMeCreate"); if (remCreate) remCreate.checked = true;
     authError("oauthError", "");
     clearAuthFieldMsgs();
@@ -24219,12 +24270,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       startPreAccountSetup();
       return;
     }
-    if (authMode === "login" && !hasAgeCheckedDraft() &&
-        !$("ageConfirm").checked){
-      authError("oauthError", "Tick \u201cI am 13 or older\u201d first.");
-      $("ageConfirm").focus();
-      return;
-    }
+    if (!ageConfirmOk()){ flagAgeConfirm(); return; }
     if (gisPromptOpen){
       if (!gisPromptTimedOut){
         authError("oauthError", "Google is already open. Finish there, or close that window and tap again.");
@@ -24584,6 +24630,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       showWelcome();
     });
     $("googleAuthBtn").addEventListener("click", handleGoogleButtonTap);
+    $("ageConfirm").addEventListener("change", syncAgeConfirmGate);
     $("confirmSentOkBtn").addEventListener("click", hideConfirmSentPopup);
     $("confirmSentLoginBtn").addEventListener("click", function(){
       /* Land on Log in with the email they just typed already in
@@ -24787,6 +24834,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     $("authLoginForm").addEventListener("submit", function(ev){
       ev.preventDefault();
       if (authEntryInFlight || gisInFlight || oauthInFlight) return;
+      if (!ageConfirmOk()){ flagAgeConfirm(); return; }
       var identifier = $("lIdentifier").value.trim();
       var password = $("lPassword").value;
       if (cloudConfigured && !isCloudMode()) return authError("loginError", navigator.onLine === false ? "You need internet to log in. Connect, then tap Log in again." : "Accounts did not load. Check your internet and reload the page.");
