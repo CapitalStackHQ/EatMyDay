@@ -33,7 +33,7 @@
    skipWaiting + clients.claim mean a new worker never waits behind
    open tabs; the page already running is never reloaded mid-meal,
    it just picks the new copy up on its next open. */
-var SHELL_CACHE = "eatmyday-shell-v111"; /* v1.11.92: audit safe fixes (Gemini slices, мляко/вафла search+barcode, ingredient box reset) */
+var SHELL_CACHE = "eatmyday-shell-v112"; /* v1.11.93: 48-hour audit fix-all (HIGH 1-5, medium copy/UX, safe P3) */
 var LIB_CACHE = "eatmyday-libs-v4"; /* v1.3.5: evict again — tf arrived without loadLayersModel on Richard's phone */
 var SHELL_FILES = [
   "./index.html",
@@ -41,8 +41,17 @@ var SHELL_FILES = [
   "./manifest.json",
   "./favicon.svg"
 ];
-var LIB_HOSTS = ["cdn.jsdelivr.net", "unpkg.com"];
-var LIB_PATH_PREFIX = { "storage.googleapis.com": "/tfjs-models/" };
+/* Only the pinned library packages the app itself loads are
+   ever stored, never anything else those hosts serve. */
+var LIB_PATH_PREFIXES = {
+  "cdn.jsdelivr.net": ["/npm/@supabase/supabase-js@",
+    "/npm/@tensorflow/tfjs@", "/npm/@tensorflow-models/coco-ssd@",
+    "/npm/@ericblade/quagga2@", "/npm/onnxruntime-web@"],
+  "unpkg.com": ["/@supabase/supabase-js@", "/@tensorflow/tfjs@",
+    "/@tensorflow-models/coco-ssd@", "/@ericblade/quagga2@",
+    "/onnxruntime-web@"],
+  "storage.googleapis.com": ["/tfjs-models/"]
+};
 
 self.addEventListener("install", function (event) {
   self.skipWaiting();
@@ -98,9 +107,11 @@ function isShellFile(url) {
     .test(url.pathname);
 }
 function isLibraryFile(url) {
-  if (LIB_HOSTS.indexOf(url.hostname) >= 0) return true;
-  var prefix = LIB_PATH_PREFIX[url.hostname];
-  return !!prefix && url.pathname.indexOf(prefix) === 0;
+  var prefixes = LIB_PATH_PREFIXES[url.hostname];
+  if (!prefixes) return false;
+  return prefixes.some(function (prefix) {
+    return url.pathname.indexOf(prefix) === 0;
+  });
 }
 
 self.addEventListener("fetch", function (event) {

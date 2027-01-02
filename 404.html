@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Page not found – EatMyDay</title>
 <meta name="description" content="This page does not exist. Open EatMyDay instead.">
 <meta name="robots" content="noindex">
@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#FAFAF9">
 <style>
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FAFAF9;color:#111;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px}
+  body{margin:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#FAFAF9;color:#111;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:max(24px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px))}
   main{width:100%;max-width:440px;text-align:center}
   img{width:84px;height:84px;border-radius:20px}
   .brand{font-size:26px;font-weight:800;margin:14px 0 28px}
@@ -22,6 +22,7 @@
   h1{font-size:34px;margin:0 0 10px}
   p{font-size:17px;color:#555;margin:0 0 28px;line-height:1.5}
   a{display:block;background:#111;color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:17px;border-radius:16px}
+  a:focus-visible{outline:3px solid #B45309;outline-offset:3px}
 </style>
 </head>
 <body>

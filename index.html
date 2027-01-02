@@ -536,10 +536,10 @@ functions, live secret keys in Supabase secrets.
 
   /* ---------- setup: one question at a time, always white with black text ---------- */
   #setupScreen{
-    background:#ffffff; color:#111111; min-height:100dvh; box-sizing:border-box;
+    background:#ffffff; color:#111111; min-height:100vh;min-height:100dvh; box-sizing:border-box;
   }
   .setup-inner{
-    max-width:640px; margin:0 auto; min-height:100dvh; box-sizing:border-box;
+    max-width:640px; margin:0 auto; min-height:100vh;min-height:100dvh; box-sizing:border-box;
     padding:24px 20px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
     display:flex; flex-direction:column;
   }
@@ -1157,8 +1157,8 @@ functions, live secret keys in Supabase secrets.
   .big-btn,.ghost-btn,.continue-btn,.danger-btn,.today-action,.add-choice,.price-card{border-radius:16px}
 
   /* ===== accounts (cloud accounts, synced across devices) ===== */
-  #authScreen{background:#FAFAF9;color:#111111;min-height:100dvh;box-sizing:border-box}
-  .auth-inner{max-width:560px;margin:0 auto;min-height:100dvh;box-sizing:border-box;padding:44px 20px calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));display:flex;flex-direction:column}
+  #authScreen{background:#FAFAF9;color:#111111;min-height:100vh;min-height:100dvh;box-sizing:border-box}
+  .auth-inner{max-width:560px;margin:0 auto;min-height:100vh;min-height:100dvh;box-sizing:border-box;padding:44px 20px calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));display:flex;flex-direction:column}
   .auth-inner h1{font-size:42px;font-weight:800;letter-spacing:-.02em;line-height:1.22;padding-top:6px;margin-top:0;overflow:visible}
   .auth-sub{font-size:19px;color:#6B6B6B;margin-top:12px;line-height:1.5}
   .auth-form-title{font-size:26px;font-weight:800;line-height:1.25;margin:30px 0 18px}
@@ -1236,7 +1236,7 @@ functions, live secret keys in Supabase secrets.
   button.is-timer:disabled{opacity:1;background:#F5F5F4;color:#111111;border-color:#111111;font-variant-numeric:tabular-nums}
   button.is-ended:disabled{opacity:.75;font-variant-numeric:tabular-nums;line-height:1.3;text-align:center}
   /* Unsubscribe popup: sits over the page, scrolls if the keyboard is up */
-  .unsubscribe-modal{position:fixed;inset:0;height:100dvh;z-index:120;background:rgba(0,0,0,.85);display:flex;align-items:center;align-items:safe center;justify-content:center;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;transition:none;animation:none}
+  .unsubscribe-modal{position:fixed;inset:0;height:100vh;height:100dvh;z-index:120;background:rgba(0,0,0,.85);display:flex;align-items:center;align-items:safe center;justify-content:center;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-sizing:border-box;transition:none;animation:none}
   body.modal-open,body:has(.unsubscribe-modal:not(.hidden)){overflow:hidden}
   /* Turnstile security check: floats over everything (popups too),
      invisible unless Cloudflare asks the person to tap something */
@@ -1244,7 +1244,7 @@ functions, live secret keys in Supabase secrets.
   .turnstile-label{display:none;background:#111111;color:#FFFFFF;font-size:15px;font-weight:700;line-height:1.4;border-radius:14px;padding:10px 14px;margin:0 auto 10px;box-shadow:0 10px 28px rgba(0,0,0,.25)}
   .turnstile-wrap.needs-tap .turnstile-label{display:block}
   .turnstile-wrap iframe{border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.25)}
-  .unsubscribe-card{background:#FFFFFF;color:#111111;border-radius:20px;padding:24px 20px;width:100%;max-width:480px;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;box-shadow:0 18px 50px rgba(0,0,0,.35);margin:0 auto;flex:0 1 auto;transition:none}
+  .unsubscribe-card{background:#FFFFFF;color:#111111;border-radius:20px;padding:24px 20px;width:100%;max-width:480px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;box-shadow:0 18px 50px rgba(0,0,0,.35);margin:0 auto;flex:0 1 auto;transition:none}
   .delete-modal-card{border:1.5px solid #E5484D}
   /* Confirm input never sits flush on the Delete button (Richard
      screenshot 2026-12-29, Google type-DELETE path): the button
@@ -1298,7 +1298,7 @@ functions, live secret keys in Supabase secrets.
   .forgot-link:disabled{opacity:.55}
   .account-card .auth-info{margin:0 0 16px}
   .unsubscribe-card .auth-info{margin:14px 0 0;font-size:16.5px;color:#111111;line-height:1.55}
-  #recoveryScreen{background:#FAFAF9;color:#111111;min-height:100dvh;box-sizing:border-box}
+  #recoveryScreen{background:#FAFAF9;color:#111111;min-height:100vh;min-height:100dvh;box-sizing:border-box}
   .recovery-form .form-block{margin-bottom:18px}
   .recovery-form .text-input{font-size:19px;min-height:58px}
   .recovery-form .error-text{margin:0 0 16px}
@@ -1344,7 +1344,10 @@ functions, live secret keys in Supabase secrets.
      no wrap, a bit smaller, with clear padding inside the card on
      both sides so neither side looks like it is sticking out.
      Still 44px tall so both stay easy to tap. */
-  .remember-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px;margin:-2px 0 13px;padding:0 6px;box-sizing:border-box;font-size:clamp(10.5px,3vw,12.5px);letter-spacing:-.01em;line-height:1.2;color:#6B6B6B;max-width:100%}
+  .remember-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:8px;margin:-2px 0 13px;padding:0 6px;box-sizing:border-box;font-size:clamp(13px,3.6vw,15px);letter-spacing:-.01em;line-height:1.2;color:#6B6B6B;max-width:100%}
+  .age-confirm-row{display:flex;justify-content:center;margin:0 0 10px;font-size:16px;color:var(--ink)}
+  .age-confirm-row.hidden{display:none}
+  .age-confirm-label{font-size:16px;font-weight:600}
   .remember-label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:8px 4px 8px 0;min-height:44px;white-space:nowrap;flex:0 0 auto}
   .remember-label input[type="checkbox"]{width:18px;height:18px;flex:0 0 18px;margin:0;accent-color:#111111;cursor:pointer}
   #authScreen .forgot-link{font-size:inherit;font-weight:700;color:#111111;text-decoration:none;padding:13px 2px 13px 12px;min-height:48px;white-space:nowrap;flex:0 0 auto;text-align:right}
@@ -1375,8 +1378,8 @@ functions, live secret keys in Supabase secrets.
      and two big buttons: Sign up, then Log in. Same light colours and
      fonts as the rest of the app; buttons moderately rounded (16px),
      not pill-shaped. */
-  #welcomeScreen{background:#FAFAF9;color:#111111;min-height:100dvh;box-sizing:border-box}
-  .welcome-inner{max-width:480px;margin:0 auto;min-height:100dvh;box-sizing:border-box;padding:14dvh 24px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));display:flex;flex-direction:column;text-align:center}
+  #welcomeScreen{background:#FAFAF9;color:#111111;min-height:100vh;min-height:100dvh;box-sizing:border-box}
+  .welcome-inner{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;box-sizing:border-box;padding:14vh 24px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));padding:14dvh 24px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));display:flex;flex-direction:column;text-align:center}
   .welcome-inner h1{font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:auto 0 0;padding-top:36px}
   .welcome-sub{font-size:17.5px;color:#6B6B6B;line-height:1.5;margin-top:10px}
   .welcome-actions{display:flex;flex-direction:column;gap:14px;margin-top:34px}
@@ -1405,7 +1408,7 @@ functions, live secret keys in Supabase secrets.
   /* ===== Terms of Service / Privacy Policy: full pages, plain words,
      same black/amber look. Open from Welcome, from Account, or
      straight from a link (?page=terms / ?page=privacy) with no login. */
-  #legalScreen{background:#FAFAF9;color:#111111;min-height:100dvh;box-sizing:border-box}
+  #legalScreen{background:#FAFAF9;color:#111111;min-height:100vh;min-height:100dvh;box-sizing:border-box}
   .legal-inner{max-width:640px;margin:0 auto;box-sizing:border-box;padding:18px 20px calc(36px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
   .legal-back{display:inline-flex;align-items:center;gap:8px;line-height:1;background:none;border:none;padding:12px 8px 12px 0;margin-left:-2px;min-height:52px;font-size:19px;font-weight:800;color:#111111;text-align:left;cursor:pointer}
   .legal-back:active{transform:scale(.99)}
@@ -1595,7 +1598,7 @@ functions, live secret keys in Supabase secrets.
   .meal-name{font-size:17.5px;color:#111111}
   .meal-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
   .meal-pill{background:#F5F5F5;color:#6B6B6B;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
-  .meal-sub{color:#8A8A8A;font-size:13.5px;margin-top:6px}
+  .meal-sub{color:var(--text-secondary);font-size:13.5px;margin-top:6px}
   .meal-side{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:0 0 auto}
   .meal-kcal{font-size:19px;color:#111111}
   .meal-kcal small{color:#6B6B6B;font-size:12px}
@@ -1848,8 +1851,8 @@ functions, live secret keys in Supabase secrets.
   }
 
   /* ---------- first meal screen (once, right after setup) ---------- */
-  #firstMealScreen{background:var(--bg);color:var(--ink);min-height:100dvh}
-  .first-meal-inner{max-width:560px;margin:0 auto;padding:26px 20px calc(26px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));min-height:100dvh;display:flex;flex-direction:column;box-sizing:border-box}
+  #firstMealScreen{background:var(--bg);color:var(--ink);min-height:100vh;min-height:100dvh}
+  .first-meal-inner{max-width:560px;margin:0 auto;padding:26px 20px calc(26px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;box-sizing:border-box}
   .first-meal-brand{display:flex;align-items:center;gap:12px}
   .first-meal-main{margin-top:9vh}
   .first-meal-main h1{font-size:37px;font-weight:800;letter-spacing:-.02em;line-height:1.12}
@@ -1926,7 +1929,7 @@ functions, live secret keys in Supabase secrets.
   .barcode-product{margin-top:16px;background:#FAFAF9;border:1px solid #E7E7E7;border-radius:14px;padding:14px 16px}
   .barcode-product .bp-name{font-size:20px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
   .barcode-product .bp-brand{font-size:15px;font-weight:600;color:#6B6B6B;margin-top:2px;overflow-wrap:anywhere}
-  .barcode-product .bp-source{font-size:14px;color:#8A8A8A;margin-top:8px;line-height:1.4}
+  .barcode-product .bp-source{font-size:14px;color:var(--text-secondary);margin-top:8px;line-height:1.4}
   /* Grams and servings side by side: the labels share one row and
      the boxes share the next, so both boxes sit level and the same
      size even when one label wraps to more lines than the other. */
@@ -1949,7 +1952,7 @@ functions, live secret keys in Supabase secrets.
      scanning is a small in-page camera. One framed view, corner
      marks, a scan line, one hint, quiet actions under it. */
   #barcodePanel h2{font-size:26px;font-weight:800;letter-spacing:-.02em}
-  .scan-frame{position:relative;margin-top:14px;border-radius:20px;overflow:hidden;background:#111111;aspect-ratio:4/3;max-height:min(52dvh,430px);width:100%}
+  .scan-frame{position:relative;margin-top:14px;border-radius:20px;overflow:hidden;background:#111111;aspect-ratio:4/3;max-height:min(52vh,430px);max-height:min(52dvh,430px);width:100%}
   .scan-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .scan-frame .scan-shade{position:absolute;inset:0;background:radial-gradient(ellipse 78% 58% at 50% 50%,transparent 62%,rgba(0,0,0,.42) 100%);pointer-events:none}
   .scan-guide{position:absolute;left:11%;right:11%;top:24%;bottom:24%;pointer-events:none}
@@ -2198,7 +2201,7 @@ functions, live secret keys in Supabase secrets.
     .pro-help{margin-top:18px}
 
     /* Welcome / sign up / log in / setup / legal / recovery */
-    .welcome-inner{max-width:560px;padding-top:10dvh}
+    .welcome-inner{max-width:560px;padding-top:10vh;padding-top:10dvh}
       .welcome-inner h1{font-size:42px}
     .welcome-actions{flex-direction:row}
     .welcome-btn{flex:1}
@@ -2302,7 +2305,7 @@ functions, live secret keys in Supabase secrets.
     .price-card .pc-price{font-size:46px}
 
     /* Welcome / sign up / log in / setup: centred cards. */
-    .welcome-inner{max-width:620px;min-height:calc(100dvh - 96px);margin:48px auto;padding:56px 56px 40px;background:#FFFFFF;border:1px solid #E7E7E7;border-radius:32px;box-shadow:0 4px 24px rgba(0,0,0,.05)}
+    .welcome-inner{max-width:620px;min-height:calc(100vh - 96px);min-height:calc(100dvh - 96px);margin:48px auto;padding:56px 56px 40px;background:#FFFFFF;border:1px solid #E7E7E7;border-radius:32px;box-shadow:0 4px 24px rgba(0,0,0,.05)}
     #authScreen .auth-inner{justify-content:center;padding-top:48px;padding-bottom:48px}
     .auth-card{flex:0 1 auto}
     .setup-inner{max-width:720px}
@@ -3195,7 +3198,7 @@ functions, live secret keys in Supabase secrets.
 
     /* Auth: centred card that fits a 768px-tall laptop whole,
        legal line included, no scrolling. */
-    #authScreen .auth-inner{max-width:580px;min-height:100dvh;padding:12px 24px}
+    #authScreen .auth-inner{max-width:580px;min-height:100vh;min-height:100dvh;padding:12px 24px}
     .auth-card{padding:18px 40px 14px}
     #authScreen .auth-form .form-block{margin-bottom:10px}
     #authScreen .auth-switch{margin-top:8px}
@@ -3244,7 +3247,7 @@ functions, live secret keys in Supabase secrets.
     #page-history{max-width:1120px;margin:0 auto}
     #page-account,#page-editprofile,#page-bugreport{max-width:760px;margin:0 auto}
     /* Popups: wider where content is a list, internal scroll */
-    .unsubscribe-card{max-width:620px;max-height:calc(100dvh - 64px)}
+    .unsubscribe-card{max-width:620px;max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px)}
     #usualsModal .unsubscribe-card{max-width:680px}
     #macrosModal .unsubscribe-card{max-width:560px}
   }
@@ -3329,7 +3332,7 @@ functions, live secret keys in Supabase secrets.
   @media (min-width:700px){
     /* Auth + recovery: two-column card, brand/visual left,
        form right. Whole card fits the screen height. */
-    #authScreen,#recoveryScreen{display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;min-height:100dvh}
+    #authScreen,#recoveryScreen{display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;min-height:100vh;min-height:100dvh}
     #authScreen .auth-inner,#recoveryScreen .auth-inner{max-width:860px;width:100%;min-height:0;padding:0;margin:0}
     #authScreen .auth-card,#recoveryScreen .recovery-card{
       display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
@@ -4043,7 +4046,7 @@ functions, live secret keys in Supabase secrets.
   #page-profile .units-toggle button{border:none;background:transparent;color:var(--text-secondary);border-radius:999px;min-height:44px;padding:0 14px;font:inherit;font-size:15px;font-weight:500;cursor:pointer}
   #page-profile .units-toggle button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 4px rgba(20,20,20,.12)}
   .p3-sheet{position:fixed;inset:0;z-index:80;background:rgba(20,20,20,.38);display:flex;align-items:flex-end;justify-content:center}
-  .p3-sheet-card{background:var(--bg);color:var(--text);width:100%;max-width:640px;max-height:92dvh;overflow:auto;border-radius:28px 28px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px))}
+  .p3-sheet-card{background:var(--bg);color:var(--text);width:100%;max-width:640px;max-height:92vh;max-height:92dvh;overflow:auto;border-radius:28px 28px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px))}
   .p3-sheet-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
   .p3-sheet-head h2{flex:1;font-size:24px;font-weight:700;letter-spacing:-.02em;margin:0}
   .p3-sheet-close{width:44px;height:44px;border-radius:50%;border:none;background:var(--surface-secondary);color:var(--text);font-size:20px;cursor:pointer}
@@ -4459,7 +4462,7 @@ html:not([data-theme="dark"]) .macro-row.fat .macro-head span:first-child,
 html:not([data-theme="dark"]) #page-profile .macro-box.fat .mb-name{color:#6558C9}
 html:not([data-theme="dark"]) .check-tier{color:var(--success)}
 @media (max-height:500px) and (orientation:landscape){
-  .p3-sheet-card,.unsubscribe-card{max-height:92dvh;overflow-y:auto}
+  .p3-sheet-card,.unsubscribe-card{max-height:92vh;max-height:92dvh;overflow-y:auto}
   #toast{bottom:calc(8px + env(safe-area-inset-bottom))}
 }
 @media (min-width:700px){ .wrap{max-width:640px} }
@@ -4532,7 +4535,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   @media (min-width:1024px){
     #welcomeScreen,#firstMealScreen{padding:24px}
     #welcomeScreen .welcome-inner,.first-meal-inner{
-      max-width:1500px;min-height:calc(100dvh - 48px);box-sizing:border-box;
+      max-width:1500px;min-height:calc(100vh - 48px);min-height:calc(100dvh - 48px);box-sizing:border-box;
       padding:clamp(36px,4.5vh,56px) clamp(48px,4.5vw,80px);
       column-gap:clamp(48px,5vw,88px)}
     #welcomeScreen .welcome-brand .app-logo,
@@ -4569,7 +4572,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   @media (min-width:1024px) and (max-height:820px){
     #welcomeScreen,#firstMealScreen{padding:20px}
     #welcomeScreen .welcome-inner,.first-meal-inner{
-      min-height:calc(100dvh - 40px);padding:28px 48px}
+      min-height:calc(100vh - 40px);min-height:calc(100dvh - 40px);padding:28px 48px}
     #welcomeScreen h1{font-size:56px;margin-top:24px}
     #welcomeScreen .welcome-sub{font-size:21px;margin-top:14px}
     #welcomeScreen .onboard-chips{margin-top:22px}
@@ -4739,7 +4742,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
 
     /* ---- Sheets and popups: proper laptop cards ---- */
     .p3-sheet{align-items:center;padding:24px;box-sizing:border-box}
-    .p3-sheet-card{max-width:820px;max-height:calc(100dvh - 48px);border-radius:28px;padding:28px 32px}
+    .p3-sheet-card{max-width:820px;max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);border-radius:28px;padding:28px 32px}
     .unsubscribe-card{max-width:720px}
     #usualsModal .unsubscribe-card{max-width:860px}
     .toast{max-width:720px}
@@ -4750,7 +4753,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     #authScreen .auth-inner,#recoveryScreen .auth-inner,
     #setupScreen .setup-inner{max-width:1500px;width:100%}
     #authScreen .auth-card,#recoveryScreen .recovery-card,
-    #setupScreen .setup-inner{min-height:calc(100dvh - 48px);box-sizing:border-box}
+    #setupScreen .setup-inner{min-height:calc(100vh - 48px);min-height:calc(100dvh - 48px);box-sizing:border-box}
     .auth-side{padding:clamp(36px,4.5vh,56px) clamp(44px,4vw,72px)}
     .auth-side .welcome-brand .app-logo{width:56px;height:56px;flex-basis:56px;border-radius:15px}
     .auth-side .app-brand{font-size:32px}
@@ -4779,7 +4782,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     #setupScreen .setup-footer .continue-btn{min-height:68px;font-size:19px}
     .setup-result{margin-top:0}
     #legalScreen{padding:24px}
-    .legal-inner{max-width:1180px;min-height:calc(100dvh - 48px);box-sizing:border-box;margin:0 auto;padding:56px 72px 64px}
+    .legal-inner{max-width:1180px;min-height:calc(100vh - 48px);min-height:calc(100dvh - 48px);box-sizing:border-box;margin:0 auto;padding:56px 72px 64px}
     .legal-inner p,.legal-inner li{font-size:19px;line-height:1.65}
   }
   @media (min-width:1600px){
@@ -4798,7 +4801,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   @media (min-width:1024px) and (max-height:820px){
     #authScreen,#recoveryScreen,#setupScreen{padding:20px}
     #authScreen .auth-card,#recoveryScreen .recovery-card,
-    #setupScreen .setup-inner{min-height:calc(100dvh - 40px)}
+    #setupScreen .setup-inner{min-height:calc(100vh - 40px);min-height:calc(100dvh - 40px)}
     .auth-side{padding:28px 44px}
     .auth-side-line{font-size:38px;margin-top:24px}
     .auth-side-chips{margin-top:18px}
@@ -4892,6 +4895,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   #welcomeScreen .onboard-tag.tag-a{left:auto;right:-4px;top:15%}
   #welcomeScreen .welcome-actions{gap:4px;padding-top:18px}
   .welcome-login-row{width:100%;min-height:48px;border:0;background:none;cursor:pointer;font-size:16px;font-weight:550;color:var(--ink-soft);-webkit-tap-highlight-color:transparent}
+  .welcome-throw{display:block;margin:2px auto 0;min-height:44px;border:0;background:none;cursor:pointer;font-size:15px;font-weight:550;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;-webkit-tap-highlight-color:transparent}
+  .welcome-throw.hidden{display:none}
   .welcome-login-row span{font-weight:800;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
   .welcome-login-row:focus-visible{outline:3px solid rgba(245,163,0,.5);outline-offset:2px;border-radius:12px}
   #welcomeScreen .welcome-legal{margin-top:8px}
@@ -4930,7 +4935,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      one grouped list, tap a row to change it, delete only
      inside the change sheet behind a confirm tap. */
   #weightHistoryModal{align-items:flex-end;padding:0;background:rgba(20,20,20,.45)}
-  #weightHistoryModal .wh-card{background:var(--surface);color:var(--text);width:100%;max-width:640px;max-height:92dvh;border-radius:28px 28px 0 0;padding:10px 20px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -12px 40px rgba(17,17,17,.22)}
+  #weightHistoryModal .wh-card{background:var(--surface);color:var(--text);width:100%;max-width:640px;max-height:92vh;max-height:92dvh;border-radius:28px 28px 0 0;padding:10px 20px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -12px 40px rgba(17,17,17,.22)}
   .wh-handle{width:40px;height:5px;border-radius:999px;background:var(--line-strong);margin:2px auto 10px;flex:0 0 auto}
   .wh-head{display:flex;align-items:center;gap:12px;flex:0 0 auto}
   .wh-head h2{flex:1;margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--text)}
@@ -4958,7 +4963,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   #logWeightModal .cw-head h2{flex:1;margin:0}
   #logWeightModal .cw-date{font-size:14px;font-weight:500;color:var(--text-secondary);margin:2px 0 0;line-height:1.4}
   #logWeightModal .prog-log-row{margin-top:16px}
-  @media (min-width:700px){#weightHistoryModal{align-items:center;padding:24px}#weightHistoryModal .wh-card{border-radius:28px;max-height:calc(100dvh - 48px)}}
+  @media (min-width:700px){#weightHistoryModal{align-items:center;padding:24px}#weightHistoryModal .wh-card{border-radius:28px;max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px)}}
 </style>
 </head>
 <body>
@@ -5006,6 +5011,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       <button type="button" class="welcome-btn primary" id="welcomeSignupBtn">Build my plan</button>
       <button type="button" class="welcome-login-row" id="welcomeLoginBtn">Already have an account? <span>Log in</span></button>
     </div>
+    <button type="button" class="welcome-throw hidden" id="welcomeThrowBtn">Throw away these answers</button>
     <p class="welcome-legal">By continuing, you agree to our <a href="?page=terms" id="welcomeTermsBtn">Terms of Service</a> and <a href="?page=privacy" id="welcomePrivacyBtn">Privacy Policy</a>.</p>
   </div>
 </div>
@@ -5018,8 +5024,11 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       <div class="auth-main">
       <button type="button" class="setup-back auth-back" id="authBackBtn"><span class="back-arrow" aria-hidden="true">&larr;</span><span>Back</span></button>
       <h2 class="auth-form-title" id="authFormTitle" tabindex="-1">Create an account</h2>
-      <p class="auth-value-line" id="authValueLine">Start tracking in under 30 seconds.</p>
+      <p class="auth-value-line" id="authValueLine">Save your plan and start tracking.</p>
       <div class="auth-social">
+        <div class="age-confirm-row hidden" id="ageConfirmRow">
+          <label class="remember-label age-confirm-label" for="ageConfirm"><input type="checkbox" id="ageConfirm" />I am 13 or older</label>
+        </div>
         <div class="google-auth-wrap" id="googleAuthWrap"><button type="button" class="google-auth-btn" id="googleAuthBtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"></path><path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"></path><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"></path><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571.001-.001.002-.001.003-.002l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"></path></svg><span>Continue with Google</span></button></div>
         <p class="error-text hidden" id="oauthError" role="alert"></p>
         <div class="auth-divider" aria-hidden="true"><span>Or</span></div>
@@ -5045,6 +5054,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
           <p class="field-msg hidden" id="cConfirmMsg" role="status"></p>
         </div>
         <p class="error-text hidden" id="createError" role="alert"></p>
+        <div class="remember-row">
+          <label class="remember-label" for="rememberMeCreate"><input type="checkbox" id="rememberMeCreate" checked />Remember me on this device</label>
+        </div>
         <button type="submit" class="continue-btn" id="createSubmitBtn">Create account</button>
       </form>
 
@@ -5091,7 +5103,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
 
     <article id="legalTerms" aria-labelledby="legalTermsTitle">
       <h1 id="legalTermsTitle" tabindex="-1">Terms of Service</h1>
-      <p class="legal-updated">Last updated: 1 January 2027</p>
+      <p class="legal-updated">Last updated: 2 January 2027</p>
       <p class="legal-lead">Use EatMyDay and you agree to these rules.</p>
 
       <h2>What EatMyDay does</h2>
@@ -5113,14 +5125,15 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       <p>The free account is yours to keep. Free gives you the Today, Add a meal, Meal History, Profile and Account pages and <strong>1 saved photo meal a day</strong>. Typed-in meals, food search and barcode scans have no limit. Your usual meals and your streak are free. So is a quick summary of your week, and meal reminders if you turn them on. Meal History lets you look back at your last 7 days. Your Progress is Pro. So is Meal History back up to 2 years, changing or adding meals on past days, a detailed report every week, meal suggestions to help you reach your daily protein target, an estimated goal date and downloading your meal history.</p>
 
       <h2>Pro and the free trial</h2>
-      <p>Pro takes the daily limit off photo meals. It opens Your Progress and Meal History back up to 2 years too, so you can change past meals and add forgotten meals to past days. A detailed report every week, meal suggestions on Today to help you reach your daily protein target, the estimated goal date in Your Progress and downloading your meals as a file are Pro as well. Pro costs <strong>$4.99/mo</strong> or <strong>$24.99/yr ($2.08/mo)</strong>. These are <strong>launch prices</strong>. They may go up later for new subscribers. If you are already subscribed, your price stays the same while you stay subscribed. There is a <strong>7-day free trial</strong>. How you start it depends on where you use EatMyDay.</p>
-      <div class="legal-note"><p>On eatmyday.com, the free trial asks for no card and charges nothing when it ends. It is once per account and once per device.</p><p>In the Google Play app, Google asks for a payment method to start the trial. Cancel before the 7 days end if you do not want Google to charge you.</p></div>
+      <p>Pro takes the daily limit off photo meals. It opens Your Progress and Meal History back up to 2 years too, so you can change past meals and add forgotten meals to past days. A detailed report every week, meal suggestions on Today to help you reach your daily protein target, the estimated goal date in Your Progress and downloading your meals as a file are Pro as well. On eatmyday.com, Pro costs <strong>$4.99/mo</strong> or <strong>$24.99/yr ($2.08/mo)</strong>. These are <strong>launch prices</strong>. They may go up later for new subscribers. If you already pay on eatmyday.com and stay on the same plan without cancelling, your price stays the same. If you switch plans, the new plan's price is shown before you switch. There is a <strong>7-day free trial</strong>. How you start it depends on where you use EatMyDay.</p>
+      <div class="legal-note"><p>On eatmyday.com, the free trial asks for no card and charges nothing when it ends. It is once per account and once in this browser.</p><p>In the Google Play app, Google asks for a payment method to start the trial. Cancel before the 7 days end if you do not want Google to charge you.</p></div>
       <p>On eatmyday.com, card payments are taken by Stripe. The price is shown before you buy, and tax is included in it. A paid plan renews on its own until you cancel. Cancelling stops the next payment, and Pro stays on until the end of the time you already paid for. You can unsubscribe inside the app, on the Pro page. Switching from Monthly to Yearly happens straight away, with credit for the unused part of the month. Switching from Yearly to Monthly happens at the end of the paid year.</p>
-      <p>In the Google Play app, Google takes the payment. The price Google shows before you buy is the price you pay. A paid plan renews on its own until you cancel in Google Play. Cancelling stops the next payment, and Pro stays on until the end of the time you already paid for. Google also handles plan changes there.</p>
+      <p>In the Google Play app, Google takes the payment. The price Google shows before you buy is the price you pay. A paid plan renews on its own until you cancel in Google Play. Cancelling stops the next payment, and Pro stays on until the end of the time you already paid for. If you switch plans in the Google Play app, Google shows the new price and when the change starts before you confirm.</p>
 
       <h2>Refunds</h2>
-      <p>If you change your mind, email <a href="mailto:support@eatmyday.com">support@eatmyday.com</a> within <strong>7 days of your first Pro payment</strong> and we will refund that payment in full.</p>
-      <p>After those 7 days, we refund only if something went wrong on our side. Say you were charged twice. Or you paid and Pro never turned on. Or you were charged after cancelling. Email us and we will sort it out.</p>
+      <p>On eatmyday.com, if you change your mind, email <a href="mailto:support@eatmyday.com">support@eatmyday.com</a> within <strong>7 days of your first Pro payment</strong> and we will refund that payment in full.</p>
+      <p>After those 7 days on eatmyday.com, we refund only if something went wrong on our side. Say you were charged twice. Or you paid and Pro never turned on. Or you were charged after cancelling. Email us and we will sort it out.</p>
+      <p>In the Google Play app, Google handles refunds, so ask Google Play for the refund there. Email us too and we will help.</p>
       <p>Refunds go back to the payment method you paid with. When your Pro payment is refunded in full, Pro ends.</p>
 
       <h2>Do not misuse the app</h2>
@@ -5132,7 +5145,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       <p>If an account is used this way, we may close it.</p>
 
       <h2>Your data, and deleting your account</h2>
-      <p>The Privacy Policy says what we collect and why. You can delete your account inside the app, on the Account page. If you pay for Pro, unsubscribe first, or the payments will keep going. Deleting removes your account and everything you saved. Payment records stay with Stripe or Google, as the law requires. A small marker on this device stays too, so the website free trial cannot be started again on it. You can't undo it. A deleted account's ID also stays on this device, so a late delete can still clean up this phone.</p>
+      <p>The Privacy Policy says what we collect and why. You can delete your account inside the app, on the Account page. If you pay for Pro, unsubscribe first where you bought it — on the Pro page on eatmyday.com, or in Google Play in the Play app — or the payments will keep going. Deleting your account does not cancel Pro. Deleting removes your account and everything you saved. Payment records stay with Stripe or Google, as the law requires. A small marker on this device stays too, so the website free trial cannot be started again on it. You can't undo it. A deleted account's ID also stays on this device, so a late delete can still clean up this phone.</p>
 
       <h2>Changes to the app and to these terms</h2>
       <p>EatMyDay will change. Features may change too, and the app may stop one day. If these terms change, the new version goes on this page with a new date at the top. Keep using the app after a change and you agree to the new terms.</p>
@@ -5162,10 +5175,12 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         <li><strong>Your email address</strong>, so you can log in and reset your password.</li>
         <li><strong>Basic profile details from Google</strong> (your email, name and profile picture), only if you choose Sign in with Google.</li>
         <li><strong>Your setup answers</strong>: age, sex, height, weight, your goal weight if you set one, how active you are, your goal, and pregnancy, breastfeeding or menopause if you choose to tell us. These are used to work out your daily calorie target.</li>
-        <li><strong>Your meals</strong>: what you saved — name, meal type and time, calories and nutrition numbers (protein, carbs, fat, fibre, sugar and sodium), ingredients, and any weight entries you add. Your usual meals and your streak are saved too. A small copy of a meal photo is saved with that meal.</li>
+        <li><strong>Your meals</strong>: what you saved — name, meal type and time, calories and nutrition numbers (protein, carbs, fat, fibre, sugar and sodium), ingredients, and any weight entries you add. Your usual meals are saved too. Your streak is worked out from your saved meals. A small copy of a meal photo is saved with that meal.</li>
         <li><strong>Your profile picture</strong>, if you add one, or your Google profile picture if you sign in with Google.</li>
         <li><strong>Your plan</strong>: Free, Pro or free trial, and how many free photo meals you used today.</li>
-        <li><strong>Small app choices</strong>: Protein Coach suggestions you recently saw, usual meals and cards you dismissed, weekly summaries you have seen, prompts you closed, whether a goal celebration was shown, and a half-finished setup if you stopped partway, so the app can pick up where you left off on another device.</li>
+        <li><strong>Your target</strong>: your daily calorie target, whether you set it yourself, any protein, carbs and fat numbers you set by hand, and metric or imperial units.</li>
+        <li><strong>Meal details</strong>: the day and time of each meal, how many there were and the portion size or grams if you set them, the ingredients you kept or removed, and how often you add each usual meal. Small records of meals, usual meals and weights you deleted stay too, so an old copy on another device cannot bring them back.</li>
+        <li><strong>Small app choices</strong>: Protein Coach suggestions you recently saw, usual meals and cards you dismissed, weekly summaries you have seen, prompts you closed (like the trial offer, first-meal and home-screen cards), whether a goal celebration was shown, whether you have a password set, and a half-finished setup if you stopped partway, so the app can pick up where you left off on another device.</li>
         <li><strong>Bug reports</strong>, only if you send one. See "If you report a bug" below.</li>
         <li><strong>Visitor counts</strong>: Cloudflare Web Analytics counts how many people visit, which pages they open, and where they came from (for example Pinterest or Google). It uses no cookies and does not track individual visitors. The counts are not linked to your account or your meals.</li>
         <li><strong>Meal reminders</strong>, only if you turn them on in Account. Your phone gives us a code for sending the reminders, plus your time zone and the reminder times you picked, so they arrive at the right time. We keep a short record of which reminders were already sent, so you never get the same one twice. At each time you picked, our server checks whether that meal is logged today, and only then sends the reminder. The reminder itself is delivered by your phone or browser maker's push service, which sees that a reminder was sent and when, but not your meals. Turn the switch off and we delete the code. Logging out deletes this phone's code too, so reminders cannot arrive for the wrong account; your on/off choice and times stay saved to your account, and logging back in reconnects this phone if notifications are already allowed. If you are offline at that moment, we delete it when you are back online, and the app tells you.</li>
@@ -5175,17 +5190,17 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       <p>Passwords are handled by Supabase Auth, the login service behind EatMyDay. <strong>We never see your password and we do not store it in plain text.</strong> If you sign in with Google, Google checks who you are and we never see that password either.</p>
 
       <h2>Meal photos</h2>
-      <p>When you snap a meal, the photo is checked <strong>in your browser, on your device</strong> first. That is how the app guesses the food and the portion size. Only if the app is not sure about the food or how many there are, a smaller copy of the photo is sent through our server to <strong>Google Gemini</strong> for a second opinion, together with a short list of possible foods. We do not store that copy, and it is not used for ads. If that second check is busy or unavailable, the app just keeps its own guess. Sure guesses never leave your device for checking. If you save the meal, a small copy of the photo is saved with it in your account, so the meal looks the same on your other devices. Delete the meal and the photo goes too, unless you also saved that meal as a usual: the usual keeps its own copy until you take it off your usuals. A small deletion record stays in your account data — just the meal's code and when you deleted it, with none of the meal in it — so an old copy on another device cannot bring the meal back. If you do not save the meal yet, a draft stays only on your phone, so a refresh does not lose it. Save the meal or throw the draft away and it goes. The draft is never sent to your account. It stays on this phone if you log out, so it is there when you log back in. Only your account on this phone can open it. A profile picture works the same way: if you add one, it is saved to your account so it shows on every device. If you sign in with Google, your Google profile picture is used as your EatMyDay picture unless you remove or replace it. While it shows, your device loads it from Google, so Google can see your device's internet address then, like loading any picture on a website.</p>
+      <p>When you snap a meal, the photo is checked <strong>in your browser, on your device</strong> first. That is how the app guesses the food and the portion size. Only if the app is not sure about the food or how many there are, a smaller copy of the photo is sent through our server to <strong>Google Gemini</strong> for a second opinion, together with a short list of possible foods. We do not store that copy, and it is not used for ads. Google handles it under Google's own rules. If that second check is busy or unavailable, the app just keeps its own guess. Sure guesses never leave your device for checking. If you save the meal, a small copy of the photo is saved with it in your account, so the meal looks the same on your other devices. Delete the meal and the photo goes too, unless you also saved that meal as a usual: the usual keeps its own copy until you take it off your usuals. A small deletion record stays in your account data — just the meal's code and when you deleted it, with none of the meal in it — so an old copy on another device cannot bring the meal back. If you do not save the meal yet, a draft stays only on your phone, so a refresh does not lose it. Save the meal or throw the draft away and it goes. The draft is never sent to your account. It stays on this phone if you log out, so it is there when you log back in. Only your account on this phone can open it. A profile picture works the same way: if you add one, it is saved to your account so it shows on every device. If you sign in with Google, your Google profile picture is used as your EatMyDay picture unless you remove or replace it. While it shows, your device loads it from Google, so Google can see your device's internet address then, like loading any picture on a website.</p>
 
       <h2>If you report a bug</h2>
       <p>When you tap Send on Report a bug, we get your words, any photos you attached (up to 3 — from Add a meal, your meal photo is attached for you, and you can remove it before sending), the meal guess and numbers shown on screen, your account email, your plan, where you opened it from, the app version, and your phone and browser type. This helps us find the problem. Reports stay in our support inbox until the problem is fixed and we no longer need them. Deleting your account does not delete a report you already sent — email us and we will delete it.</p>
 
       <h2>Where your data lives</h2>
       <p>Your account and saved data live with <strong>Supabase</strong>. Log in on another phone or computer and your saved data comes back. When you scan a barcode, only the barcode number is sent to <strong>Open Food Facts</strong>, a public product database, to look the product up. No account details go with it.</p>
-      <p>The app itself is hosted on <strong>GitHub Pages</strong>. <strong>Google</strong> comes into it around Sign in with Google, and on some phones as the push service that delivers meal reminders (see above): Google sign-in code is loaded from Google on the Sign up and Log in screens, so Google can see your device's internet address when those screens open, and your basic profile details if you sign in that way. On eatmyday.com, card payments go through <strong>Stripe</strong>. In the Google Play app, Google takes the payment. Your card details go to Stripe or Google, never to us. We keep whether Pro is paid for, until when, and the payment codes for your subscription, so we can run it and cancel it when you ask. A security check by <strong>Cloudflare</strong> helps stop fake accounts: when you log in or sign up, ask for a password reset or confirmation link, or prove it is you before a sensitive change, it sees your device's internet address and basic browser details to judge the check. Account emails, like the confirmation and password reset links, and bug reports you send are delivered for us by <strong>Resend</strong>, which sees the email address they go to and, for a bug report, everything in it. These services only get your data to run EatMyDay. The login code, photo checker and barcode scanner also download their code from public file hosts — <strong>jsDelivr</strong>, <strong>unpkg</strong>, <strong>Google</strong> storage and <strong>Hugging Face</strong>. They only send files to your device. Your photos, meals and account details are never sent to them. The one exception is the unsure-photo second check with Google Gemini described above. Like any website, they can see your device's internet address when a file downloads.</p>
+      <p>The app itself is hosted on <strong>GitHub Pages</strong>. <strong>Google</strong> comes into it around Sign in with Google, and on some phones as the push service that delivers meal reminders (see above): Google sign-in code is loaded from Google on the Sign up and Log in screens, so Google can see your device's internet address when those screens open, and your basic profile details if you sign in that way. On eatmyday.com, card payments go through <strong>Stripe</strong>. In the Google Play app, Google takes the payment. Your card details go to Stripe or Google, never to us. We keep whether Pro is paid for, until when, and the payment codes for your subscription, so we can run it and cancel it when you ask. A security check by <strong>Cloudflare</strong> helps stop fake accounts: when you log in or sign up, ask for a password reset or confirmation link, or prove it is you before a sensitive change, it sees your device's internet address and basic browser details to judge the check. Account emails, like the confirmation and password reset links, and bug reports you send are delivered for us by <strong>Resend</strong>, which sees the email address they go to and, for a bug report, everything in it. Like any service your device talks to, these services can see your device's internet address when your device connects to them, and they keep their own records under their own rules. These services only get your data to run EatMyDay. The login code, photo checker and barcode scanner also download their code from public file hosts — <strong>jsDelivr</strong>, <strong>unpkg</strong>, <strong>Google</strong> storage and <strong>Hugging Face</strong>. They only send files to your device. Your photos, meals and account details are never sent to them. The one exception is the unsure-photo second check with Google Gemini described above. Like any website, they can see your device's internet address when a file downloads.</p>
 
       <h2>On your device</h2>
-      <p>The app saves a few things in your browser. Your login, so Remember me works. Your settings, including light or dark mode. That choice is saved to your account too, so it follows you to another device. A copy of the app and your data, so the app still opens offline. If you log out while the connection is slow or offline, that copy can stay on the device until you log in again and it syncs, so no meal is lost. The app tells you when that happens. An unsaved meal draft, on this phone only. If you answer the setup questions before making an account, those answers stay only on this phone until you create an account to save them, log out, or clear your browser data. A marker that the free trial was used on this device, a marker that you closed the home-screen card, and a marker for which account turned meal reminders on on this phone, and the IDs of accounts deleted on this phone (so a late delete can still clean up), so none of them nag or mix accounts up. If a reminder switch-off still needs deleting on the server, a small note of that code stays until the delete lands, and a note of which reminders were already sent today stays so turning reminders off and on never sends one twice. The photo checker also keeps a small download note (sizes only, no photos) so a failed download can be understood. The trial marker holds only when the trial started and ended and a scrambled code for the account that used it. It stays on this device even if you delete your account, so the trial cannot be started again here. Your light or dark choice and the home-screen marker stay on the device too. And the downloaded photo checker — about 60MB — kept so the next photo check is fast and can work offline. None of this is used for ads, or to follow you around the web. Clear your browser data and it all goes. You get logged out too.</p>
+      <p>The app saves a few things in your browser. Your login, so Remember me works. Your settings, including light or dark mode. That choice is saved to your account too, so it follows you to another device. A copy of the app and your data, so the app still opens offline. If you log out while the connection is slow or offline, that copy can stay on the device until you log in again and it syncs, so no meal is lost. The app tells you when that happens. An unsaved meal draft, on this phone only. If you answer the setup questions before making an account, those answers stay only on this phone for up to 7 days, until you create an account to save them, throw them away on the first screen, log out, or clear your browser data. A marker that the free trial was used on this device, a marker that you closed the home-screen card, and a marker for which account turned meal reminders on on this phone, and the IDs of accounts deleted on this phone (so a late delete can still clean up), so none of them nag or mix accounts up. If a reminder switch-off still needs deleting on the server, a small note of that code stays until the delete lands, and a note of which reminders were already sent today stays so turning reminders off and on never sends one twice. The photo checker also keeps a small download note (sizes only, no photos) so a failed download can be understood. The trial marker holds only when the trial started and ended and a scrambled code for the account that used it. It stays on this device even if you delete your account, so the trial cannot be started again here. Your light or dark choice and the home-screen marker stay on the device too. And the downloaded photo checker — about 60MB — kept so the next photo check is fast and can work offline. None of this is used for ads, or to follow you around the web. Clear your browser data and it all goes. You get logged out too.</p>
 
       <h2>What we never do</h2>
       <ul>
@@ -5195,7 +5210,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       </ul>
 
       <h2>Your choices</h2>
-      <p>You can change your email, password and profile picture in the app, under Account and Edit profile. You can also <strong>delete your account</strong> there. If you pay for Pro, unsubscribe first, or the payments will keep going. Deleting removes your account and everything you saved. Payment records stay with Stripe or Google, as the law requires. The small markers on this device named above stay until you clear your browser data. You can't undo it. Want to know what we hold about you? Or want it removed another way? Email us. The address is below. Bug reports you sent stay in our support inbox — see "If you report a bug" above. Email us to have one deleted.</p>
+      <p>You can change your email, password and profile picture in the app, under Account and Edit profile. You can also <strong>delete your account</strong> there. If you pay for Pro, unsubscribe first where you bought it — on the Pro page on eatmyday.com, or in Google Play in the Play app — or the payments will keep going. Deleting your account does not cancel Pro. Deleting removes your account and everything you saved. Payment records stay with Stripe or Google, as the law requires. The small markers on this device named above stay until you clear your browser data. You can't undo it. Want to know what we hold about you? Or want it removed another way? Email us. The address is below. Bug reports you sent stay in our support inbox — see "If you report a bug" above. Email us to have one deleted.</p>
 
       <h2>Keeping your data safe</h2>
       <p>Your account can only open its own data. We look after it, but no system is perfect. We cannot promise nobody else will ever get in. Use a strong password, and do not reuse it elsewhere. That part is in your hands.</p>
@@ -5219,7 +5234,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       <div class="faq-list">
         <div class="faq-item">
           <button type="button" class="faq-q" id="faqQ1" aria-expanded="false" aria-controls="faqA1"><span>Is Free really free forever?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-          <div class="faq-a" id="faqA1" role="region" aria-labelledby="faqQ1"><div class="faq-a-inner"><p>Yes. No card needed. You get your daily calorie target and can track one meal with a photo each day. Food search, barcode scans and typed-in meals have no limit. Your usual meals are free too, and Meal History lets you look back at your last 7 days. Pro is up to you.</p></div></div>
+          <div class="faq-a" id="faqA1" role="region" aria-labelledby="faqQ1"><div class="faq-a-inner"><p>Yes. No card needed. You get your daily calorie target and can track one meal with a photo each day. Food search, barcode scans and typed-in meals have no limit. Your usual meals are free too (up to 24 saved), and adding a usual again does not use your free photo meal, even if it first came from a photo. Only saving a new photo meal counts. Your streak and meal reminders are free too. Reminders need you to turn them on and allow notifications, and your phone or browser has to support them. Not logging yet today does not break your streak. Meal History lets you look back at your last 7 days. Pro is up to you. The weekly summary card shows once a week; close it and it is gone for that week, and the detailed Pro report needs meals logged last week. Protein Coach sits on Today after your first meal, and suggests food only when you still need protein, have calories left, and a food fits; otherwise it explains why. The estimated goal date needs weigh-ins over time, asks for a fresh weigh-in when the last one is old, and pauses in pregnancy.</p></div></div>
         </div>
 
         <div class="faq-item">
@@ -5249,12 +5264,12 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
 
         <div class="faq-item">
           <button type="button" class="faq-q" id="faqQ7" aria-expanded="false" aria-controls="faqA7"><span>How do I delete my account?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-          <div class="faq-a" id="faqA7" role="region" aria-labelledby="faqQ7"><div class="faq-a-inner"><p>On the Account page. If you pay for Pro, unsubscribe first, so no more payments go out. Deleting removes your account and everything you saved, and you can't undo it. Payment records stay with Stripe or Google, as the law requires.</p></div></div>
+          <div class="faq-a" id="faqA7" role="region" aria-labelledby="faqQ7"><div class="faq-a-inner"><p>On the Account page. If you pay for Pro, unsubscribe first where you bought it — on the Pro page on eatmyday.com, or in Google Play in the Play app — so no more payments go out. Deleting your account does not cancel Pro. Deleting removes your account and everything you saved, and you can't undo it. Payment records stay with Stripe or Google, as the law requires.</p></div></div>
         </div>
 
         <div class="faq-item">
           <button type="button" class="faq-q" id="faqQ8" aria-expanded="false" aria-controls="faqA8"><span>Can I download my meals?</span><svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-          <div class="faq-a" id="faqA8" role="region" aria-labelledby="faqQ8"><div class="faq-a-inner"><p>Yes, with Pro. Open Meal History, pick the week, and tap “Download my meals”. You get a file with that week's meals and numbers.</p></div></div>
+          <div class="faq-a" id="faqA8" role="region" aria-labelledby="faqQ8"><div class="faq-a-inner"><p>Yes, with Pro. Open Meal History, pick the week, and tap “Download my meals”. You get a Word file with that week's meals and numbers, one week at a time. It does not include photos.</p></div></div>
         </div>
       </div>
     </article>
@@ -6263,6 +6278,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       <button type="button" class="big-btn profile-save-btn" id="saveProfileBtn">Save profile</button>
 
       <h2 class="section-head profile-more-head">More options</h2>
+      <p class="field-help">These save on their own. Your answers above still need Save profile.</p>
       <div class="card manual-macros-card">
         <p class="field-label" id="manualMacrosTitle">Change protein, carbs and fat</p>
         <div class="manual-macros-grid" role="group" aria-labelledby="manualMacrosTitle">
@@ -6273,7 +6289,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         <p class="manual-macros-sum" id="manualMacrosSum" role="status" aria-live="polite"></p>
         <p class="manual-macros-note hidden" id="manualMacrosNote"></p>
         <div class="btn-stack" style="margin-top:14px;">
-          <button type="button" class="big-btn" id="saveMacrosBtn">Save</button>
+          <button type="button" class="big-btn" id="saveMacrosBtn">Save macros</button>
           <button type="button" class="ghost-btn" id="resetMacrosBtn">Reset to suggested</button>
         </div>
       </div>
@@ -7502,6 +7518,12 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     stroopwafel: { label:"Stroopwafel", plural:"stroopwafels", countLabel:"Stroopwafel", countPlural:"Stroopwafels", ingredients:["thin waffle layers", "caramel syrup filling"], possible:["chocolate coating"], defaultCount:2, nutrition:[155, 1, 24, 6, 1, 13, 90] },
     cheesePuffs: { label:"Cheese puffs", plural:"bowls of cheese puffs", countLabel:"Bowl of cheese puffs", countPlural:"Bowls of cheese puffs", ingredients:["corn puffs", "cheese powder", "oil", "salt"], possible:["spicy coating"], nutrition:[270, 3, 28, 16, 1, 2, 450] },
     seaweedSnacks: { label:"Seaweed snacks", plural:"packs of seaweed snacks", countLabel:"Pack of seaweed snacks", countPlural:"Packs of seaweed snacks", ingredients:["roasted seaweed sheets", "oil", "salt"], possible:["sesame seeds"], nutrition:[55, 2, 3, 4, 1, 0, 180] },
+    sugar: { label:"Sugar", plural:"teaspoons of sugar", countLabel:"Teaspoon of sugar", countPlural:"Teaspoons of sugar", ingredients:["sugar"], nutrition:[16, 0, 4, 0, 0, 4, 0] },
+    honey: { label:"Honey", plural:"teaspoons of honey", countLabel:"Teaspoon of honey", countPlural:"Teaspoons of honey", ingredients:["honey"], nutrition:[21, 0, 6, 0, 0, 6, 0] },
+    salt: { label:"Salt", plural:"teaspoons of salt", countLabel:"Teaspoon of salt", countPlural:"Teaspoons of salt", ingredients:["salt"], nutrition:[0, 0, 0, 0, 0, 0, 2300] },
+    water: { label:"Water", plural:"glasses of water", countLabel:"Glass of water", countPlural:"Glasses of water", ingredients:["water"], nutrition:[0, 0, 0, 0, 0, 0, 0] },
+    potato: { label:"Potato", plural:"potatoes", countLabel:"Potato", countPlural:"Potatoes", ingredients:["potato"], nutrition:[87, 2, 20, 0, 2, 1, 6] },
+    egg: { label:"Egg", plural:"eggs", countLabel:"Egg", countPlural:"Eggs", ingredients:["egg"], nutrition:[72, 6, 0, 5, 0, 0, 70] }
   };
   /* Base weight in grams for ONE item / ONE regular portion above,
      used only when the person taps "I know the grams" and types a
@@ -7544,70 +7566,71 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      nutrition: [kcal, protein, carbs, fat, fibre, sugar, sodium mg]
      using total carbs including fibre, like the catalogue. */
   var INGREDIENT_DELTAS = {
-    mayonnaise:{label:"Mayonnaise",amount:"1 tbsp",grams:14,nutrition:[90,0,0,10,0,0,70],aliases:["mayo"]},
-    ketchup:{label:"Ketchup",amount:"1 tbsp",grams:17,nutrition:[15,0,4,0,0,4,160],aliases:["tomato ketchup"]},
-    mustard:{label:"Mustard",amount:"1 tsp",grams:5,nutrition:[3,0,0,0,0,0,55],aliases:[]},
-    garlicSauce:{label:"Garlic sauce",amount:"1 tbsp",grams:15,nutrition:[70,1,2,7,0,1,120],aliases:["garlic dip","white sauce"]},
-    saladDressing:{label:"Salad dressing",amount:"1 tbsp",grams:15,nutrition:[65,0,2,7,0,1,140],aliases:["dressing","ranch dressing","ranch"]},
+    mayonnaise:{label:"Mayonnaise",amount:"1 tbsp",grams:14,nutrition:[90,0,0,10,0,0,70],aliases:["mayo", "майонеза"]},
+    ketchup:{label:"Ketchup",amount:"1 tbsp",grams:17,nutrition:[15,0,4,0,0,4,160],aliases:["tomato ketchup", "кетчуп"]},
+    mustard:{label:"Mustard",amount:"1 tsp",grams:5,nutrition:[3,0,0,0,0,0,55],aliases:["горчица"]},
+    garlicSauce:{label:"Garlic sauce",amount:"1 tbsp",grams:15,nutrition:[70,1,2,7,0,1,120],aliases:["garlic dip","white sauce", "чеснов сос"]},
+    saladDressing:{label:"Salad dressing",amount:"1 tbsp",grams:15,nutrition:[65,0,2,7,0,1,140],aliases:["dressing","ranch dressing","ranch", "дресинг", "салатен дресинг"]},
     vinaigrette:{label:"Vinaigrette",amount:"1 tbsp",grams:15,nutrition:[45,0,1,5,0,1,120],aliases:["olive oil dressing"]},
-    oliveOil:{label:"Olive oil",amount:"1 tbsp",grams:14,nutrition:[119,0,0,14,0,0,0],aliases:["oil","cooking oil","vegetable oil","sunflower oil","oil or butter"]},
-    butter:{label:"Butter",amount:"1 tbsp",grams:14,nutrition:[102,0,0,12,0,0,90],aliases:[]},
-    cheese:{label:"Cheese",amount:"1 slice (20g)",grams:20,nutrition:[70,4,0,6,0,0,180],aliases:["cheese slice","sliced cheese","yellow cheese","kashkaval"]},
-    whiteCheese:{label:"White cheese",amount:"30g",grams:30,nutrition:[80,5,1,6,0,1,300],aliases:["sirene","feta","feta cheese"]},
-    parmesan:{label:"Parmesan",amount:"1 tbsp grated",grams:5,nutrition:[22,2,0,2,0,0,75],aliases:[]},
-    egg:{label:"Egg",amount:"1 egg",grams:50,nutrition:[72,6,0,5,0,0,70],aliases:["eggs","boiled egg"]},
-    friedEgg:{label:"Fried egg",amount:"1 egg",grams:50,nutrition:[90,6,0,7,0,0,95],aliases:[]},
-    bacon:{label:"Bacon",amount:"1 rasher",grams:12,nutrition:[54,4,0,4,0,0,220],aliases:["bacon rasher"]},
-    ham:{label:"Ham",amount:"1 slice (25g)",grams:25,nutrition:[35,5,1,1,0,0,300],aliases:["ham slice"]},
-    avocado:{label:"Avocado",amount:"half",grams:70,nutrition:[112,1,6,10,5,0,5],aliases:[]},
-    sourCream:{label:"Sour cream",amount:"1 tbsp",grams:12,nutrition:[23,0,1,2,0,1,10],aliases:[]},
-    cream:{label:"Cream",amount:"1 tbsp",grams:15,nutrition:[52,0,0,6,0,0,5],aliases:["double cream","heavy cream","cooking cream"]},
+    oliveOil:{label:"Olive oil",amount:"1 tbsp",grams:14,nutrition:[119,0,0,14,0,0,0],aliases:["oil","cooking oil","vegetable oil","sunflower oil","oil or butter", "олио", "зехтин"]},
+    butter:{label:"Butter",amount:"1 tbsp",grams:14,nutrition:[102,0,0,12,0,0,90],aliases:["масло"]},
+    cheese:{label:"Cheese",amount:"1 slice (20g)",grams:20,nutrition:[70,4,0,6,0,0,180],aliases:["cheese slice","sliced cheese","yellow cheese","kashkaval", "кашкавал"]},
+    whiteCheese:{label:"White cheese",amount:"30g",grams:30,nutrition:[80,5,1,6,0,1,300],aliases:["sirene","feta","feta cheese", "сирене"]},
+    parmesan:{label:"Parmesan",amount:"1 tbsp grated",grams:5,nutrition:[22,2,0,2,0,0,75],aliases:["пармезан"]},
+    egg:{label:"Egg",amount:"1 egg",grams:50,nutrition:[72,6,0,5,0,0,70],aliases:["eggs","boiled egg", "яйце", "яйца"]},
+    friedEgg:{label:"Fried egg",amount:"1 egg",grams:50,nutrition:[90,6,0,7,0,0,95],aliases:["пържено яйце"]},
+    bacon:{label:"Bacon",amount:"1 rasher",grams:12,nutrition:[54,4,0,4,0,0,220],aliases:["bacon rasher", "бекон"]},
+    ham:{label:"Ham",amount:"1 slice (25g)",grams:25,nutrition:[35,5,1,1,0,0,300],aliases:["ham slice", "шунка"]},
+    avocado:{label:"Avocado",amount:"half",grams:70,nutrition:[112,1,6,10,5,0,5],aliases:["авокадо"]},
+    sourCream:{label:"Sour cream",amount:"1 tbsp",grams:12,nutrition:[23,0,1,2,0,1,10],aliases:["заквасена сметана"]},
+    cream:{label:"Cream",amount:"1 tbsp",grams:15,nutrition:[52,0,0,6,0,0,5],aliases:["double cream","heavy cream","cooking cream", "сметана"]},
     whippedCream:{label:"Whipped cream",amount:"2 tbsp",grams:10,nutrition:[30,0,1,3,0,1,5],aliases:[]},
-    yogurt:{label:"Yogurt",amount:"100g",grams:100,nutrition:[60,4,5,3,0,5,45],aliases:["yoghurt"]},
-    milk:{label:"Milk",amount:"100ml",grams:100,nutrition:[61,3,5,3,0,5,45],aliases:[]},
-    sugar:{label:"Sugar",amount:"1 tsp",grams:4,nutrition:[16,0,4,0,0,4,0],aliases:["powdered sugar","icing sugar"]},
-    honey:{label:"Honey",amount:"1 tsp",grams:7,nutrition:[21,0,6,0,0,6,0],aliases:[]},
-    jam:{label:"Jam",amount:"1 tbsp",grams:20,nutrition:[50,0,13,0,0,12,5],aliases:[]},
+    yogurt:{label:"Yogurt",amount:"100g",grams:100,nutrition:[60,4,5,3,0,5,45],aliases:["yoghurt", "кисело мляко"]},
+    milk:{label:"Milk",amount:"100ml",grams:100,nutrition:[61,3,5,3,0,5,45],aliases:["мляко", "прясно мляко"]},
+    sugar:{label:"Sugar",amount:"1 tsp",grams:4,nutrition:[16,0,4,0,0,4,0],aliases:["powdered sugar","icing sugar", "захар"]},
+    honey:{label:"Honey",amount:"1 tsp",grams:7,nutrition:[21,0,6,0,0,6,0],aliases:["мед"]},
+    jam:{label:"Jam",amount:"1 tbsp",grams:20,nutrition:[50,0,13,0,0,12,5],aliases:["сладко", "конфитюр"]},
     syrup:{label:"Syrup",amount:"1 tbsp",grams:20,nutrition:[52,0,13,0,0,12,0],aliases:["maple syrup","sugar or syrup"]},
-    peanutButter:{label:"Peanut butter",amount:"1 tbsp",grams:16,nutrition:[95,4,3,8,1,2,70],aliases:[]},
-    chocolateSpread:{label:"Chocolate spread",amount:"1 tbsp",grams:19,nutrition:[105,1,11,6,1,10,20],aliases:["nutella","chocolate"]},
-    nuts:{label:"Nuts",amount:"small handful (30g)",grams:30,nutrition:[180,5,5,16,2,1,2],aliases:["mixed nuts","almonds","cashews","hazelnuts","pistachios"]},
-    walnuts:{label:"Walnuts",amount:"small handful (30g)",grams:30,nutrition:[196,5,4,20,2,1,1],aliases:["walnut"]},
-    peanuts:{label:"Peanuts",amount:"small handful (30g)",grams:30,nutrition:[170,8,5,14,3,1,5],aliases:["peanut"]},
-    seeds:{label:"Seeds",amount:"1 tbsp",grams:10,nutrition:[58,2,2,5,1,0,2],aliases:["sesame seeds","sunflower seeds","pumpkin seeds"]},
-    bread:{label:"Bread",amount:"1 slice",grams:30,nutrition:[80,3,15,1,1,1,140],aliases:["toast","white bread","toasted bread","bread slice","naan bread","flatbread"]},
-    bun:{label:"Bun",amount:"1 bun",grams:50,nutrition:[140,5,26,2,1,3,260],aliases:["burger bun"]},
-    fries:{label:"Fries",amount:"small portion (100g)",grams:100,nutrition:[312,3,41,15,4,0,210],aliases:["french fries","chips"]},
-    rice:{label:"Rice",amount:"100g cooked",grams:100,nutrition:[130,3,28,0,0,0,5],aliases:["cooked rice"]},
-    potato:{label:"Potato",amount:"100g",grams:100,nutrition:[87,2,20,0,2,1,6],aliases:["potatoes"]},
-    chicken:{label:"Chicken",amount:"100g cooked",grams:100,nutrition:[165,31,0,4,0,0,74],aliases:["grilled chicken","chicken breast"]},
-    mincedMeat:{label:"Minced meat",amount:"100g cooked",grams:100,nutrition:[250,26,0,15,0,0,72],aliases:["ground meat","beef mince"]},
-    tomato:{label:"Tomato",amount:"1 medium",grams:120,nutrition:[22,1,5,0,1,3,6],aliases:["tomatoes"]},
-    onion:{label:"Onion",amount:"half",grams:50,nutrition:[20,1,5,0,1,2,2],aliases:["onions","red onion","spring onion","spring onions"]},
-    mushrooms:{label:"Mushrooms",amount:"50g",grams:50,nutrition:[11,2,2,0,1,1,3],aliases:["mushroom"]},
-    cucumber:{label:"Cucumber",amount:"50g",grams:50,nutrition:[8,0,2,0,0,1,1],aliases:[]},
-    lettuce:{label:"Lettuce",amount:"30g",grams:30,nutrition:[5,0,1,0,0,1,8],aliases:["salad leaves"]},
-    pickles:{label:"Pickles",amount:"30g",grams:30,nutrition:[4,0,1,0,0,0,360],aliases:["pickle","gherkins"]},
+    peanutButter:{label:"Peanut butter",amount:"1 tbsp",grams:16,nutrition:[95,4,3,8,1,2,70],aliases:["фъстъчено масло"]},
+    chocolateSpread:{label:"Chocolate spread",amount:"1 tbsp",grams:19,nutrition:[105,1,11,6,1,10,20],aliases:["nutella","chocolate", "течен шоколад"]},
+    nuts:{label:"Nuts",amount:"small handful (30g)",grams:30,nutrition:[180,5,5,16,2,1,2],aliases:["mixed nuts","almonds","cashews","hazelnuts","pistachios", "ядки"]},
+    walnuts:{label:"Walnuts",amount:"small handful (30g)",grams:30,nutrition:[196,5,4,20,2,1,1],aliases:["walnut", "орехи", "орех"]},
+    peanuts:{label:"Peanuts",amount:"small handful (30g)",grams:30,nutrition:[170,8,5,14,3,1,5],aliases:["peanut", "фъстъци"]},
+    seeds:{label:"Seeds",amount:"1 tbsp",grams:10,nutrition:[58,2,2,5,1,0,2],aliases:["sesame seeds","sunflower seeds","pumpkin seeds", "семена"]},
+    bread:{label:"Bread",amount:"1 slice",grams:30,nutrition:[80,3,15,1,1,1,140],aliases:["toast","white bread","toasted bread","bread slice","naan bread","flatbread", "хляб", "филия"]},
+    bun:{label:"Bun",amount:"1 bun",grams:50,nutrition:[140,5,26,2,1,3,260],aliases:["burger bun", "хлебче"]},
+    fries:{label:"Fries",amount:"small portion (100g)",grams:100,nutrition:[312,3,41,15,4,0,210],aliases:["french fries","chips", "пържени картофи"]},
+    rice:{label:"Rice",amount:"100g cooked",grams:100,nutrition:[130,3,28,0,0,0,5],aliases:["cooked rice", "ориз"]},
+    potato:{label:"Potato",amount:"100g",grams:100,nutrition:[87,2,20,0,2,1,6],aliases:["potatoes", "картоф", "картофи"]},
+    chicken:{label:"Chicken",amount:"100g cooked",grams:100,nutrition:[165,31,0,4,0,0,74],aliases:["grilled chicken","chicken breast", "пиле", "пилешко"]},
+    mincedMeat:{label:"Minced meat",amount:"100g cooked",grams:100,nutrition:[250,26,0,15,0,0,72],aliases:["ground meat","beef mince", "кайма"]},
+    tomato:{label:"Tomato",amount:"1 medium",grams:120,nutrition:[22,1,5,0,1,3,6],aliases:["tomatoes", "домат", "домати"]},
+    onion:{label:"Onion",amount:"half",grams:50,nutrition:[20,1,5,0,1,2,2],aliases:["onions","red onion","spring onion","spring onions", "лук"]},
+    mushrooms:{label:"Mushrooms",amount:"50g",grams:50,nutrition:[11,2,2,0,1,1,3],aliases:["mushroom", "гъби"]},
+    cucumber:{label:"Cucumber",amount:"50g",grams:50,nutrition:[8,0,2,0,0,1,1],aliases:["краставица"]},
+    lettuce:{label:"Lettuce",amount:"30g",grams:30,nutrition:[5,0,1,0,0,1,8],aliases:["salad leaves", "маруля"]},
+    pickles:{label:"Pickles",amount:"30g",grams:30,nutrition:[4,0,1,0,0,0,360],aliases:["pickle","gherkins", "кисели краставички"]},
     guacamole:{label:"Guacamole",amount:"50g",grams:50,nutrition:[75,1,4,7,3,0,180],aliases:[]},
-    hummus:{label:"Hummus",amount:"2 tbsp",grams:30,nutrition:[70,2,4,5,1,0,115],aliases:[]},
-    soySauce:{label:"Soy sauce",amount:"1 tbsp",grams:15,nutrition:[9,1,1,0,0,0,900],aliases:[]},
-    tomatoSauce:{label:"Tomato sauce",amount:"50g",grams:50,nutrition:[25,1,5,0,1,3,180],aliases:[]},
+    hummus:{label:"Hummus",amount:"2 tbsp",grams:30,nutrition:[70,2,4,5,1,0,115],aliases:["хумус"]},
+    soySauce:{label:"Soy sauce",amount:"1 tbsp",grams:15,nutrition:[9,1,1,0,0,0,900],aliases:["соев сос"]},
+    tomatoSauce:{label:"Tomato sauce",amount:"50g",grams:50,nutrition:[25,1,5,0,1,3,180],aliases:["доматен сос"]},
     salsa:{label:"Salsa",amount:"2 tbsp",grams:30,nutrition:[10,0,2,0,0,1,180],aliases:[]},
-    barbecueSauce:{label:"Barbecue sauce",amount:"1 tbsp",grams:18,nutrition:[29,0,7,0,0,6,190],aliases:["bbq sauce"]},
-    hotSauce:{label:"Hot sauce",amount:"1 tsp",grams:5,nutrition:[1,0,0,0,0,0,35],aliases:["chilli sauce","chili sauce"]},
+    barbecueSauce:{label:"Barbecue sauce",amount:"1 tbsp",grams:18,nutrition:[29,0,7,0,0,6,190],aliases:["bbq sauce", "барбекю сос"]},
+    hotSauce:{label:"Hot sauce",amount:"1 tsp",grams:5,nutrition:[1,0,0,0,0,0,35],aliases:["chilli sauce","chili sauce", "лют сос"]},
     tartarSauce:{label:"Tartar sauce",amount:"1 tbsp",grams:15,nutrition:[63,0,2,6,0,1,135],aliases:[]},
     coleslaw:{label:"Coleslaw",amount:"50g",grams:50,nutrition:[75,1,7,5,1,5,150],aliases:[]},
-    berries:{label:"Berries",amount:"50g",grams:50,nutrition:[30,0,7,0,2,4,1],aliases:["strawberries","blueberries","raspberries"]},
-    banana:{label:"Banana",amount:"1 medium",grams:118,nutrition:[105,1,27,0,3,14,1],aliases:[]},
+    berries:{label:"Berries",amount:"50g",grams:50,nutrition:[30,0,7,0,2,4,1],aliases:["strawberries","blueberries","raspberries", "горски плодове", "ягоди"]},
+    banana:{label:"Banana",amount:"1 medium",grams:118,nutrition:[105,1,27,0,3,14,1],aliases:["банан"]},
     coconutMilk:{label:"Coconut milk",amount:"100ml",grams:100,nutrition:[197,2,3,21,0,2,13],aliases:[]},
     caramel:{label:"Caramel",amount:"1 tbsp",grams:20,nutrition:[64,0,13,1,0,12,60],aliases:[]},
     raisins:{label:"Raisins",amount:"small handful (30g)",grams:30,nutrition:[90,1,24,0,1,18,3],aliases:[]},
-    beans:{label:"Beans",amount:"100g cooked",grams:100,nutrition:[132,9,24,1,9,1,5],aliases:["baked beans"]},
-    peas:{label:"Peas",amount:"50g",grams:50,nutrition:[42,3,7,0,3,3,3],aliases:[]},
-    corn:{label:"Corn",amount:"50g",grams:50,nutrition:[48,2,10,1,1,3,8],aliases:["sweetcorn"]},
-    spinach:{label:"Spinach",amount:"50g",grams:50,nutrition:[12,1,2,0,1,0,40],aliases:[]},
-    vegetables:{label:"Vegetables",amount:"100g",grams:100,nutrition:[35,2,7,0,2,3,40],aliases:["veg","mixed vegetables"]},
-    salad:{label:"Salad",amount:"100g, no dressing",grams:100,nutrition:[25,1,4,0,2,2,30],aliases:["side salad","salad beside it"]}
+    beans:{label:"Beans",amount:"100g cooked",grams:100,nutrition:[132,9,24,1,9,1,5],aliases:["baked beans", "боб"]},
+    peas:{label:"Peas",amount:"50g",grams:50,nutrition:[42,3,7,0,3,3,3],aliases:["грах"]},
+    corn:{label:"Corn",amount:"50g",grams:50,nutrition:[48,2,10,1,1,3,8],aliases:["sweetcorn", "царевица"]},
+    spinach:{label:"Spinach",amount:"50g",grams:50,nutrition:[12,1,2,0,1,0,40],aliases:["спанак"]},
+    vegetables:{label:"Vegetables",amount:"100g",grams:100,nutrition:[35,2,7,0,2,3,40],aliases:["veg","mixed vegetables", "зеленчуци"]},
+    salad:{label:"Salad",amount:"100g, no dressing",grams:100,nutrition:[25,1,4,0,2,2,30],aliases:["side salad","salad beside it", "салата"]},
+    salt:{label:"Salt",amount:"1 tsp",grams:6,nutrition:[0,0,0,0,0,0,2300],aliases:["сол"]}
   };
   var INGREDIENT_DELTA_BY_NAME = Object.create(null);
   Object.keys(INGREDIENT_DELTAS).forEach(function(key){
@@ -7685,7 +7708,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     asparagus:150, greenBeans:150, spinach:150, kaleSalad:220, beetroot:150, radish:100, onion:110, garlic:30,
     ginger:30, chiliPeppers:50, freshHerbs:30, soda:330,
     whiteWine:150, champagne:150, icedTea:330, turkishCoffee:90, greekSalad:300, snezhanka:200, olivierSalad:250, kyopoolu:200, plov:420, spanakopita:180, khachapuri:350, khinkali:300, sausageRoll:140, frittata:220, spaghettiMeatballs:450, tunaSandwich:220, donerKebab:400, nasiLemak:450, donburi:450, yakisoba:400, scallionPancakes:180, chickenAdobo:320, minestrone:400, frenchOnionSoup:380, pumpkinSoup:350, meatballSoup:450, sardines:150, mussels:400, oysters:180, halloumi:120, burrata:150, salamiSlices:80, porridge:300, focaccia:150, scones:90, kozunak:90, carrotCake:120, fruitTart:130, ricePudding:220, kunafa:150, halva:60, turkishDelight:50, trilece:150, flan:150, cherries:150, plum:120, raspberries:150, dragonFruit:170, grapefruit:230, brusselsSprouts:180, taterTots:160,
-    breakfastSandwich:220, loxBagel:200, deviledEggs:35, cottageCheese:200, simitGevrek:100, kifla:85, popara:320, panagyurskiEggs:320, menemen:320, cobbSalad:420, quinoaSalad:320, ovcharskaSalad:380, charcuterieBoard:220, hummusBowl:120, lyutenitsaAjvar:100, roastedPeppers:200, polentaKachamak:250, riceCakes:9, trailMix:50, beefJerky:50, sunflowerSeeds:50, waferBiscuits:13, chushkiByurek:140, ruloStefani:180, pastitsio:350, porkShank:380, lambChops:70, grilledWholeFish:280, grilledOctopus:220, fishFingers:30, chickenKiev:220, langos:200, syrniki:77, koreanFriedChicken:240, jjajangmyeon:450, beefNoodleSoup:650, tomKhaGai:400, paratha:85, tandooriChicken:110, birriaTacos:120, jollofRice:350, injeraPlatter:450, koshari:450, passionFruit:30, pavlova:150, pastelDeNata:65, spiritsShot:50, aperolSpritz:250, blendedIcedCoffee:400, ketchup:30, mayonnaise:30, garlicSauce:30, saladDressing:30, riceYogurt:350, meatlessSarmi:320, meatlessStuffedPeppers:350, oshav:300, sodenaPitka:70, sirene:60, roastTurkey:180, glazedHam:150, smokedSalmon:80, gingerbreadMedenki:45, panettone:90, mulledWine:200, roastPotatoes:200, bakedPumpkin:250, turshiya:150, kapama:400, friedSprat:180, clementine:75, persimmon:170, stollen:90, mincePie:95, christmasPudding:120, stuffing:120, cranberrySauce:50, gravy:80, yorkshirePudding:60, roastBeef:180, chickenAndWaffles:420, meatballSub:360, jalapenoPoppers:180, smores:85, taquitos:240, tresLechesCake:170, pozole:500, horchata:400, chickenParmesan:380, bakedZiti:400, karaage:220, omurice:400, taiyaki:90, soufflePancakes:240, pajeon:280, kimchiFriedRice:420, koreanCornDog:180, bingsu:380, hotteok:110, orangeChicken:420, beefAndBroccoli:420, crabRangoon:160, eggDropSoup:350, siuMai:180, mooncake:100, padSeeEw:430, thaiIcedTea:400, gulabJamun:50, jalebi:35, paniPuri:220, shawarmaWrap:380, tzatziki:150, patatasBravas:300, croquetas:180, basqueCheesecake:150, swedishMeatballs:450, beefWellington:320, scotchEgg:170, bangersAndMash:480, beansOnToast:200, almondCroissant:110, bananaSplit:350, softServeIceCream:120, blackForestCake:140, mojito:300, margarita:180, yogurtParfait:250, overnightOats:300, vietnameseIcedCoffee:300, stroopwafel:35, cheesePuffs:50, seaweedSnacks:10
+    breakfastSandwich:220, loxBagel:200, deviledEggs:35, cottageCheese:200, simitGevrek:100, kifla:85, popara:320, panagyurskiEggs:320, menemen:320, cobbSalad:420, quinoaSalad:320, ovcharskaSalad:380, charcuterieBoard:220, hummusBowl:120, lyutenitsaAjvar:100, roastedPeppers:200, polentaKachamak:250, riceCakes:9, trailMix:50, beefJerky:50, sunflowerSeeds:50, waferBiscuits:13, chushkiByurek:140, ruloStefani:180, pastitsio:350, porkShank:380, lambChops:70, grilledWholeFish:280, grilledOctopus:220, fishFingers:30, chickenKiev:220, langos:200, syrniki:77, koreanFriedChicken:240, jjajangmyeon:450, beefNoodleSoup:650, tomKhaGai:400, paratha:85, tandooriChicken:110, birriaTacos:120, jollofRice:350, injeraPlatter:450, koshari:450, passionFruit:30, pavlova:150, pastelDeNata:65, spiritsShot:50, aperolSpritz:250, blendedIcedCoffee:400, ketchup:30, mayonnaise:30, garlicSauce:30, saladDressing:30, riceYogurt:350, meatlessSarmi:320, meatlessStuffedPeppers:350, oshav:300, sodenaPitka:70, sirene:60, roastTurkey:180, glazedHam:150, smokedSalmon:80, gingerbreadMedenki:45, panettone:90, mulledWine:200, roastPotatoes:200, bakedPumpkin:250, turshiya:150, kapama:400, friedSprat:180, clementine:75, persimmon:170, stollen:90, mincePie:95, christmasPudding:120, stuffing:120, cranberrySauce:50, gravy:80, yorkshirePudding:60, roastBeef:180, chickenAndWaffles:420, meatballSub:360, jalapenoPoppers:180, smores:85, taquitos:240, tresLechesCake:170, pozole:500, horchata:400, chickenParmesan:380, bakedZiti:400, karaage:220, omurice:400, taiyaki:90, soufflePancakes:240, pajeon:280, kimchiFriedRice:420, koreanCornDog:180, bingsu:380, hotteok:110, orangeChicken:420, beefAndBroccoli:420, crabRangoon:160, eggDropSoup:350, siuMai:180, mooncake:100, padSeeEw:430, thaiIcedTea:400, gulabJamun:50, jalebi:35, paniPuri:220, shawarmaWrap:380, tzatziki:150, patatasBravas:300, croquetas:180, basqueCheesecake:150, swedishMeatballs:450, beefWellington:320, scotchEgg:170, bangersAndMash:480, beansOnToast:200, almondCroissant:110, bananaSplit:350, softServeIceCream:120, blackForestCake:140, mojito:300, margarita:180, yogurtParfait:250, overnightOats:300, vietnameseIcedCoffee:300, stroopwafel:35, cheesePuffs:50, seaweedSnacks:10, sugar:4, honey:7, salt:6, water:250, potato:100, egg:50
   };
   /* Foods that are mostly water: leafy salad, vegetables, fruit. A tiny
      amount of these is tens of calories, never hundreds, so their
@@ -19881,7 +19904,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.92";
+  var APP_VERSION = "1.11.93";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -19976,6 +19999,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   var setupSel = { gender: null, lifeStage: null, pregnancyStage: null, units: null, activity: null, goal: null };
   var setupGoalWeightKg = null;   /* slider answer on the last setup question */
   var setupGoalSkipped = false;   /* true only when "Skip for now" was tapped */
+  var setupGoalTouched = false;   /* slider really moved, or a prior pick exists */
   var pendingTarget = 0;
   /* Sign up after the questions (Richard, 2026-12-29): a new person
      answers first, sees their target, then makes the account to save
@@ -20018,8 +20042,10 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   var editingReturnDay = null; /* past day to return to after editing, Pro only */
   var wipeArmedFor = null;
   var wipeArmTimer = null;
+  var wipeArmedAt = 0;
   function resetWipeArm(){
     wipeArmedFor = null;
+    wipeArmedAt = 0;
     if (wipeArmTimer){ clearTimeout(wipeArmTimer); wipeArmTimer = null; }
     var lbl = $("wipeBtnLabel"), btn = $("wipeBtn");
     if (lbl) lbl.textContent = "Clear my meals and answers";
@@ -20937,6 +20963,10 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         }
       }
       if (cloudData && cloudUnchanged) return { error: null, skipped: true };
+      /* Delete may have started while the fetch was in flight:
+         never write the row back over a deleting account. */
+      if (deleteInFlight || !currentAccount ||
+          currentAccount.id !== acct.id) return false;
       var row = {
         user_id: acct.id,
         username: acct.username,
@@ -20989,6 +21019,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     setupSel = { gender: null, lifeStage: null, pregnancyStage: null, units: null, activity: null, goal: null };
     setupGoalWeightKg = null;
     setupGoalSkipped = false;
+    setupGoalTouched = false;
     setupEditing = false;
     pendingTarget = 0;
     profileLifeStageSel = { lifeStage: null, pregnancyStage: null };
@@ -21364,15 +21395,20 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   }
   function cleanIngredientBaseline(b){
     if (!b || typeof b !== "object") return null;
-    function keys(obj){
+    function keys(obj, keepCounts){
       var out = Object.create(null);
       if (obj && typeof obj === "object")
         Object.keys(obj).slice(0, 40).forEach(function(k){
-          out[cleanText(k, 60)] = true;
+          var name = cleanText(k, 60);
+          if (!name) return;
+          if (keepCounts){
+            var n = Math.round(Number(obj[k]));
+            out[name] = isFinite(n) && n > 1 ? Math.min(40, n) : true;
+          } else out[name] = true;
         });
       return out;
     }
-    var added = keys(b.added), removed = keys(b.removed);
+    var added = keys(b.added, true), removed = keys(b.removed, false);
     return (Object.keys(added).length || Object.keys(removed).length)
       ? { added: added, removed: removed } : null;
   }
@@ -21585,6 +21621,12 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       out.proTrialUsed = !!d.proTrialUsed || !!out.proTrialEndsAt;
       out.targetManual = !!d.targetManual;
       out.manualMacros = cleanManualMacros(d.manualMacros);
+      /* A hand-set target under the floor (a man at 1,200 saved
+         before v1.11.93, or answers changed since) heals up to
+         the floor, same as hand-set grams below. */
+      if (out.profile && out.target > 0 &&
+          out.target < manualMacroFloor(out.profile))
+        out.target = manualMacroFloor(out.profile);
       if (out.manualMacros && out.profile &&
           4 * out.manualMacros.protein + 4 * out.manualMacros.carbs +
             9 * out.manualMacros.fat < manualMacroFloor(out.profile)){
@@ -21623,7 +21665,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
           goal: ["lose","keep","gain"].indexOf(sd.goal) >= 0 ? sd.goal : null,
           goalWeightKg: (isFinite(Number(sd.goalWeightKg)) && Number(sd.goalWeightKg) >= 25 && Number(sd.goalWeightKg) <= 350)
             ? Math.round(Number(sd.goalWeightKg) * 10) / 10 : null,
-          goalWeightSkipped: !!sd.goalWeightSkipped
+          goalWeightSkipped: !!sd.goalWeightSkipped,
+          goalWeightTouched: !!sd.goalWeightTouched
         };
       }
       out.usuals = Array.isArray(d.usuals) ? d.usuals.slice(0, 24).map(cleanUsual).filter(Boolean) : [];
@@ -22218,6 +22261,23 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       out.photoMealUsage = {
         date: latestUsageDate, count: mergedCount, events: mergedEvents
       };
+    }
+    /* Final floor heal: profile and hand-set grams can arrive
+       from different copies, so check the merged pair, not
+       only each side on its own. */
+    if (out.profile && out.manualMacros &&
+        4 * out.manualMacros.protein + 4 * out.manualMacros.carbs +
+          9 * out.manualMacros.fat < manualMacroFloor(out.profile)){
+      out.manualMacros = null;
+      out.target = Math.max(out.target || 0, manualMacroFloor(out.profile));
+    }
+    if (out.manualMacros){
+      out.target = 4 * out.manualMacros.protein +
+        4 * out.manualMacros.carbs + 9 * out.manualMacros.fat;
+      out.targetManual = true;
+    } else if (out.profile && out.target > 0 &&
+        out.target < manualMacroFloor(out.profile)){
+      out.target = manualMacroFloor(out.profile);
     }
     return out;
   }
@@ -23361,6 +23421,11 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     $("authCreateForm").classList.toggle("hidden", !create);
     $("authLoginForm").classList.toggle("hidden", create);
     $("authFormTitle").textContent = create ? "Create an account" : "Welcome back";
+    /* Google from Log in can create a first-time account, so it
+       needs the same 13+ check the questions give. Create mode
+       is only reachable with age-checked answers. */
+    var ageRow = $("ageConfirmRow");
+    if (ageRow) ageRow.classList.toggle("hidden", create);
     /* Value line on Sign up only. Log in already knows why. */
     $("authValueLine").classList.toggle("hidden", !create);
     document.querySelector(".auth-card").classList.toggle("is-login", !create);
@@ -23419,6 +23484,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     pendingAccountPhoto = null;
     $("claimLegacy").checked = false; /* never bring old on-device data in unless the user ticks this themselves */
     $("rememberMe").checked = true;
+    var ageTick = $("ageConfirm"); if (ageTick) ageTick.checked = false;
+    var remCreate = $("rememberMeCreate"); if (remCreate) remCreate.checked = true;
     authError("oauthError", "");
     clearAuthFieldMsgs();
     var googleBtn = $("googleAuthBtn");
@@ -23538,8 +23605,11 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     /* Answers started but no account yet: the big button picks up
        where they left off instead of starting again. */
     var welcomeBtn = $("welcomeSignupBtn");
+    var hasDraft = !!readPreSetupDraft();
     if (welcomeBtn) welcomeBtn.textContent =
-      readPreSetupDraft() ? "Continue setup" : "Build my plan";
+      hasDraft ? "Continue setup" : "Build my plan";
+    var throwBtn = $("welcomeThrowBtn");
+    if (throwBtn) throwBtn.classList.toggle("hidden", !hasDraft);
     window.scrollTo(0, 0);
     /* Log out / delete land here as the new root: Back must never
        return to a logged-in screen. Boot and legal-close calls
@@ -23928,6 +23998,19 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   function handleGoogleButtonTap(){
     googleTapAt = Date.now();
     if (gisInFlight || oauthInFlight || authEntryInFlight) return;
+    /* No account before the age check, Google included: Create
+       needs finished answers; Log in needs the 13+ tick, since
+       Google creates a first-time account either way. */
+    if (authMode === "create" && !hasAgeCheckedDraft()){
+      startPreAccountSetup();
+      return;
+    }
+    if (authMode === "login" && !hasAgeCheckedDraft() &&
+        !$("ageConfirm").checked){
+      authError("oauthError", "Tick \u201cI am 13 or older\u201d first.");
+      $("ageConfirm").focus();
+      return;
+    }
     if (gisPromptOpen){
       if (!gisPromptTimedOut){
         authError("oauthError", "Google is already open. Finish there, or close that window and tap again.");
@@ -23955,7 +24038,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     /* Remember me is read at tap time, exactly like the old
        button: Log in honours the tick, Create account always
        remembers the new session. */
-    setRememberChoice(authMode === "login" ? $("rememberMe").checked : true);
+    setRememberChoice(authMode === "login" ? $("rememberMe").checked : $("rememberMeCreate").checked);
     gisClaim = captureGoogleClaim();
     var tapGeneration = gisGeneration;
     authError("oauthError", "");
@@ -24123,7 +24206,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
        Log in / Create switch while the popup was open does not
        change what that tap asked for. */
     if (pendingRememberChoice === null)
-      setRememberChoice(authMode === "login" ? $("rememberMe").checked : true);
+      setRememberChoice(authMode === "login" ? $("rememberMe").checked : $("rememberMeCreate").checked);
     gisInFlight = true;
     var credentialGeneration = gisGeneration;
     var claim = gisClaim;
@@ -24208,7 +24291,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       return authError("oauthError", "Accounts did not load. Check your internet and reload the page.");
     /* From Log in, Remember me decides; from Create account, the
        new session is remembered like a fresh sign-up. */
-    setRememberChoice(authMode === "login" ? $("rememberMe").checked : true);
+    setRememberChoice(authMode === "login" ? $("rememberMe").checked : $("rememberMeCreate").checked);
     try {
       window.sessionStorage.setItem(OAUTH_REMEMBER_KEY, JSON.stringify({
         remember: rememberSession, at: Date.now()
@@ -24267,6 +24350,10 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   }
   function wireAuth(){
     $("welcomeSignupBtn").addEventListener("click", function(){ startPreAccountSetup(); });
+    $("welcomeThrowBtn").addEventListener("click", function(){
+      clearPreSetupDraft();
+      showWelcome("Those answers are gone. Start again when you are ready.");
+    });
     $("welcomeLoginBtn").addEventListener("click", function(){
       authReturnTo = "welcome";
       showAuth("login");
@@ -24306,6 +24393,12 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
          account. Tap Log in." must not land on an empty box.
          Passwords do not travel; the hidden form starts clean. */
       var toLogin = authMode === "create";
+      /* Creating an account needs the age question first, on
+         every path: no finished answers, no create form. */
+      if (!toLogin && !hasAgeCheckedDraft()){
+        startPreAccountSetup();
+        return;
+      }
       var email = $(toLogin ? "cEmail" : "lIdentifier").value;
       if (email.trim()) $(toLogin ? "lIdentifier" : "cEmail").value = email;
       ["cPassword", "cConfirm", "lPassword"].forEach(function(id){
@@ -24361,6 +24454,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     $("authCreateForm").addEventListener("submit", function(ev){
       ev.preventDefault();
       if (authEntryInFlight || gisInFlight || oauthInFlight) return;
+      if (!hasAgeCheckedDraft()){ startPreAccountSetup(); return; }
       var email = $("cEmail").value.trim();
       var password = $("cPassword").value;
       if (cloudConfigured && !isCloudMode()) return authError("createError", navigator.onLine === false ? "You need internet to make an account. Connect, then tap Create account again." : "Accounts did not load. Check your internet and reload the page.");
@@ -24369,7 +24463,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       if (!checkCreatePassword(true)){ $("cPassword").focus(); return; }
       if (!checkConfirmPassword(true)){ $("cConfirm").focus(); return; }
       authError("createError", "");
-      setRememberChoice(true); /* a brand-new account stays logged in */
+      setRememberChoice($("rememberMeCreate").checked);
       var btn = $("createSubmitBtn");
       btn.disabled = true; btn.textContent = "Making your account";
       var authGen = ++authEntryGeneration;
@@ -27852,7 +27946,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     var thisMonday = mondayKeyOf(new Date());
     var weekDiff = Math.round((new Date(movedMonday + "T12:00:00") -
       new Date(thisMonday + "T12:00:00")) / (7 * 86400000));
-    weekDiff = Math.max(-104, Math.min(0, weekDiff));
+    weekDiff = Math.max(minWeekOffset(), Math.min(0, weekDiff));
     if (page === "history"){
       historyWeekOffset = weekDiff;
       historyOpenDay = dayKey < todayKey() ? dayKey : null;
@@ -28386,6 +28480,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         : "Type your weight in kilograms. Between 25 and 350.";
     if (n === 5 && !setupSel.activity) return "Pick how active you are. Then tap Continue.";
     if (n === 6 && !setupSel.goal) return "Pick your goal. Then tap Continue.";
+    if (n === 7 && (setupSel.goal === "lose" || setupSel.goal === "gain") &&
+        !setupGoalSkipped && !setupGoalTouched)
+      return "Slide to pick your goal weight, or tap Skip for now.";
     return null;
   }
   /* Last setup question: pick a goal weight by sliding a dot.
@@ -28419,13 +28516,14 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     var minKg = Math.max(25, Math.round(currentKg * 0.6));
     var maxKg = Math.min(350, Math.round(currentKg * 1.4));
     if (maxKg - minKg < 10) maxKg = minKg + 10;
-    var startKg = setupGoalWeightKg || currentKg;
+    var startKg = (setupGoalTouched && setupGoalWeightKg) ? setupGoalWeightKg : currentKg;
     startKg = Math.min(maxKg, Math.max(minKg, startKg));
     slider.min = imp ? Math.max(55, Math.round(toDisp(minKg))) : minKg;
     slider.max = imp ? Math.min(771, Math.round(toDisp(maxKg))) : maxKg;
     slider.step = imp ? 1 : 0.5;
     slider.value = imp ? Math.round(toDisp(startKg)) : Math.round(startKg * 2) / 2;
     var wasSkipped = setupGoalSkipped;
+    var wasTouched = setupGoalTouched;
     $("goalWeightUnit").textContent = imp ? "lb" : "kg";
     $("goalScaleMin").textContent = slider.min + " " + (imp ? "lb" : "kg");
     $("goalScaleMax").textContent = slider.max + " " + (imp ? "lb" : "kg");
@@ -28433,6 +28531,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     /* Coming back to this question must not un-skip the skip:
        only touching the slider itself counts as picking. */
     setupGoalSkipped = wasSkipped;
+    setupGoalTouched = wasTouched;
   }
   function updateGoalWeightSlider(){
     var slider = $("goalWeightSlider");
@@ -28679,7 +28778,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       gender: setupSel.gender, lifeStage: setupSel.lifeStage,
       pregnancyStage: setupSel.pregnancyStage, units: setupSel.units,
       activity: setupSel.activity, goal: setupSel.goal,
-      goalWeightKg: setupGoalWeightKg, goalWeightSkipped: setupGoalSkipped
+      goalWeightKg: setupGoalWeightKg, goalWeightSkipped: setupGoalSkipped,
+      goalWeightTouched: setupGoalTouched
     };
   }
   function captureSetupDraft(step){
@@ -28718,9 +28818,12 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
           Number(d.goalWeightKg) >= 25 && Number(d.goalWeightKg) <= 350)
         ? Math.round(Number(d.goalWeightKg) * 10) / 10 : null,
       goalWeightSkipped: !!d.goalWeightSkipped,
+      goalWeightTouched: !!d.goalWeightTouched,
       complete: !!d.complete,
       saveIntent: !!d.saveIntent,
-      savedAt: isFinite(Number(d.savedAt)) ? Number(d.savedAt) : 0
+      savedAt: isFinite(Number(d.savedAt)) ? Number(d.savedAt) : 0,
+      createdAt: isFinite(Number(d.createdAt)) ? Number(d.createdAt) : 0,
+      intentAt: isFinite(Number(d.intentAt)) ? Number(d.intentAt) : 0
     };
     var anyAnswer = out.age || out.height || out.heightFt || out.weight ||
       out.gender || out.units || out.activity || out.goal || out.goalWeightKg;
@@ -28730,8 +28833,34 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   function readPreSetupDraft(){
     try {
       var raw = localStorage.getItem(PRE_SETUP_KEY);
-      return raw ? cleanPreSetupDraft(JSON.parse(raw)) : null;
+      var draft = raw ? cleanPreSetupDraft(JSON.parse(raw)) : null;
+      if (!draft) return null;
+      /* Answers before an account live at most 7 days: from when
+         they were first given, or from the explicit "Create free
+         account" tap if that came later (email confirmation can
+         take a while). Merely viewing or editing never extends
+         the clock, and a finished set with an under-13 age is
+         thrown away, never kept. */
+      var base = Math.max(draft.createdAt || draft.savedAt || 0,
+        draft.intentAt || 0);
+      var ageNum = parseFloat(draft.age);
+      if ((base && Date.now() - base > 7 * 24 * 60 * 60 * 1000) ||
+          (draft.complete && isFinite(ageNum) && ageNum < 13)){
+        try { localStorage.removeItem(PRE_SETUP_KEY); } catch(e){}
+        return null;
+      }
+      return draft;
     } catch(e){ return null; }
+  }
+  /* A finished set of answers with the age question passed:
+     the only state in which an account may be created. */
+  function hasAgeCheckedDraft(){
+    var d = readPreSetupDraft();
+    if (!d || !d.complete) return false;
+    var age = parseFloat(d.age);
+    return isFinite(age) && age >= 13 && age <= 110 &&
+      !!d.gender && !!d.units && !!d.activity && !!d.goal &&
+      !!(d.height || d.heightFt) && !!d.weight;
   }
   function writePreSetupDraft(step, complete, saveIntent){
     var draft = setupDraftFromForm(step);
@@ -28741,7 +28870,13 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
        the target screen) may land in an account. Answers left
        behind on a shared phone are never quietly given to whoever
        makes an account next. */
-    draft.saveIntent = !!saveIntent || !!(before && before.saveIntent);
+    /* Save intent is only the explicit Create tap. Any later
+       edit or capture clears it, so edited answers are never
+       quietly given to the next account on a shared phone. */
+    draft.saveIntent = !!saveIntent;
+    draft.intentAt = saveIntent ? Date.now() : 0;
+    draft.createdAt = (before && (before.createdAt || before.savedAt)) ||
+      Date.now();
     draft.savedAt = Date.now();
     draft = cleanPreSetupDraft(draft);
     try {
@@ -28760,6 +28895,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       activity: d.activity || null, goal: d.goal || null };
     setupGoalWeightKg = d.goalWeightKg || null;
     setupGoalSkipped = !!d.goalWeightSkipped;
+    setupGoalTouched = !!d.goalWeightTouched;
     $("fAge").value = d.age || "";
     $("fHeight").value = d.height || "";
     $("fHeightFt").value = d.heightFt || "";
@@ -28817,7 +28953,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     var draft = readPreSetupDraft();
     if (!draft) return null;
     if (!draft.saveIntent ||
-        Date.now() - draft.savedAt > 7 * 24 * 60 * 60 * 1000){
+        Date.now() - Math.max(draft.createdAt || draft.savedAt || 0,
+          draft.intentAt || 0) > 7 * 24 * 60 * 60 * 1000){
       clearPreSetupDraft();
       return null;
     }
@@ -28974,6 +29111,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     });
 
     $("goalWeightSlider").addEventListener("input", function(){
+      setupGoalTouched = true;
       clearSetupError();
       updateGoalWeightSlider();
       captureSetupDraft();
@@ -29008,6 +29146,10 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         /* Before an account exists there is nothing to log out of
            or delete: the age check simply stops the questions here,
            before any account is made. */
+        if (under13 && !currentAccount){
+          clearPreSetupDraft();
+          preAccountSetup = true;
+        }
         err.textContent = (under13 && currentAccount)
           ? problem + " You can log out below, or delete this account for good."
           : problem;
@@ -29111,6 +29253,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     setupEditing = true;
     setupGoalWeightKg = p.goalWeightKg || null;
     setupGoalSkipped = false;
+    setupGoalTouched = !!p.goalWeightKg;
     $("setupKicker").textContent = "Change your answers";
     setupSel = { gender: p.gender, lifeStage: p.lifeStage || null,
       pregnancyStage: p.pregnancyStage || null, units: p.units || "metric",
@@ -29691,6 +29834,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
 
   /* ---------------- navigation ---------------- */
   function goTo(page, keepViewDay){
+    if (page !== "profile") resetWipeArm();
     /* Leaving Add a meal for any other page (Today after saving
        or Later) ends the first-meal flow, so a later visit to
        Add a meal has its normal Back to Today. While the flow is
@@ -30048,8 +30192,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
             addedIngredients: cleanTextList(rec.addedIngredients, 40, 60),
             ingredientBaseline: (rec.ingredientBaseline &&
                 typeof rec.ingredientBaseline === "object")
-              ? { added: rec.ingredientBaseline.added || {},
-                  removed: rec.ingredientBaseline.removed || {} } : null,
+              ? cleanIngredientBaseline(rec.ingredientBaseline) : null,
             plateChips: Array.isArray(rec.plateChips)
               ? rec.plateChips.filter(function(k){ return Object.prototype.hasOwnProperty.call(RECOGNITION_FOODS, k); }).slice(0, 2) : [],
             portion: isFinite(Number(rec.portion)) ? Number(rec.portion) : portion,
@@ -30960,8 +31103,18 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     var boxes = [["nKcal",m.kcal],["nProtein",m.protein],["nCarbs",m.carbs],
       ["nFat",m.fat],["nFiber",m.fiber],["nSugar",m.sugar],["nSodium",m.sodium]];
     for (var i = 0; i < boxes.length; i++){
-      var v = parseFloat($(boxes[i][0]).value);
-      if (Math.round(isFinite(v) ? v : 0) !== Math.round(boxes[i][1] || 0)) return true;
+      var rawBox = $(boxes[i][0]).value.trim();
+      var v = parseFloat(rawBox);
+      if (i >= 4){
+        /* Blank fibre/sugar/sodium means unknown, not 0: blank
+           vs saved 0 (or the reverse) is a real change, and
+           typed nonsense is unsaved typing, not "no change". */
+        if (!rawBox && boxes[i][1] != null) return true;
+        if (rawBox && !isFinite(v)) return true;
+        if (rawBox && boxes[i][1] == null) return true;
+        if (rawBox && Math.round(v) !== Math.round(boxes[i][1] || 0)) return true;
+      } else if (Math.round(isFinite(v) ? v : 0) !==
+          Math.round(boxes[i][1] || 0)) return true;
     }
     /* Barcode meals save their grams but edit restores no live
        recognition/manualGrams (save preserves m.grams), so grams
@@ -31280,11 +31433,22 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      only ever saves to today, so the field stays hidden unless a
      past day is already chosen (trial ended, old draft), when it
      shows so today can be picked instead of losing the meal. */
-  /* Oldest day History can show (Monday, 104 weeks back): new
-     meals may save anywhere History offers, no refused oldest days. */
-  function oldestMealDay(){
-    return addDaysKey(mondayKeyOf(new Date()), -104 * 7);
+  /* "Up to 2 years" means 2 calendar years, not 104 weeks
+     (which can fall a few days short). The oldest week shown
+     is the week containing the day 2 years ago; the oldest
+     day a meal can be added to is that day itself. */
+  function twoYearsAgoKey(){
+    var d = new Date();
+    d.setFullYear(d.getFullYear() - 2);
+    return todayKey(d);
   }
+  function minWeekOffset(){
+    var oldestMonday = mondayKeyOf(new Date(twoYearsAgoKey() + "T12:00:00"));
+    var thisMonday = mondayKeyOf(new Date());
+    return Math.round((new Date(oldestMonday + "T12:00:00") -
+      new Date(thisMonday + "T12:00:00")) / (7 * 86400000));
+  }
+  function oldestMealDay(){ return twoYearsAgoKey(); }
   function syncMealDayField(){
     var input = $("mealDate");
     if (!input) return;
@@ -31445,7 +31609,10 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
               (m.updatedAt || 0) < Date.UTC(2026, 11, 21, 18, 0))
             ? { added: (Array.isArray(m.addedIngredients) ? m.addedIngredients : [])
                   .reduce(function(acc, name){
-                    var k = ingredientDeltaKey(name); if (k) acc[k] = true; return acc;
+                    var k = ingredientDeltaKey(name);
+                    if (k) acc[k] = acc[k] === true ? 2
+                      : (typeof acc[k] === "number" ? Math.min(40, acc[k] + 1) : true);
+                    return acc;
                   }, {}),
                 removed: (Array.isArray(m.removedIngredients) ? m.removedIngredients : [])
                   .reduce(function(acc, name){
@@ -32520,6 +32687,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      and unlimited like typing, it never spends the free photo
      meal, and past days follow the same Pro rule as every add. */
   var QUICK_FOOD_ALIASES = {
+    sugar:["захар"], honey:["мед"], salt:["сол"], water:["вода"],
+    potato:["картоф","картофи","potato","potatoes"],
+    egg:["яйце","яйца","egg","eggs"],
     donerPlate:["дюнер","duner","dyuner","doner","döner","донер"],
     donerKebab:["дюнер","duner","dyuner","doner","döner","донер"],
     shawarmaWrap:["shawarma","шаурма","дюнер","duner"],
@@ -32573,8 +32743,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     crepe:["палачинка","палачинки"],
     omelette:["омлет"],
     scrambledEggs:["бъркани яйца"],
-    friedEggs:["пържени яйца","egg","eggs"],
-    boiledEggs:["варени яйца","egg","eggs"],
+    friedEggs:["пържени яйца"],
+    boiledEggs:["варени яйца"],
     riceDish:["ориз","пиле с ориз","chicken with rice","鸡肉饭"],
     riceYogurt:["ориз с кисело мляко"],
     yogurt:["кисело мляко","yoghurt","greek yogurt"],
@@ -32671,7 +32841,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     peas:["грах"],
     spinach:["спанак"],
     lemon:["лимон"],
-    bakedPotato:["картоф","картофи","potato","potatoes"],
+    bakedPotato:["печен картоф"],
     onion:["лук","кромид лук"],
     meatlessSarmi:["постни сарми"],
     meatlessStuffedPeppers:["постни пълнени чушки"],
@@ -32689,7 +32859,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     meatballSoup:["supa topcheta","супа топчета"],
     turkishDelight:["lokum"],
     flan:["creme caramel","крем карамел"], hazelnuts:["лешници","лешник"], peanuts:["фъстъци","фъстък"], waferBiscuits:["вафла","вафли"], eggplant:["патладжан"], zucchini:["тиквички","тиквичка"], cauliflower:["карфиол"], cherries:["череши","череша"],
-    blueberries:["blueberry","боровинки","боровинка"], hummusBowl:["хумус"], honeyToast:["мед"],
+    blueberries:["blueberry","боровинки","боровинка"], hummusBowl:["хумус"], honeyToast:["филийка с мед","toast with honey"],
     pineapple:["ананас"], kiwi:["киви"], raspberries:["малини","малина"],
     fig:["смокини","смокиня"], pomegranate:["нар"], mussels:["миди","мида"],
     calamari:["калмари"], grilledOctopus:["октопод"],
@@ -32714,6 +32884,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      Korean and Hebrew names for everyday foods. The result
      rows and the saved meal always show the English label. */
   var QUICK_FOOD_ALIASES_WORLD = {
+    sugar: ["сахар", "سكر", "糖", "azúcar", "zucker", "sucre", "zucchero", "açúcar", "şeker", "ζάχαρη", "चीनी", "砂糖", "설탕", "סוכר"],
+    salt: ["соль", "ملح", "盐", "鹽", "sal", "salz", "sel", "sale", "tuz", "αλάτι", "नमक", "塩", "소금", "מלח"],
+    water: ["вода", "ماء", "水", "agua", "wasser", "eau", "acqua", "água", "su", "νερό", "पानी", "물", "מים"],
     pizza: ["пицца", "بيتزا", "披萨", "披薩", "比萨", "pitsa", "pizza margherita", "πίτσα", "पिज़्ज़ा", "ピザ", "피자", "פיצה"],
     burger: ["бургер", "гамбургер", "برجر", "همبرغر", "汉堡", "漢堡", "hamburguesa", "hamburger", "hambúrguer", "hamburguer", "μπεργκερ", "μπαργκερ", "बर्गर", "ハンバーガー", "버거", "המבורגר"],
     cheeseburger: ["чизбургер", "تشيز برجر", "芝士汉堡", "起司漢堡", "hamburguesa con queso", "cheeseburguer", "τσιζμπεργκερ", "チーズバーガー", "치즈버거"],
@@ -32730,7 +32903,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     chickenSoup: ["куриный суп", "شوربة دجاج", "鸡汤", "雞湯", "sopa de pollo", "hühnersuppe", "soupe au poulet", "zuppa di pollo", "canja de galinha", "tavuk çorbası", "κοτόσουπα", "चिकन सूप", "チキンスープ", "닭고기 수프"],
     tomatoSoup: ["томатный суп", "شوربة طماطم", "番茄汤", "番茄湯", "sopa de tomate", "tomatensuppe", "soupe à la tomate", "zuppa di pomodoro", "sopa de tomate", "domates çorbası", "ντοματόσουπα", "トマトスープ", "토마토 수프"],
     fries: ["картофель фри", "картошка фри", "بطاطس مقلية", "炸薯条", "炸薯條", "薯条", "薯條", "patatas fritas", "papas fritas", "pommes frites", "pommes", "frites", "patatine fritte", "batatas fritas", "patates kızartması", "τηγανητές πατάτες", "फ्रेंच फ्राइज़", "フライドポテト", "감자튀김", "צ'יפס"],
-    bakedPotato: ["картофель", "картошка", "بطاطس", "土豆", "马铃薯", "馬鈴薯", "patata", "kartoffel", "pomme de terre", "patata", "batata", "patates", "πατάτα", "आलू", "じゃがいも", "감자", "תפוח אדמה"],
+    potato: ["картофель", "картошка", "بطاطس", "土豆", "马铃薯", "馬鈴薯", "patata", "kartoffel", "pomme de terre", "batata", "patates", "πατάτα", "आलू", "じゃがいも", "감자", "תפוח אדמה"],
     mashedPotato: ["картофельное пюре", "пюре", "بطاطس مهروسة", "土豆泥", "马铃薯泥", "puré de patatas", "kartoffelpüree", "purée de pommes de terre", "purè di patate", "purê de batata", "patates püresi", "πουρές πατάτας", "マッシュポテト", "매시드포테이토"],
     grilledChicken: ["курица", "куриное филе", "دجاج", "鸡肉", "雞肉", "鸡胸肉", "pollo", "huhn", "hähnchen", "poulet", "pollo", "frango", "tavuk", "κοτόπουλο", "चिकन", "鶏肉", "치킨", "닭고기", "עוף"],
     roastChicken: ["курица гриль", "жареная курица", "دجاج مشوي", "烤鸡", "烤雞", "pollo asado", "brathähnchen", "poulet rôti", "pollo arrosto", "frango assado", "kızarmış tavuk", "ψητό κοτόπουλο", "रोस्ट चिकन", "ローストチキン", "로스트치킨"],
@@ -32745,7 +32918,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     shrimp: ["креветки", "prawns", "جمبري", "روبيان", "虾", "蝦", "gambas", "camarones", "garnelen", "crevettes", "gamberi", "camarão", "karides", "γαρίδες", "झींगा", "エビ", "새우", "שרימפס"],
     sushi: ["суши", "سوشي", "寿司", "壽司", "sushi", "σούσι", "सुशी", "寿司", "스시", "סושי"],
     eggCheeseToast: ["тост с яйце и кашкавал", "тост с яйцом и сыром", "توست بالبيض والجبن", "鸡蛋奶酪吐司", "雞蛋起司吐司", "tostada con huevo y queso", "ei käse toast", "toast œuf fromage", "toast uovo e formaggio", "torrada com ovo e queijo", "yumurtalı peynirli tost", "τοστ με αυγό και τυρί", "卵チーズトースト", "계란 치즈 토스트"],
-    friedEggs: ["яйцо", "яйца", "жареные яйца", "яичница", "بيض", "鸡蛋", "雞蛋", "蛋", "huevo", "huevos", "ei", "eier", "œuf", "œufs", "uovo", "uova", "ovo", "ovos", "yumurta", "αυγό", "αυγά", "अंडा", "卵", "계란", "ביצה"],
+    egg: ["яйцо", "яйца", "بيض", "鸡蛋", "雞蛋", "蛋", "huevo", "huevos", "ei", "eier", "œuf", "œufs", "uovo", "uova", "ovo", "ovos", "yumurta", "αυγό", "αυγά", "अंडा", "卵", "계란", "ביצה"],
     boiledEggs: ["варёные яйца", "вареные яйца", "بيض مسلوق", "水煮蛋", "huevos cocidos", "gekochte eier", "œufs durs", "uova sode", "ovos cozidos", "haşlanmış yumurta", "βραστά αυγά", "उबले अंडे", "ゆで卵", "삶은 계란"],
     omelette: ["омлет", "أومليت", "عجة", "煎蛋卷", "歐姆蛋", "tortilla francesa", "omelett", "omelette", "frittata", "omelete", "omlet", "ομελέτα", "ऑमलेट", "オムレツ", "오믈렛", "חביתה"],
     scrambledEggs: ["яичница болтунья", "بيض مخفوق", "炒蛋", "huevos revueltos", "rührei", "œufs brouillés", "uova strapazzate", "ovos mexidos", "çırpılmış yumurta", "χτυπητά αυγά", "スクランブルエッグ", "스크램블 에그"],
@@ -32805,7 +32978,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     curry: ["карри", "كاري", "咖喱", "咖哩", "curry", "curry", "curry", "curry", "caril", "köri", "κάρυ", "करी", "カレー", "카레"],
     dumplings: ["пельмени", "вареники", "زلابية", "饺子", "餃子", "empanadillas", "teigtaschen", "raviolis chinois", "ravioli cinesi", "bolinhos de massa", "mantı", "ντάμπλινγκ", "मोमो", "餃子", "만두"],
     porridge: ["каша", "عصيدة", "粥", "gachas", "haferbrei", "porridge", "porridge", "mingau de aveia", "yulaf lapası", "χυλός", "दलिया", "お粥", "죽"],
-    honeyToast: ["мёд", "мед", "عسل", "蜂蜜", "miel", "honig", "miel", "miele", "mel", "bal", "μέλι", "शहद", "はちみつ", "꿀"],
+    honey: ["мёд", "мед", "عسل", "蜂蜜", "miel", "honig", "miele", "mel", "bal", "μέλι", "शहद", "はちみつ", "꿀"],
     mayonnaise: ["майонез", "مايونيز", "蛋黄酱", "蛋黃醬", "mayonesa", "mayonnaise", "mayonnaise", "maionese", "maionese", "mayonez", "μαγιονέζα", "मेयोनेज़", "マヨネーズ", "마요네즈"],
     ketchup: ["кетчуп", "كاتشب", "番茄酱", "番茄醬", "kétchup", "ketchup", "ketchup", "ketchup", "ketchup", "ketçap", "κέτσαπ", "केचप", "ケチャップ", "케첩"],
     beans: ["фасоль", "бобы", "فاصوليا", "豆子", "frijoles", "judías", "bohnen", "haricots", "fagioli", "feijão", "fasulye", "φασόλια", "राजमा", "豆", "콩"],
@@ -32833,6 +33006,12 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      shows its English name. (Names identical to the English
      label are not repeated; the label itself matches.) */
   var QUICK_FOOD_ALIASES_ALL = {
+    sugar: ["сахар", "سكر", "糖", "azúcar", "Zucker", "sucre", "захар", "zucchero", "açúcar", "şeker"],
+    honey: ["мёд", "عسل", "蜂蜜", "miel", "Honig", "miel", "мед", "miele", "mel", "bal"],
+    salt: ["соль", "ملح", "盐", "sal", "Salz", "sel", "сол", "sale", "sal", "tuz"],
+    water: ["вода", "ماء", "水", "agua", "Wasser", "eau", "вода", "acqua", "água", "su"],
+    potato: ["картофель", "بطاطس", "土豆", "patata", "Kartoffel", "pomme de terre", "картоф", "patata", "batata", "patates"],
+    egg: ["яйцо", "بيض", "鸡蛋", "huevo", "Ei", "œuf", "яйце", "uovo", "ovo", "yumurta"],
     guacamole: ["гуакамоле", "غواكامولي", "鳄梨酱"],
     consomme: ["прозрачный бульон", "حساء صافي", "清汤", "consomé", "klare Brühe", "bouillon clair", "консуме", "consommé", "consomê", "konsome"],
     hotPot: ["хот-пот", "هوت بوت", "火锅", "fondue chinoise", "хот пот"],
@@ -33196,7 +33375,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     fattoush: ["фаттуш", "فتوش", "法图什沙拉", "фатуш"],
     manakish: ["манакиш", "مناقيش", "黎巴嫩扁面包"],
     kibbeh: ["киббе", "كبة", "库贝", "кибе", "quibe", "içli köfte"],
-    kofta: ["кофта", "كفتة", "库夫塔", "Köfte", "kefta", "кюфте", "kafta"],
+    kofta: ["кофта", "كفتة", "库夫塔", "Köfte", "kefta", "kafta"],
     iskender: ["искендер-кебаб", "إسكندر كباب", "伊斯肯德尔烤肉", "kebab iskender", "искендер кебап", "iskender kebap"],
     lahmacun: ["лахмаджун", "لحم بعجين", "拉赫马俊"],
     pide: ["пиде", "بيدا", "皮德饼"],
@@ -33489,7 +33668,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     grilledChicken:["jirou","murga"], coffee:["kafei","qahwa","kahwa"],
     tea:["chai","cha","shai"], riceDish:["mifan","chawal","gohan","bap"],
     breadLoaf:["mianbao","roti","ppang"], glassOfMilk:["niunai","doodh","gyunyu","uyu"],
-    friedEggs:["jidan","anda","tamago","gyeran"], apple:["pingguo","seb"],
+    egg:["jidan","anda","tamago","gyeran"], apple:["pingguo","seb"],
     banana:["xiangjiao","kela"], fishDish:["yu","machhli","sakana"],
     cheeseAlone:["nailao","paneer cheese"], salad:["shala","salata"],
     soup:["tang"], cake:["dangao"], sugar:["sukkar","tang sugar"]
@@ -47782,6 +47961,10 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       recognitionEdited = true;
       recognition.addedIngredients = recognition.addedIngredients || [];
       var valueDeltaKey = ingredientDeltaKey(value);
+      /* Typed in Bulgarian (or as an alias) still saves under
+         the one English name, so chips and lists agree. */
+      var storedValue = valueDeltaKey
+        ? INGREDIENT_DELTAS[valueDeltaKey].label.toLowerCase() : value;
       var valueWasRemoved = ingredientIsRemoved(value);
       /* Typing it again adds another amount (2 tbsp mayo), unless
          it is already inside the catalogue row or this tap is
@@ -47790,7 +47973,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
             return ingredientIdentity(ing) === ingredientIdentity(value);
           }) || (!valueWasRemoved && valueDeltaKey &&
             !catalogueIngredientDeltaKeys()[valueDeltaKey]))
-        recognition.addedIngredients.push(value);
+        recognition.addedIngredients.push(storedValue);
       clearIngredientRemoved(value);
       var ingredientHadFocus = document.activeElement === $("addIngredientBtn") ||
         document.activeElement === $("addIngredientInput");
@@ -47917,15 +48100,19 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     $("quickSearchInput").addEventListener("keydown", function(ev){
       if (ev.key !== "Enter") return;
       ev.preventDefault();
-      var first = searchQuickFoods(this.value)[0];
+      var hits = searchQuickFoods(this.value);
+      var first = hits[0], second = hits[1];
       /* Enter only picks a full, confident match: the exact
          name/alias as typed, or a name-word hit (880+). A
          word inside a foreign phrase ("chiken" in a Russian
          alias, "buter" starting a Russian sandwich word) or
          a part-typed prefix stays a tappable choice, never
          a silent wrong pick (QA 2027-01-01). */
+      /* A near-tie is a choice, not a silent pick. */
       if (first && first.matched === first.tokens && first.score >= 320 &&
-          (first.exact || first.minPart >= 880))
+          (first.exact || first.minPart >= 880) &&
+          !(second && second.matched === second.tokens &&
+            first.score - second.score <= 50))
         pickQuickFood(first.key);
     });
     $("quickSearchInput").addEventListener("focus", function(){
@@ -49891,7 +50078,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       card.innerHTML = '<p class="pc-label">Protein Coach</p>' +
         '<h2>' + coachStateIcon("close") + gap + 'g protein left</h2>' +
         '<p class="pc-sub">' + (calLeft <= 0
-          ? "Almost there on protein. You are over calories, so no need to add more tonight."
+          ? "Almost there on protein. You are over calories, so no need to add more today."
           : "Almost there. A little more gets you to your target, so no suggestions are needed.") + '</p>';
       return;
     }
@@ -49899,7 +50086,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       card.setAttribute("data-coach-state", "over");
       card.innerHTML = '<p class="pc-label">Protein Coach</p>' +
         '<h2>' + coachStateIcon("over") + 'Protein is low today</h2>' +
-        '<p class="pc-sub">No suggestions tonight because you passed your calorie goal. You do not need to chase protein tonight. Suggestions come back when you have calories left.</p>';
+        '<p class="pc-sub">No suggestions today because you passed your calorie goal. You do not need to chase protein today. Suggestions come back when you have calories left.</p>';
       return;
     }
     if (!coachSuggestionFits(calLeft, personalFoods, gap)){
@@ -49907,7 +50094,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       card.setAttribute("data-coach-state", "over");
       card.innerHTML = '<p class="pc-label">Protein Coach</p>' +
         '<h2>' + coachStateIcon("over") + 'Almost at your goal</h2>' +
-        '<p class="pc-sub">You are close to your calorie goal. You do not need to chase protein tonight.</p>';
+        '<p class="pc-sub">You are close to your calorie goal. You do not need to chase protein today.</p>';
       return;
     }
     var excludedKeys = {};
@@ -49949,7 +50136,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       card.setAttribute("data-coach-state", "over");
       card.innerHTML = '<p class="pc-label">Protein Coach</p>' +
         '<h2>' + coachStateIcon("over") + 'No ideas fit today</h2>' +
-        '<p class="pc-sub">No suggestion fits the calories you have left. You do not need to chase protein tonight.</p>';
+        '<p class="pc-sub">No suggestion fits the calories you have left. You do not need to chase protein today.</p>';
       return;
     }
     proteinCoachCycle.shownKeys = picks.map(function(pick){
@@ -51266,8 +51453,21 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
          100g from that food's usual portion grams. Stricter
          match than the macro fill (exact label/alias word),
          packet numbers always win, note says estimated. */
+      /* A generic head word the match does not contain
+         ("Fruit drink", "Напитка", "Protein drink") means the
+         name does not clearly name that food: leave blanks
+         and let Save warn, never estimate from a guess. */
+      var genericHeads = { drink:1, napitka:1, beverage:1, food:1,
+        snack:1, meal:1, product:1, hrana:1, zakuska:1 };
+      var headBlocked = (tokens.length > 0 && tokens.every(function(t){
+          return genericHeads[t];
+        })) || tokens.some(function(t){
+        return genericHeads[t] && strong &&
+          strong.label.split(" ").indexOf(t) === -1 &&
+          strong.aliasWords.indexOf(t) === -1;
+      });
       var baseGrams = strong ? FOOD_BASE_GRAMS[strong.key] : null;
-      if (strong && strong.food && Array.isArray(strong.food.nutrition) &&
+      if (!headBlocked && strong && strong.food && Array.isArray(strong.food.nutrition) &&
           (per100.kcal != null || ((strongPeak >= 880 || strongCoreExact) && baseGrams > 0))){
         var nut = strong.food.nutrition; /* kcal,P,C,F,fibre,sugar,sodium per portion; C includes fibre */
         if (nut[0] > 0){
@@ -52094,8 +52294,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     return s;
   }
 
-  /* One Monday-Sunday week, offset 0 = this week, -104 = the
-     oldest week Progress and History can show (2 years). */
+  /* One Monday-Sunday week, offset 0 = this week, down to
+     minWeekOffset() = the oldest week Progress/History show. */
   function weekDays(offset){
     var monday = addDaysKey(mondayKeyOf(new Date()), offset * 7);
     var today = todayKey();
@@ -52160,7 +52360,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       : label.name + ", " + label.start + " to " + label.end;
     if (range.getAttribute("aria-label") !== rangeLabel)
       range.setAttribute("aria-label", rangeLabel);
-    $(prevId).disabled = offset <= -104;
+    $(prevId).disabled = offset <= minWeekOffset();
     $(nextId).disabled = offset >= 0;
     function shiftedRange(shift){
       var a = new Date(days[0].date); a.setDate(a.getDate() + shift);
@@ -52458,8 +52658,13 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   function renderProgress(){
     var goal = (state.profile && state.profile.goal) || "keep";
     var goalLabel = goal === "gain" ? "Gain weight" : (goal === "lose" ? "Lose weight" : "Maintain weight");
-    $("chartGoalLegend").textContent = "Goal " + fmt(state.target) + " cal";
-    $("weeklyGoalText").textContent = "Goal " + fmt(state.target) + " cal";
+    var goalText = "Goal " + fmt(state.target) + " cal" +
+      (progressWeekOffset < 0 ? " (your target now)" : "");
+    $("chartGoalLegend").textContent = goalText;
+    $("weeklyGoalText").textContent = goalText;
+    var weightNote = document.querySelector(".prog-weight .prog-head-note");
+    if (weightNote) weightNote.textContent =
+      progressWeekOffset < 0 ? "Now \u00b7 last 7 days" : "Last 7 days";
 
     var week = progressWeekDays();
     var days = week.days;
@@ -53424,7 +53629,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
 
   function wireProgress(){
     $("progressPrevWeekBtn").addEventListener("click", function(){
-      if (progressWeekOffset > -104){
+      if (progressWeekOffset > minWeekOffset()){
         progressWeekOffset -= 1; renderProgress();
         if (this.disabled) $("progressNextWeekBtn").focus({ preventScroll: true });
       }
@@ -53642,7 +53847,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   function wireHistory(){
     $("historyPrevWeekBtn").addEventListener("click", function(){
       if (!hasPro()){ pastDayProToast("earlier"); return; }
-      if (historyWeekOffset > -104){
+      if (historyWeekOffset > minWeekOffset()){
         historyWeekOffset -= 1; historyOpenDay = null; renderHistory();
         if (this.disabled) $("historyNextWeekBtn").focus({ preventScroll: true });
       }
@@ -53928,8 +54133,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     } else if (targetDirty){
       var tv=parseFloat(advTarget);
       var pp=prospective.profile;
-      var tMin=pp&&pp.gender==="female"&&
-        (pp.lifeStage==="pregnant"||pp.lifeStage==="breastfeeding")?1500:1200;
+      var tMin=manualMacroFloor(pp);
       if (!prospective.error && (isNaN(tv)||tv<tMin)) return showAdvancedError("That is too low to be safe. Pick "+fmt(tMin)+" or more.");
       if (!prospective.error && tv>6000) return showAdvancedError("That is over 6,000. Pick 6,000 or less.");
     }
@@ -54090,6 +54294,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     note.classList.toggle("hidden", !text);
   }
   function renderGoal(fromBackgroundRefresh){
+    var mtMin=$("manualTarget"); if(mtMin) mtMin.min=manualMacroFloor(state.profile);
     /* A cloud refresh (or saving a hand-set target below) landing
        while Profile is open must never wipe answers being typed.
        Their edits stay; Save profile is still the moment they
@@ -54304,9 +54509,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     });
     $("saveTargetBtn").addEventListener("click", function(){
       var v = parseFloat($("manualTarget").value);
-      var manualMin = state.profile && state.profile.gender === "female" &&
-        (state.profile.lifeStage === "pregnant" || state.profile.lifeStage === "breastfeeding")
-        ? 1500 : 1200;
+      var manualMin = manualMacroFloor(state.profile);
       if (isNaN(v) || v < manualMin){
         toast("That is too low to be safe. Pick " + fmt(manualMin) + " or more."); return;
       }
@@ -54409,11 +54612,16 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
            inside the 5s can never wipe the new account. */
         resetWipeArm();
         wipeArmedFor = currentAccount ? currentAccount.id : null;
+        wipeArmedAt = Date.now();
         $("wipeBtnLabel").textContent = "Tap again to clear my meals and answers";
         btn.classList.add("armed");
-        wipeArmTimer = setTimeout(resetWipeArm, 5000);
+        /* The second tap only counts after a full second, so a
+           fast double-tap cannot wipe before the warning label
+           can be read. The 5s window runs from arming. */
+        wipeArmTimer = setTimeout(resetWipeArm, 6000);
         return;
       }
+      if (Date.now() - wipeArmedAt < 1000) return;
       /* The account itself stays — only its data is cleared. Whether
          it has a password is an account fact, not data, so that
          (and the add-a-password popup having been seen) survives. */
@@ -54479,6 +54687,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       historyOpenDay = null;
       setupGoalWeightKg = null;
       setupGoalSkipped = false;
+      setupGoalTouched = false;
       setupEditing = false;
       $("setupKicker").textContent = "About you";
       ["fAge","fHeight","fHeightFt","fHeightIn","fWeight"].forEach(function(id){ $(id).value = ""; });
@@ -54946,7 +55155,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         btn.textContent = "Free trial ended";
         btn.disabled = true;
       } else if (deviceUsed){
-        btn.textContent = "Free trial ended";
+        btn.textContent = "Free trial used in this browser";
         btn.disabled = true;
       } else {
         btn.textContent = "Start 7-day free trial";
@@ -55211,7 +55420,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     renderUpgradeButtons(); /* Starting trial... straight away */
     if (deviceTrialBlocksTrial()){
       trialStartInFlight = false;
-      toast("Free trial ended");
+      toast("Free trial already used in this browser");
       renderPro();
       return;
     }
@@ -55258,7 +55467,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       if (!currentAccount || currentAccount.id !== trialAcctId) return;
       if (m) adoptDeviceTrialMarker(m);
       if (deviceTrialBlocksTrial()){
-        toast("Free trial ended");
+        toast("Free trial already used in this browser");
         renderPro();
         return;
       }
@@ -55275,7 +55484,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
   function beginTrial(source, sourcePage){
     if (liveSubscription() || paidProActive() || legacyProActive() || trialActive() || state.proTrialUsed) return;
     if (deviceTrialBlocksTrial()){
-      toast("Free trial ended");
+      toast("Free trial already used in this browser");
       renderPro();
       return;
     }
@@ -56044,9 +56253,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
              new Date(lastTickMonday + "T12:00:00")) / (7 * 24 * 3600 * 1000));
           if (hiddenWeeks > 0){
             if (historyWeekOffset < 0)
-              historyWeekOffset = Math.max(-104, historyWeekOffset - hiddenWeeks);
+              historyWeekOffset = Math.max(minWeekOffset(), historyWeekOffset - hiddenWeeks);
             if (progressWeekOffset < 0)
-              progressWeekOffset = Math.max(-104, progressWeekOffset - hiddenWeeks);
+              progressWeekOffset = Math.max(minWeekOffset(), progressWeekOffset - hiddenWeeks);
           }
         }
         lastTickDay = hiddenDay;
@@ -56083,9 +56292,9 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
            new Date(lastTickMonday + "T12:00:00")) / (7 * 24 * 3600 * 1000));
         if (weeksElapsed > 0){
           if (historyWeekOffset < 0)
-            historyWeekOffset = Math.max(-104, historyWeekOffset - weeksElapsed);
+            historyWeekOffset = Math.max(minWeekOffset(), historyWeekOffset - weeksElapsed);
           if (progressWeekOffset < 0)
-            progressWeekOffset = Math.max(-104, progressWeekOffset - weeksElapsed);
+            progressWeekOffset = Math.max(minWeekOffset(), progressWeekOffset - weeksElapsed);
         }
       }
       lastTickDay = nowDay;
