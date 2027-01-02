@@ -19881,7 +19881,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.90";
+  var APP_VERSION = "1.11.91";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -29186,26 +29186,15 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
        or coming back to the app), never over the screen itself. */
     if ((page || "today") === "today" && state.trialOfferSetupPending)
       maybeShowTrialOffer("setup");
-    prewarmRecognitionIfCached();
-  }
-  var recognitionPrewarmed = false;
-  function prewarmRecognitionIfCached(){
-    /* Lightening (2026-12-26, Richard): the big ~60 MB checker is
-       NOT prewarmed any more — it loads when a photo meal actually
-       needs it, so Today/barcode carry far less memory. Only the
-       small quick checker prewarms, and only when the big model is
-       already on the device (no surprise download on mobile data,
-       and it proves this person uses photo meals). */
-    if (recognitionPrewarmed || !window.caches) return;
-    recognitionPrewarmed = true;
-    setTimeout(function(){
-      caches.open("meal-photo-clip-v1").then(function(cache){
-        return cache.match(CLIP_MODEL_URL);
-      }).then(function(cached){
-        if (!cached) return;
-        loadRecognitionModels(null).catch(function(){});
-      }).catch(function(){});
-    }, 2500);
+    /* No checker prewarm (2027-01-02, Richard's pizza video): the
+       quick checker used to load on every app open, so TensorFlow
+       + COCO + MobileNet sat in memory on Today, and Android
+       killed the app while the native camera was open ("Unable
+       to complete previous operation due to low memory").
+       REGRESSION GUARD: never load any checker before a photo
+       has actually been taken or picked. The libraries and
+       models are cached on the phone, so loading them while the
+       photo opens costs a moment, not a download. */
   }
 
   /* ---- Android/browser Back: one layer at a time ----
@@ -34044,9 +34033,12 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     typeBtn.classList.remove("is-opening");
     typeBtn.removeAttribute("aria-disabled");
     typeBtn.textContent = "Type it in myself";
-    $("recognitionLoadingText").textContent = (recognitionModelsReady && clipReady)
-      ? "Working out what the food is. This can take a bit."
-      : "First photo check downloads the checker (about 60 MB). Use Wi-Fi if you can. A first guess shows up before the download finishes.";
+    /* Models are freed after every check (low-memory guard), so
+       ready flags no longer mean "already downloaded": keep this
+       line neutral and let the progress line below say when a
+       real download is happening. */
+    $("recognitionLoadingText").textContent =
+      "Working out what the food is. This can take a bit. The first check on a phone downloads the checker (about 60 MB), so use Wi-Fi if you can.";
     /* The 75-second bound runs from the photo being picked, not
        from whenever analysis happens to start, and a second
        showRecognitionLoading() call must not restart the clock. */
@@ -46911,6 +46903,21 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       watchdog = null; saveExpiry = null;
       recognitionDeadlineHandler = null;
     }
+    /* Once both checkers have answered, free them (short grace so
+       the result paints first). Models must not stay resident on
+       Today: that resident weight is what Android killed the app
+       for while the native camera was open. A newer photo check
+       (token moved on, loading showing) is never pulled apart —
+       releaseRecognitionMemory itself refuses while loading. */
+    var checkerReleaseTimer = null;
+    function scheduleCheckerRelease(forToken){
+      if (!tfDone || !clipDone || checkerReleaseTimer) return;
+      checkerReleaseTimer = setTimeout(function(){
+        checkerReleaseTimer = null;
+        if (forToken === recognitionToken)
+          releaseRecognitionMemory(true);
+      }, 1500);
+    }
     function mobileCandidates(){
       return tfData && tfData.mobileResult.ok ? tfData.mobileResult.value : [];
     }
@@ -47209,6 +47216,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
         });
       })).then(function(settledTf){
         tfDone = true;
+        scheduleCheckerRelease(token);
         tfData = settledTf.ok ? settledTf.value : null;
         if (!settledTf.ok) recognitionDiag.quick = diagErrorText(settledTf.error);
         else if (tfData){
@@ -47226,6 +47234,13 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       ]);
       clipGate.then(function(){
         if (token !== recognitionToken) return;
+        /* Peak-memory guard: once the quick checker has answered,
+           its answers are plain numbers, so free TensorFlow/COCO/
+           MobileNet before the big ~60 MB checker loads. The two
+           checkers never sit in memory together. If the quick
+           checker is still running at the 12s gate, it keeps its
+           models and the post-check release frees them. */
+        if (tfDone) releaseQuickChecker();
         /* Even if the UI deadline already settled, starting the
            bigger checker still caches the model for next time;
            its result is simply ignored for this photo. */
@@ -47249,6 +47264,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
           });
         })).then(function(settledClip){
           clipDone = true;
+          scheduleCheckerRelease(token);
           clipData = settledClip.ok ? settledClip.value : null;
           if (!settledClip.ok) recognitionDiag.bigger = diagErrorText(settledClip.error);
           maybeApply();
@@ -47283,7 +47299,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     ["photoCameraChoice", "galleryChoice", "photoChangeChoice", "galleryChangeChoice"].forEach(function(id){
       $(id).addEventListener("click", function(ev){
         if (canUsePhotoMeal()){
-          releaseRecognitionMemory(false); /* memory guard, see note by releaseRecognitionMemory */
+          releaseRecognitionMemory(true); /* memory guard, see note by releaseRecognitionMemory */
           return; /* allowed: let the native camera/gallery open */
         }
         ev.preventDefault();
@@ -50452,26 +50468,46 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     err.textContent = msg;
     err.classList.remove("hidden");
   }
-  /* Memory guard (2026-12-26): opening the phone camera app for a
-     full-size barcode photo made Android kill the app ("Unable to
-     complete previous operation due to low memory", Richard's
-     phone) — twice, even with every checker model freed first.
-     The native camera flow is gone for barcodes: a small in-page
-     camera stream (max 1280x720, 15fps) reads the code instead.
-     Models are still freed before the stream starts and before
-     any native camera/gallery tap; gallery barcode photos decode
-     downscaled to 1280px. REGRESSION GUARD: never bring back a
-     native-camera barcode photo. */
+  /* Memory guard (2026-12-26 barcode, 2027-01-02 meal photo):
+     opening the phone camera app made Android kill EatMyDay
+     ("Unable to complete previous operation due to low memory",
+     Richard's phone) — first for a barcode photo, then again
+     for a pizza meal photo even though the big checker was
+     freed on the tap, because the quick checker (TensorFlow +
+     COCO + MobileNet) was prewarmed on app open and kept
+     resident on purpose for speed. Freed-at-the-tap memory is
+     not reliably handed back to Android in time, so the rule
+     is stronger now:
+       - no checker ever loads before a photo exists (no prewarm);
+       - every native camera/gallery tap frees BOTH checkers;
+       - the quick checker is freed before the big one loads;
+       - both are freed once a check finishes, and when the app
+         is hidden with no check running.
+     The native camera flow is still gone for barcodes (small
+     in-page stream instead); meal photos keep the native
+     camera, now with nothing heavy resident behind it.
+     REGRESSION GUARD: never bring back a native-camera barcode
+     photo, a checker prewarm, or resident checker models. */
+  function releaseQuickChecker(){
+    if (!recognitionModelsPromise) return;
+    var modelsP = recognitionModelsPromise;
+    recognitionModelsPromise = null; recognitionModelsReady = false;
+    recognitionProgressListeners = [];
+    modelsP.then(function(models){
+      try { if (models && models.mobile && models.mobile.dispose) models.mobile.dispose(); } catch(e){}
+      try { if (models && models.coco && models.coco.dispose) models.coco.dispose(); } catch(e){}
+      /* Sweep any stray variables too. The WebGL backend itself
+         is left alone: disposing it can break reloading the
+         checker for the next photo in the same session. */
+      try {
+        if (window.tf && window.tf.disposeVariables) window.tf.disposeVariables();
+      } catch(e){}
+    }, function(){});
+  }
   function releaseRecognitionMemory(full){
-    /* full=true (barcode): free every checker. Otherwise (native
-       camera/gallery about to open for a meal photo): free only
-       the big ~60 MB checker, keep the small quick checker so the
-       first guess stays fast; the big one reloads from the saved
-       copy while the quick guess runs. REGRESSION GUARD: never
-       open a native camera/picker, or start a camera stream,
-       while the big checker sits in memory — Android killed the
-       app for exactly that on 2026-12-26. */
-    /* Never pull models from under a photo check in flight. */
+    /* full is kept for the old call sites; every release is a
+       full release now. Never pull models from under a photo
+       check in flight. */
     var loading = $("recognitionLoading");
     if (loading && !loading.classList.contains("hidden")) return;
     if (clipSessionPromise){
@@ -50483,15 +50519,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       }, function(){});
     }
     clipEmbeddings = null; /* re-decoded on next photo check */
-    if (full && recognitionModelsPromise){
-      var modelsP = recognitionModelsPromise;
-      recognitionModelsPromise = null; recognitionModelsReady = false;
-      recognitionProgressListeners = [];
-      modelsP.then(function(models){
-        try { if (models && models.mobile && models.mobile.dispose) models.mobile.dispose(); } catch(e){}
-        try { if (models && models.coco && models.coco.dispose) models.coco.dispose(); } catch(e){}
-      }, function(){});
-    }
+    releaseQuickChecker();
   }
 
   /* ---------------- live barcode camera ----------------
@@ -51688,7 +51716,14 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       $("barcodeLiveBtn").focus({ preventScroll: true });
     });
     document.addEventListener("visibilitychange", function(){
-      if (document.hidden) stopBarcodeLive();
+      if (document.hidden){
+        stopBarcodeLive();
+        /* Leaving the app with checker models resident is the
+           low-memory kill waiting to happen; free them while
+           there is still a chance to run. A check in flight is
+           left alone (the guard inside refuses while loading). */
+        releaseRecognitionMemory(true);
+      }
     });
     window.addEventListener("pagehide", stopBarcodeLive);
     ["barcodeCloseBtn","barcodeResultCloseBtn"].forEach(function(id){
@@ -51739,7 +51774,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     ["firstMealPhotoInput","accountPhotoCamera","accountPhotoGallery","bugPhotoInput"].forEach(function(id){
       var el = $(id);
       if (el) el.addEventListener("click", function(){
-        releaseRecognitionMemory(false);
+        releaseRecognitionMemory(true);
       });
     });
     $("barcodeTypeBtn").addEventListener("click", function(){
