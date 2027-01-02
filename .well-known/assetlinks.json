@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.eatmyday.app",
+    "sha256_cert_fingerprints": ["C6:B0:89:89:01:D5:B9:A8:3F:1A:0A:F9:BE:24:65:06:52:71:5E:A1:F2:45:81:A3:9F:AA:91:D9:C7:6E:49:01"]
+  }
+}]
