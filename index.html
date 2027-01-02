@@ -1348,25 +1348,25 @@ functions, live secret keys in Supabase secrets.
   .age-confirm-row{margin:0 0 16px;text-align:left}
   .age-confirm-row.hidden{display:none}
   .age-confirm-label{display:flex;align-items:center;gap:10px;min-height:44px;padding:0;font-size:15px;font-weight:500;color:#444444;cursor:pointer;white-space:normal}
-  .auth-card.is-login .age-confirm-label input[type="checkbox"]{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:0 0 22px;margin:0;border:2px solid #444444;border-radius:6px;background:#FFFFFF;cursor:pointer;display:grid;place-content:center;transition:background-color .12s ease,border-color .12s ease}
-  .auth-card.is-login .age-confirm-label input[type="checkbox"]::after{content:"";width:11px;height:6px;border-left:2.5px solid #FFFFFF;border-bottom:2.5px solid #FFFFFF;transform:rotate(-45deg) scale(0);transform-origin:center}
-  .auth-card.is-login .age-confirm-label input[type="checkbox"]:checked{background:#111111;border-color:#111111}
-  .auth-card.is-login .age-confirm-label input[type="checkbox"]:checked::after{animation:age-tick-in .14s ease-out forwards}
+  .auth-card:not(.is-login) .age-confirm-label input[type="checkbox"]{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:0 0 22px;margin:0;border:2px solid #444444;border-radius:6px;background:#FFFFFF;cursor:pointer;display:grid;place-content:center;transition:background-color .12s ease,border-color .12s ease}
+  .auth-card:not(.is-login) .age-confirm-label input[type="checkbox"]::after{content:"";width:11px;height:6px;border-left:2.5px solid #FFFFFF;border-bottom:2.5px solid #FFFFFF;transform:rotate(-45deg) scale(0);transform-origin:center}
+  .auth-card:not(.is-login) .age-confirm-label input[type="checkbox"]:checked{background:#111111;border-color:#111111}
+  .auth-card:not(.is-login) .age-confirm-label input[type="checkbox"]:checked::after{animation:age-tick-in .14s ease-out forwards}
   @keyframes age-tick-in{from{transform:rotate(-45deg) scale(.4);opacity:0}to{transform:rotate(-45deg) scale(1);opacity:1}}
-  .auth-card.is-login .age-confirm-label input[type="checkbox"]:focus-visible{outline:3px solid rgba(17,17,17,.45);outline-offset:2px}
+  .auth-card:not(.is-login) .age-confirm-label input[type="checkbox"]:focus-visible{outline:3px solid rgba(17,17,17,.45);outline-offset:2px}
   @media (prefers-reduced-motion: reduce){
-    .auth-card.is-login .age-confirm-label input[type="checkbox"]{transition:none}
-    .auth-card.is-login .age-confirm-label input[type="checkbox"]:checked::after{animation:none;transform:rotate(-45deg) scale(1);opacity:1}
+    .auth-card:not(.is-login) .age-confirm-label input[type="checkbox"]{transition:none}
+    .auth-card:not(.is-login) .age-confirm-label input[type="checkbox"]:checked::after{animation:none;transform:rotate(-45deg) scale(1);opacity:1}
   }
   .age-confirm-error{margin:2px 0 0 32px;font-size:13.5px;line-height:1.4;font-weight:600;color:#B42318;text-align:left}
   .age-confirm-error.hidden{display:none}
   .age-confirm-row.is-error .age-confirm-label{color:#B42318}
   .age-confirm-row.is-error input[type="checkbox"]{outline:2px solid #B42318;outline-offset:2px}
-  .google-auth-btn.age-gated,#loginSubmitBtn.age-gated{opacity:.45}
+  .google-auth-btn.age-gated,#createSubmitBtn.age-gated{opacity:.45}
   html[data-theme="dark"] .age-confirm-label{color:var(--ink-soft)}
-  html[data-theme="dark"] .auth-card.is-login .age-confirm-label input[type="checkbox"]{border-color:var(--ink-soft);background:transparent}
-  html[data-theme="dark"] .auth-card.is-login .age-confirm-label input[type="checkbox"]:checked{background:var(--accent);border-color:var(--accent)}
-  html[data-theme="dark"] .auth-card.is-login .age-confirm-label input[type="checkbox"]:focus-visible{outline-color:var(--accent)}
+  html[data-theme="dark"] .auth-card:not(.is-login) .age-confirm-label input[type="checkbox"]{border-color:var(--ink-soft);background:transparent}
+  html[data-theme="dark"] .auth-card:not(.is-login) .age-confirm-label input[type="checkbox"]:checked{background:var(--accent);border-color:var(--accent)}
+  html[data-theme="dark"] .auth-card:not(.is-login) .age-confirm-label input[type="checkbox"]:focus-visible{outline-color:var(--accent)}
   html[data-theme="dark"] .age-confirm-error,html[data-theme="dark"] .age-confirm-row.is-error .age-confirm-label{color:#FF8A80}
   html[data-theme="dark"] .age-confirm-row.is-error input[type="checkbox"]{outline-color:#FF8A80}
   .remember-label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:8px 4px 8px 0;min-height:44px;white-space:nowrap;flex:0 0 auto}
@@ -1405,7 +1405,7 @@ functions, live secret keys in Supabase secrets.
   .auth-card.is-login .auth-login-logo{display:flex;justify-content:center;margin:2px 0 14px}
   .auth-login-logo-mark{width:72px;height:72px;background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAYAAACLz2ctAAAt7klEQVR42u2dd5xcZdn3v/d9zpm+fdMrBASCUowUKS4EEgOhJGAivYWmPMijgOKjPgEVFPWR+upLU+ClxwIhgUAoJnSRIj6AECAQSN++s1PPOff7x5nJzs7u9M1mTsj1+eSTzc7kzJzr/O6rF8EO6kc/mEbdhCZGeIE6L3gBrw8M0Db28mUABEnb5msWjJdgKhtdk7yNxpvCxjMqyOtJsADiMdgUhzgQbmPzFa/RtYPLfSQ+5/dv3DGDI+s8CK8OCMYlLI7VJMcaEjwaGBI0CbrszyyVwUBbgRAgU79XQNJ2XjNtiCSdfydtHjU0Hg1I1vZa0B5BLVjOU0ByBwA/J/Q/09l/pwDTPR4wBDvpkvO9Wh/IUA5o0kASqb9t1fdzscwUqf8ghPOaJkEK51qmgmgCTMWtHp3V0SS818YD313BxzsAuJ3RnTP4cWOAqT4dIQT71XmYIoQDhrgFSvUBjiyQiSKZlguYmb+XGb+TOJ/v0fqA2hnn1bU9fOf0Zby8A4Aupz98nS/Xe7mjxgsG7BXyIBFgKUha+UFTDtNUjvepEq7p06A9zvpIgt3mLKbn8wBAfXu5kZtbCO05ktAn3fxHo5+LGn14DElApeywqFnccSsGNMWCqhSAKyBqQchgzNpe9gJe2AFAF9ANhzNll3ommTaX6RpH7drQZ2fFrZR6K0HWqwqk2FBQ0oY9GvnX50UFuxaAt81kxuRado2afGtUgC9aynl4lgI70wmokMoBnyhHAirQBPSa8Hpsi7m4A4DVRr+bwRcn13CRBt9o9tOctBz1qlJPXlSBVVuuxNQkdMR4s3MDiR0ArDZVOwvvKMny0UHGhrxMMW3oTTrSLh3mGG6VOZSfJVKHR8Eqopg7AFgl9FALITPI/aND7B/UGQkQM/tidGKIpM9wqmeV79/q86N+qxqA1x5EzYQGTvAb/GJUgDEWkLD6I24owTZcklMVBnEDI3bYgNuU/jiTE0eEmNvk41SlIG6X5skOp902lGTb4NWZ3uiviq8zLFRtJ01fMpfLJtfxp9EBTjVtJ4aXy8ss9vfFeqHbgjK/s4VTAOGzOWqHBBxmunUGc6fUc4lXp0UjFTjOCqWk1WQxaa9ynIB8wMz+HoU+X6VywOm/i5G8tg1BA8YGuBp4+PMAwG0etJgH2oK5TK/18idDozZu5QbS1rTTVKrYIJ0jFjh/p0Fi2WCrfnUK2UgSUiJw4nm6lBkAS3lMturLO+eVChI64jyxqpVzL1nBZzsAuJXonsOZ5Aly3bgajhOgmWp4v1AaZEYKLLaCmIlpwea4RSSWdByfpA0xk4eT8FcpaDu4jo+yr/W3XsbIGBMtA9Nvc6JPZ066pMtngF9DoJjoN9At5QTMC4EwZpJsjXKlmeTBk5fx4Q4ADiEtOZ59DI2nG3w0xu3CqmqovFopnIerS0fldSdYKwVvRkzoiUNXghc29fLQT14c+gf++yP4YYOPg5v87B7yMMWy85gTCqR0DkdXHNZ2cfLZy3lgBwCHgP50PEeP8vN/fToTosn+NlaparaY96dr8TyaA7rNEVZpgkfCScxPwiz/3rM8M5z3/8SJXNnkZ2G0iHCzUuDVYH0Ya87i7ad4ZJs4IfOm4pk7mR+P8vEtj6Q5ag6UeqXaeIUKRA3NeYibI6AkPzEEH77Txr8vW8kb24rpG3sJ1Xv7iiYKOUemgno/4R1ecAW0sIXQHiFeGR1kd11Dxu2hF79KOQ9VkyAUJBWsDXOvR3Dd5jCJc56qjiqTjWH+ML6Go4Me9oibhU0PpUAo9Btb2P07K/j39gTAYYkDXtdC/dQa/rlzPVN1DZm0clcalwvKdEGnrbCjJhs+6mJJzKJ+82ecfczDvFYt4AO4/Hne6YjzFgq7WLtXgD/o5dQdErBEuusYJtZIHhsXYud0+XvOmFuZwPNoEDchbPLWp90sPnMZP6l2xr/VyvfqvRwW0BllqsJmhldHjgwwG7buvS2ZwzRTcKABkdYkT5+5hDWudULuPpadRnt4oNHP/pEsZ6NyfeuoWp8GbVFaO+Lc/MRH3HTHO7S75fTfdzQrd6rn0KRVmC+aUynz2ae9nHrSYlYO9Xc5c2/qj57A2SMCXFPvxSeAjhh/74lx0vGPstp1ALz9SMZOqucvjT4O6E0OHfDS4QmvUzuHlFy8uo33znuG5W5TP7ccxgG7juBln+6kHAvxyKtBd5x173Zw6sVP87eh+h43HM6UnWu5qdbHUR6tL/0ZNCCS4JXWKCfMWcw61wDwoSOpC9XwwsgAexbbi1Es+AzpqKSNEW5rj3P3gmU872Yb6JE5zB/h50FL9ZWYDfaA0lrao0FvgnWtEebOX8rfKz4ER9IyqZZbmv3sFrecfLTI4HdAh54kb29WHDx/0dA31Q85AH89g+BED2/tVOfYfEP1CemsRdKi67NufvvyB1x70wfEtwdD/NG5/HxskB8VoykUjvSPWnSt6WGR1cvlZ6+gm75OhELRCH2sQVDaTBoR4p6mAJMNSU1ykGeVzoP7dVgf4aPOMHudsZzeqgXgwv2p3XMEL02qZ2rCGhqJB+DTnZ/Xh3lwzmJO2t48wdtmcPBOdTxc56U5ZhXHFy01qaE1QiJi8tuGAA9GEtAZgYiF3dnLRn+IYIOk1jDAAzT4EW1xvhUyOC9oOMCylJPnzlswoRxbe1OU99a1c+T5Q5ifHlIA3nc0P51Uyw8UeCotGkgn8QMG9CT412c9/P30xzmX7ZQeOppZI2u4O6AzIp5hthRqcNJSqcV0F2A06dRPmjYrBOwUNJioSed9Pt3RIqnCipLbRn0arO7iudfXc+y1QzTjRhsqBj5wNIdPruMaIamz7MqcjrTkCxjQHeex1T1ccNYy7mA7pkWr+ODonfmXJjjOr+NNFysUYqOdKmxId9X5dAh5oMHL5BovdUYqn6xLR0fnyz/nlUqpzwgZjAro1E5r4NWn1xGtCgm45Hj2aQ7yZylSdl+FJHEYtj7M8nVRTvv2cjbxOaH7j+aggMGKUQH0pBooAfPlvrP7ZDLn2wxR5AvDCQclN/Vy5JwhCAdVnAn54/FM9hk8IQU7xyoEX9rLTdhYq9q55t12vvl5Ah/AyY/x4oYwB22MkNBStYmqSKmRDbyhtrEETl5akxhNAR58bA5TtjUAtYDJdbVeRsbMym/Wq0PCpv2TLq4+bRk/+uHzdPA5pAue5tWln9GwqZeFKGJ+va84thzQiCEGYtwEQzJaCd66bSa7bDMVvOg4LhwX5PelGrSDiXa/DuEEn37YyZnnPsmz7CAAbj+SC7/QxDFSMNuvQ8zqX0FTTlvqUEjHdJnYJ12smb+UScPuhNwxg7kTarlVFxh2hUwO6hA3eXNdD+efsYwVO2DXR4s/4h9/fJv7jt6JhKVQPo2dvfrA/phiSv1FRquBlupXqVQ01vkwZ0zm/T+9X16VTlkA/FUL+0wMcXeDn6ZkBWVVSjlqN2rydkeSb564mNd2QC5HmOZ9np8SYrnPw+uRJGtiJvsHPUgjFWIRmX/o+1mmXtcE6KlBnJFUq4GulV+JnprigCYJeDSOahnPR4s/5O1Sr1NWNcwe9cwZFWR8ooI5e0pt6Xto+6CLCxcs277q3LYGXfUqG4D7p07lz9+fwB2GgdEZ5UBbcVbQ4AAhHLUoM2KIiVRrayyJbdrcOjrILet7nZnAE4IsDhpMSFjl25imDQ1e6qIBTpgKD79DaXNtSv7YO2bxjSm13OeRGFYFkk86wyJjH4aZec5SntsBr/Lpuwfi3z2EB6ChIevFDugAYjrqL1EiK1b0zZ15bjYN0QCrQgZNplV+7DZVEmdu7OXbUYM/zF+EtVUAuBDkIfO4s8HL6ZEKK1w8Grzbyi/PeoIf7oDQtqO7vs6Rk+pZbEj82e0BxfbnKBwVHzfhow72O/cp/jHkYZiF8/DsOZurGzycHjPLB1/a410XZnlXB7/YAYFtS//4kOfWdHGrR8vtLae1Vj4pZtkQ9EBjkP/cKk7Ibocg97N4opLmcJXyeMMJlq5JcPpFz34+43zVRH9vxzpiHG96dKbW+9jVtPN70CKPU2IpqPWw1/6jWbXko+JaIIqWgC2f8RefXrihOp/d59MgnOSf/9zMJRcsobXaHsaN0zlqyVyW/3HmwFN89wyCj53AysdP5K+/nZ5aWJNBp+1FcMlcrl8xn5UvzsOf/fqtM9hnyVxW3jWL/662+/6PFWzojXJWd4xnfVp+AZIvcpO27ceFuHJIVfCNh7P3mBBHpJFeDumO+x9f1cqNlzxbnV3+u9Rz0sQajqz3cVn2ayPr8Tb6OHSEjznjAw4vMumwkZxb5+GSkIdD/909EGRBgwcn13LohBq+VI33Pn8Zm1/fzLfDCdbrsrAmyyUFExY0B9j1nqP4y5ABcGIt/yeo47fKjTinTkZ7jIfPfZo/VOMDWDiNgFQ0WE5cbEB4al0n+5ipGdRSDXxdCgKib+9I7SAfUZ+wQQkmX3NgZemrrUWXreDfn/WwckuQugIaHWTnW2cxvmIA3jaTGc1+JleienUNWiOsOqGKi0lH1XGcrtGSVDkOud4XfHVGEGXdp9gyphrEwOpkpbCTNgR1vjK+rnr5cPoyTmqL8mS6ob/UMEq6kb7Oy941kh9VCkA5Osi5foNxlipuRNkgkgGADZHqDrd4daYEDGpzMl0W3uem8pgoAqdZXgABo7pnQK9q45Kk5WRNVAEPWOUQOrYjBQ+4ZQYHlA3Ae49hdpOPwwcrry9GIAqcAsnuBD8490n+XM1MD3hSwdMcN6Ysvla0+asGD8Sq1IH0VfmElzb4oC3GFYbsS+mVSkkb6nzs2+znK2UBcBoYdQZH+HVGmGXafrqArijWp73DO/ynHKr3YHu0PAfLZmxRD8JJh83OBUBNQsCo7hG8V63A/KiHezZF+JevzII9leo18Uq+ce2RjC0ZgFccx951Hi7eMqm0xC8gnaCR6rX4j08f5/VqZvjCFnRDoyZfPlRIAltioDK3xE+9VJtLX6V21X35kr2pr2aeXPoMayNJfm0qolqZIIzb0BzgsN0C7JsLQoNe+oZZeH2C6T4dmXY+Sj2yHsfxeOPdTTx7VZEtg9vMAZHsnbQ4K5EaHTKYw+WRjlQTqSagAvZQzvtNWhAwmD9tJIdWu1a4cgkPtkVY7i2zaC9tO5qKn197EKGiAdisEQh4uDZpU1baQzh5QbM1zp9/8CLvVTujDcFYn874NPCiycHtOpUyKwZTS570LmCcipScmjwVkvL5q/tQArwDiQ1h7oibfKqL8gBoKhgZYJ+xNYOr4UEBmDA5xaf3bQIvpaRbKadxpTPGe591cBcuIJ8PW4qMOdG5vNg81/Drqbo85Uj/QaTjFtdDkxDQcAWd+xSL14X5TJOlxwaFcAaCeiQIjZuKBmCdjx+nV9Gn0y/FfraUkLSwN0X5849fZq0bmNzkQxXyTIvhQb4e3qTNsvQ1PBL8hnt2gXTEOaM7Tkc5IATHpGnw8bWiAHhLC81NXmpsynO/NQGtMda/3MrP3cJgj45mFGBu0FOcFsgz87k9cyN7d5x9wB0bkc57kg82RfisnC8rUmZJjYF++0wWFgRgTZBnfDrBslIxypGarTF+e+trhQO31eIB98T5aro/QuUJJFeyyFoJJzCgHKMcy2ber79Ks1sO6ZggB1kp+7VUbCjHLNFGBZlTEID1vvKBo0lnwUxtLb93C2MDSUbaNvOLjXUWw3ujgKiwbAh52Ke+Jke4pgrp9U+x2qKs1IsUg5k2c3phT41B7Q2H9+8l7ne5Gw9l/4DOqHLyvukej84o17wNlmtOdohAjZcpZkp6F0KYKAKgniKqSTQBoYB77MBLXyZqww8zF/iUYjNbNhiSyU1+Ls4JwJF1nOvVGFtO1YsmnUoQaXHXVYvcs3C5OYDyaUO7K04VcVg9GnhxF3XFCfckMooySiAb8OnI0SFGDwrAhQuR9R4aDIkop8/SI6E1ygsfh+lxE1NtiRKisHTzp7xkKcBrVADMVGTBq0GDgXATr+KbeVfBRX699MyYEE5+WFl89boWDhsAwMbnmK0JDjPLDDwLAR6N333vOda7iakeA68uByyR1vOpXjFIuVXIk5reqkAUaSeti1Z/NiSTLniNZGuEDb1JrHI8YtPpG5nY5OOrAwA40s+Xarw0l2P/SSAcJ9be675lKhvDzMw+zSaDD+VOTx+Im9TlC6HksgHTaj59HWVz3rx5aG7i1ydd/KM3ybOeMr61ctQwY2v6TLQtrBoVJO7VCm/uGeyqhgZhk6VrennJTcxc2IKuKS7MXMmqgISVezaNUpA0GbPLLhh53qNfP51RWXwy0p+Rvo4GB07FXQC84gXWoHiJMsq0VMrRS9hMu+YImrYA8OfTGRczOdIqc1FHqvTm3R89z2ZXib+RSAG7ZUonIcCnMSv7rbrWp4o1LXceN1WMqVuSkVlsWqkyTBYAn0ZyT9xHG6P4zTLqBNI9I5pgbrNk7y0AHCn5okcyM1nkfOJs2yhpozoS7jKoAfZ0nItkvwE/TgL9n1lCXmii+EC05uRA+3FTyf5pSYWTXZnqQgCu7eCWqMlbeplqOGTgqzeczkEJ0ORB9xtIexDDe7Ca/0wyNIiZ/P299dzgQl4yWK2bTf9+5d9MZw/AV4KqkYYgmMU3LbvRWwJ7bqr+qphs+q+X+SBh8Wk5johKYabO52BPAoyoIeaVuUe85pOG0ukE2/yLN12mfoF5YAWMgXavUv0dDNspsS9K4dgO/wI+wfSCHrgOD9cPXidX7dSVcLYplbPeVBPQa3LI+dMw5MWz8LbH+Wo62alKvaaCrjgBNzLx7ijjDJk6b3kMiJDGnvSPG1sffJBbcgmHl3Y+8yV12PXWCMe4kXfhOI/HLXpLdkTYsonpm/vWMVLuFme0bXNp0i69bFkKZ2FKZ5zb3cjEaJJxQiAUqY61XMy0CAuw09XSps1uv2zJ8nIzDm6+xu1MrOsS6ZFc6MrDG+eGpGJToR7iwSa4mgpqPEyq9ROQDQE8tR7qlSo9uq1JsGzavvUU97uRibrF4UqhFZoUKgQTbYWRdlJsm5Ga1b+QwDAc1VLIgdsy2TQFeCkKN29XI61YgWnZWHnbUBl8lEd6vG9DCFsasv+BLaXyOTUAUeFS8uqcaWgDb1lkxeaEpB76ORGWyArFyAy+eDT0gMFRma+PDfGmGkQaCFHdPcJ57cB46QNO+1XIgCZH+bB8RvkTr7pdvK1N5ZgQq+i/GsIQNGkpW1GI/JIuw4nrd20tVSGUlfIjaLiXf+EEG+08tl4uk0Q55gddPXxdticYo2fo8WIbztOiN5bEtSz0aANv11agtP59zF6NFo/Mn7EQCltkHHGPLCwBoC/A7UZKmKy0ywwiCSfeeoiMmEws1ZtOv9dyjPLX3cpAn9b/MKXvLXv4kMJRkyIj1JJJLS3oMYtR6XrC9ESIor6DdC8AEbxl29hlpeQAXTBN2jZfs1V59XC2jRWxudXFKrik9+Z6/9q1aLaiIfOa2SDt6As/DHgQLj7Ai5XALDcFZkimSGC8LAPBTnQCa4+x7l0qEyjSeJADvWJNaf1/nVmipYYA8G6g0w4gkqjAhbIVSENyrF3GrggBJE04zOue8vt8hykfSgKevppH04aAzh4Nkp3K11x9P3h05A2zXFccDcDb7yCRpWEnM8vm9wxS01bsbjGRGoTydof7ihC2SDaRU0ppA9RvHjMllRWxVF9ohWKad5QCofDHupnsRv69A1hWafHjNH/SaTyZWQmSuf4pM4Aosv8UUcLuFi9YiYEpMsNgTbazIvOcyv86lGbLZrKdMVnBr+c+uFmBVyU19/TQZFN6Pa8qYr9xdp0BgPTp+eM1+S4YTzqnwI107UGMVeBnEPNjvLd/6VS6+jeXUGswaLBsJmQDOZfUyzzsKGq8Gvu71xEe/OeitVApo7ey99BaLraqNUkoU9VmnmBzEBWczxMWlqOCoYwqYfDo2sC8sttAmD09V+Sw+zL559eLGA1R6mwYt1DSie2pTNUoipRcuVRr5kMYLMidmXNWfWaPyjVRdXsMZ2XzTFoVBKI0FxuBIS+jUM5+tYrt2QwJmPFAPAtb+opYOzqcXb/ZIFeAjXvzwcWAUuWRnHrMLP8DvAblbyre1h6wYn8FNYMxZ9JoYpn/1kX/qg9d9J8BGPDR6JGMtlU/aRlcHyYEzrWSyT6LRdBXDWNINL/OF7Y3ABbUJjibPGWxXstgkkK5m0FmtkOaHpmx8t+cnP7dbw5hmlIpDzflMWsSvBmRO0Mwwpsx0sRSYEgmTmvkxC2fZzAhqPcBL30tQ6Ibkj3ZDilX4CAdiknYzmHOvXqpQAwLG/Zsci8Oc8X2dq7nhrtmMbMtyh8m1vAzj86kpJ2HJwors6zfVqAL6ibX8qvbZuA1LXon1/J9n+aAMzv3rFyqgqcCa/XiMj+DSUQB6DbEVAkNN/3CEzo8uRqPY9O7DHwCmelTZHq6fp3aKfWcvHMdc6XAl11aJAUENB5adBwtpqRDN7ksoDujJ9LgSlX91u7WyG8B25AY6dfFdqBBtpgyFRRTRBOgmzaPScEJVhGxnuwAtQT5kWBP4O+uUw82bcI5OJ7s18x0VYvAN9iCHqWg0UdAwaumDbqvP/i2XMexcTRAM3OkO1MaSHcj+PYEawP9S/lEkdIwPWVLolhdylHMypZIqdzph/SavCQk3TmNYJF/85GVUt+aGKhWM8MM+UJYqbVWlqn4yI08/H+dNBnS6anJBGGx44yTNmtknc6DhbbhDFbdmpoHKL2Cb7uRebaFJ7v9spTwQuZBLBR8FoM4b1sMcQszZvKmG3kYhbky1VMz2Bq3XHUFabxZcLOs89OaVGWmUQQEveVXhWxL0m3WCIiWc+OVBuYHZAmUO6vK/RrnadrAQ1yoO5A+ifmJjMKWmH0pTE0b07Ued3pwl75MNG5hiWHwBLIBm1ldYyuUcKkXHDRokiJ/oHkwLSBSdnaDh3/JtggibhZWI4OFK1KxMbGwxZ1G9Db3IB1V1NUd429u/P6a7N+qUOxBTDty0ktCdkRI9CRoK5RWEzlq5zwa9XUi/0rOqvWEqwOESWHQ5TbeffdA/DUGejE28AAvOLXYuyOMlK/abLThIV0ONB4LGvJOX2N9rcGpbgRgIjXIRW2DgFyqKR3TJvb9FWxwG+8me2nRNRpse3Dc5Ns2pQnoSfBJd5SIvGsFsVqdp2UZEkEBho6s9bGzKwFoOfUUg0r3ckYVl/Ge3oQ763pH1XCqR1KrcjlWOe5bsKVa/ME3utjk/KjRO1htnyjAxPRDqnWWPbuOkT1xlmT3tYo8JkcpaqZY6k7iSqr30KRrqRhgifduKQjqPH/rayQlQFvUSRMVy8TMSZ+pvOcBNx3BCW5jYq/izoTdfznS1tbGmdc3bVQ0yR1u49vCFnwegwHb7ooaaiCclbVdMaeLUAK0htkUNVmbaQcWS7aCkIemJl/+1ezVSM11vNkWcyY8DSelh1P2JBDnHsS1buPbBB8noTgw33apXFJRExAxibQmiW4B4H/8jVdMxV3pcRKliFVbOWMomv3umxE4fxF2NMlPstsSCnYEUtoK2xwhDNqjPDL/HfeZLqP97FrnITSY2VYIN7qz0Oj5f3fz9hYAAsTidKWX0ZVKSRs0wQk3zxh8JWcVk+ru4U+belnlyRhCXsws6HKzIYq+nXqWyY8XLXJXOf4vD2aiFOxf5i5zBGBIXr7xFTb2A2B7HJmwyrtqwoY6L+MnhZjgttP87PN095j8zEpV525tG1ACfg2iSb7zYYJ/u85sCbKfT+fwZJnHxlIQThDJ5AcA72/ijpjFCm8F05qEYt+FUweWN1UzLQLrpCXcEzW5Omhs/ZigR0JHnOj6Ht66aoX7UnBjQnhrvWiltBKltYUuoTvGmnXdvDIAgL94k81xk43lhh/iFnh1Lt1lIru4jakC1IddvNseI+zTti74kjbh9hgLFjzFCrfx6dqDqFE2X0cVHss7mI2sS0Dy/MUr+lKP/czv9jjrYyYlzzxN5/ZqPGBofGWhSzaBZ9L5T3Jvay8XRUziHjn0klB3av8inXEumveoO0caT2hiYsjLGQmreBtZZfxSKWiNOvtBBgVgW5SboiYf6zkegCjgDStA1/hl7YHuHLYzfyl3rw9zSjjpAGYoQJheZaGAtb38ZPZfuduNvJkHmrSZ7dfLWwYtJcRM2roiPJQTgJc8y4dtEXpyqeFCz8OyYVSAMXUN7u3yOvkx/tIW55i43bf9shLwpTcsdSc4dv5ibnQrX04/Bm+djx+bduk8SS8zj5msu+AZHswJQICOKN9J2ERLHteWyooYAgKCe3AxzV/M0jU9HNsTJ+EpcZl1JtsMCaYisSnMsbP+zBJc3IDeluSqBi81dp7elgIgVJsjdGXLsQEAvPBZVvYkkMVmBzIfTqrMmlFBRtw2033OSCad+ThL1kY4rSdO2JDFA09lOBxK0b0pymknPMoS3E2i2c8Zqoj7Huw1TUIkSeSUxwfuRx6UtR0xVmpFojt7VJttQ62HxjrDnbZOJp29jEVrOrnIUmzWRX4+qCymCujeEOOKeYtZ5HY+3H00Zzb6CZlljnHRBLRHB19kPigAlcXFCbv/i6KA9FMZb0zaMKaG8X+cyRy3M3/B09y9oZfVhkw5WqoAH5xpB7TGWHXCw+7cIJVJu+yCd6SP7+mSwGD3r/KEYdLFqpaCqMn3iwbguh7WbYzwpiZzf0g+u8hSENCZ0OBz5x60bOpM8J8xk45cZkm/jjABMQt7Yy8rcWHDfjZdtTsX1fvYKWltaSEozfvF2SUjtcHbDgYF4A9eJCw1fpL5gSoH43MBMW5Co495t369b86KW+ncJ3ipPU5MFtE3ozl2cNumHha6/b6va2Gfeg/f1gShcvO+Xg0QnGIE6C4agIDqjLKuM8bmQqc+Z+M2EPJQOzHEzFm7uDMumEm2ouB20nS/a9LE+sGL9Lj5fm+YhfcLjRw7MsCUmFVG6AVHYoYTdLfGeW9+jqKLnP7dOU/wethioUcrv+woYkK9l7NO35VvzgPNzQ+klGmw1nYw9KVecWith58mzOKa7weTfgEdehLcfPoS3sinonPS5l5ej8R5w5BlSw3nZnxc1TANN+8EIprs74wNlutM9/rGLHeD76F5aI1+/tOrp1pvSwQeOCvIwkk+2hjj8XyKIy8oLljOK+t7eUUT5fVIpEZP0ORn8tETuNPVgTCKmwBfaaFqNVC4i2+NDDI7ker0KUX9bql8EdAeY+WCZTxfyEnJ7wGGubrX5J+eMhVoerlLs49TbpnOBbgchUJUPhm+2mlCHT+yVP/en1JIk9AdJ/JZD88V4yXnpfNX8Nmn3Xxk2+XnRe1ULnD3EVx0+3HUuPGhxCweyXf/+daTuoVuOZK6R+bwcq3BaLMCM0IKVGeclc2N3FUxAAFOe5wTWiOsKtcWTHdCBXS+NErjkZtbGO064SdIqCLUswAiLl07U+vh9rEBDkjY5belagK64yTeb+OC+UW0GxQNqbVhriy0uKaQ+oqZMDrA4fVBrl24f/+V99VOqrxn4hq66yi+MqmevU0qqABKOSybe/ndFS/03zZVMQAveIr7NkS416ggmKJSTsmkWk7YcwS7u+0hFTN00Y3q97E5TPlCPbcagl2T5Uq/1PD2cBLe35/LilbXpXxIey/X9yYcMVuONBA4AWqPRmhMDXc+cqw7NwRtT8t77juWUbrGUo/GvlGrvOeamfPdHGYBfyseVyUBsLaBN8JJvqWXM0gmA4RxE7wae0iNN+6d7Sx6div1A6Jwl57+xWwaNJs36r3sFjErMK+cURt0Jrj+lGX8oZRmq5IAOH8R1v+28symCG/5K5gIKFL24MgAY+o8/PP6I5m4PdlT0gUh94X7U7uT4s3J9YyJVxDhUDj53q44Ha29LCuZV6X+h/96nvfjCX4WN9lkyMpAmLBhRIAJkwMsu7HFPTZhrsmfafJX+bjOhQfSuHsz/zOuhnHJCrM2zngxOsImF5/zBE9sdQACnLiUP33SxX22whZZhmiplLRgXA177NTI/Tcd4Y6VVYr+NW/F7EWrFrriEBr2aOaXE2o5R5No6XRpuY6HV4PPunn32L/yQFnaotwbWdfOb9b20KZX2riD01M8OsA+k2r4yw0tjK9S1FmDSUC3AA9gYQuhvev41fgQ52gSaVYQW7JThbebemlvj/MdymuWKx+Al77M2m7FgW1RIunuseybKRaYGSDcc0oDL982k8Zqe3g+jdmiwD2pKnaNF04jsFuI6yfUcI4AzbTLdzrSdY+9SZKRBPud9ySvlW0vV3JTC5bykdT5sqUwB1t8XcrpUjhVJCMCjBsT5F8PHV112ZLaYu+j2jzhh45m9BfHsGpyHQsUyErLxQRgaLA+zB3fWFrZkp2K/bVH32btmi7u8WpDc/pTIBxb62flX49nnyp6jrYoQu0K4Qwfqha66yi+UOtn5cQ6xlr24JqqVJMpYMCGHt5sD/PfFUcMKr3A794hHA7z080RXvZXuG5FCOcLxU1o9rFrrZdHHp7DwisO2faxwuw9eYN6xNUm+Y7hkAkhFjX52DU9TiPvRqwCM18UTrwvnOCliOC4S55n8zYHIMD5z7G6Pc6p4QSv+XUqXiOUauwhaDBxQogrDxrBXx7axlO3/Hr/mIsaxCOuFrp4F7wPzOaB5gD31njYK2oVLwByTsVIebxRk/dXd3PhyY/w6VB81yELmZ66lI96ejm+O8F7Hr2vGroSSlrOIMfRAQ6rn8pL1x3JHtvqoWqSLQN2VA7pmH5Qnm2sgo+Yysqd6/mmX2NiOem1bClop/K8sSSx99r5/VnLeGuovuuQxuyPXcrazzqY1pVgrU8bouE+KZVc6+HLX2nmHw/M5t6bWwgN90MVGdK5GEky3HTDLLx3H8VFj53A+jE17B83UytkyzSF+nm8EhIm8Q87+OmyJ7lpKL/3kCeNzlhO76e9nBi3+MSrla+NVdbTT1igQWCXek6Z0sRD9x3F9GFXwXnAmfWgxcJ5w2cyLJrNobv6uWmPRm6u9zI6bjJkeWlNOvN+Pu7m6nOW84tFDO1I4a2StVzwGK+s7uSCmEXUqw2NOk7PnYla0OTjqIl1PL34BBb+5mvsWw0OSr+fFaGRHczY2p/7m6+x7+I5LBwVYmVzgPNiVu7dxSXfU2qsnC7gky6WdAt+tTXuYaulzZ+JsWJ1JwtiJqv8+tAOfEx3nY3xc+WXRnDffUfxq2sO3LrDkLQCBynTKVECn2az99b8Pvcfw+V7jeC+MSGu1FLFHaXYdQWBkQLf2h7+tLqDUy5ZRnxr3MdWS5vftYLYXXD/H49izc613OfXmRg1U8MaKzylQoCNkz2p97J70GD30SGOv6uea89cxh+G+l6ua2GyLopXqRKUkmyVwvy7ZnHOpFrOB/YLGMi4VeTS7CL5nVo8hCZgTRePftDF+T/cik32w2Iu3zGDA6Y08me/xri4NfRGusDxPBMmsa4EnZsi3NPg5adzFhNmCMLjvzmCffdr5lldUleMOaFLWNXOU2csGxI1LG4/jpCMc9CIAHfWe6j3GfgS1tCYNtlS0iMhYpH4tJufbrK4/vLl9G5NbAxL4dCC5bzy0Dx2rzd5o97HLjFzaEGocFSQlPga/Yxu8HFZV4wLH5jNz6TOk69u5sNfV3CKg3CYUgRVkV8mNcPDV8k9XX4QNfuNYIptMtMLPxnZQEhKx8aLmUMHuC2zfxT4dOhNsn51JzcueJJfDgc2hq1ybf4iwrdN5xDZyKMNPvaLmo4aHSocpgclmSmU1PkINfq5Nmpx7SEjuHfWiSz9sJOe858ufVikRzJJl6V9VV0rT/LeNpMZIwM0o5hd7+PUtBNnKbCsvr7koa55CHkgnOTVj7v5zoIneXlYw1vDSX/8OpNHB7l/RIADY+aWretDdqIzwQiOLePRHNtzQy+2IbktbtPxfjuPXLqiOEbf/XVe2q2JAxNF7ARNZwzWh3luzuLiNkfd0MKBY2s5vt4DScV3mnwENOnEP+2sBvGhBF9aAvp1CMd5uSPByXMf4ePhxMOw1+6e/QQf//pQTplUxw9HBTnPkM7khFIM5WIM7fTPdobX3OBDejUusJ35hd984kTejVuotgjv3fkeP1rxCbEcxzSp+kIsBb+nSn1uLmqZhO+s3bi6KcBuXg2hS/ao8bCTlop3Jm2nWlwxcBLDUIJPpg7n2m7e3BjllPOXDy/4tokETNO88fjP+SoTPfB6yCCQGMaNw+mlyel5f1ETLJuPe02snjiYimQiyZ2axoP71bLuvTjPjA9xcDEOVNqWao/xQrdk+lTgxW52FTanBwy+UeuFoI6mSSang9u26juEw1FOmE4XhhPEOmOctrqN5y5/iU3bAgfbPId+5yymNHj5W5Of8dJZ5jK8Xyol0aTor+KSFgowkzZKCnRdlhYztWzshMLUBRgCIQSGLlNxQtU37nc46wfTaTWvhPYYmzoTHDz/UT7Yls9/m1euPfwBHbs1cq/fIODX2TVk4E/ag5c+FevRlXMElQMaLLXFLhVSoBkamhSlnwlNIDzO/9UQaEr1XdvOKKEpGL8bAimR/jivBgmbWFecZz9o48yzn+Sdbf38q6qC7YFjOLHBwxX1Pr5iKgcQbuizzeUYqAoafoZS6knhFJG2RohELC6e8/DQB+u3CwAC/PQAdt17DEfWGPwuaKSMcRcMZqm276hSYs8rHR52J7huXZjHz3uS5dV2eKuSbpvJtLEBvjsyyKmmAtOqzn6LQlKw3PdVdBBwJpQCbIrwTjjJ5Vev5ql33qHq5nZV7dzmRz9kfUuQR7s1anwakz0aIUNW7/xlsQ2l4xY7MeXdCgnRJBvW9HB7h+Kks5fyzubN1bmZ3TWTTO4+iofHBJlc72VvWznxMiWG5gbcOtUqkwzp/OlJsrojxltzH3HHkiDXTK7/6wc8sHMtD4U81NkQrPcxAtUX1tjWxv6w23f0xTODBnTGWd+b5MG327n8rMe53i334spHdnML+3xpDAd2Rfnt6Br8tu1kD7IXJ26v4BOpcimvBmt7iDb6+d57nby7YJn7trC7+jHdNpNpY3yMjthcMzrIXh6ZEWujL9OxvUg7KZ2/bQU9CZCSk9d0s6qSyQQ7ADgEdF0L9c0+RgmNm8YE2d8rqTE0pI0TS1QZUW3lolm7gj5pl7SwbejZ3MvmcJzvBwxemv8YG9z+7LZLRXXbDK4cW8PxQZ1aQ7KzV3NSfKY9cJJ9NTAgO+tjSKcqGSCcYGOvxfp1PTxy3nKu3N6e1XZttv/sUCbsVMOlIwKMxOaQWi8TvLqz0zhh95U6qSw0VjK0J+/kgYwfMvcsS+FUIgvpfLfOGJ8KwfORJGzo4ffnP1N438YOAFa7mj6UrzUHOWh0DZgmX7LglHpvX62gmcoDp8HYD5hlSrK0M5ROh6U5nu65sHGa7zvjoMF9us6/euLwSQ8vfvdZVn4ensvnBoCZ9O2phPYaywHNXrxeD3rC4mBbcWqdl3HeFCD19CSEHFJMZfxjMKknMmw4cLz0dPyyM85aKbg3oPFCbwKzNU78rXW88rt3CH/ensXnEoDZNA2MM1oYNaYWX22qk8NK4O80OVoovu3RmGjZEPD0jeHwaanxtDiSM56RZ4gmUtMELNZYcLMUfFwX4n91m2R3DNZ3E7t7BRtf2w4WWldK/x82gE1fyl42SgAAAABJRU5ErkJggg==");background-size:contain;background-repeat:no-repeat;background-position:center}
   .auth-card.is-login .auth-form-title{font-size:34px;line-height:1.15;margin:0 0 18px}
-  .auth-card.is-login .age-confirm-row{margin:0 0 16px}
+  .auth-card:not(.is-login) .age-confirm-row{margin:0 0 16px}
   .auth-card.is-login .google-auth-wrap{height:58px}
   .auth-card.is-login .google-auth-btn{border-radius:20px}
   .auth-card.is-login .auth-divider{margin:18px 0 16px}
@@ -20089,7 +20089,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.102";
+  var APP_VERSION = "1.11.103";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -23711,19 +23711,22 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       }
     }
   }
-  /* Log in age gate: the tick is required for returning users
-     too (Google can create a first-time account, and the same
-     tick covers email log-in). Unchecked every time the log-in
-     screen opens; Remember me never remembers it. Buttons only
-     LOOK disabled (45%) while unticked, so a tap can point at
-     the checkbox instead of doing nothing. */
+  /* Sign-up age gate: the 13+ tick lives on Create account
+     only, never on Log in — returning users get no extra tap.
+     It sits on top of the setup age question (a finished,
+     age-checked draft is still required before any account is
+     made, Google included). Unchecked every time sign-up
+     opens; Remember me never remembers it. Buttons only LOOK
+     disabled (45%) while unticked, so a tap can point at the
+     checkbox instead of doing nothing. */
   function syncAgeConfirmGate(){
     var tick = $("ageConfirm"); if (!tick) return;
-    var gated = authMode === "login" && !tick.checked;
-    ["googleAuthBtn", "loginSubmitBtn"].forEach(function(id){
+    var gated = authMode === "create" && !tick.checked;
+    ["googleAuthBtn", "createSubmitBtn", "loginSubmitBtn"].forEach(function(id){
       var btn = $(id); if (!btn) return;
-      btn.classList.toggle("age-gated", gated);
-      if (gated) btn.setAttribute("aria-disabled", "true");
+      var btnGated = gated && id !== "loginSubmitBtn";
+      btn.classList.toggle("age-gated", btnGated);
+      if (btnGated) btn.setAttribute("aria-disabled", "true");
       else btn.removeAttribute("aria-disabled");
     });
     if (tick.checked) clearAgeConfirmError();
@@ -23742,7 +23745,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     return false;
   }
   function ageConfirmOk(){
-    return authMode !== "login" || !!($("ageConfirm") && $("ageConfirm").checked);
+    return authMode !== "create" || !!($("ageConfirm") && $("ageConfirm").checked);
   }
   function setAuthMode(mode){
     var create = mode !== "login";
@@ -23750,12 +23753,13 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     $("authCreateForm").classList.toggle("hidden", !create);
     $("authLoginForm").classList.toggle("hidden", create);
     $("authFormTitle").textContent = create ? "Create an account" : "Welcome back";
-    /* Google from Log in can create a first-time account, so it
-       needs the same 13+ check the questions give. Create mode
-       is only reachable with age-checked answers. */
+    /* The 13+ tick is sign-up only. Create mode is only
+       reachable with age-checked answers, and the tick is the
+       plain confirmation on top. Log in shows no tick and
+       gates nothing. */
     var ageRow = $("ageConfirmRow");
-    if (ageRow) ageRow.classList.toggle("hidden", create);
-    if (!create){
+    if (ageRow) ageRow.classList.toggle("hidden", !create);
+    if (create){
       var ageTickOpen = $("ageConfirm");
       if (ageTickOpen) ageTickOpen.checked = false;
       clearAgeConfirmError();
@@ -24335,8 +24339,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     googleTapAt = Date.now();
     if (gisInFlight || oauthInFlight || authEntryInFlight) return;
     /* No account before the age check, Google included: Create
-       needs finished answers; Log in needs the 13+ tick, since
-       Google creates a first-time account either way. */
+       needs finished age-checked answers first, then the 13+
+       tick. Log in is never gated by the tick. */
     if (authMode === "create" && !hasAgeCheckedDraft()){
       startPreAccountSetup();
       return;
@@ -24787,6 +24791,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       ev.preventDefault();
       if (authEntryInFlight || gisInFlight || oauthInFlight) return;
       if (!hasAgeCheckedDraft()){ startPreAccountSetup(); return; }
+      if (!ageConfirmOk()){ flagAgeConfirm(); return; }
       var email = $("cEmail").value.trim();
       var password = $("cPassword").value;
       if (cloudConfigured && !isCloudMode()) return authError("createError", navigator.onLine === false ? "You need internet to make an account. Connect, then tap Create account again." : "Accounts did not load. Check your internet and reload the page.");
@@ -24905,7 +24910,6 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     $("authLoginForm").addEventListener("submit", function(ev){
       ev.preventDefault();
       if (authEntryInFlight || gisInFlight || oauthInFlight) return;
-      if (!ageConfirmOk()){ flagAgeConfirm(); return; }
       var identifier = $("lIdentifier").value.trim();
       var password = $("lPassword").value;
       if (cloudConfigured && !isCloudMode()) return authError("loginError", navigator.onLine === false ? "You need internet to log in. Connect, then tap Log in again." : "Accounts did not load. Check your internet and reload the page.");
