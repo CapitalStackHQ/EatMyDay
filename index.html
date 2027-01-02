@@ -1348,14 +1348,25 @@ functions, live secret keys in Supabase secrets.
   .age-confirm-row{margin:0 0 16px;text-align:left}
   .age-confirm-row.hidden{display:none}
   .age-confirm-label{display:flex;align-items:center;gap:10px;min-height:44px;padding:0;font-size:15px;font-weight:500;color:#444444;cursor:pointer;white-space:normal}
-  .age-confirm-label input[type="checkbox"]{width:22px;height:22px;flex:0 0 22px;margin:0;accent-color:#111111;cursor:pointer}
+  .auth-card.is-login .age-confirm-label input[type="checkbox"]{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:0 0 22px;margin:0;border:2px solid #444444;border-radius:6px;background:#FFFFFF;cursor:pointer;display:grid;place-content:center;transition:background-color .12s ease,border-color .12s ease}
+  .auth-card.is-login .age-confirm-label input[type="checkbox"]::after{content:"";width:11px;height:6px;border-left:2.5px solid #FFFFFF;border-bottom:2.5px solid #FFFFFF;transform:rotate(-45deg) scale(0);transform-origin:center}
+  .auth-card.is-login .age-confirm-label input[type="checkbox"]:checked{background:#111111;border-color:#111111}
+  .auth-card.is-login .age-confirm-label input[type="checkbox"]:checked::after{animation:age-tick-in .14s ease-out forwards}
+  @keyframes age-tick-in{from{transform:rotate(-45deg) scale(.4);opacity:0}to{transform:rotate(-45deg) scale(1);opacity:1}}
+  .auth-card.is-login .age-confirm-label input[type="checkbox"]:focus-visible{outline:3px solid rgba(17,17,17,.45);outline-offset:2px}
+  @media (prefers-reduced-motion: reduce){
+    .auth-card.is-login .age-confirm-label input[type="checkbox"]{transition:none}
+    .auth-card.is-login .age-confirm-label input[type="checkbox"]:checked::after{animation:none;transform:rotate(-45deg) scale(1);opacity:1}
+  }
   .age-confirm-error{margin:2px 0 0 32px;font-size:13.5px;line-height:1.4;font-weight:600;color:#B42318;text-align:left}
   .age-confirm-error.hidden{display:none}
   .age-confirm-row.is-error .age-confirm-label{color:#B42318}
   .age-confirm-row.is-error input[type="checkbox"]{outline:2px solid #B42318;outline-offset:2px}
   .google-auth-btn.age-gated,#loginSubmitBtn.age-gated{opacity:.45}
   html[data-theme="dark"] .age-confirm-label{color:var(--ink-soft)}
-  html[data-theme="dark"] .age-confirm-label input[type="checkbox"]{accent-color:var(--accent)}
+  html[data-theme="dark"] .auth-card.is-login .age-confirm-label input[type="checkbox"]{border-color:var(--ink-soft);background:transparent}
+  html[data-theme="dark"] .auth-card.is-login .age-confirm-label input[type="checkbox"]:checked{background:var(--accent);border-color:var(--accent)}
+  html[data-theme="dark"] .auth-card.is-login .age-confirm-label input[type="checkbox"]:focus-visible{outline-color:var(--accent)}
   html[data-theme="dark"] .age-confirm-error,html[data-theme="dark"] .age-confirm-row.is-error .age-confirm-label{color:#FF8A80}
   html[data-theme="dark"] .age-confirm-row.is-error input[type="checkbox"]{outline-color:#FF8A80}
   .remember-label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:8px 4px 8px 0;min-height:44px;white-space:nowrap;flex:0 0 auto}
@@ -1387,8 +1398,8 @@ functions, live secret keys in Supabase secrets.
      reads on the white card), generous gaps, envelope/lock icons
      in the boxes. Log in only; Create account is unchanged. No
      filler line. Richard 2027-01-02 follow-up: bigger Back, no
-     outer box on phone (white page, soft grey corner accents like
-     the reference), shield divider above Terms, arrow on Log in. */
+     outer box on phone (plain white page, grey corners removed),
+     shield divider above Terms, arrow on Log in. */
   .auth-login-logo{display:none}
   .auth-card.is-login{padding:26px 24px 24px}
   .auth-card.is-login .auth-login-logo{display:flex;justify-content:center;margin:2px 0 14px}
@@ -1424,19 +1435,16 @@ functions, live secret keys in Supabase secrets.
   .auth-card.is-login .auth-legal{margin-top:0}
   html[data-theme="dark"] .auth-card.is-login .auth-login-shield{color:var(--ink-soft)}
   html[data-theme="dark"] .auth-card.is-login .auth-login-shield::before,html[data-theme="dark"] .auth-card.is-login .auth-login-shield::after{background:var(--line)}
-  /* Phone: no outer box. White page, content straight on it, soft
-     grey corner accents top-left / bottom-right like the reference.
+  /* Phone: no outer box. Plain white page, content straight on it.
      Laptop keeps its two-column card. */
   @media (max-width:699px){
     #authScreen:has(.auth-card.is-login){background:#FFFFFF}
     html[data-theme="dark"] #authScreen:has(.auth-card.is-login){background:var(--bg)}
     #authScreen .auth-inner:has(.auth-card.is-login){padding:10px 6px calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
-    #authScreen .auth-card.is-login{position:relative;z-index:0;background:transparent;border:none;border-radius:0;box-shadow:none;padding:16px 22px 20px}
-    #authScreen .auth-card.is-login::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 75% 26% at -12% -6%,#EAEAEA 0 58%,rgba(234,234,234,0) 59%),radial-gradient(ellipse 70% 24% at 112% 106%,#EAEAEA 0 58%,rgba(234,234,234,0) 59%)}
+    #authScreen .auth-card.is-login{background:transparent;border:none;border-radius:0;box-shadow:none;padding:16px 22px 20px}
     #authScreen .auth-card.is-login .auth-login-logo{margin-bottom:10px}
     #authScreen .auth-card.is-login .auth-login-logo-mark{width:64px;height:64px}
     #authScreen .auth-card.is-login .auth-form-title{margin-bottom:14px}
-    html[data-theme="dark"] #authScreen .auth-card.is-login::before{background:radial-gradient(ellipse 75% 26% at -12% -6%,var(--surface-2) 0 58%,transparent 59%),radial-gradient(ellipse 70% 24% at 112% 106%,var(--surface-2) 0 58%,transparent 59%)}
   }
   @media (max-width:380px){
     #authScreen .auth-card.is-login{padding:14px 18px 18px}
@@ -20081,7 +20089,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.101";
+  var APP_VERSION = "1.11.102";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
