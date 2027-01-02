@@ -5126,7 +5126,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       <button type="button" class="welcome-btn primary" id="welcomeSignupBtn">Build my plan</button>
       <button type="button" class="welcome-login-row" id="welcomeLoginBtn">Already have an account? <span>Log in</span></button>
     </div>
-    <button type="button" class="welcome-throw hidden" id="welcomeThrowBtn">Throw away these answers</button>
+    <button type="button" class="welcome-throw hidden" id="welcomeThrowBtn">Delete my answers</button>
     <p class="welcome-legal">By continuing, you agree to our <a href="?page=terms" id="welcomeTermsBtn">Terms of Service</a> and <a href="?page=privacy" id="welcomePrivacyBtn">Privacy Policy</a>.</p>
   </div>
 </div>
@@ -20089,7 +20089,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.103";
+  var APP_VERSION = "1.11.104";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -24687,7 +24687,12 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     $("welcomeSignupBtn").addEventListener("click", function(){ startPreAccountSetup(); });
     $("welcomeThrowBtn").addEventListener("click", function(){
       clearPreSetupDraft();
-      showWelcome("Those answers are gone. Start again when you are ready.");
+      /* Refresh Welcome first (Delete button hides, big button back
+         to Build my plan, any old note cleared), then confirm with
+         the shared toast popup instead of the old yellow box. */
+      showWelcome();
+      toast("Those answers are gone. Start again when you are ready.",
+        null, null, null, { type: "deleted" });
     });
     $("welcomeLoginBtn").addEventListener("click", function(){
       authReturnTo = "welcome";
