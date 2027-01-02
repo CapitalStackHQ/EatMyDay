@@ -1386,7 +1386,9 @@ functions, live secret keys in Supabase secrets.
      real EatMyDay mark centred (black erased, darker orange so it
      reads on the white card), generous gaps, envelope/lock icons
      in the boxes. Log in only; Create account is unchanged. No
-     filler line, no arrow on Log in. */
+     filler line. Richard 2027-01-02 follow-up: bigger Back, no
+     outer box on phone (white page, soft grey corner accents like
+     the reference), shield divider above Terms, arrow on Log in. */
   .auth-login-logo{display:none}
   .auth-card.is-login{padding:26px 24px 24px}
   .auth-card.is-login .auth-login-logo{display:flex;justify-content:center;margin:2px 0 14px}
@@ -1398,8 +1400,8 @@ functions, live secret keys in Supabase secrets.
   .auth-card.is-login .auth-divider{margin:18px 0 16px}
   .auth-card.is-login .auth-form .form-block{margin-bottom:16px}
   .auth-card.is-login .field-label{font-size:15px;margin:0 0 8px 4px}
-  .auth-card.is-login .auth-field .text-input{min-height:58px;padding:14px 18px 14px 52px;border-radius:20px}
-  .auth-card.is-login .pw-row .text-input{padding-right:62px}
+  #authScreen .auth-card.is-login .auth-field .text-input{min-height:58px;padding:14px 18px 14px 54px;border-radius:20px}
+  #authScreen .auth-card.is-login .pw-row .text-input{padding-right:62px}
   .auth-field-icon{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:22px;height:22px;color:#111111;pointer-events:none}
   .auth-field-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
   .auth-card.is-login .remember-row{margin:0 0 16px}
@@ -1407,8 +1409,37 @@ functions, live secret keys in Supabase secrets.
   .auth-card.is-login .auth-switch{margin-top:18px}
   .auth-card.is-login .auth-legal{margin-top:6px}
   html[data-theme="dark"] .auth-field-icon{color:var(--ink)}
+  /* Bigger Back on Welcome back only (Richard: slightly larger). */
+  #authScreen .auth-card.is-login .auth-back{font-size:20px;min-height:52px;padding:12px 10px 12px 0;margin:-8px 0 0 -2px;gap:9px}
+  /* Arrow on Log in, drawn in CSS so the "Logging in" text swap
+     in JS can never wipe it; hidden while actually logging in. */
+  #authScreen .auth-card.is-login #loginSubmitBtn{display:flex;align-items:center;justify-content:center;gap:14px}
+  #authScreen .auth-card.is-login #loginSubmitBtn::after{content:"\2192";font-size:22px;line-height:1;font-weight:700}
+  #authScreen .auth-card.is-login #loginSubmitBtn:disabled::after{content:none}
+  /* Shield divider above Terms, like the reference. Log in only. */
+  .auth-login-shield{display:none}
+  .auth-card.is-login .auth-login-shield{display:flex;align-items:center;gap:14px;margin:16px 0 10px;color:#111111}
+  .auth-card.is-login .auth-login-shield::before,.auth-card.is-login .auth-login-shield::after{content:"";flex:1;height:1.5px;background:#E7E7E7;border-radius:2px}
+  .auth-login-shield svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+  .auth-card.is-login .auth-legal{margin-top:0}
+  html[data-theme="dark"] .auth-card.is-login .auth-login-shield{color:var(--ink-soft)}
+  html[data-theme="dark"] .auth-card.is-login .auth-login-shield::before,html[data-theme="dark"] .auth-card.is-login .auth-login-shield::after{background:var(--line)}
+  /* Phone: no outer box. White page, content straight on it, soft
+     grey corner accents top-left / bottom-right like the reference.
+     Laptop keeps its two-column card. */
+  @media (max-width:699px){
+    #authScreen:has(.auth-card.is-login){background:#FFFFFF}
+    html[data-theme="dark"] #authScreen:has(.auth-card.is-login){background:var(--bg)}
+    #authScreen .auth-inner:has(.auth-card.is-login){padding:10px 6px calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}
+    #authScreen .auth-card.is-login{position:relative;z-index:0;background:transparent;border:none;border-radius:0;box-shadow:none;padding:16px 22px 20px}
+    #authScreen .auth-card.is-login::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 75% 26% at -12% -6%,#EAEAEA 0 58%,rgba(234,234,234,0) 59%),radial-gradient(ellipse 70% 24% at 112% 106%,#EAEAEA 0 58%,rgba(234,234,234,0) 59%)}
+    #authScreen .auth-card.is-login .auth-login-logo{margin-bottom:10px}
+    #authScreen .auth-card.is-login .auth-login-logo-mark{width:64px;height:64px}
+    #authScreen .auth-card.is-login .auth-form-title{margin-bottom:14px}
+    html[data-theme="dark"] #authScreen .auth-card.is-login::before{background:radial-gradient(ellipse 75% 26% at -12% -6%,var(--surface-2) 0 58%,transparent 59%),radial-gradient(ellipse 70% 24% at 112% 106%,var(--surface-2) 0 58%,transparent 59%)}
+  }
   @media (max-width:380px){
-    .auth-card.is-login{padding:22px 18px 20px}
+    #authScreen .auth-card.is-login{padding:14px 18px 18px}
     .auth-card.is-login .auth-form-title{font-size:30px}
     .auth-login-logo-mark{width:62px;height:62px}
   }
@@ -5160,6 +5191,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       </form>
 
         <p class="auth-switch"><span id="authSwitchText">Already have an account?</span> <button type="button" id="authSwitchBtn">Log in</button></p>
+        <div class="auth-login-shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 2.5V11c0 4.6-3 8.1-7 10-4-1.9-7-5.4-7-10V5.5L12 3z"></path><rect x="9.2" y="10.6" width="5.6" height="4.6" rx="1"></rect><path d="M10.4 10.6V9.4a1.6 1.6 0 0 1 3.2 0v1.2"></path></svg></div>
         <p class="welcome-legal auth-legal">By continuing, you agree to our <a href="?page=terms" id="authTermsBtn">Terms of Service</a> and <a href="?page=privacy" id="authPrivacyBtn">Privacy Policy</a>.</p>
       </div>
       </div>
@@ -20049,7 +20081,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.100";
+  var APP_VERSION = "1.11.101";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
