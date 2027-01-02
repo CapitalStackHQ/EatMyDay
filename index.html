@@ -20007,7 +20007,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.97";
+  var APP_VERSION = "1.11.98";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -22322,8 +22322,25 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     var picPick = (cloud.profilePictureAt || 0) >= (local.profilePictureAt || 0) ? cloud : local;
     out.profilePictureAt = picPick.profilePictureAt || 0;
     out.profilePictureRemoved = !!picPick.profilePictureRemoved;
+    function billingCacheRank(b){
+      if (!b) return 0;
+      if (b.isOwner) return 3;
+      var end = b.currentPeriodEnd || 0;
+      if ((b.status === "active" || b.status === "trialing") &&
+          (!end || end > Date.now())) return 2;
+      if (b.status === "past_due" && end &&
+          Date.now() < end + 3 * 24 * 60 * 60 * 1000) return 2;
+      return b.hasSubscription ? 1 : 0;
+    }
     var billingCaches = [cloud.paidBilling, local.paidBilling].filter(Boolean)
-      .sort(function(a, b){ return (a.fetchedAt || 0) - (b.fetchedAt || 0); });
+      .sort(function(a, b){
+        var byTime = (a.fetchedAt || 0) - (b.fetchedAt || 0);
+        /* Same fetch stamp, different answers (two tabs/devices in
+           the same moment): keep the copy that keeps Pro on. A
+           genuinely newer Free/ended answer still wins by time,
+           and the next server fetch heals either way. */
+        return byTime || (billingCacheRank(a) - billingCacheRank(b));
+      });
     out.paidBilling = billingCaches.length ? billingCaches[billingCaches.length - 1] : null;
     /* The newest fetched billing cache wins whole, owner flag
        included: an older cache that still says owner must not
@@ -22709,6 +22726,16 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       return !!end && Date.now() < end + PAST_DUE_GRACE_MS;
     return false;
   }
+  function billingRank(b){
+    if (!b) return 0;
+    if (b.isOwner) return 3;
+    var end = b.currentPeriodEnd || 0;
+    if ((b.status === "active" || b.status === "trialing") &&
+        (!end || end > Date.now() || renewalGraceActive(b))) return 2;
+    if (b.status === "past_due" && end &&
+        Date.now() < end + PAST_DUE_GRACE_MS) return 2;
+    return b.hasSubscription ? 1 : 0;
+  }
   function ownerAccount(){
     var b = billingInfo();
     return !!(b && b.isOwner);
@@ -22727,7 +22754,14 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     if ((b.status === "active" || b.status === "trialing") &&
         b.cancelAtPeriodEnd && b.currentPeriodEnd &&
         b.currentPeriodEnd <= Date.now()) return false;
-    return ["active","trialing","past_due","unpaid","incomplete"].indexOf(b.status) !== -1;
+    if (["active","trialing","past_due","unpaid","incomplete"].indexOf(b.status) !== -1)
+      return true;
+    /* A status this version does not know, on a real subscription,
+       must never read as Free or invite a second purchase: treat
+       it as live until a known status replaces it. Known ended
+       statuses (canceled, refunded, disputed...) stay not live. */
+    return ["canceled","incomplete_expired","refunded","disputed"]
+      .indexOf(b.status) === -1;
   }
   /* money-batch-2026-12-20 applied */
   function paymentFailedSubscription(){
@@ -22889,13 +22923,26 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
            Ask the server who this session really is first; only a
            server-confirmed match may turn Owner/Pro into Free. */
         var cached = state.paidBilling;
-        if (res && !res.error && !res.data && cached &&
-            (cached.isOwner || cached.hasSubscription)){
+        var incoming = (res && !res.error && res.data) ? {
+          status: res.data.status || null,
+          currentPeriodEnd: res.data.current_period_end
+            ? Date.parse(res.data.current_period_end) : null,
+          cancelAtPeriodEnd: !!res.data.cancel_at_period_end,
+          isOwner: !!res.data.is_owner,
+          hasSubscription: !!res.data.stripe_subscription_id
+        } : null;
+        /* Verify for EVERY empty answer (a fresh install has no
+           cache to compare, and an expired/wrong session also
+           answers empty — that must not stamp a real Owner/paid
+           account as Free and stop retrying), and for any answer
+           that would take Pro away from the cached copy. */
+        if (res && !res.error &&
+            (!res.data || billingRank(incoming) < billingRank(cached))){
           return withTimeout(getSupabase().auth.getUser(), 8000)
             .then(function(ures){
               var user = ures && ures.data ? ures.data.user : null;
               if (!user || user.id !== acctId)
-                throw new Error("billing-unverified-empty");
+                throw new Error("billing-unverified-downgrade");
               return applyBillingResult(res);
             });
         }
@@ -25071,6 +25118,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     if(b&&b.status==="disputed") return {kind:"disputed",label:"Payment disputed",profile:"Payment disputed",detail:"Your bank took the payment back, so Pro is off for now."};
     if(b&&b.status==="refunded") return {kind:"refunded",label:"Refunded",profile:"Refunded",detail:"Your payment was refunded, so Pro is off."};
     if(b&&b.hasSubscription&&!paidProActive()&&(["canceled","incomplete_expired"].indexOf(b.status)!==-1||((b.status==="active"||b.status==="trialing")&&b.currentPeriodEnd&&b.currentPeriodEnd<=Date.now()&&!renewalGraceActive(b)))) return {kind:"ended",label:"Pro ended",profile:"Upgrade",detail:"Your Pro time has ended. You are back on Free. Your account and meals stay."};
+    if(b&&b.hasSubscription&&["active","trialing","past_due","unpaid","incomplete","canceled","incomplete_expired","refunded","disputed"].indexOf(b.status)===-1)
+      return {kind:"unknown",label:"Subscription status unavailable",profile:"Status unavailable",detail:"We could not check your subscription. Check your internet, then tap Retry."};
     if(currentAccount&&isCloudAccount()&&!billingFetched&&!state.paidBilling){
       var checkingMs=billingCheckingSince?Date.now()-billingCheckingSince:0;
       if(isCloudMode()&&checkingMs<20000) return {kind:"loading",label:"Checking subscription",profile:"Checking…",detail:"One moment while we check your subscription."};
