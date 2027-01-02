@@ -7559,7 +7559,73 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     salt: { label:"Salt", plural:"teaspoons of salt", countLabel:"Teaspoon of salt", countPlural:"Teaspoons of salt", ingredients:["salt"], nutrition:[0, 0, 0, 0, 0, 0, 2300] },
     water: { label:"Water", plural:"glasses of water", countLabel:"Glass of water", countPlural:"Glasses of water", ingredients:["water"], nutrition:[0, 0, 0, 0, 0, 0, 0] },
     potato: { label:"Potato", plural:"potatoes", countLabel:"Potato", countPlural:"Potatoes", ingredients:["potato"], nutrition:[87, 2, 20, 0, 2, 1, 6] },
-    egg: { label:"Egg", plural:"eggs", countLabel:"Egg", countPlural:"Eggs", ingredients:["egg"], nutrition:[72, 6, 0, 5, 0, 0, 70] }
+    egg: { label:"Egg", plural:"eggs", countLabel:"Egg", countPlural:"Eggs", ingredients:["egg"], nutrition:[72, 6, 0, 5, 0, 0, 70] },
+    /* Search-only additions (2027-01-02): no checker prompts, so photo
+       recognition is untouched; Search/Change food/barcode naming only. */
+    chickenTikkaMasala: { label:"Chicken tikka masala", plural:"chicken tikka masala portions", countLabel:"Chicken tikka masala portion", countPlural:"Chicken tikka masala portions", ingredients:["chicken", "tomato cream sauce", "spices"], possible:["rice", "naan beside it"], nutrition:[650, 38, 58, 28, 6, 12, 1050] },
+    chickenAlfredoPasta: { label:"Chicken alfredo pasta", plural:"chicken alfredo pasta portions", countLabel:"Chicken alfredo pasta portion", countPlural:"Chicken alfredo pasta portions", ingredients:["pasta", "chicken", "cream sauce", "parmesan"], possible:["garlic bread beside it"], nutrition:[780, 42, 78, 34, 5, 6, 1150] },
+    shrimpPasta: { label:"Shrimp pasta", plural:"shrimp pasta portions", countLabel:"Shrimp pasta portion", countPlural:"Shrimp pasta portions", ingredients:["pasta", "shrimp", "garlic", "olive oil"], possible:["tomato sauce", "parmesan"], nutrition:[680, 34, 84, 22, 6, 7, 1100] },
+    tomatoPasta: { label:"Tomato pasta", plural:"tomato pasta portions", countLabel:"Tomato pasta portion", countPlural:"Tomato pasta portions", ingredients:["pasta", "tomato sauce", "olive oil", "basil"], possible:["parmesan"], nutrition:[560, 18, 92, 12, 8, 12, 800] },
+    eggFriedRice: { label:"Egg fried rice", plural:"egg fried rice portions", countLabel:"Egg fried rice portion", countPlural:"Egg fried rice portions", ingredients:["rice", "egg", "peas", "spring onion", "soy sauce"], possible:["sweetcorn"], nutrition:[580, 16, 82, 20, 4, 5, 950] },
+    chickenStirFry: { label:"Chicken stir fry", plural:"chicken stir fry portions", countLabel:"Chicken stir fry portion", countPlural:"Chicken stir fry portions", ingredients:["chicken", "mixed vegetables", "stir fry sauce"], possible:["rice", "noodles"], nutrition:[520, 42, 48, 18, 7, 14, 1100] },
+    beefStirFry: { label:"Beef stir fry", plural:"beef stir fry portions", countLabel:"Beef stir fry portion", countPlural:"Beef stir fry portions", ingredients:["beef", "mixed vegetables", "stir fry sauce"], possible:["rice", "noodles"], nutrition:[580, 38, 50, 24, 6, 14, 1150] },
+    vegetableStirFry: { label:"Vegetable stir fry", plural:"vegetable stir fry portions", countLabel:"Vegetable stir fry portion", countPlural:"Vegetable stir fry portions", ingredients:["mixed vegetables", "stir fry sauce"], possible:["rice", "noodles", "tofu"], nutrition:[420, 12, 58, 16, 10, 16, 950] },
+    chickenCaesarWrap: { label:"Chicken Caesar wrap", plural:"chicken Caesar wraps", countLabel:"Chicken Caesar wrap", countPlural:"Chicken Caesar wraps", ingredients:["tortilla wrap", "chicken", "lettuce", "Caesar dressing", "parmesan"], nutrition:[620, 38, 52, 28, 5, 6, 1250] },
+    veggieBurger: { label:"Veggie burger", plural:"veggie burgers", countLabel:"Veggie burger", countPlural:"Veggie burgers", ingredients:["vegetable patty", "bun", "lettuce", "tomato", "sauce"], possible:["cheese"], nutrition:[560, 22, 62, 24, 10, 10, 950] },
+    tunaSalad: { label:"Tuna salad", plural:"tuna salad portions", countLabel:"Tuna salad portion", countPlural:"Tuna salad portions", ingredients:["tuna", "mayonnaise", "celery", "onion"], possible:["sweetcorn", "egg"], nutrition:[380, 32, 12, 22, 3, 6, 850] },
+    eggSalad: { label:"Egg salad", plural:"egg salad portions", countLabel:"Egg salad portion", countPlural:"Egg salad portions", ingredients:["eggs", "mayonnaise", "mustard", "spring onion"], nutrition:[360, 18, 10, 27, 1, 5, 700] },
+    chickenSalad: { label:"Chicken salad", plural:"chicken salad portions", countLabel:"Chicken salad portion", countPlural:"Chicken salad portions", ingredients:["chicken", "mayonnaise", "celery", "lettuce"], possible:["grapes", "walnuts"], nutrition:[420, 36, 12, 25, 3, 8, 800] },
+    hamSandwich: { label:"Ham sandwich", plural:"ham sandwiches", countLabel:"Ham sandwich", countPlural:"Ham sandwiches", ingredients:["bread", "ham", "lettuce", "tomato"], possible:["cheese", "mayonnaise"], nutrition:[480, 24, 48, 20, 4, 7, 1300] },
+    peanutButterSandwich: { label:"Peanut butter sandwich", plural:"peanut butter sandwiches", countLabel:"Peanut butter sandwich", countPlural:"Peanut butter sandwiches", ingredients:["bread", "peanut butter"], possible:["jam"], nutrition:[520, 18, 52, 28, 6, 16, 650] },
+    turkeySandwich: { label:"Turkey sandwich", plural:"turkey sandwiches", countLabel:"Turkey sandwich", countPlural:"Turkey sandwiches", ingredients:["bread", "turkey", "lettuce", "tomato"], possible:["cheese", "mayonnaise"], nutrition:[500, 32, 50, 18, 5, 7, 1250] },
+    tunaMelt: { label:"Tuna melt", plural:"tuna melts", countLabel:"Tuna melt", countPlural:"Tuna melts", ingredients:["bread", "tuna", "melted cheese", "mayonnaise"], nutrition:[620, 34, 46, 34, 4, 6, 1350] },
+    meatPie: { label:"Meat pie", plural:"meat pies", countLabel:"Meat pie", countPlural:"Meat pies", ingredients:["pastry", "minced meat", "onion", "gravy"], nutrition:[650, 28, 58, 34, 4, 6, 1050] },
+    cottagePie: { label:"Cottage pie", plural:"cottage pie portions", countLabel:"Cottage pie portion", countPlural:"Cottage pie portions", ingredients:["minced beef", "mashed potato", "onion", "carrot", "peas", "gravy"], possible:["cheese"], nutrition:[640, 34, 54, 32, 7, 9, 1000] },
+    fishPie: { label:"Fish pie", plural:"fish pie portions", countLabel:"Fish pie portion", countPlural:"Fish pie portions", ingredients:["white fish", "mashed potato", "cream sauce", "peas"], possible:["cheese", "egg"], nutrition:[620, 36, 52, 28, 5, 7, 1050] },
+    duckBreast: { label:"Duck breast", plural:"duck breast portions", countLabel:"Duck breast portion", countPlural:"Duck breast portions", ingredients:["duck breast", "salt", "pepper"], possible:["orange sauce", "vegetables beside it"], nutrition:[480, 42, 2, 34, 0, 0, 420] },
+    chickenKebab: { label:"Chicken kebab", plural:"chicken kebab portions", countLabel:"Chicken kebab portion", countPlural:"Chicken kebab portions", ingredients:["chicken skewers", "spices", "onion"], possible:["flatbread beside it", "salad beside it"], nutrition:[420, 44, 8, 24, 2, 6, 850] },
+    lambKebab: { label:"Lamb kebab", plural:"lamb kebab portions", countLabel:"Lamb kebab portion", countPlural:"Lamb kebab portions", ingredients:["lamb skewers", "spices", "onion"], possible:["flatbread beside it", "salad beside it"], nutrition:[520, 38, 8, 38, 2, 6, 900] },
+    quinoaBowl: { label:"Quinoa bowl", plural:"quinoa bowls", countLabel:"Quinoa bowl", countPlural:"Quinoa bowls", ingredients:["quinoa", "roasted vegetables", "chickpeas", "tahini dressing"], possible:["avocado", "egg"], nutrition:[560, 22, 72, 20, 12, 10, 700] },
+    proteinPancakes: { label:"Protein pancakes", plural:"protein pancake portions", countLabel:"Protein pancake portion", countPlural:"Protein pancake portions", ingredients:["oats", "egg", "protein powder", "banana"], possible:["berries", "yogurt"], nutrition:[480, 32, 58, 14, 6, 16, 650] },
+    granolaBar: { label:"Granola bar", plural:"granola bars", countLabel:"Granola bar", countPlural:"Granola bars", ingredients:["oats", "nuts", "honey", "dried fruit"], possible:["chocolate"], nutrition:[190, 4, 29, 7, 2, 12, 120] },
+    cerealBar: { label:"Cereal bar", plural:"cereal bars", countLabel:"Cereal bar", countPlural:"Cereal bars", ingredients:["cereal", "fruit filling", "syrup"], nutrition:[140, 2, 27, 3, 2, 13, 90] },
+    crackers: { label:"Crackers", plural:"cracker portions", countLabel:"Cracker portion", countPlural:"Cracker portions", ingredients:["wheat crackers", "salt"], nutrition:[160, 3, 24, 6, 1, 1, 320] },
+    custard: { label:"Custard", plural:"custard portions", countLabel:"Custard portion", countPlural:"Custard portions", ingredients:["milk", "egg", "sugar", "vanilla"], nutrition:[220, 6, 32, 8, 0, 26, 140] },
+    jellyDessert: { label:"Jelly", plural:"jelly portions", countLabel:"Jelly portion", countPlural:"Jelly portions", ingredients:["fruit jelly", "sugar", "gelatin"], nutrition:[110, 2, 26, 0, 0, 24, 60] },
+    marshmallows: { label:"Marshmallows", plural:"marshmallow portions", countLabel:"Marshmallow portion", countPlural:"Marshmallow portions", ingredients:["marshmallows", "sugar"], nutrition:[100, 1, 25, 0, 0, 18, 20] },
+    chaiLatte: { label:"Chai latte", plural:"chai lattes", countLabel:"Chai latte", countPlural:"Chai lattes", ingredients:["spiced tea", "milk", "sugar"], nutrition:[220, 7, 36, 6, 0, 32, 120] },
+    sparklingWater: { label:"Sparkling water", plural:"glasses of sparkling water", countLabel:"Glass of sparkling water", countPlural:"Glasses of sparkling water", ingredients:["sparkling water"], nutrition:[0, 0, 0, 0, 0, 0, 10] },
+    skyr: { label:"Skyr", plural:"skyr portions", countLabel:"Skyr portion", countPlural:"Skyr portions", ingredients:["skyr"], nutrition:[160, 24, 10, 2, 0, 8, 80] },
+    apricot: { label:"Apricot", plural:"apricots", countLabel:"Apricot", countPlural:"Apricots", ingredients:["apricot"], defaultCount:3, nutrition:[17, 0, 4, 0, 1, 3, 0] },
+    nectarine: { label:"Nectarine", plural:"nectarines", countLabel:"Nectarine", countPlural:"Nectarines", ingredients:["nectarine"], nutrition:[62, 1, 15, 0, 2, 11, 0] },
+    blackberries: { label:"Blackberries", plural:"blackberry portions", countLabel:"Blackberry portion", countPlural:"Blackberry portions", ingredients:["blackberries"], nutrition:[90, 2, 14, 1, 8, 7, 2] },
+    lime: { label:"Lime", plural:"limes", countLabel:"Lime", countPlural:"Limes", ingredients:["lime"], nutrition:[20, 0, 7, 0, 2, 2, 1] },
+    lettuce: { label:"Lettuce", plural:"lettuce portions", countLabel:"Lettuce portion", countPlural:"Lettuce portions", ingredients:["lettuce"], nutrition:[15, 1, 3, 0, 1, 2, 28] },
+    celery: { label:"Celery", plural:"celery portions", countLabel:"Celery portion", countPlural:"Celery portions", ingredients:["celery"], nutrition:[20, 1, 4, 0, 2, 2, 80] },
+    leek: { label:"Leek", plural:"leeks", countLabel:"Leek", countPlural:"Leeks", ingredients:["leek"], nutrition:[55, 1, 13, 0, 2, 4, 20] },
+    cherryTomatoes: { label:"Cherry tomatoes", plural:"cherry tomato portions", countLabel:"Cherry tomato portion", countPlural:"Cherry tomato portions", ingredients:["cherry tomatoes"], nutrition:[30, 1, 6, 0, 2, 4, 8] },
+    springOnions: { label:"Spring onions", plural:"spring onion bunches", countLabel:"Bunch of spring onions", countPlural:"Bunches of spring onions", ingredients:["spring onions"], nutrition:[25, 1, 5, 0, 2, 2, 16] },
+    babyPotatoes: { label:"Baby potatoes", plural:"baby potato portions", countLabel:"Baby potato portion", countPlural:"Baby potato portions", ingredients:["baby potatoes"], possible:["butter", "herbs"], nutrition:[160, 4, 36, 0, 4, 3, 20] },
+    katak: { label:"Katak (strained yogurt dip)", plural:"katak portions", countLabel:"Katak portion", countPlural:"Katak portions", ingredients:["strained yogurt", "roasted peppers", "garlic"], possible:["walnuts", "olive oil"], nutrition:[220, 10, 10, 16, 2, 7, 520] },
+    karnache: { label:"Karnache", plural:"karnache sausages", countLabel:"Karnache sausage", countPlural:"Karnache sausages", ingredients:["pork sausage", "spices"], nutrition:[320, 18, 3, 26, 0, 1, 850] },
+    sudzhuk: { label:"Sudzhuk", plural:"sudzhuk portions", countLabel:"Sudzhuk portion", countPlural:"Sudzhuk portions", ingredients:["dry cured sausage", "spices"], nutrition:[360, 22, 2, 29, 0, 1, 1100] },
+    pastarma: { label:"Pastarma", plural:"pastarma portions", countLabel:"Pastarma portion", countPlural:"Pastarma portions", ingredients:["cured dried meat", "spices"], nutrition:[240, 34, 1, 11, 0, 0, 1200] },
+    kadaif: { label:"Kadaif", plural:"kadaif portions", countLabel:"Kadaif portion", countPlural:"Kadaif portions", ingredients:["shredded pastry", "nuts", "syrup", "butter"], nutrition:[420, 7, 62, 17, 3, 42, 180] },
+    revane: { label:"Revane", plural:"revane portions", countLabel:"Revane portion", countPlural:"Revane portions", ingredients:["semolina cake", "syrup", "egg", "yogurt"], nutrition:[380, 7, 66, 10, 1, 48, 160] },
+    kurabii: { label:"Kurabii", plural:"kurabii cookies", countLabel:"Kurabii cookie", countPlural:"Kurabii cookies", ingredients:["flour", "butter", "sugar", "egg"], defaultCount:2, nutrition:[180, 2, 26, 8, 1, 13, 90] },
+    zelnik: { label:"Zelnik", plural:"zelnik portions", countLabel:"Zelnik portion", countPlural:"Zelnik portions", ingredients:["pastry sheets", "greens", "leek", "egg"], possible:["white cheese"], nutrition:[420, 10, 58, 17, 5, 6, 650] },
+    luchnik: { label:"Luchnik", plural:"luchnik portions", countLabel:"Luchnik portion", countPlural:"Luchnik portions", ingredients:["pastry sheets", "onion", "egg", "oil"], nutrition:[400, 9, 56, 16, 4, 8, 620] },
+    orehovka: { label:"Orehovka", plural:"orehovka slices", countLabel:"Orehovka slice", countPlural:"Orehovka slices", ingredients:["walnut cake", "egg", "sugar", "flour"], nutrition:[320, 6, 42, 15, 2, 28, 150] },
+    porkWithCabbage: { label:"Pork with cabbage", plural:"pork with cabbage portions", countLabel:"Pork with cabbage portion", countPlural:"Pork with cabbage portions", ingredients:["pork", "cabbage", "onion", "tomato", "oil"], nutrition:[560, 34, 28, 34, 7, 12, 950] },
+    beansWithSausage: { label:"Beans with sausage", plural:"beans with sausage portions", countLabel:"Beans with sausage portion", countPlural:"Beans with sausage portions", ingredients:["white beans", "sausage", "onion", "tomato", "peppers"], nutrition:[620, 30, 58, 28, 14, 8, 1300] },
+    peasStew: { label:"Peas stew", plural:"peas stew portions", countLabel:"Peas stew portion", countPlural:"Peas stew portions", ingredients:["peas", "onion", "carrot", "tomato", "oil"], possible:["potato"], nutrition:[420, 16, 58, 14, 14, 16, 800] },
+    spinachRice: { label:"Spinach with rice", plural:"spinach with rice portions", countLabel:"Spinach with rice portion", countPlural:"Spinach with rice portions", ingredients:["spinach", "rice", "onion", "oil"], possible:["yogurt beside it"], nutrition:[460, 10, 72, 15, 7, 7, 750] },
+    sautePotatoes: { label:"Sauté potatoes", plural:"sauté potato portions", countLabel:"Sauté potato portion", countPlural:"Sauté potato portions", ingredients:["potatoes", "oil", "garlic", "dill"], nutrition:[380, 5, 52, 17, 6, 4, 520] },
+    vegetableRice: { label:"Vegetable rice", plural:"vegetable rice portions", countLabel:"Vegetable rice portion", countPlural:"Vegetable rice portions", ingredients:["rice", "mixed vegetables", "oil", "onion"], nutrition:[500, 10, 84, 14, 7, 10, 700] },
+    greekZucchini: { label:"Zucchini Greek style", plural:"zucchini Greek style portions", countLabel:"Zucchini Greek style portion", countPlural:"Zucchini Greek style portions", ingredients:["fried zucchini", "flour coating", "yogurt garlic sauce", "dill"], nutrition:[320, 7, 28, 20, 5, 12, 650] },
+    eggplantByurek: { label:"Eggplant byurek", plural:"eggplant byurek portions", countLabel:"Eggplant byurek portion", countPlural:"Eggplant byurek portions", ingredients:["eggplant", "white cheese", "egg", "breadcrumbs", "oil"], nutrition:[420, 12, 30, 28, 6, 10, 800] },
+    boiledBeefSoup: { label:"Boiled beef soup", plural:"boiled beef soup bowls", countLabel:"Bowl of boiled beef soup", countPlural:"Bowls of boiled beef soup", ingredients:["beef", "potato", "carrot", "onion", "stock", "parsley"], nutrition:[420, 36, 28, 17, 5, 7, 1000] },
+    leekBanitsa: { label:"Leek banitsa", plural:"leek banitsa portions", countLabel:"Leek banitsa portion", countPlural:"Leek banitsa portions", ingredients:["pastry sheets", "leek", "egg", "oil"], possible:["white cheese"], nutrition:[480, 11, 62, 20, 5, 8, 700] }
   };
   /* Base weight in grams for ONE item / ONE regular portion above,
      used only when the person taps "I know the grams" and types a
@@ -7744,7 +7810,8 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     asparagus:150, greenBeans:150, spinach:150, kaleSalad:220, beetroot:150, radish:100, onion:110, garlic:30,
     ginger:30, chiliPeppers:50, freshHerbs:30, soda:330,
     whiteWine:150, champagne:150, icedTea:330, turkishCoffee:90, greekSalad:300, snezhanka:200, olivierSalad:250, kyopoolu:200, plov:420, spanakopita:180, khachapuri:350, khinkali:300, sausageRoll:140, frittata:220, spaghettiMeatballs:450, tunaSandwich:220, donerKebab:400, nasiLemak:450, donburi:450, yakisoba:400, scallionPancakes:180, chickenAdobo:320, minestrone:400, frenchOnionSoup:380, pumpkinSoup:350, meatballSoup:450, sardines:150, mussels:400, oysters:180, halloumi:120, burrata:150, salamiSlices:80, porridge:300, focaccia:150, scones:90, kozunak:90, carrotCake:120, fruitTart:130, ricePudding:220, kunafa:150, halva:60, turkishDelight:50, trilece:150, flan:150, cherries:150, plum:120, raspberries:150, dragonFruit:170, grapefruit:230, brusselsSprouts:180, taterTots:160,
-    breakfastSandwich:220, loxBagel:200, deviledEggs:35, cottageCheese:200, simitGevrek:100, kifla:85, popara:320, panagyurskiEggs:320, menemen:320, cobbSalad:420, quinoaSalad:320, ovcharskaSalad:380, charcuterieBoard:220, hummusBowl:120, lyutenitsaAjvar:100, roastedPeppers:200, polentaKachamak:250, riceCakes:9, trailMix:50, beefJerky:50, sunflowerSeeds:50, waferBiscuits:13, chushkiByurek:140, ruloStefani:180, pastitsio:350, porkShank:380, lambChops:70, grilledWholeFish:280, grilledOctopus:220, fishFingers:30, chickenKiev:220, langos:200, syrniki:77, koreanFriedChicken:240, jjajangmyeon:450, beefNoodleSoup:650, tomKhaGai:400, paratha:85, tandooriChicken:110, birriaTacos:120, jollofRice:350, injeraPlatter:450, koshari:450, passionFruit:30, pavlova:150, pastelDeNata:65, spiritsShot:50, aperolSpritz:250, blendedIcedCoffee:400, ketchup:30, mayonnaise:30, garlicSauce:30, saladDressing:30, riceYogurt:350, meatlessSarmi:320, meatlessStuffedPeppers:350, oshav:300, sodenaPitka:70, sirene:60, roastTurkey:180, glazedHam:150, smokedSalmon:80, gingerbreadMedenki:45, panettone:90, mulledWine:200, roastPotatoes:200, bakedPumpkin:250, turshiya:150, kapama:400, friedSprat:180, clementine:75, persimmon:170, stollen:90, mincePie:95, christmasPudding:120, stuffing:120, cranberrySauce:50, gravy:80, yorkshirePudding:60, roastBeef:180, chickenAndWaffles:420, meatballSub:360, jalapenoPoppers:180, smores:85, taquitos:240, tresLechesCake:170, pozole:500, horchata:400, chickenParmesan:380, bakedZiti:400, karaage:220, omurice:400, taiyaki:90, soufflePancakes:240, pajeon:280, kimchiFriedRice:420, koreanCornDog:180, bingsu:380, hotteok:110, orangeChicken:420, beefAndBroccoli:420, crabRangoon:160, eggDropSoup:350, siuMai:180, mooncake:100, padSeeEw:430, thaiIcedTea:400, gulabJamun:50, jalebi:35, paniPuri:220, shawarmaWrap:380, tzatziki:150, patatasBravas:300, croquetas:180, basqueCheesecake:150, swedishMeatballs:450, beefWellington:320, scotchEgg:170, bangersAndMash:480, beansOnToast:200, almondCroissant:110, bananaSplit:350, softServeIceCream:120, blackForestCake:140, mojito:300, margarita:180, yogurtParfait:250, overnightOats:300, vietnameseIcedCoffee:300, stroopwafel:35, cheesePuffs:50, seaweedSnacks:10, sugar:4, honey:7, salt:6, water:250, potato:100, egg:50
+    breakfastSandwich:220, loxBagel:200, deviledEggs:35, cottageCheese:200, simitGevrek:100, kifla:85, popara:320, panagyurskiEggs:320, menemen:320, cobbSalad:420, quinoaSalad:320, ovcharskaSalad:380, charcuterieBoard:220, hummusBowl:120, lyutenitsaAjvar:100, roastedPeppers:200, polentaKachamak:250, riceCakes:9, trailMix:50, beefJerky:50, sunflowerSeeds:50, waferBiscuits:13, chushkiByurek:140, ruloStefani:180, pastitsio:350, porkShank:380, lambChops:70, grilledWholeFish:280, grilledOctopus:220, fishFingers:30, chickenKiev:220, langos:200, syrniki:77, koreanFriedChicken:240, jjajangmyeon:450, beefNoodleSoup:650, tomKhaGai:400, paratha:85, tandooriChicken:110, birriaTacos:120, jollofRice:350, injeraPlatter:450, koshari:450, passionFruit:30, pavlova:150, pastelDeNata:65, spiritsShot:50, aperolSpritz:250, blendedIcedCoffee:400, ketchup:30, mayonnaise:30, garlicSauce:30, saladDressing:30, riceYogurt:350, meatlessSarmi:320, meatlessStuffedPeppers:350, oshav:300, sodenaPitka:70, sirene:60, roastTurkey:180, glazedHam:150, smokedSalmon:80, gingerbreadMedenki:45, panettone:90, mulledWine:200, roastPotatoes:200, bakedPumpkin:250, turshiya:150, kapama:400, friedSprat:180, clementine:75, persimmon:170, stollen:90, mincePie:95, christmasPudding:120, stuffing:120, cranberrySauce:50, gravy:80, yorkshirePudding:60, roastBeef:180, chickenAndWaffles:420, meatballSub:360, jalapenoPoppers:180, smores:85, taquitos:240, tresLechesCake:170, pozole:500, horchata:400, chickenParmesan:380, bakedZiti:400, karaage:220, omurice:400, taiyaki:90, soufflePancakes:240, pajeon:280, kimchiFriedRice:420, koreanCornDog:180, bingsu:380, hotteok:110, orangeChicken:420, beefAndBroccoli:420, crabRangoon:160, eggDropSoup:350, siuMai:180, mooncake:100, padSeeEw:430, thaiIcedTea:400, gulabJamun:50, jalebi:35, paniPuri:220, shawarmaWrap:380, tzatziki:150, patatasBravas:300, croquetas:180, basqueCheesecake:150, swedishMeatballs:450, beefWellington:320, scotchEgg:170, bangersAndMash:480, beansOnToast:200, almondCroissant:110, bananaSplit:350, softServeIceCream:120, blackForestCake:140, mojito:300, margarita:180, yogurtParfait:250, overnightOats:300, vietnameseIcedCoffee:300, stroopwafel:35, cheesePuffs:50, seaweedSnacks:10, sugar:4, honey:7, salt:6, water:250, potato:100, egg:50,
+    chickenTikkaMasala:420, chickenAlfredoPasta:420, shrimpPasta:400, tomatoPasta:380, eggFriedRice:350, chickenStirFry:380, beefStirFry:380, vegetableStirFry:380, chickenCaesarWrap:300, veggieBurger:280, tunaSalad:250, eggSalad:220, chickenSalad:260, hamSandwich:230, peanutButterSandwich:170, turkeySandwich:240, tunaMelt:260, meatPie:300, cottagePie:400, fishPie:400, duckBreast:220, chickenKebab:260, lambKebab:260, quinoaBowl:400, proteinPancakes:220, granolaBar:45, cerealBar:37, crackers:35, custard:180, jellyDessert:150, marshmallows:30, chaiLatte:350, sparklingWater:330, skyr:200, apricot:35, nectarine:140, blackberries:150, lime:67, lettuce:100, celery:120, leek:130, cherryTomatoes:150, springOnions:60, babyPotatoes:200, katak:180, karnache:120, sudzhuk:100, pastarma:100, kadaif:130, revane:130, kurabii:35, zelnik:200, luchnik:200, orehovka:90, porkWithCabbage:400, beansWithSausage:420, peasStew:380, spinachRice:350, sautePotatoes:250, vegetableRice:350, greekZucchini:280, eggplantByurek:260, boiledBeefSoup:450, leekBanitsa:200
   };
   /* Foods that are mostly water: leafy salad, vegetables, fruit. A tiny
      amount of these is tens of calories, never hundreds, so their
@@ -19940,7 +20007,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
      1.1.0 adds meal reminders + System/Light/Dark theme;
      1.1.1 fixes Protein Coach minimums.
      Bump this one constant; Account line and bug reports use it. */
-  var APP_VERSION = "1.11.94";
+  var APP_VERSION = "1.11.95";
   var THEME_KEY = "eatMyDayTheme.v1";
   /* The choice is "system", "light" or "dark". Anything saved before
      System existed is already "dark" or "light" and stays exactly
@@ -33777,7 +33844,71 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     vietnameseIcedCoffee: ["вьетнамский холодный кофе", "قهوة فيتنامية مثلجة", "越南冰咖啡", "café helado vietnamita", "vietnamesischer Eiskaffee", "café glacé vietnamien", "виетнамско студено кафе", "caffè freddo vietnamita", "café gelado vietnamita", "Vietnam buzlu kahvesi"],
     stroopwafel: ["стропвафель", "ستروبوافل", "荷兰焦糖华夫饼", "стропвафел"],
     cheesePuffs: ["сырные шарики", "مقرمشات الجبن", "芝士脆球", "ganchitos de queso", "Käseflips", "boules au fromage", "царевични пръчици със сирене", "puff al formaggio", "salgadinhos de queijo", "peynirli mısır çerezi"],
-    seaweedSnacks: ["чипсы из нори", "وجبات خفيفة من الأعشاب البحرية", "海苔零食", "snacks de algas", "Algen-Snacks", "snacks aux algues", "снакс от водорасли", "snack di alghe", "deniz yosunu cipsi"]
+    seaweedSnacks: ["чипсы из нори", "وجبات خفيفة من الأعشاب البحرية", "海苔零食", "snacks de algas", "Algen-Snacks", "snacks aux algues", "снакс от водорасли", "snack di alghe", "deniz yosunu cipsi"],
+    chickenTikkaMasala: ["курица тикка масала", "دجاج تيكا ماسالا", "鸡肉提卡马萨拉", "pollo tikka masala", "poulet tikka masala", "пиле тика масала", "pollo tikka masala", "frango tikka masala", "tavuk tikka masala"],
+    chickenAlfredoPasta: ["паста альфредо с курицей", "باستا ألفريدو بالدجاج", "鸡肉阿尔弗雷多意面", "pasta alfredo con pollo", "Alfredo-Pasta mit Hähnchen", "pâtes alfredo au poulet", "паста алфредо с пиле", "pasta alfredo con pollo", "massa alfredo com frango", "tavuklu alfredo makarna"],
+    shrimpPasta: ["паста с креветками", "باستا بالجمبري", "虾仁意面", "pasta con gambas", "Pasta mit Garnelen", "pâtes aux crevettes", "паста със скариди", "pasta con gamberi", "massa com camarão", "karidesli makarna"],
+    tomatoPasta: ["паста с томатным соусом", "باستا بالطماطم", "番茄意面", "pasta con tomate", "Pasta mit Tomatensauce", "pâtes à la tomate", "паста с доматен сос", "pasta al pomodoro", "massa com tomate", "domatesli makarna"],
+    eggFriedRice: ["жареный рис с яйцом", "أرز مقلي بالبيض", "蛋炒饭", "arroz frito con huevo", "gebratener Reis mit Ei", "riz frit aux œufs", "пържен ориз с яйце", "riso fritto con uova", "arroz frito com ovo", "yumurtalı kızarmış pilav"],
+    chickenStirFry: ["курица стир-фрай", "دجاج مقلي مع الخضار", "鸡肉炒菜", "salteado de pollo", "Hähnchen-Wokgericht", "sauté de poulet", "пиле стир фрай", "pollo saltato con verdure", "frango salteado com legumes", "tavuk sote"],
+    beefStirFry: ["говядина стир-фрай", "لحم بقري مقلي مع الخضار", "牛肉炒菜", "salteado de ternera", "Rindfleisch-Wokgericht", "sauté de bœuf", "телешко стир фрай", "manzo saltato con verdure", "carne salteada com legumes", "dana sote"],
+    vegetableStirFry: ["овощи стир-фрай", "خضار مقلية", "炒蔬菜", "salteado de verduras", "Gemüse-Wokgericht", "sauté de légumes", "зеленчуци стир фрай", "verdure saltate", "legumes salteados", "sebze sote"],
+    chickenCaesarWrap: ["врап Цезарь с курицей", "راب سيزر بالدجاج", "鸡肉凯撒卷饼", "wrap César de pollo", "Chicken-Caesar-Wrap", "wrap César au poulet", "пилешки цезар рап", "wrap Caesar con pollo", "wrap Caesar de frango", "tavuklu Sezar dürüm"],
+    veggieBurger: ["вегетарианский бургер", "برجر نباتي", "素汉堡", "hamburguesa vegetariana", "Gemüseburger", "burger végétarien", "вегетариански бургер", "burger vegetariano", "hambúrguer vegetariano", "vejetaryen burger"],
+    tunaSalad: ["салат с тунцом", "سلطة تونة", "金枪鱼沙拉", "ensalada de atún", "Thunfischsalat", "salade de thon", "салата с риба тон", "insalata di tonno", "salada de atum", "ton balığı salatası"],
+    eggSalad: ["яичный салат", "سلطة بيض", "鸡蛋沙拉", "ensalada de huevo", "Eiersalat", "salade aux œufs", "яйчена салата", "insalata di uova", "salada de ovo", "yumurta salatası"],
+    chickenSalad: ["куриный салат", "سلطة دجاج", "鸡肉沙拉", "ensalada de pollo", "Hähnchensalat", "salade de poulet", "пилешка салата", "insalata di pollo", "salada de frango", "tavuk salatası"],
+    hamSandwich: ["сэндвич с ветчиной", "ساندويتش لحم خنزير", "火腿三明治", "sándwich de jamón", "Schinkensandwich", "sandwich au jambon", "сандвич с шунка", "panino al prosciutto", "sanduíche de presunto", "jambonlu sandviç"],
+    peanutButterSandwich: ["сэндвич с арахисовой пастой", "ساندويتش زبدة الفول السوداني", "花生酱三明治", "sándwich de mantequilla de cacahuete", "Erdnussbutter-Sandwich", "sandwich au beurre de cacahuète", "сандвич с фъстъчено масло", "panino al burro di arachidi", "sanduíche de manteiga de amendoim", "fıstık ezmeli sandviç"],
+    turkeySandwich: ["сэндвич с индейкой", "ساندويتش ديك رومي", "火鸡三明治", "sándwich de pavo", "Putensandwich", "sandwich à la dinde", "сандвич с пуешко", "panino al tacchino", "sanduíche de peru", "hindili sandviç"],
+    tunaMelt: ["тост с тунцом и сыром", "توست تونة بالجبن", "金枪鱼芝士三明治", "sándwich de atún con queso", "Thunfisch-Käse-Toast", "sandwich thon fromage fondu", "тост с риба тон и кашкавал", "toast tonno e formaggio", "sanduíche de atum com queijo", "ton balıklı kaşarlı tost"],
+    meatPie: ["мясной пирог", "فطيرة لحم", "肉馅饼", "pastel de carne al horno", "Hackfleischpastete", "tourte à la viande", "месен пай", "torta salata di carne", "torta de carne", "etli börek"],
+    cottagePie: ["коттедж пай", "فطيرة الكوخ", "牛肉土豆派", "pastel de carne con patata", "hachis parmentier au bœuf", "котедж пай", "empadão de carne de vaca", "dana kıymalı patates püresi"],
+    fishPie: ["рыбный пирог", "فطيرة سمك", "鱼派", "pastel de pescado", "Fischpastete", "tourte au poisson", "рибен пай", "torta di pesce", "empadão de peixe", "balık böreği"],
+    duckBreast: ["утиная грудка", "صدر بط", "鸭胸肉", "pechuga de pato", "Entenbrust", "magret de canard", "патешко филе", "petto d'anatra", "peito de pato", "ördek göğsü"],
+    chickenKebab: ["куриный кебаб", "كباب دجاج", "鸡肉串", "kebab de pollo", "Hähnchenkebab", "kebab de poulet", "пилешки кебап", "kebab di pollo", "kebab de frango", "tavuk şiş"],
+    lambKebab: ["кебаб из баранины", "كباب لحم ضأن", "羊肉串", "kebab de cordero", "Lammkebab", "kebab d'agneau", "агнешки кебап", "kebab di agnello", "kebab de cordeiro", "kuzu şiş"],
+    quinoaBowl: ["боул с киноа", "وعاء كينوا", "藜麦碗", "bol de quinoa", "Quinoa-Bowl", "bol de quinoa", "купа с киноа", "bowl di quinoa", "tigela de quinoa", "kinoa kasesi"],
+    proteinPancakes: ["протеиновые блины", "بان كيك بروتين", "蛋白松饼", "tortitas de proteínas", "Protein-Pancakes", "pancakes protéinés", "протеинови палачинки", "pancake proteici", "panquecas de proteína", "proteinli pankek"],
+    granolaBar: ["батончик гранола", "لوح جرانولا", "格兰诺拉棒", "barrita de granola", "Granola-Riegel", "barre de granola", "гранола бар", "barretta di granola", "barra de granola", "granola barı"],
+    cerealBar: ["злаковый батончик", "لوح حبوب", "谷物棒", "barrita de cereales", "Müsliriegel", "barre de céréales", "зърнен бар", "barretta ai cereali", "barra de cereal", "tahıl barı"],
+    crackers: ["крекеры", "بسكويت مالح", "咸饼干", "galletas saladas", "Cracker", "crackers salés", "крекери", "cracker salati", "bolachas salgadas", "kraker"],
+    custard: ["заварной крем", "كاسترد", "卡仕达酱", "natillas", "Vanillepudding", "crème anglaise", "яйчен крем", "crema pasticcera", "creme de ovos", "muhallebi"],
+    jellyDessert: ["желе", "جيلي", "果冻", "gelatina", "Wackelpudding", "gelée de fruits", "желе", "gelatina di frutta", "gelatina", "meyve jölesi"],
+    marshmallows: ["маршмеллоу", "مارشميلو", "棉花糖", "malvaviscos", "guimauves", "маршмелоу", "marshmallow", "marshmallow"],
+    chaiLatte: ["чай латте", "تشاي لاتيه", "印度香料奶茶", "чай лате"],
+    sparklingWater: ["газированная вода", "مياه غازية", "气泡水", "agua con gas", "Mineralwasser mit Kohlensäure", "eau pétillante", "газирана вода", "acqua frizzante", "água com gás", "maden suyu"],
+    skyr: ["скир", "سكير", "冰岛酸奶", "скир"],
+    apricot: ["абрикос", "مشمس", "杏子", "albaricoque", "Aprikose", "abricot", "кайсия", "albicocca", "damasco", "kayısı"],
+    nectarine: ["нектарин", "نكتارين", "油桃", "nectarina", "Nektarine", "нектарина", "nettarina", "nectarina", "nektarin"],
+    blackberries: ["ежевика", "توت أسود", "黑莓", "moras", "Brombeeren", "mûres", "къпини", "more", "amoras", "böğürtlen"],
+    lime: ["лайм", "ليمون أخضر", "青柠", "lima", "Limette", "citron vert", "лайм", "lima", "misket limonu"],
+    lettuce: ["салат латук", "خس", "生菜", "lechuga", "Kopfsalat", "laitue", "маруля", "lattuga", "alface", "marul"],
+    celery: ["сельдерей", "كرفس", "芹菜", "apio", "Sellerie", "céleri", "целина", "sedano", "aipo", "kereviz"],
+    leek: ["лук-порей", "كراث", "韭葱", "puerro", "Lauch", "poireau", "праз", "porro", "alho-poró", "pırasa"],
+    cherryTomatoes: ["помидоры черри", "طماطم كرزية", "樱桃番茄", "tomates cherry", "Kirschtomaten", "tomates cerises", "чери домати", "pomodorini", "tomate cereja", "çeri domates"],
+    springOnions: ["зелёный лук", "بصل أخضر", "小葱", "cebolletas", "Frühlingszwiebeln", "oignons nouveaux", "пресен лук", "cipollotti", "cebolinha", "taze soğan"],
+    babyPotatoes: ["молодой картофель", "بطاطس صغيرة", "小土豆", "patatas baby", "Drillinge", "pommes de terre grenaille", "бейби картофи", "patate novelle", "batatinhas", "bebek patates"],
+    katak: ["катак", "كاتاك", "卡塔克酸奶酱", "katak", "Katak", "katak", "катък", "katak", "katak", "katak"],
+    karnache: ["карначе", "كارناتشه", "卡尔纳切香肠", "карначе"],
+    sudzhuk: ["суджук", "سجق مجفف", "苏朱克香肠", "soudjouk", "суджук", "sucuk"],
+    pastarma: ["пастарма", "بسطرمة", "帕斯塔尔马", "пастърма", "pastırma"],
+    kadaif: ["кадаиф", "كادايف", "卡达伊夫", "kadaïf", "кадаиф", "kadayıf"],
+    revane: ["реване", "ريفاني", "雷瓦尼蛋糕", "révané", "реване", "revani"],
+    kurabii: ["курабии", "كورابي", "库拉比饼干", "курабии", "kurabiye"],
+    zelnik: ["зелник", "زيلنيك", "泽尔尼克", "зелник"],
+    luchnik: ["лучник", "لوتشنيك", "卢奇尼克", "лучник"],
+    orehovka: ["ореховка", "أوريهوفكا", "核桃蛋糕", "ореховка"],
+    porkWithCabbage: ["свинина с капустой", "لحم خنزير مع ملفوف", "猪肉炖卷心菜", "cerdo con col", "Schweinefleisch mit Kohl", "porc au chou", "свинско със зеле", "maiale con cavolo", "porco com couve", "lahana ile domuz eti"],
+    beansWithSausage: ["фасоль с сосиской", "فاصوليا مع نقانق", "豆子配香肠", "judías con salchicha", "Bohnen mit Wurst", "haricots à la saucisse", "боб с наденица", "fagioli con salsiccia", "feijão com salsicha", "sosisli kuru fasulye"],
+    peasStew: ["тушёный горошек", "يخنة بازلاء", "炖豌豆", "guiso de guisantes", "Erbseneintopf", "ragoût de petits pois", "грах яхния", "piselli in umido", "ensopado de ervilhas", "bezelye yemeği"],
+    spinachRice: ["шпинат с рисом", "سبانخ مع أرز", "菠菜饭", "espinacas con arroz", "Spinat mit Reis", "épinards au riz", "спанак с ориз", "spinaci con riso", "espinafre com arroz", "ıspanaklı pilav"],
+    sautePotatoes: ["картофель соте", "بطاطس سوتيه", "炒土豆", "patatas salteadas", "Bratkartoffeln", "pommes de terre sautées", "картофи соте", "patate saltate", "batatas salteadas", "sote patates"],
+    vegetableRice: ["рис с овощами", "أرز بالخضار", "蔬菜饭", "arroz con verduras", "Gemüsereis", "riz aux légumes", "ориз със зеленчуци", "riso con verdure", "arroz com legumes", "sebzeli pilav"],
+    greekZucchini: ["кабачки по-гречески", "كوسا على الطريقة اليونانية", "希腊式西葫芦", "calabacín a la griega", "Zucchini griechischer Art", "courgettes à la grecque", "тиквички по гръцки", "zucchine alla greca", "abobrinha à grega", "Yunan usulü kabak"],
+    eggplantByurek: ["баклажан бюрек", "بوريك باذنجان", "茄子奶酪卷", "byurek de berenjena", "Auberginen-Byurek", "byurek d'aubergine", "патладжан бюрек", "byurek di melanzane", "byurek de berinjela", "patlıcan böreği"],
+    boiledBeefSoup: ["варёная говядина суп", "شوربة لحم بقري مسلوق", "牛肉汤", "sopa de ternera cocida", "Rindfleischsuppe", "soupe de bœuf bouilli", "телешко варено", "zuppa di manzo bollito", "sopa de carne cozida", "haşlama et çorbası"],
+    leekBanitsa: ["баница с луком-пореем", "بانيتسا بالكراث", "韭葱巴尼察", "banitsa de puerro", "Banitsa mit Lauch", "banitsa au poireau", "баница с праз", "banitsa ai porri", "banitsa de alho-poró", "pırasalı banitsa"]
   };
   Object.keys(QUICK_FOOD_ALIASES_ALL).forEach(function(key){
     /* Plain bread slice is the same searchable food as Plain
@@ -33983,7 +34114,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     eight:1, nine:1, ten:1, s:1, sas:1, i:1, na:1, po:1, v:1, vav:1, ot:1, za:1, ili:1 };
   function searchQuickFoods(query){
     var q = quickNormalize(query);
-    if (q.length < 2 && !/[\u3400-\u9FFF\uAC00-\uD7A3]/.test(q)) return [];
+    if (!q) return [];
     /* "без захар" / "without sugar" / "no sugar" mean the next
        word is NOT in the food, and "sugar free" means the word
        before is not either. Dropping only the negation word
@@ -34086,16 +34217,31 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     updateSaveState();
     return true;
   }
+  /* Live results after every letter, with a tiny debounce so a
+     fast typist does not re-render the list on every keystroke.
+     Enter and picking a food cancel any pending render first, so
+     a stale list can never reopen over the picked meal. */
+  var quickSearchRenderTimer = null;
+  function cancelQuickSearchRender(){
+    if (quickSearchRenderTimer){
+      clearTimeout(quickSearchRenderTimer);
+      quickSearchRenderTimer = null;
+    }
+  }
+  function scheduleQuickSearchRender(){
+    cancelQuickSearchRender();
+    quickSearchRenderTimer = setTimeout(function(){
+      quickSearchRenderTimer = null;
+      renderQuickSearchResults();
+    }, 90);
+  }
   function renderQuickSearchResults(){
     var input = $("quickSearchInput"), box = $("quickSearchResults"),
         none = $("quickSearchNone");
     var query = input.value.trim();
-    if (quickNormalize(query).length < 2 &&
-        !/[\u3400-\u9FFF\uAC00-\uD7A3]/.test(quickNormalize(query))){
+    if (!quickNormalize(query)){
       box.innerHTML = ""; box.classList.add("hidden");
-      /* One typed letter is not "no food with that name" yet. */
-      none.textContent = "Keep typing the food name.";
-      none.classList.toggle("hidden", !query);
+      none.classList.add("hidden");
       return;
     }
     none.textContent = "No food with that name. Check the spelling, " +
@@ -34120,6 +34266,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
     }).join("");
   }
   function pickQuickFood(key){
+    cancelQuickSearchRender();
     var food = RECOGNITION_FOODS[key];
     if (!food) return;
     var replacing = !!(compactChangeFoodOpen || editingId ||
@@ -48213,7 +48360,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
       $("addTitle").scrollIntoView({ block:"start" });
       setTimeout(function(){ $("quickSearchInput").focus({ preventScroll:true }); }, 80);
     });
-    $("quickSearchInput").addEventListener("input", function(){
+    $("quickSearchInput").addEventListener("input", function(ev){
       /* The X in the search box (or typing a different food)
          un-picks the food: its info card disappears. The exact
          picked label staying in the box keeps it. */
@@ -48222,12 +48369,20 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
           this.value.trim() !==
             RECOGNITION_FOODS[recognition.items[0].key].label)
         detachQuickFoodInfo();
-      renderQuickSearchResults();
+      /* Mid-composition (CJK keyboards) the text is not final
+         yet; compositionend below renders the finished word. */
+      if (!ev.isComposing) scheduleQuickSearchRender();
       scheduleMealDraftSave();
     });
+    $("quickSearchInput").addEventListener("compositionend", function(){
+      scheduleQuickSearchRender();
+    });
     $("quickSearchInput").addEventListener("keydown", function(ev){
-      if (ev.key !== "Enter") return;
+      if (ev.key !== "Enter" || ev.isComposing) return;
       ev.preventDefault();
+      /* Enter always judges the text as typed right now, never
+         a debounced list from a letter ago. */
+      cancelQuickSearchRender();
       var hits = searchQuickFoods(this.value);
       var first = hits[0], second = hits[1];
       /* Enter only picks a full, confident match: the exact
@@ -48242,6 +48397,7 @@ html:not([data-theme="dark"]) .check-tier{color:var(--success)}
           !(second && second.matched === second.tokens &&
             first.score - second.score <= 50))
         pickQuickFood(first.key);
+      else renderQuickSearchResults();
     });
     $("quickSearchInput").addEventListener("focus", function(){
       if (estimateSource !== "quick" || this.value.trim() !==
